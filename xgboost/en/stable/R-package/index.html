@@ -1,0 +1,207 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="index.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XGBoost R Package &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="index.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="XGBoost for R introduction" href="xgboost_introduction.html" />
+    <link rel="prev" title="Using rmm with Dask" href="../python/rmm-examples/rmm_mgpu_with_dask.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/R-package/index.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="index.html#">R Package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html">XGBoost for R introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboostfromJSON.html">XGBoost from JSON</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration_guide.html">Migrating code from previous XGBoost versions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_base.html">Handling of indexable elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding_parameters.html">Developer guide: parameters from core library</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">XGBoost R Package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xgboost-r-package">
+<h1>XGBoost R Package<a class="headerlink" href="index.html#xgboost-r-package" title="Link to this heading"></a></h1>
+<a></a>
+<a></a><p>You have found the XGBoost R Package!</p>
+<div class="toctree-wrapper compound">
+</div>
+<section id="get-started">
+<h2>Get Started<a class="headerlink" href="index.html#get-started" title="Link to this heading"></a></h2>
+<p>Since XGBoost 3.0.0, the latest R package is available on <a class="reference external">R-universe</a> in addition to the CRAN package.</p>
+<ul class="simple">
+<li><p>Check out the <a class="reference internal" href="../install.html"><span class="doc">Installation Guide</span></a> for instructions on how to install
+xgboost, and <a class="reference internal" href="../tutorials/index.html"><span class="doc">Tutorials</span></a> for examples on how to use XGBoost for
+various tasks.</p></li>
+<li><p>Read the latest <a class="reference external" href="../r_docs/R-package/docs/reference/index.html">API documentation</a>.</p></li>
+<li><p>Read the <a class="reference external">CRAN documentation</a>.</p></li>
+</ul>
+</section>
+<section id="vignettes">
+<h2>Vignettes<a class="headerlink" href="index.html#vignettes" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="xgboost_introduction.html">XGBoost for R introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html#building-a-predictive-model">Building a predictive model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html#model-parameters">Model parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html#examining-model-objects">Examining model objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html#other-features">Other features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html#the-low-level-interface">The low-level interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="xgboostfromJSON.html">XGBoost from JSON</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xgboostfromJSON.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboostfromJSON.html#setup">Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboostfromJSON.html#comparing-results">Comparing results</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="xgboostfromJSON.html#lesson-1-all-data-is-32-bit-floats">Lesson 1: All data is 32-bit floats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xgboostfromJSON.html#lesson-2-json-parameters-are-32-bit-floats">Lesson 2: JSON parameters are 32-bit floats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xgboostfromJSON.html#lesson-3-use-32-bit-math">Lesson 3: Use 32-bit math</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="other-topics">
+<h2>Other topics<a class="headerlink" href="index.html#other-topics" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="migration_guide.html">Migrating code from previous XGBoost versions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="migration_guide.html#other-recommendations">Other recommendations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="index_base.html">Handling of indexable elements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_parameters.html">Developer guide: parameters from core library</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../python/rmm-examples/rmm_mgpu_with_dask.html" class="btn btn-neutral float-left" title="Using rmm with Dask" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="xgboost_introduction.html" class="btn btn-neutral float-right" title="XGBoost for R introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

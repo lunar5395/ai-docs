@@ -1,0 +1,173 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="index_base.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handling of indexable elements &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="index_base.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Developer guide: parameters from core library" href="adding_parameters.html" />
+    <link rel="prev" title="Migrating code from previous XGBoost versions" href="migration_guide.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/R-package/index_base.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">R Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html">XGBoost for R introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboostfromJSON.html">XGBoost from JSON</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration_guide.html">Migrating code from previous XGBoost versions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="index_base.html#">Handling of indexable elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding_parameters.html">Developer guide: parameters from core library</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost R Package</a></li>
+      <li class="breadcrumb-item active">Handling of indexable elements</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="handling-of-indexable-elements">
+<span id="index-base"></span><h1>Handling of indexable elements<a class="headerlink" href="index_base.html#handling-of-indexable-elements" title="Link to this heading"></a></h1>
+<p>There are many functionalities in XGBoost which refer to indexable elements in a countable set, such as boosting rounds / iterations / trees in a model (which can be referred to by number), classes, categories / levels in categorical features, among others.</p>
+<p>XGBoost, being written in C++, uses base-0 indexing and considers ranges / sequences to be inclusive of the left end but not the right one - for example, a range (0, 3) would include the first three elements, numbered 0, 1, and 2.</p>
+<p>The Python interface uses this same logic, since this is also the way that indexing in Python works, but other languages like R have different logic. In R, indexing is base-1 and ranges / sequences are inclusive of both ends - for example, to refer to the first three elements in a sequence, the interval would be written as (1, 3), and the elements numbered 1, 2, and 3.</p>
+<p>In order to provide a more idiomatic R interface, XGBoost adjusts its user-facing R interface to follow this and similar R conventions, but internally, it needs to convert all these numbers to the format that the C interface uses. This is made more problematic by the fact that models are meant to be serializable and loadable in other interfaces, which will have different indexing logic.</p>
+<p>The following adjustments are made in the R interface:</p>
+<ul class="simple">
+<li><p>Slicing method for DMatrix, which takes an array of integers, is converted to base-0 indexing by subtracting 1 from each element. Note that this is done in the C-level wrapper function for R, unlike all other conversions which are done in R before being passed to C.</p></li>
+<li><p>Slicing method for Booster takes a sequence defined by start, end, and step. The R interface is made to work the same way as R’s <code class="docutils literal notranslate"><span class="pre">seq</span></code> from the user’s POV, so it always adjusts the left end by subtracting one, and depending on whether the step size ends exactly or not at the right end, will also adjust the right end to be non-inclusive in C indexing.</p></li>
+<li><p>Parameter <code class="docutils literal notranslate"><span class="pre">iterationrange</span></code> in <code class="docutils literal notranslate"><span class="pre">predict</span></code> is also made to behave the same way as R’s <code class="docutils literal notranslate"><span class="pre">seq</span></code>. Since it doesn’t have a step size, just adjusting the left end by subtracting 1 suffices here.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">best_iteration</span></code>, depending on the context, might be stored as both a C-level booster attribute, and as an R attribute. Since the C-level attributes are shared across interfaces and used in prediction methods, in order to improve compatibility, it leaves this C-level attribute in base-0 indexing, but the R attribute, if present, will be adjusted to base-1 indexing. Note that the <code class="docutils literal notranslate"><span class="pre">predict</span></code> method in R and other interfaces will look at the C-level attribute only.</p></li>
+<li><p>Other references to iteration numbers or boosting rounds, such as when printing metrics or saving model snapshots, also follow base-1 indexing. These other references are coded entirely in R, as the C-level functions do not handle such functionalities.</p></li>
+<li><p>Terminal leaf / node numbers are returned in base-0 indexing, just like they come from the C interface.</p></li>
+<li><p>Tree numbers in plots follow base-1 indexing. Note that these are only displayed when producing these plots through the R interface’s own handling of DiagrammeR objects, but not when using the C-level GraphViz ‘dot’ format generator for plots.</p></li>
+<li><p>Feature numbers when producing feature importances, JSONs, trees-to-tables, and SHAP; are all following base-0 indexing.</p></li>
+<li><p>Categorical features are defined in R as a <code class="docutils literal notranslate"><span class="pre">factor</span></code> type which encodes with base-1 indexing. When categorical features are passed as R <code class="docutils literal notranslate"><span class="pre">factor</span></code> types, the conversion is done automatically to base-0 indexing, but if the user whishes to manually supply categorical features as already-encoded integers, then those integers need to already be in base-0 encoding.</p></li>
+<li><p>Categorical levels (categories) in outputs such as plots, JSONs, and trees-to-tables; are also referred to using base-0 indexing, regardless of whether they went into the model as integers or as <code class="docutils literal notranslate"><span class="pre">factor</span></code>-typed columns.</p></li>
+<li><p>Categorical labels for DMatrices do not undergo any extra processing - the user must supply base-0 encoded labels.</p></li>
+<li><p>A function to retrieve class-specific coefficients when using the linear coefficients history callback takes a class index parameter, which also does not undergo any conversion (i.e. user must pass a base-0 index), in order to match with the label logic - that is, the same class index will refer to the class encoded with that number in the DMatrix <code class="docutils literal notranslate"><span class="pre">label</span></code> field.</p></li>
+</ul>
+<p>New additions to the R interface that take on indexable elements should be mindful of these conventions and try to mimic R’s behavior as much as possible.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="migration_guide.html" class="btn btn-neutral float-left" title="Migrating code from previous XGBoost versions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="adding_parameters.html" class="btn btn-neutral float-right" title="Developer guide: parameters from core library" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

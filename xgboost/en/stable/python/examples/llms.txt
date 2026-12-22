@@ -1,0 +1,45 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [XGBoost Python Feature Walkthrough](index.html.md): This is a collection of examples for using the XGBoost Python package.
+- [Demo for obtaining leaf index](predict_leaf_indices.html.md): Page content
+- [Demo for using xgboost with sklearn](sklearn_parallel.html.md): Page content
+- [Using xgboost on GPU devices](cover_type.html.md): Shows how to train a model on the forest cover type dataset using GPU
+- [This script demonstrate how to access the eval metrics](evals_result.html.md): Page content
+- [Demo for gamma regression](gamma_regression.html.md): Page content
+- [Demo for boosting from prediction](boost_from_prediction.html.md): Page content
+- [Demo for accessing the xgboost eval metrics by using sklearn interface](sklearn_evals_result.html.md): Page content
+- [Demo for using feature weight to change column sampling](feature_weights.html.md): &gt; #### Versionadded
+- [Demo for GLM](generalized_linear_model.html.md): Page content
+- [Use GPU to speedup SHAP value computation](gpu_tree_shap.html.md): Demonstrates using GPU acceleration to compute SHAP values for feature importance.
+- [Demo for prediction using number of trees](predict_first_ntree.html.md): Page content
+- [Getting started with XGBoost](basic_walkthrough.html.md): This is a simple example of using the native XGBoost interface, there are other
+- [Getting started with categorical data](categorical.html.md): Experimental support for categorical data.
+- [Collection of examples for using sklearn interface](sklearn_examples.html.md): For an introduction to XGBoost’s scikit-learn estimator interface, see
+- [Demo for using cross validation](cross_validation.html.md): Page content
+- [Demo for using process_type with prune and refresh](update_process.html.md): Modifying existing trees is not a well established use for XGBoost, so feel free to
+- [Demo for prediction using individual trees and model slices](individual_trees.html.md): Page content
+- [Demo for using data iterator with Quantile DMatrix](quantile_data_iterator.html.md): &gt; #### Versionadded
+- [Collection of examples for using xgboost.spark estimator interface](spark_estimator_examples.html.md): @author: Weichen Xu
+- [Train XGBoost with cat_in_the_dat dataset](cat_in_the_dat.html.md): A simple demo for categorical data support using dataset from Kaggle categorical data
+- [Demo for training continuation](continuation.html.md): Page content
+- [A demo for multi-output regression](multioutput_regression.html.md): The demo is adopted from scikit-learn:
+- [Feature engineering pipeline for categorical data](cat_pipeline.html.md): The script showcases how to keep the categorical data encoding consistent across
+- [Demo for using and defining callback functions](callbacks.html.md): &gt; #### Versionadded
+- [Getting started with learning to rank](learning_to_rank.html.md): &gt; #### Versionadded
+- [Demo for defining a custom regression objective and metric](custom_rmsle.html.md): Demo for defining customized metric and objective. Notice that for simplicity reason
+- [Experimental support for external memory](external_memory.html.md): This is similar to the one in quantile_data_iterator.py, but for external memory
+- [Demo for creating customized multi-class objective function](custom_softmax.html.md): This demo is only applicable after (excluding) XGBoost 1.0.0, as before this version
+- [Prediction Intervals with Quantile and Expectile Regression](prediction_intervals.html.md): &gt; #### Versionadded
+- [Experimental support for distributed training with external memory](distributed_extmem_basic.html.md): &gt; #### Versionadded
+- [Demonstration for parsing JSON/UBJSON tree model files](model_parser.html.md): See Introduction to Model IO for details about the model serialization.
+- [Computation times](sg_execution_times.html.md): 00:00.000 total execution time for 31 files from python/examples:
+
+## Optional
+
+- [Top-level llms.txt](../../llms.txt): Complete documentation index.

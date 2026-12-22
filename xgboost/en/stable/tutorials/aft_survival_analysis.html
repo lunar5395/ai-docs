@@ -1,0 +1,427 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="aft_survival_analysis.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survival Analysis with Accelerated Failure Time &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      
+
+  
+    <link rel="canonical" href="aft_survival_analysis.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script defer="defer" src="../../../../_hub/mathjax/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Categorical Data" href="categorical.html" />
+    <link rel="prev" title="Feature Interaction Constraints" href="feature_interaction_constraint.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/aft_survival_analysis.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="aft_survival_analysis.html#">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Survival Analysis with Accelerated Failure Time</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="survival-analysis-with-accelerated-failure-time">
+<h1>Survival Analysis with Accelerated Failure Time<a class="headerlink" href="aft_survival_analysis.html#survival-analysis-with-accelerated-failure-time" title="Link to this heading"></a></h1>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="aft_survival_analysis.html#what-is-survival-analysis" id="id1">What is survival analysis?</a></p></li>
+<li><p><a class="reference internal" href="aft_survival_analysis.html#accelerated-failure-time-model" id="id2">Accelerated Failure Time model</a></p></li>
+<li><p><a class="reference internal" href="aft_survival_analysis.html#how-to-use" id="id3">How to use</a></p></li>
+</ul>
+</nav>
+<section id="what-is-survival-analysis">
+<h2>What is survival analysis?<a class="headerlink" href="aft_survival_analysis.html#what-is-survival-analysis" title="Link to this heading"></a></h2>
+<p><strong>Survival analysis (regression)</strong> models <strong>time to an event of interest</strong>. Survival analysis is a special kind of regression and differs from the conventional regression task as follows:</p>
+<ul class="simple">
+<li><p>The label is always positive, since you cannot wait a negative amount of time until the event occurs.</p></li>
+<li><p>The label may not be fully known, or <strong>censored</strong>, because “it takes time to measure time.”</p></li>
+</ul>
+<p>The second bullet point is crucial and we should dwell on it more. As you may have guessed from the name, one of the earliest applications of survival analysis is to model mortality of a given population. Let’s take <a class="reference external">NCCTG Lung Cancer Dataset</a> as an example. The first 8 columns represent features and the last column, Time to death, represents the label.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Inst</p></th>
+<th class="head"><p>Age</p></th>
+<th class="head"><p>Sex</p></th>
+<th class="head"><p>ph.ecog</p></th>
+<th class="head"><p>ph.karno</p></th>
+<th class="head"><p>pat.karno</p></th>
+<th class="head"><p>meal.cal</p></th>
+<th class="head"><p>wt.loss</p></th>
+<th class="head"><p><strong>Time to death (days)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>74</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>90</p></td>
+<td><p>100</p></td>
+<td><p>1175</p></td>
+<td><p>N/A</p></td>
+<td><p>306</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>68</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>90</p></td>
+<td><p>90</p></td>
+<td><p>1225</p></td>
+<td><p>15</p></td>
+<td><p>455</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>56</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>90</p></td>
+<td><p>90</p></td>
+<td><p>N/A</p></td>
+<td><p>15</p></td>
+<td><p><span class="math notranslate nohighlight">\([1010, +\infty)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>57</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>90</p></td>
+<td><p>60</p></td>
+<td><p>1150</p></td>
+<td><p>11</p></td>
+<td><p>210</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>60</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>100</p></td>
+<td><p>90</p></td>
+<td><p>N/A</p></td>
+<td><p>0</p></td>
+<td><p>883</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>74</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>50</p></td>
+<td><p>80</p></td>
+<td><p>513</p></td>
+<td><p>0</p></td>
+<td><p><span class="math notranslate nohighlight">\([1022, +\infty)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>68</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p>70</p></td>
+<td><p>60</p></td>
+<td><p>384</p></td>
+<td><p>10</p></td>
+<td><p>310</p></td>
+</tr>
+</tbody>
+</table>
+<p>Take a close look at the label for the third patient. <strong>His label is a range, not a single number.</strong> The third patient’s label is said to be <strong>censored</strong>, because for some reason the experimenters could not get a complete measurement for that label. One possible scenario: the patient survived the first 1010 days and walked out of the clinic on the 1011th day, so his death was not directly observed. Another possibility: The experiment was cut short (since you cannot run it forever) before his death could be observed. In any case, his label is <span class="math notranslate nohighlight">\([1010, +\infty)\)</span>, meaning his time to death can be any number that’s higher than 1010, e.g. 2000, 3000, or 10000.</p>
+<p>There are four kinds of censoring:</p>
+<ul class="simple">
+<li><p><strong>Uncensored</strong>: the label is not censored and given as a single number.</p></li>
+<li><p><strong>Right-censored</strong>: the label is of form <span class="math notranslate nohighlight">\([a, +\infty)\)</span>, where <span class="math notranslate nohighlight">\(a\)</span> is the lower bound.</p></li>
+<li><p><strong>Left-censored</strong>: the label is of form <span class="math notranslate nohighlight">\([0, b]\)</span>, where <span class="math notranslate nohighlight">\(b\)</span> is the upper bound.</p></li>
+<li><p><strong>Interval-censored</strong>: the label is of form <span class="math notranslate nohighlight">\([a, b]\)</span>, where <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are the lower and upper bounds, respectively.</p></li>
+</ul>
+<p>Right-censoring is the most commonly used.</p>
+</section>
+<section id="accelerated-failure-time-model">
+<h2>Accelerated Failure Time model<a class="headerlink" href="aft_survival_analysis.html#accelerated-failure-time-model" title="Link to this heading"></a></h2>
+<p><strong>Accelerated Failure Time (AFT)</strong> model is one of the most commonly used models in survival analysis. The model is of the following form:</p>
+<div class="math notranslate nohighlight">
+\[\ln{Y} = \langle \mathbf{w}, \mathbf{x} \rangle + \sigma Z\]</div>
+<p>where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf{x}\)</span> is a vector in <span class="math notranslate nohighlight">\(\mathbb{R}^d\)</span> representing the features.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{w}\)</span> is a vector consisting of <span class="math notranslate nohighlight">\(d\)</span> coefficients, each corresponding to a feature.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\langle \cdot, \cdot \rangle\)</span> is the usual dot product in <span class="math notranslate nohighlight">\(\mathbb{R}^d\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\ln{(\cdot)}\)</span> is the natural logarithm.</p></li>
+<li><p><span class="math notranslate nohighlight">\(Y\)</span> and <span class="math notranslate nohighlight">\(Z\)</span> are random variables.</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(Y\)</span> is the output label.</p></li>
+<li><p><span class="math notranslate nohighlight">\(Z\)</span> is a random variable of a known probability distribution. Common choices are the normal distribution, the logistic distribution, and the extreme distribution. Intuitively, <span class="math notranslate nohighlight">\(Z\)</span> represents the “noise” that pulls the prediction <span class="math notranslate nohighlight">\(\langle \mathbf{w}, \mathbf{x} \rangle\)</span> away from the true log label <span class="math notranslate nohighlight">\(\ln{Y}\)</span>.</p></li>
+</ul>
+</li>
+<li><p><span class="math notranslate nohighlight">\(\sigma\)</span> is a parameter that scales the size of <span class="math notranslate nohighlight">\(Z\)</span>.</p></li>
+</ul>
+<p>Note that this model is a generalized form of a linear regression model <span class="math notranslate nohighlight">\(Y = \langle \mathbf{w}, \mathbf{x} \rangle\)</span>. In order to make AFT work with gradient boosting, we revise the model as follows:</p>
+<div class="math notranslate nohighlight">
+\[\ln{Y} = \mathcal{T}(\mathbf{x}) + \sigma Z\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathcal{T}(\mathbf{x})\)</span> represents the output from a decision tree ensemble, given input <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>. Since <span class="math notranslate nohighlight">\(Z\)</span> is a random variable, we have a likelihood defined for the expression <span class="math notranslate nohighlight">\(\ln{Y} = \mathcal{T}(\mathbf{x}) + \sigma Z\)</span>. So the goal for XGBoost is to maximize the (log) likelihood by fitting a good tree ensemble <span class="math notranslate nohighlight">\(\mathcal{T}(\mathbf{x})\)</span>.</p>
+</section>
+<section id="how-to-use">
+<h2>How to use<a class="headerlink" href="aft_survival_analysis.html#how-to-use" title="Link to this heading"></a></h2>
+<p>The first step is to express the labels in the form of a range, so that <strong>every data point has two numbers associated with it, namely the lower and upper bounds for the label.</strong> For uncensored labels, use a degenerate interval of form <span class="math notranslate nohighlight">\([a, a]\)</span>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Censoring type</p></th>
+<th class="head"><p>Interval form</p></th>
+<th class="head"><p>Lower bound finite?</p></th>
+<th class="head"><p>Upper bound finite?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Uncensored</p></td>
+<td><p><span class="math notranslate nohighlight">\([a, a]\)</span></p></td>
+<td><p>✔</p></td>
+<td><p>✔</p></td>
+</tr>
+<tr class="row-odd"><td><p>Right-censored</p></td>
+<td><p><span class="math notranslate nohighlight">\([a, +\infty)\)</span></p></td>
+<td><p>✔</p></td>
+<td><p>✘</p></td>
+</tr>
+<tr class="row-even"><td><p>Left-censored</p></td>
+<td><p><span class="math notranslate nohighlight">\([0, b]\)</span></p></td>
+<td><p>✔</p></td>
+<td><p>✔</p></td>
+</tr>
+<tr class="row-odd"><td><p>Interval-censored</p></td>
+<td><p><span class="math notranslate nohighlight">\([a, b]\)</span></p></td>
+<td><p>✔</p></td>
+<td><p>✔</p></td>
+</tr>
+</tbody>
+</table>
+<p>Collect the lower bound numbers in one array (let’s call it <code class="docutils literal notranslate"><span class="pre">y_lower_bound</span></code>) and the
+upper bound numbers in another array (call it <code class="docutils literal notranslate"><span class="pre">y_upper_bound</span></code>). The ranged labels are
+associated with a data matrix using the metadata API in each language:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-0-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+
+<span class="c1"># 4-by-2 Data matrix</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+<span class="c1"># Associate ranged labels with the data matrix.</span>
+<span class="c1"># This example shows each kind of censored labels.</span>
+<span class="c1">#                         uncensored    right     left  interval</span>
+<span class="n">y_lower_bound</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>      <span class="mf">2.0</span><span class="p">,</span>     <span class="mf">3.0</span><span class="p">,</span>     <span class="mf">0.0</span><span class="p">,</span>     <span class="mf">4.0</span><span class="p">])</span>
+<span class="n">y_upper_bound</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>      <span class="mf">2.0</span><span class="p">,</span> <span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span>     <span class="mf">4.0</span><span class="p">,</span>     <span class="mf">5.0</span><span class="p">])</span>
+<span class="n">dtrain</span><span class="o">.</span><span class="n">set_float_info</span><span class="p">(</span><span class="s1">'label_lower_bound'</span><span class="p">,</span> <span class="n">y_lower_bound</span><span class="p">)</span>
+<span class="n">dtrain</span><span class="o">.</span><span class="n">set_float_info</span><span class="p">(</span><span class="s1">'label_upper_bound'</span><span class="p">,</span> <span class="n">y_upper_bound</span><span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-0-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">xgboost</span><span class="p">)</span>
+
+<span class="c1"># 4-by-2 Data matrix</span>
+<span class="n">X</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">-1</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">-1</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="n">.</span><span class="p">),</span>
+<span class="w">            </span><span class="n">nrow</span><span class="o">=</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">ncol</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">byrow</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="n">dtrain</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.DMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+<span class="c1"># Associate ranged labels with the data matrix.</span>
+<span class="c1"># This example shows each kind of censored labels.</span>
+<span class="c1">#                   uncensored  right  left  interval</span>
+<span class="n">y_lower_bound</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="w">        </span><span class="m">2</span><span class="n">.</span><span class="p">,</span><span class="w">    </span><span class="m">3</span><span class="n">.</span><span class="p">,</span><span class="w">   </span><span class="m">0</span><span class="n">.</span><span class="p">,</span><span class="w">       </span><span class="m">4</span><span class="n">.</span><span class="p">)</span>
+<span class="n">y_upper_bound</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="w">        </span><span class="m">2</span><span class="n">.</span><span class="p">,</span><span class="w">  </span><span class="o">+</span><span class="kc">Inf</span><span class="p">,</span><span class="w">   </span><span class="m">4</span><span class="n">.</span><span class="p">,</span><span class="w">       </span><span class="m">5</span><span class="n">.</span><span class="p">)</span>
+<span class="nf">setinfo</span><span class="p">(</span><span class="n">dtrain</span><span class="p">,</span><span class="w"> </span><span class="s">'label_lower_bound'</span><span class="p">,</span><span class="w"> </span><span class="n">y_lower_bound</span><span class="p">)</span>
+<span class="nf">setinfo</span><span class="p">(</span><span class="n">dtrain</span><span class="p">,</span><span class="w"> </span><span class="s">'label_upper_bound'</span><span class="p">,</span><span class="w"> </span><span class="n">y_upper_bound</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></div>
+<p>Now we are ready to invoke the training API:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-1-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-1-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-1-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-1-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-1-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'objective'</span><span class="p">:</span> <span class="s1">'survival:aft'</span><span class="p">,</span>
+          <span class="s1">'eval_metric'</span><span class="p">:</span> <span class="s1">'aft-nloglik'</span><span class="p">,</span>
+          <span class="s1">'aft_loss_distribution'</span><span class="p">:</span> <span class="s1">'normal'</span><span class="p">,</span>
+          <span class="s1">'aft_loss_distribution_scale'</span><span class="p">:</span> <span class="mf">1.20</span><span class="p">,</span>
+          <span class="s1">'tree_method'</span><span class="p">:</span> <span class="s1">'hist'</span><span class="p">,</span> <span class="s1">'learning_rate'</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span> <span class="s1">'max_depth'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+<span class="n">bst</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span> <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dtrain</span><span class="p">,</span> <span class="s1">'train'</span><span class="p">)],</span> <span class="n">verbose_eval</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-1-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">params</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">objective</span><span class="o">=</span><span class="s">'survival:aft'</span><span class="p">,</span>
+<span class="w">               </span><span class="n">eval_metric</span><span class="o">=</span><span class="s">'aft-nloglik'</span><span class="p">,</span>
+<span class="w">               </span><span class="n">aft_loss_distribution</span><span class="o">=</span><span class="s">'normal'</span><span class="p">,</span>
+<span class="w">               </span><span class="n">aft_loss_distribution_scale</span><span class="o">=</span><span class="m">1.20</span><span class="p">,</span>
+<span class="w">               </span><span class="n">tree_method</span><span class="o">=</span><span class="s">'hist'</span><span class="p">,</span>
+<span class="w">               </span><span class="n">learning_rate</span><span class="o">=</span><span class="m">0.05</span><span class="p">,</span>
+<span class="w">               </span><span class="n">max_depth</span><span class="o">=</span><span class="m">2</span><span class="p">)</span>
+<span class="n">evals</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">train</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dtrain</span><span class="p">)</span>
+<span class="n">bst</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.train</span><span class="p">(</span><span class="n">params</span><span class="p">,</span><span class="w"> </span><span class="n">dtrain</span><span class="p">,</span><span class="w"> </span><span class="n">nrounds</span><span class="o">=</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="n">evals</span><span class="o">=</span><span class="n">evals</span><span class="p">,</span><span class="w"> </span><span class="n">verbose</span><span class="o">=</span><span class="m">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></div>
+<p>We set <code class="docutils literal notranslate"><span class="pre">objective</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">survival:aft</span></code> and <code class="docutils literal notranslate"><span class="pre">eval_metric</span></code> to <code class="docutils literal notranslate"><span class="pre">aft-nloglik</span></code>, so that the log likelihood for the AFT model would be maximized. (XGBoost will actually minimize the negative log likelihood, hence the name <code class="docutils literal notranslate"><span class="pre">aft-nloglik</span></code>.)</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">aft_loss_distribution</span></code> corresponds to the distribution of the <span class="math notranslate nohighlight">\(Z\)</span> term in the AFT model, and <code class="docutils literal notranslate"><span class="pre">aft_loss_distribution_scale</span></code> corresponds to the scaling factor <span class="math notranslate nohighlight">\(\sigma\)</span>.</p>
+<p>Currently, you can choose from three probability distributions for <code class="docutils literal notranslate"><span class="pre">aft_loss_distribution</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">aft_loss_distribution</span></code></p></th>
+<th class="head"><p>Probability Density Function (PDF)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">normal</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{\exp{(-z^2/2)}}{\sqrt{2\pi}}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logistic</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{e^z}{(1+e^z)^2}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extreme</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(e^z e^{-\exp{z}}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Note that it is not yet possible to set the ranged label using the scikit-learn interface (e.g. <a class="reference internal" href="../python/python_api.html#xgboost.XGBRegressor" title="xgboost.XGBRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.XGBRegressor</span></code></a>). For now, you should use <a class="reference internal" href="../python/python_api.html#xgboost.train" title="xgboost.train"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.train</span></code></a> with <a class="reference internal" href="../python/python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.DMatrix</span></code></a>. For a collection of Python examples, see <a class="reference internal" href="../python/survival-examples/index.html"><span class="doc">Survival Analysis Walkthrough</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="feature_interaction_constraint.html" class="btn btn-neutral float-left" title="Feature Interaction Constraints" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="categorical.html" class="btn btn-neutral float-right" title="Categorical Data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="rf.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Forests(TM) in XGBoost &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="rf.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Distributed XGBoost on Kubernetes" href="kubernetes.html" />
+    <link rel="prev" title="Multiple Outputs" href="multioutput.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/rf.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="rf.html#">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Random Forests(TM) in XGBoost</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="random-forests-tm-in-xgboost">
+<h1>Random Forests(TM) in XGBoost<a class="headerlink" href="rf.html#random-forests-tm-in-xgboost" title="Link to this heading"></a></h1>
+<p>XGBoost is normally used to train gradient-boosted decision trees and other gradient
+boosted models. Random Forests use the same model representation and inference, as
+gradient-boosted decision trees, but a different training algorithm.  One can use XGBoost
+to train a standalone random forest or use random forest as a base model for gradient
+boosting.  Here we focus on training standalone random forest.</p>
+<p>We have native APIs for training random forests since the early days, and the
+Scikit-Learn estimators can train random forests as well by setting the appropriate
+parameters, as shown below.  The dedicated <code class="docutils literal notranslate"><span class="pre">XGBRFClassifier</span></code> and <code class="docutils literal notranslate"><span class="pre">XGBRFRegressor</span></code>
+wrappers are deprecated since 3.4.0.</p>
+<section id="standalone-random-forest-with-xgboost-api">
+<h2>Standalone Random Forest With XGBoost API<a class="headerlink" href="rf.html#standalone-random-forest-with-xgboost-api" title="Link to this heading"></a></h2>
+<p>The following parameters must be set to enable random forest training.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">booster</span></code> should be set to <code class="docutils literal notranslate"><span class="pre">gbtree</span></code>, as we are training forests. Note that as this
+is the default, this parameter needn’t be set explicitly.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">subsample</span></code> must be set to a value less than 1 to enable random selection of training
+cases (rows).</p></li>
+<li><p>One of <code class="docutils literal notranslate"><span class="pre">colsample_by*</span></code> parameters must be set to a value less than 1 to enable random
+selection of columns. Normally, <code class="docutils literal notranslate"><span class="pre">colsample_bynode</span></code> would be set to a value less than 1
+to randomly sample columns at each tree split.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_parallel_tree</span></code> should be set to the size of the forest being trained.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_boost_round</span></code> should be set to 1 to prevent XGBoost from boosting multiple random
+forests.  Note that this is a keyword argument to <code class="docutils literal notranslate"><span class="pre">train()</span></code>, and is not part of the
+parameter dictionary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eta</span></code> (alias: <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code>) must be set to 1 when training random forest
+regression.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">random_state</span></code> can be used to seed the random number generator.</p></li>
+</ul>
+<p>Other parameters should be set in a similar way they are set for gradient boosting. For
+instance, <code class="docutils literal notranslate"><span class="pre">objective</span></code> will typically be <code class="docutils literal notranslate"><span class="pre">reg:squarederror</span></code> for regression and
+<code class="docutils literal notranslate"><span class="pre">binary:logistic</span></code> for classification, <code class="docutils literal notranslate"><span class="pre">lambda</span></code> should be set according to a desired
+regularization weight, etc.</p>
+<p>If both <code class="docutils literal notranslate"><span class="pre">num_parallel_tree</span></code> and <code class="docutils literal notranslate"><span class="pre">num_boost_round</span></code> are greater than 1, training will
+use a combination of random forest and gradient boosting strategy. It will perform
+<code class="docutils literal notranslate"><span class="pre">num_boost_round</span></code> rounds, boosting a random forest of <code class="docutils literal notranslate"><span class="pre">num_parallel_tree</span></code> trees at
+each round. If early stopping is not enabled, the final model will consist of
+<code class="docutils literal notranslate"><span class="pre">num_parallel_tree</span></code> * <code class="docutils literal notranslate"><span class="pre">num_boost_round</span></code> trees.</p>
+<p>Here is a sample parameter dictionary for training a random forest on a GPU using
+xgboost:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="s2">"colsample_bynode"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+  <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="s2">"max_depth"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+  <span class="s2">"num_parallel_tree"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+  <span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"binary:logistic"</span><span class="p">,</span>
+  <span class="s2">"subsample"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+  <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">,</span>
+  <span class="s2">"device"</span><span class="p">:</span> <span class="s2">"cuda"</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A random forest model can then be trained as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">bst</span> <span class="o">=</span> <span class="n">train</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">dmatrix</span><span class="p">,</span> <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="standalone-random-forest-with-scikit-learn-like-api">
+<h2>Standalone Random Forest With Scikit-Learn-Like API<a class="headerlink" href="rf.html#standalone-random-forest-with-scikit-learn-like-api" title="Link to this heading"></a></h2>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.4.0: </span><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier</span></code>, <code class="docutils literal notranslate"><span class="pre">XGBRFRegressor</span></code>, and their Dask counterparts are deprecated and
+will be removed in a future release. They are thin wrappers over the boosting interface
+rather than a conventional random forest implementation, and they do not support
+features like early stopping. Use the native API described above (set
+<code class="docutils literal notranslate"><span class="pre">num_parallel_tree</span></code> with <code class="docutils literal notranslate"><span class="pre">num_boost_round=1</span></code>), pass <code class="docutils literal notranslate"><span class="pre">num_parallel_tree</span></code> along with
+<code class="docutils literal notranslate"><span class="pre">n_estimators=1</span></code> to <a class="reference internal" href="../python/python_api.html#xgboost.XGBClassifier" title="xgboost.XGBClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">XGBClassifier</span></code></a> or
+<a class="reference internal" href="../python/python_api.html#xgboost.XGBRegressor" title="xgboost.XGBRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">XGBRegressor</span></code></a>, or use a dedicated implementation such as
+<a class="reference external" href="../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.ensemble.RandomForestClassifier.html#sklearn.ensemble.RandomForestClassifier" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.ensemble.RandomForestClassifier</span></code></a>.</p>
+</div>
+<p><a class="reference internal" href="../python/python_api.html#xgboost.XGBClassifier" title="xgboost.XGBClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">XGBClassifier</span></code></a> and <a class="reference internal" href="../python/python_api.html#xgboost.XGBRegressor" title="xgboost.XGBRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">XGBRegressor</span></code></a> can train random
+forests by setting the same parameters as the native API described above.  Since
+<code class="docutils literal notranslate"><span class="pre">n_estimators</span></code> specifies the number of boosting rounds for these estimators, set it to 1
+and use <code class="docutils literal notranslate"><span class="pre">num_parallel_tree</span></code> for the size of the forest:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">num_parallel_tree</span></code> specifies the size of the forest to be trained</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_estimators</span></code> should be set to 1 to prevent boosting multiple random forests</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">learning_rate</span></code> should be set to 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">subsample</span></code> and one of the <code class="docutils literal notranslate"><span class="pre">colsample_by*</span></code> parameters must be set to a value less
+than 1</p></li>
+</ul>
+<p>For a simple example, you can train a random forest regressor with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">KFold</span>
+
+<span class="c1"># Your code ...</span>
+
+<span class="n">kf</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">train_index</span><span class="p">,</span> <span class="n">test_index</span> <span class="ow">in</span> <span class="n">kf</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">xgb_model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBRegressor</span><span class="p">(</span>
+        <span class="n">n_estimators</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">num_parallel_tree</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+        <span class="n">learning_rate</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">subsample</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+        <span class="n">colsample_bynode</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">train_index</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">train_index</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="caveats">
+<h2>Caveats<a class="headerlink" href="rf.html#caveats" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>XGBoost uses 2nd order approximation to the objective function. This can lead to results
+that differ from a random forest implementation that uses the exact value of the
+objective function.</p></li>
+<li><p>XGBoost does not perform replacement when subsampling training cases. Each training case
+can occur in a subsampled set either 0 or 1 time.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="multioutput.html" class="btn btn-neutral float-left" title="Multiple Outputs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="kubernetes.html" class="btn btn-neutral float-right" title="Distributed XGBoost on Kubernetes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

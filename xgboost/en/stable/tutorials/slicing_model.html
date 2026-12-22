@@ -1,0 +1,230 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="slicing_model.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slicing Models &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      
+
+  
+    <link rel="canonical" href="slicing_model.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Learning to Rank" href="learning_to_rank.html" />
+    <link rel="prev" title="Introduction to Model IO" href="saving_model.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/slicing_model.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="slicing_model.html#">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Slicing Models</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="slicing-models">
+<h1>Slicing Models<a class="headerlink" href="slicing_model.html#slicing-models" title="Link to this heading"></a></h1>
+<section id="slice-tree-model">
+<h2>Slice tree model<a class="headerlink" href="slicing_model.html#slice-tree-model" title="Link to this heading"></a></h2>
+<p>When <code class="docutils literal notranslate"><span class="pre">booster</span></code> is set to <code class="docutils literal notranslate"><span class="pre">gbtree</span></code> or <code class="docutils literal notranslate"><span class="pre">dart</span></code>, XGBoost builds a tree model, which is a
+list of trees and can be sliced into multiple sub-models.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-0-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_classification</span>
+<span class="n">num_classes</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_classification</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">n_informative</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                           <span class="n">n_classes</span><span class="o">=</span><span class="n">num_classes</span><span class="p">)</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
+<span class="n">num_parallel_tree</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">num_boost_round</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="c1"># total number of built trees is num_parallel_tree * num_classes * num_boost_round</span>
+
+<span class="c1"># We build a boosted random forest for classification here.</span>
+<span class="n">booster</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">({</span>
+    <span class="s1">'num_parallel_tree'</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s1">'subsample'</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s1">'num_class'</span><span class="p">:</span> <span class="mi">3</span><span class="p">},</span>
+                    <span class="n">num_boost_round</span><span class="o">=</span><span class="n">num_boost_round</span><span class="p">,</span> <span class="n">dtrain</span><span class="o">=</span><span class="n">dtrain</span><span class="p">)</span>
+
+<span class="c1"># This is the sliced model, containing [3, 7) forests</span>
+<span class="c1"># step is also supported with some limitations like negative step is invalid.</span>
+<span class="n">sliced</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span> <span class="o">=</span> <span class="n">booster</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">7</span><span class="p">]</span>
+
+<span class="c1"># Access individual tree layer</span>
+<span class="n">trees</span> <span class="o">=</span> <span class="p">[</span><span class="n">_</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">booster</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">trees</span><span class="p">)</span> <span class="o">==</span> <span class="n">num_boost_round</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-0-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">xgboost</span><span class="p">)</span>
+<span class="nf">data</span><span class="p">(</span><span class="n">agaricus.train</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"xgboost"</span><span class="p">)</span>
+<span class="n">dm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.DMatrix</span><span class="p">(</span><span class="n">agaricus.train</span><span class="o">$</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agaricus.train</span><span class="o">$</span><span class="n">label</span><span class="p">)</span>
+
+<span class="n">model</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.train</span><span class="p">(</span>
+<span class="w">  </span><span class="n">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">xgb.params</span><span class="p">(</span><span class="n">objective</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"binary:logistic"</span><span class="p">,</span><span class="w"> </span><span class="n">max_depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">),</span>
+<span class="w">  </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dm</span><span class="p">,</span>
+<span class="w">  </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span>
+<span class="p">)</span>
+<span class="n">sliced</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">model</span><span class="p">[</span><span class="nf">seq</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">)]</span>
+<span class="c1">##### xgb.Booster</span>
+<span class="c1"># of features: 126</span>
+<span class="c1"># of rounds:  5</span>
+</pre></div>
+</div>
+</div></div>
+<p>The sliced model is a copy of selected trees, that means the model itself is immutable
+during slicing. This feature is the basis of <code class="docutils literal notranslate"><span class="pre">save_best</span></code> option in early stopping
+callback. See <a class="reference internal" href="../python/examples/individual_trees.html#sphx-glr-python-examples-individual-trees-py"><span class="std std-ref">Demo for prediction using individual trees and model slices</span></a> for a worked example on
+how to combine prediction with sliced trees.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The returned model slice doesn’t contain attributes like
+<a class="reference internal" href="../python/python_api.html#xgboost.Booster.best_iteration" title="xgboost.Booster.best_iteration"><code class="xref py py-class docutils literal notranslate"><span class="pre">best_iteration</span></code></a> and
+<a class="reference internal" href="../python/python_api.html#xgboost.Booster.best_score" title="xgboost.Booster.best_score"><code class="xref py py-class docutils literal notranslate"><span class="pre">best_score</span></code></a>.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="saving_model.html" class="btn btn-neutral float-left" title="Introduction to Model IO" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="learning_to_rank.html" class="btn btn-neutral float-right" title="Learning to Rank" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

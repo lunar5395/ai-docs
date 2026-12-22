@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="faq.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="faq.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c1362a89"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="XGBoost GPU Support" href="gpu/index.html" />
+    <link rel="prev" title="Privacy Preserving Inference with Concrete ML" href="tutorials/privacy_preserving.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/faq.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="faq.html#">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Frequently Asked Questions</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="frequently-asked-questions">
+<h1>Frequently Asked Questions<a class="headerlink" href="faq.html#frequently-asked-questions" title="Link to this heading"></a></h1>
+<p>This document contains frequently asked questions about XGBoost.</p>
+<section id="how-to-tune-parameters">
+<h2>How to tune parameters<a class="headerlink" href="faq.html#how-to-tune-parameters" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="tutorials/param_tuning.html"><span class="doc">Parameter Tuning Guide</span></a>.</p>
+</section>
+<section id="description-of-the-model">
+<h2>Description of the model<a class="headerlink" href="faq.html#description-of-the-model" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="tutorials/model.html"><span class="doc">Introduction to Boosted Trees</span></a>.</p>
+</section>
+<section id="i-have-a-big-dataset">
+<h2>I have a big dataset<a class="headerlink" href="faq.html#i-have-a-big-dataset" title="Link to this heading"></a></h2>
+<p>XGBoost is designed to be memory efficient. Usually it can handle problems as long as the data fits into your memory.
+This usually means millions of instances.</p>
+<p>If you are running out of memory, checkout the tutorial page for using <a class="reference internal" href="tutorials/index.html"><span class="doc">distributed training</span></a> with one of the many frameworks, or the <a class="reference internal" href="tutorials/external_memory.html"><span class="doc">external memory version</span></a> for using external memory.</p>
+</section>
+<section id="how-to-handle-categorical-feature">
+<h2>How to handle categorical feature?<a class="headerlink" href="faq.html#how-to-handle-categorical-feature" title="Link to this heading"></a></h2>
+<p>Visit <a class="reference internal" href="tutorials/categorical.html"><span class="doc">this tutorial</span></a> for a walkthrough of categorical data handling and some worked examples.</p>
+</section>
+<section id="why-not-implement-distributed-xgboost-on-top-of-x-spark-hadoop">
+<h2>Why not implement distributed XGBoost on top of X (Spark, Hadoop)?<a class="headerlink" href="faq.html#why-not-implement-distributed-xgboost-on-top-of-x-spark-hadoop" title="Link to this heading"></a></h2>
+<p>The first fact we need to know is going distributed does not necessarily solve all the problems.
+Instead, it creates more problems such as more communication overhead and fault tolerance.
+The ultimate question will still come back to how to push the limit of each computation node
+and use less resources to complete the task (thus with less communication and chance of failure).</p>
+<p>To achieve these, we decide to reuse the optimizations in the single node XGBoost and build the distributed version on top of it.
+The demand for communication in machine learning is rather simple, in the sense that we can depend on a limited set of APIs.
+Such design allows us to reuse most of the code, while being portable to major platforms such as Hadoop/Yarn, MPI, SGE.
+Most importantly, it pushes the limit of the computation resources we can use.</p>
+</section>
+<section id="how-can-i-port-a-model-to-my-own-system">
+<h2>How can I port a model to my own system?<a class="headerlink" href="faq.html#how-can-i-port-a-model-to-my-own-system" title="Link to this heading"></a></h2>
+<p>The model and data format of XGBoost are exchangeable,
+which means the model trained by one language can be loaded in another.
+This means you can train the model using R, while running prediction using
+Java or C++, which are more common in production systems.
+You can also train the model using distributed versions,
+and load them in from Python to do some interactive analysis. See <a class="reference internal" href="tutorials/saving_model.html"><span class="doc">Model IO</span></a> for more information.</p>
+</section>
+<section id="do-you-support-lambdamart">
+<h2>Do you support LambdaMART?<a class="headerlink" href="faq.html#do-you-support-lambdamart" title="Link to this heading"></a></h2>
+<p>Yes, XGBoost implements LambdaMART. Checkout the objective section in <a class="reference internal" href="parameter.html"><span class="doc">parameters</span></a>.</p>
+</section>
+<section id="how-to-deal-with-missing-values">
+<h2>How to deal with missing values<a class="headerlink" href="faq.html#how-to-deal-with-missing-values" title="Link to this heading"></a></h2>
+<p>XGBoost supports missing values by default.
+In tree algorithms, branch directions for missing values are learned during training.
+Note that the gblinear booster treats missing values as zeros.</p>
+<p>When the <code class="docutils literal notranslate"><span class="pre">missing</span></code> parameter is specified, values in the input predictor that is equal to
+<code class="docutils literal notranslate"><span class="pre">missing</span></code> will be treated as missing and removed.  By default it’s set to <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p>
+</section>
+<section id="slightly-different-result-between-runs">
+<h2>Slightly different result between runs<a class="headerlink" href="faq.html#slightly-different-result-between-runs" title="Link to this heading"></a></h2>
+<p>This could happen, due to non-determinism in floating point summation order and multi-threading. Also, data partitioning changes by distributed framework can be an issue as well. Though the general accuracy will usually remain the same.</p>
+</section>
+<section id="why-do-i-see-different-results-with-sparse-and-dense-data">
+<h2>Why do I see different results with sparse and dense data?<a class="headerlink" href="faq.html#why-do-i-see-different-results-with-sparse-and-dense-data" title="Link to this heading"></a></h2>
+<p>“Sparse” elements are treated as if they were “missing” by the tree booster, and as zeros by the linear booster. However, if we convert the sparse matrix back to dense matrix, the sparse matrix might fill the missing entries with 0, which is a valid value for xgboost. In short, sparse matrix implementations like scipy treats 0 as missing, while 0 is a valid split value for XGBoost decision trees.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorials/privacy_preserving.html" class="btn btn-neutral float-left" title="Privacy Preserving Inference with Concrete ML" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gpu/index.html" class="btn btn-neutral float-right" title="XGBoost GPU Support" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

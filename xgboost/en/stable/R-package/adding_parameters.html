@@ -1,0 +1,171 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="adding_parameters.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer guide: parameters from core library &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="adding_parameters.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="XGBoost JVM Package" href="../jvm/index.html" />
+    <link rel="prev" title="Handling of indexable elements" href="index_base.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/R-package/adding_parameters.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">R Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html">XGBoost for R introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboostfromJSON.html">XGBoost from JSON</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration_guide.html">Migrating code from previous XGBoost versions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_base.html">Handling of indexable elements</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="adding_parameters.html#">Developer guide: parameters from core library</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost R Package</a></li>
+      <li class="breadcrumb-item active">Developer guide: parameters from core library</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="developer-guide-parameters-from-core-library">
+<h1>Developer guide: parameters from core library<a class="headerlink" href="adding_parameters.html#developer-guide-parameters-from-core-library" title="Link to this heading"></a></h1>
+<p>The XGBoost core library accepts a long list of input parameters (e.g. <code class="docutils literal notranslate"><span class="pre">max_depth</span></code> for decision trees, regularization, <code class="docutils literal notranslate"><span class="pre">device</span></code> where compute happens, etc.). New parameters are constantly being added as XGBoost is developed further, and their language bindings should allow passing to the core library everything that it accepts.</p>
+<p>In the case of R, these parameters are passed as an R <code class="docutils literal notranslate"><span class="pre">list</span></code> object to function <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code>, but the R interface aims at providing a better, more idiomatic user experience by offering a parameters constructor with full in-package documentation. This requires keeping the list of parameters and their documentation up to date <strong>in the R package</strong> too, in addition to the general online documentation for XGBoost.</p>
+<p>In more detail, there is a function <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code> which allows the user to construct such a <code class="docutils literal notranslate"><span class="pre">list</span></code> object to pass to <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code> while getting full IDE autocompletion on it. This function should accept all possible XGBoost parameters as arguments, listing them in the same order as they appear in the online documentation.</p>
+<p>In order to add a new parameter from the core library to <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code>:</p>
+<ul class="simple">
+<li><p>Add the parameter at the right location, according to the order in which it appears in the .rst file listing the parameters for the core library. If the parameter appears more than once (e.g. because it applies to more than one type of booster), then add it in a position according to to the first occurrence.</p></li>
+<li><p>Copy-paste the docs from the .rst file as another <code class="docutils literal notranslate"><span class="pre">&#64;param</span></code> entry for <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code>. Some easy substitutions might be needed, such as changing double-backticks to single-backticks, enquoting variables that need to be passed as strings, and replacing <code class="docutils literal notranslate"><span class="pre">:math:</span></code> calls with their roxygen equivalent <code class="docutils literal notranslate"><span class="pre">\eqn{}</span></code>, among others.</p></li>
+<li><p>If needed, make minimal modifications for the R interface - for example, since parameters are only listed once, should add at the beginning a note about which type of booster they apply to if they are only applicable for one type, or list default values by booster type if they are different.</p></li>
+</ul>
+<p>After adding the parameter to <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code>, it will also need to be added to the function <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> if that function can use it. The function <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> is not meant to support everything that the core library offers - currently parameters related to learning-to-rank are not listed there for example as they are unusable for it (but can be used for <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code>).</p>
+<p>In order to add the parameter to <code class="docutils literal notranslate"><span class="pre">xgboost</span></code>:</p>
+<ul class="simple">
+<li><p>Add it to the function signature. The position here differs though: there are a few selected parameters whose positions have been moved closer to the top of the signature. New parameters should not be placed within those “top” positions - instead, place it after parameter <code class="docutils literal notranslate"><span class="pre">tree_method</span></code>, in the most similar place among the remaining parameters according to how it was inserted in <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code>. Note that the rest of the parameters that come after <code class="docutils literal notranslate"><span class="pre">tree_method</span></code> are still meant to follow the same relative order as in <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code>.</p></li>
+<li><p>If the parameter applies exactly in the same way as in <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code>, then no additional documentation is needed for <code class="docutils literal notranslate"><span class="pre">xgboost</span></code>, because it inherits parameters from <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code> by default. However, some parameters might need slight modifications - for example, not all objectives are supported by <code class="docutils literal notranslate"><span class="pre">xgboost</span></code>, so modifications are needed for that parameter.</p></li>
+<li><p>If the parameter allows aliases, use only one alias, and prefer the most descriptive nomenclature (e.g. “learning_rate” instead of “eta”). These also need a doc entry <code class="docutils literal notranslate"><span class="pre">&#64;param</span></code> in <code class="docutils literal notranslate"><span class="pre">xgboost</span></code>, as the one in <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code> will have the unsupported alias.</p></li>
+</ul>
+<p>As new objectives and evaluation metrics are added, be mindful that they need to be added to the docs of both <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code> and <code class="docutils literal notranslate"><span class="pre">xgboost</span></code>. Documentation for objectives in both functions was originally copied from the same .rst file for the core library, but for <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> it undergoes additional modifications in order to list what is and isn’t supported, and to refer only to the parameter aliases that are accepted by <code class="docutils literal notranslate"><span class="pre">xgboost</span></code>.</p>
+<p>Keep in mind also that objectives that are a variant of one another but with a different prediction mode, are not meant to be allowed in <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> as they’d break its intended interface - therefore, such objectives are not described in the docs for <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> (but there is a list at the end of what isn’t supported by it) and are checked against in function <code class="docutils literal notranslate"><span class="pre">prescreen.objective</span></code>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index_base.html" class="btn btn-neutral float-left" title="Handling of indexable elements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../jvm/index.html" class="btn btn-neutral float-right" title="XGBoost JVM Package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

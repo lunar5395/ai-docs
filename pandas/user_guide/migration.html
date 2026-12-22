@@ -1,0 +1,1476 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Migration Guides &#8212; pandas 3.1.2 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/getting_started.css?v=1445d9b0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pandas.css?v=4ee16f2b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9f8386d0"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/migration';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Cookbook" href="cookbook.html" />
+    <link rel="prev" title="Frequently Asked Questions (FAQ)" href="gotchas.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <link id="offline-clean" rel="stylesheet" href="../_offline/clean.css"></head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+  <aside class="bd-header-announcement d-print-none d-none" aria-label="Announcement"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/pandas.svg" class="logo__image only-light" alt="pandas 3.1.2 documentation - Home"/>
+    <img src="../_static/external/pandas_white.svg" class="logo__image only-dark pst-js-only" alt="pandas 3.1.2 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a title="GitHub" class="nav-link pst-navbar-icon" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a title="X" class="nav-link pst-navbar-icon" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a title="Mastodon" class="nav-link pst-navbar-icon" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a title="GitHub" class="nav-link pst-navbar-icon" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a title="X" class="nav-link pst-navbar-icon" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a title="Mastodon" class="nav-link pst-navbar-icon" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" id="bd-docs-nav" aria-label="Main navigation">
+  <div class="bd-toc-item navbar-nav">
+    
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="10min.html">10 minutes to pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dsintro.html">Intro to data structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basics.html">Essential basic functionality</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">IO tools (text, CSV, HDF5, …)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pyarrow.html">PyArrow Functionality</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexing.html">Indexing and selecting data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced.html">MultiIndex / advanced indexing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="merging.html">Merge, join, concatenate and compare</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reshaping.html">Reshaping and pivot tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="text.html">Working with text data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="missing_data.html">Working with missing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="duplicates.html">Duplicate Labels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="categorical.html">Categorical data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integer_na.html">Nullable integer data type</a></li>
+<li class="toctree-l1"><a class="reference internal" href="boolean.html">Nullable Boolean data type</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">Chart visualization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style.html">Table Visualization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_defined_functions.html">User-Defined Functions (UDFs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="groupby.html">Group by: split-apply-combine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="window.html">Windowing operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timeseries.html">Time series / date functionality</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timedeltas.html">Time deltas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options and settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="enhancingperf.html">Enhancing performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scale.html">Scaling to large datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sparse.html">Sparse data structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gotchas.html">Frequently Asked Questions (FAQ)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Migration Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cookbook.html">Cookbook</a></li>
+</ul>
+
+    
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Migration Guides</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="migration-guides">
+<span id="id1"></span><h1>Migration Guides<a class="headerlink" href="#migration-guides" title="Link to this heading">#</a></h1>
+<p>For large changes that are difficult or impossible to deprecate in a user-friendly manner,
+pandas will implement the changes under the <code class="docutils literal notranslate"><span class="pre">future</span></code> configuration. This section
+goes into detail for each of these changes.</p>
+<section id="copy-on-write-cow">
+<span id="copy-on-write"></span><h2>Copy-on-Write (CoW)<a class="headerlink" href="#copy-on-write-cow" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Copy-on-Write is now the default with pandas 3.0.</p>
+</div>
+<p>Copy-on-Write was first introduced in version 1.5.0. Starting from version 2.0 most of the
+optimizations that become possible through CoW are implemented and supported. All possible
+optimizations are supported starting from pandas 2.1.</p>
+<p>CoW will lead to more predictable behavior since it is not possible to update more than
+one object with one statement, e.g. indexing operations or methods won’t have side-effects. Additionally, through
+delaying copies as long as possible, the average performance and memory usage will improve.</p>
+<section id="previous-behavior">
+<h3>Previous behavior<a class="headerlink" href="#previous-behavior" title="Link to this heading">#</a></h3>
+<p>pandas indexing behavior is tricky to understand. Some operations return views while
+other return copies. Depending on the result of the operation, mutating one object
+might accidentally mutate another:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+<span class="gp">In [2]: </span><span class="n">subset</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span>
+<span class="gp">In [3]: </span><span class="n">subset</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="gp">In [4]: </span><span class="n">df</span>
+<span class="gh">Out[4]:</span>
+<span class="go">   foo  bar</span>
+<span class="go">0  100    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>Mutating <code class="docutils literal notranslate"><span class="pre">subset</span></code>, e.g. updating its values, also updated <code class="docutils literal notranslate"><span class="pre">df</span></code>. The exact behavior was
+hard to predict. Copy-on-Write solves accidentally modifying more than one object,
+it explicitly disallows this. <code class="docutils literal notranslate"><span class="pre">df</span></code> is unchanged:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [2]: </span><span class="n">subset</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span>
+
+<span class="gp">In [3]: </span><span class="n">subset</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="gp">In [4]: </span><span class="n">df</span>
+<span class="gh">Out[4]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0    1    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>The following sections will explain what this means and how it impacts existing
+applications.</p>
+</section>
+<section id="migrating-to-copy-on-write">
+<span id="copy-on-write-migration-guide"></span><h3>Migrating to Copy-on-Write<a class="headerlink" href="#migrating-to-copy-on-write" title="Link to this heading">#</a></h3>
+<p>Copy-on-Write is the default and only mode in pandas 3.0. This means that users
+need to migrate their code to be compliant with CoW rules.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In pandas 2.x, a warning mode was available via
+<code class="docutils literal notranslate"><span class="pre">pd.options.mode.copy_on_write</span> <span class="pre">=</span> <span class="pre">&quot;warn&quot;</span></code>. This option is deprecated in
+pandas 3.0 and has no effect, as Copy-on-Write is now always enabled.</p>
+</div>
+<p>The following items describe the user visible changes:</p>
+<p><strong>Chained assignment will never work</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">loc</span></code> should be used as an alternative. Check the
+<a class="reference internal" href="#copy-on-write-chained-assignment"><span class="std std-ref">chained assignment section</span></a> for more details.</p>
+<p><strong>Accessing the underlying array of a pandas object will return a read-only view</strong></p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+
+<span class="gp">In [6]: </span><span class="n">ser</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="gh">Out[6]: </span><span class="go">array([1, 2, 3])</span>
+</pre></div>
+</div>
+<p>This example returns a NumPy array that is a view of the Series object. This view can
+be modified and thus also modify the pandas object. This is not compliant with CoW
+rules. The returned array is set to non-writeable to protect against this behavior.
+Creating a copy of this array allows modification. You can also make the array
+writeable again if you don’t care about the pandas object anymore.</p>
+<p>See the section about <a class="reference internal" href="#copy-on-write-read-only-na"><span class="std std-ref">read-only NumPy arrays</span></a>
+for more details.</p>
+<p><strong>Only one pandas object is updated at once</strong></p>
+<p>The following code snippet updated both <code class="docutils literal notranslate"><span class="pre">df</span></code> and <code class="docutils literal notranslate"><span class="pre">subset</span></code> without CoW:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+<span class="gp">In [2]: </span><span class="n">subset</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span>
+<span class="gp">In [3]: </span><span class="n">subset</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="gp">In [4]: </span><span class="n">df</span>
+<span class="gh">Out[4]:</span>
+<span class="go">   foo  bar</span>
+<span class="go">0  100    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>This is not possible anymore with CoW, since the CoW rules explicitly forbid this.
+This includes updating a single column as a <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> and relying on the change
+propagating back to the parent <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>. See the
+<a class="reference internal" href="#copy-on-write-chained-assignment"><span class="std std-ref">chained assignment section</span></a> on how to
+perform these kinds of operations.</p>
+<p>Updating a column selected from a <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> with an inplace method will
+also not work anymore.</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [7]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [8]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gh">Out[8]: </span>
+<span class="go">0    5</span>
+<span class="go">1    2</span>
+<span class="go">2    3</span>
+<span class="go">Name: foo, dtype: int64</span>
+
+<span class="gp">In [9]: </span><span class="n">df</span>
+<span class="gh">Out[9]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0    1    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>This is another form of chained assignment. This can generally be rewritten in 2
+different forms:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [10]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [11]: </span><span class="n">df</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="mi">5</span><span class="p">}},</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gh">Out[11]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0    5    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+
+<span class="gp">In [12]: </span><span class="n">df</span>
+<span class="gh">Out[12]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0    5    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>A different alternative would be to not use <code class="docutils literal notranslate"><span class="pre">inplace</span></code>:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [13]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [14]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="gp">In [15]: </span><span class="n">df</span>
+<span class="gh">Out[15]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0    5    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p><strong>Attributes set on a selected column do not persist</strong></p>
+<p>Selecting a column now returns a new <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> object each time rather
+than a cached one, so setting <a class="reference internal" href="../reference/api/pandas.Series.attrs.html#pandas.Series.attrs" title="pandas.Series.attrs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Series.attrs</span></code></a> on a selected column
+(for example <code class="docutils literal notranslate"><span class="pre">df[&quot;foo&quot;].attrs[...]</span> <span class="pre">=</span> <span class="pre">...</span></code>) is no longer visible on
+subsequent selections of that column. Store such metadata on the parent
+<a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>’s <a class="reference internal" href="../reference/api/pandas.DataFrame.attrs.html#pandas.DataFrame.attrs" title="pandas.DataFrame.attrs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">attrs</span></code></a> instead.</p>
+<p><strong>Constructors now copy NumPy arrays by default</strong></p>
+<p>The Series and DataFrame constructors now copies a NumPy array by default when not
+otherwise specified. This was changed to avoid mutating a pandas object when the
+NumPy array is changed inplace outside of pandas. You can set <code class="docutils literal notranslate"><span class="pre">copy=False</span></code> to
+avoid this copy.</p>
+</section>
+<section id="description">
+<h3>Description<a class="headerlink" href="#description" title="Link to this heading">#</a></h3>
+<p>CoW means that any DataFrame or Series derived from another in any way always
+behaves as a copy. As a consequence, we can only change the values of an object
+through modifying the object itself. CoW disallows updating a DataFrame or a Series
+that shares data with another DataFrame or Series object inplace.</p>
+<p>This avoids side-effects when modifying values and hence, most methods can avoid
+actually copying the data and only trigger a copy when necessary.</p>
+<p>The following example will operate inplace:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [16]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [17]: </span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="gp">In [18]: </span><span class="n">df</span>
+<span class="gh">Out[18]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0  100    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>The object <code class="docutils literal notranslate"><span class="pre">df</span></code> does not share any data with any other object and hence no
+copy is triggered when updating the values. In contrast, the following operation
+triggers a copy of the data under CoW:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [19]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [20]: </span><span class="n">df2</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="gp">In [21]: </span><span class="n">df2</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="gp">In [22]: </span><span class="n">df</span>
+<span class="gh">Out[22]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0    1    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+
+<span class="gp">In [23]: </span><span class="n">df2</span>
+<span class="gh">Out[23]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0  100    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">reset_index</span></code> returns a lazy copy with CoW while it copies the data without CoW.
+Since both objects, <code class="docutils literal notranslate"><span class="pre">df</span></code> and <code class="docutils literal notranslate"><span class="pre">df2</span></code> share the same data, a copy is triggered
+when modifying <code class="docutils literal notranslate"><span class="pre">df2</span></code>. The object <code class="docutils literal notranslate"><span class="pre">df</span></code> still has the same values as initially
+while <code class="docutils literal notranslate"><span class="pre">df2</span></code> was modified.</p>
+<p>If the object <code class="docutils literal notranslate"><span class="pre">df</span></code> isn’t needed anymore after performing the <code class="docutils literal notranslate"><span class="pre">reset_index</span></code> operation,
+you can emulate an inplace-like operation through assigning the output of <code class="docutils literal notranslate"><span class="pre">reset_index</span></code>
+to the same variable:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [24]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [25]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="gp">In [26]: </span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="gp">In [27]: </span><span class="n">df</span>
+<span class="gh">Out[27]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0  100    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>The initial object gets out of scope as soon as the result of <code class="docutils literal notranslate"><span class="pre">reset_index</span></code> is
+reassigned and hence <code class="docutils literal notranslate"><span class="pre">df</span></code> does not share data with any other object. No copy
+is necessary when modifying the object. This is generally true for all methods
+listed in <a class="reference internal" href="#copy-on-write-optimizations"><span class="std std-ref">Copy-on-Write optimizations</span></a>.</p>
+<p>Previously, when operating on views, the view and the parent object was modified:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+<span class="gp">In [2]: </span><span class="n">subset</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span>
+<span class="gp">In [3]: </span><span class="n">subset</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="gp">In [4]: </span><span class="n">df</span>
+<span class="gh">Out[4]:</span>
+<span class="go">   foo  bar</span>
+<span class="go">0  100    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>CoW triggers a copy when <code class="docutils literal notranslate"><span class="pre">df</span></code> is changed to avoid mutating <code class="docutils literal notranslate"><span class="pre">view</span></code> as well:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [28]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [29]: </span><span class="n">view</span> <span class="o">=</span> <span class="n">df</span><span class="p">[:]</span>
+
+<span class="gp">In [30]: </span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="gp">In [31]: </span><span class="n">df</span>
+<span class="gh">Out[31]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0  100    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+
+<span class="gp">In [32]: </span><span class="n">view</span>
+<span class="gh">Out[32]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0    1    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+</section>
+<section id="chained-assignment">
+<span id="copy-on-write-chained-assignment"></span><h3>Chained Assignment<a class="headerlink" href="#chained-assignment" title="Link to this heading">#</a></h3>
+<p>Chained assignment references a technique where an object is updated through
+two subsequent indexing operations, e.g.</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+<span class="gp">In [2]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">][</span><span class="n">df</span><span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="gp">In [3]: </span><span class="n">df</span>
+<span class="gh">Out[3]:</span>
+<span class="go">   foo  bar</span>
+<span class="go">0    1    4</span>
+<span class="go">1    2    5</span>
+<span class="go">2  100    6</span>
+</pre></div>
+</div>
+<p>The column <code class="docutils literal notranslate"><span class="pre">foo</span></code> was updated where the column <code class="docutils literal notranslate"><span class="pre">bar</span></code> is greater than 5.
+This violated the CoW principles though, because it would have to modify the
+view <code class="docutils literal notranslate"><span class="pre">df[&quot;foo&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">df</span></code> in one step. Hence, chained assignment will
+consistently never work and raise a <code class="docutils literal notranslate"><span class="pre">ChainedAssignmentError</span></code> warning
+with CoW enabled:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [33]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [34]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">][</span><span class="n">df</span><span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+</pre></div>
+</div>
+<p>With copy on write this can be done by using <code class="docutils literal notranslate"><span class="pre">loc</span></code>.</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [35]: </span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"foo"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+</pre></div>
+</div>
+<p>When the column is given by name (<code class="docutils literal notranslate"><span class="pre">loc</span></code>) and the row by position (<code class="docutils literal notranslate"><span class="pre">iloc</span></code>),
+you either need to convert the column name to its position using
+<a class="reference internal" href="../reference/api/pandas.Index.get_loc.html#pandas.Index.get_loc" title="pandas.Index.get_loc"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Index.get_loc()</span></code></a> or you need to convert the row position to its index.
+Both variants are shown in the following example.</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [36]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"foo"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [37]: </span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s2">"foo"</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="gp">In [38]: </span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"bar"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">200</span>
+
+<span class="gp">In [39]: </span><span class="n">df</span>
+<span class="gh">Out[39]: </span>
+<span class="go">   foo  bar</span>
+<span class="go">0  100    4</span>
+<span class="go">1    2  200</span>
+<span class="go">2    3    6</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">iloc</span></code> variant works as a direct replacement of the chained assignment
+<code class="docutils literal notranslate"><span class="pre">df[&quot;foo&quot;].iloc[0]</span> <span class="pre">=</span> <span class="pre">100</span></code> while the <code class="docutils literal notranslate"><span class="pre">loc</span></code> variant first translates the
+position to the index and then finds all positions with that index. It does
+more work and is only equivalent if the DataFrame has a unique row index.</p>
+<p>Note that many such statements in the code can potentially hurt performance.
+If possible, prefer to update the whole column at once. If you have a boolean
+mask, <a class="reference internal" href="../reference/api/pandas.DataFrame.where.html#pandas.DataFrame.where" title="pandas.DataFrame.where"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.where()</span></code></a> is another suitable alternative for this case.</p>
+</section>
+<section id="read-only-numpy-arrays">
+<span id="copy-on-write-read-only-na"></span><h3>Read-only NumPy arrays<a class="headerlink" href="#read-only-numpy-arrays" title="Link to this heading">#</a></h3>
+<p>Accessing the underlying NumPy array of a DataFrame will return a read-only array if the array
+shares data with the initial DataFrame:</p>
+<p>The array is a copy if the initial DataFrame consists of more than one array:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [40]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">]})</span>
+
+<span class="gp">In [41]: </span><span class="n">df</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="gh">Out[41]: </span>
+<span class="go">array([[1. , 1.5],</span>
+<span class="go">       [2. , 2.5]])</span>
+</pre></div>
+</div>
+<p>The array shares data with the DataFrame if the DataFrame consists of only one NumPy array:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [42]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]})</span>
+
+<span class="gp">In [43]: </span><span class="n">df</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="gh">Out[43]: </span>
+<span class="go">array([[1, 3],</span>
+<span class="go">       [2, 4]])</span>
+</pre></div>
+</div>
+<p>This array is read-only, which means that it can’t be modified inplace:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [44]: </span><span class="n">arr</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+<span class="gp">In [45]: </span><span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">45</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="ne">ValueError</span>: assignment destination is read-only
+</pre></div>
+</div>
+<p>The same holds true for a Series, since a Series always consists of a single array.</p>
+<p>There are two potential solutions to this:</p>
+<ul class="simple">
+<li><p>Trigger a copy manually if you want to avoid updating DataFrames that share memory with your array.</p></li>
+<li><p>Make the array writeable. This is a more performant solution but circumvents Copy-on-Write rules, so
+it should be used with caution.</p></li>
+</ul>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [46]: </span><span class="n">arr</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+<span class="gp">In [47]: </span><span class="n">arr</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="gp">In [48]: </span><span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="gp">In [49]: </span><span class="n">arr</span>
+<span class="gh">Out[49]: </span>
+<span class="go">array([[100,   3],</span>
+<span class="go">       [  2,   4]])</span>
+</pre></div>
+</div>
+</section>
+<section id="patterns-to-avoid">
+<h3>Patterns to avoid<a class="headerlink" href="#patterns-to-avoid" title="Link to this heading">#</a></h3>
+<p>No defensive copy will be performed if two objects share the same data while
+you are modifying one object inplace.</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [50]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [51]: </span><span class="n">df2</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="gp">In [52]: </span><span class="n">df2</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+</pre></div>
+</div>
+<p>This creates two objects that share data and thus the setitem operation will trigger a
+copy. This is not necessary if the initial object <code class="docutils literal notranslate"><span class="pre">df</span></code> isn’t needed anymore.
+Simply reassigning to the same variable will invalidate the reference that is
+held by the object.</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [53]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+
+<span class="gp">In [54]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="gp">In [55]: </span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+</pre></div>
+</div>
+<p>No copy is necessary in this example.
+Creating multiple references keeps unnecessary references alive
+and thus will hurt performance with Copy-on-Write.</p>
+</section>
+<section id="copy-on-write-optimizations">
+<span id="id2"></span><h3>Copy-on-Write optimizations<a class="headerlink" href="#copy-on-write-optimizations" title="Link to this heading">#</a></h3>
+<p>A new lazy copy mechanism that defers the copy until the object in question is modified
+and only if this object shares data with another object. This mechanism was added to
+methods that don’t require a copy of the underlying data. Popular examples are <a class="reference internal" href="../reference/api/pandas.DataFrame.drop.html#pandas.DataFrame.drop" title="pandas.DataFrame.drop"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.drop()</span></code></a> for <code class="docutils literal notranslate"><span class="pre">axis=1</span></code>
+and <a class="reference internal" href="../reference/api/pandas.DataFrame.rename.html#pandas.DataFrame.rename" title="pandas.DataFrame.rename"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.rename()</span></code></a>.</p>
+<p>These methods return views when Copy-on-Write is enabled, which provides a significant
+performance improvement compared to the regular execution.</p>
+</section>
+</section>
+<section id="the-new-string-data-type">
+<span id="string-migration-guide"></span><h2>The new string data type<a class="headerlink" href="#the-new-string-data-type" title="Link to this heading">#</a></h2>
+<p>The upcoming pandas 3.0 release introduces a new, default string data type. This
+will most likely cause some work when upgrading to pandas 3.0, and this page
+provides an overview of the issues you might run into and gives guidance on how
+to address them.</p>
+<p>This new dtype is already available in the pandas 2.3 release, and you can
+enable it with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">future</span><span class="o">.</span><span class="n">infer_string</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<p>This allows you to test your code before the final 3.0 release.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This migration guide focuses on the changes and migration steps needed when
+you are currently using <code class="docutils literal notranslate"><span class="pre">object</span></code> dtype for string data, which is used by
+default in pandas &lt; 3.0. If you are already using one of the opt-in string
+dtypes, you can continue to do so without change.
+See <a class="reference internal" href="#string-migration-guide-for-existing-users"><span class="std std-ref">For existing users of the nullable StringDtype</span></a> for more details.</p>
+</div>
+<section id="background">
+<h3>Background<a class="headerlink" href="#background" title="Link to this heading">#</a></h3>
+<p>Historically, pandas has always used the NumPy <code class="docutils literal notranslate"><span class="pre">object</span></code> dtype as the default
+to store text data. This has two primary drawbacks. First, <code class="docutils literal notranslate"><span class="pre">object</span></code> dtype is
+not specific to strings: any Python object can be stored in an <code class="docutils literal notranslate"><span class="pre">object</span></code>-dtype
+array, not just strings, and seeing <code class="docutils literal notranslate"><span class="pre">object</span></code> as the dtype for a column with
+strings is confusing for users. Second, this is not always very efficient (both
+performance wise and for memory usage).</p>
+<p>Since pandas 1.0, an opt-in string data type has been available, but this has
+not yet been made the default, and uses the <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> scalar to represent
+missing values.</p>
+<p>Pandas 3.0 changes the default dtype for strings to a new string data type,
+a variant of the existing optional string data type but using <code class="docutils literal notranslate"><span class="pre">NaN</span></code> as the
+missing value indicator, to be consistent with the other default data types.</p>
+<p>To improve performance, the new string data type will use the <code class="docutils literal notranslate"><span class="pre">pyarrow</span></code>
+package by default, if installed (and otherwise it uses object dtype under the
+hood as a fallback).</p>
+<p>See <a class="reference external">PDEP-14: Dedicated string data type for pandas 3.0</a>
+for more background and details.</p>
+</section>
+<section id="brief-introduction-to-the-new-default-string-dtype">
+<h3>Brief introduction to the new default string dtype<a class="headerlink" href="#brief-introduction-to-the-new-default-string-dtype" title="Link to this heading">#</a></h3>
+<p>By default, pandas will infer this new string dtype instead of object dtype for
+string data (when creating pandas objects, such as in constructors or IO
+functions).</p>
+<p>Being a default dtype means that the string dtype will be used in IO methods or
+constructors when the dtype is being inferred and the input is inferred to be
+string data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span>
+<span class="go">0      a</span>
+<span class="go">1      b</span>
+<span class="go">2    NaN</span>
+<span class="go">dtype: str</span>
+</pre></div>
+</div>
+<p>It can also be specified explicitly using the <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> alias:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="go">0      a</span>
+<span class="go">1      b</span>
+<span class="go">2    NaN</span>
+<span class="go">dtype: str</span>
+</pre></div>
+</div>
+<p>Similarly, functions like <a class="reference internal" href="../reference/api/pandas.read_csv.html#pandas.read_csv" title="pandas.read_csv"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_csv()</span></code></a>, <a class="reference internal" href="../reference/api/pandas.read_parquet.html#pandas.read_parquet" title="pandas.read_parquet"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_parquet()</span></code></a>, and others
+will now use the new string dtype when reading string data.</p>
+<p>In contrast to the current object dtype, the new string dtype will only store
+strings. This also means that it will raise an error if you try to store a
+non-string value in it (see below for more details).</p>
+<p>Missing values with the new string dtype are always represented as <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (<code class="docutils literal notranslate"><span class="pre">np.nan</span></code>),
+and the missing value behavior is similar to other default dtypes.</p>
+<p>This new string dtype should otherwise behave the same as the existing
+<code class="docutils literal notranslate"><span class="pre">object</span></code> dtype users are used to. For example, all string-specific methods
+through the <code class="docutils literal notranslate"><span class="pre">str</span></code> accessor will work the same:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+<span class="go">0    A</span>
+<span class="go">1    B</span>
+<span class="go">2  NaN</span>
+<span class="go">dtype: str</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The new default string dtype is an instance of the <a class="reference internal" href="../reference/api/pandas.StringDtype.html#pandas.StringDtype" title="pandas.StringDtype"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.StringDtype</span></code></a>
+class. The dtype can be constructed as <code class="docutils literal notranslate"><span class="pre">pd.StringDtype(na_value=np.nan)</span></code>,
+but for general usage we recommend to use the shorter <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> alias.</p>
+</div>
+</section>
+<section id="overview-of-behavior-differences-and-how-to-address-them">
+<span id="string-migration-guide-differences"></span><h3>Overview of behavior differences and how to address them<a class="headerlink" href="#overview-of-behavior-differences-and-how-to-address-them" title="Link to this heading">#</a></h3>
+<section id="the-dtype-is-no-longer-a-numpy-object-dtype">
+<h4>The dtype is no longer a numpy “object” dtype<a class="headerlink" href="#the-dtype-is-no-longer-a-numpy-object-dtype" title="Link to this heading">#</a></h4>
+<p>When inferring or reading string data, the data type of the resulting DataFrame
+column or Series will silently start being the new <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> dtype instead of
+the numpy <code class="docutils literal notranslate"><span class="pre">&quot;object&quot;</span></code> dtype, and this can have some impact on your code.</p>
+<p>The new string dtype is a pandas data type (“extension dtype”), and no longer a
+numpy <code class="docutils literal notranslate"><span class="pre">np.dtype</span></code> instance. Therefore, passing the dtype of a string column to
+numpy functions will no longer work (e.g. passing it to a <code class="docutils literal notranslate"><span class="pre">dtype=</span></code> argument
+of a numpy function, or using <code class="docutils literal notranslate"><span class="pre">np.issubdtype</span></code> to check the dtype).</p>
+<section id="checking-the-dtype">
+<h5>Checking the dtype<a class="headerlink" href="#checking-the-dtype" title="Link to this heading">#</a></h5>
+<p>When checking the dtype, code might currently do something like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="s2">"object"</span>
+</pre></div>
+</div>
+<p>to check for columns with string data (by checking for the dtype being
+<code class="docutils literal notranslate"><span class="pre">&quot;object&quot;</span></code>). This will no longer work in pandas 3+, since <code class="docutils literal notranslate"><span class="pre">ser.dtype</span></code> will
+now be <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> with the new default string dtype, and the above check will
+return <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>To check for columns with string data, you should instead use:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="s2">"str"</span>
+</pre></div>
+</div>
+<p><strong>How to write compatible code</strong></p>
+<p>For code that should work on both pandas 2.x and 3.x, you can use the
+<a class="reference internal" href="../reference/api/pandas.api.types.is_string_dtype.html#pandas.api.types.is_string_dtype" title="pandas.api.types.is_string_dtype"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.api.types.is_string_dtype()</span></code></a> function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_string_dtype</span><span class="p">(</span><span class="n">ser</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>This will return <code class="docutils literal notranslate"><span class="pre">True</span></code> for both the object dtype and the string dtypes.</p>
+</section>
+<section id="hardcoded-use-of-object-dtype">
+<h5>Hardcoded use of object dtype<a class="headerlink" href="#hardcoded-use-of-object-dtype" title="Link to this heading">#</a></h5>
+<p>If you have code where the dtype is hardcoded in constructors, like</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"object"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>this will keep using the object dtype. You will want to update this code to
+ensure you get the benefits of the new string dtype.</p>
+<p><strong>How to write compatible code?</strong></p>
+<p>First, in many cases it can be sufficient to remove the specific data type, and
+let pandas do the inference. But if you want to be specific, you can specify the
+<code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> dtype:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This is actually compatible with pandas 2.x as well, since in pandas &lt; 3,
+<code class="docutils literal notranslate"><span class="pre">dtype=&quot;str&quot;</span></code> was essentially treated as an alias for object dtype.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>While using <code class="docutils literal notranslate"><span class="pre">dtype=&quot;str&quot;</span></code> in constructors is compatible with pandas 2.x,
+specifying it as the dtype in <a class="reference internal" href="../reference/api/pandas.Series.astype.html#pandas.Series.astype" title="pandas.Series.astype"><code class="xref py py-meth docutils literal notranslate"><span class="pre">astype()</span></code></a> runs into the issue
+of also stringifying missing values in pandas 2.x. See the section
+<a class="reference internal" href="#string-migration-guide-astype-str"><span class="std std-ref">astype(str) preserving missing values</span></a> for more details.</p>
+</div>
+<p id="string-migration-select-dtypes">For selecting string columns with <a class="reference internal" href="../reference/api/pandas.DataFrame.select_dtypes.html#pandas.DataFrame.select_dtypes" title="pandas.DataFrame.select_dtypes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select_dtypes()</span></code></a> in a pandas
+2.x and 3.x compatible way, it is not possible to use <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code>. While this
+works for pandas 3.x, it raises an error in pandas 2.x.
+As an alternative, you can select both <code class="docutils literal notranslate"><span class="pre">object</span></code> (for pandas 2.x) and
+<code class="docutils literal notranslate"><span class="pre">&quot;string&quot;</span></code> (for pandas 3.x; which will also select the default <code class="docutils literal notranslate"><span class="pre">str</span></code> dtype
+and does not error on pandas 2.x):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># can use ``include=["str"]`` for pandas &gt;= 3</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s2">"object"</span><span class="p">,</span> <span class="s2">"string"</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="the-missing-value-sentinel-is-now-always-nan">
+<h4>The missing value sentinel is now always NaN<a class="headerlink" href="#the-missing-value-sentinel-is-now-always-nan" title="Link to this heading">#</a></h4>
+<p>When using object dtype, multiple possible missing value sentinels are
+supported, including <code class="docutils literal notranslate"><span class="pre">None</span></code> and <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>. With the new default string dtype,
+the missing value sentinel is always NaN (<code class="docutils literal notranslate"><span class="pre">np.nan</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># with object dtype, None is preserved as None and seen as missing</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"object"</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span>
+<span class="mi">0</span>       <span class="n">a</span>
+<span class="mi">1</span>       <span class="n">b</span>
+<span class="mi">2</span>    <span class="kc">None</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="nb">object</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">ser</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="kc">None</span>
+
+<span class="c1"># with the new string dtype, any missing value like None is coerced to NaN</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span>
+<span class="mi">0</span>      <span class="n">a</span>
+<span class="mi">1</span>      <span class="n">b</span>
+<span class="mi">2</span>    <span class="n">NaN</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="nb">str</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">ser</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">nan</span>
+</pre></div>
+</div>
+<p>Generally this should be no problem when relying on missing value behavior in
+pandas methods (for example, <code class="docutils literal notranslate"><span class="pre">ser.isna()</span></code> will give the same result as before).
+But when you relied on the exact value of <code class="docutils literal notranslate"><span class="pre">None</span></code> being present, that can
+impact your code.</p>
+<p><strong>How to write compatible code?</strong></p>
+<p>When checking for a missing value, instead of checking for the exact value of
+<code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>, you should use the <a class="reference internal" href="../reference/api/pandas.isna.html#pandas.isna" title="pandas.isna"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.isna()</span></code></a> function. This is
+the most robust way to check for missing values, as it will work regardless of
+the dtype and the exact missing value sentinel:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">ser</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>One caveat: this function works both on scalars and on array-likes, and in the
+latter case it will return an array of bools. When using it in a Boolean context
+(for example, <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">pd.isna(..):</span> <span class="pre">..</span></code>) be sure to only pass a scalar to it.</p>
+</section>
+<section id="setitem-operations-will-now-raise-an-error-for-non-string-data">
+<h4>“setitem” operations will now raise an error for non-string data<a class="headerlink" href="#setitem-operations-will-now-raise-an-error-for-non-string-data" title="Link to this heading">#</a></h4>
+<p>With the new string dtype, any attempt to set a non-string value in a Series or
+DataFrame will raise an error:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.5</span>
+<span class="go">---------------------------------------------------------------------------</span>
+<span class="go">TypeError                                 Traceback (most recent call last)</span>
+<span class="go">...</span>
+<span class="go">TypeError: Invalid value '2.5' for dtype 'str'. Value should be a string or missing value, got 'float' instead.</span>
+</pre></div>
+</div>
+<p>If you relied on the flexible nature of object dtype being able to hold any
+Python object, but your initial data was inferred as strings, your code might be
+impacted by this change.</p>
+<p><strong>How to write compatible code?</strong></p>
+<p>You can update your code to ensure you only set string values in such columns,
+or otherwise you can explicitly ensure the column has object dtype first. This
+can be done by specifying the dtype explicitly in the constructor, or by using
+the <a class="reference internal" href="../reference/api/pandas.Series.astype.html#pandas.Series.astype" title="pandas.Series.astype"><code class="xref py py-meth docutils literal notranslate"><span class="pre">astype()</span></code></a> method:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">ser</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"object"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.5</span>
+</pre></div>
+</div>
+<p>This <code class="docutils literal notranslate"><span class="pre">astype(&quot;object&quot;)</span></code> call will be redundant when using pandas 2.x, but
+this code will work for all versions.</p>
+</section>
+<section id="invalid-unicode-input">
+<h4>Invalid unicode input<a class="headerlink" href="#invalid-unicode-input" title="Link to this heading">#</a></h4>
+<p>Python allows to have a built-in <code class="docutils literal notranslate"><span class="pre">str</span></code> object that represents invalid unicode
+data. And since the <code class="docutils literal notranslate"><span class="pre">object</span></code> dtype can hold any Python object, you can have a
+pandas Series with such invalid unicode data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"</span><span class="se">\u2600</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\ud83d</span><span class="s2">"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span>
+<span class="go">0    ☀</span>
+<span class="go">1    \ud83d</span>
+<span class="go">dtype: object</span>
+</pre></div>
+</div>
+<p>However, when using the string dtype using <code class="docutils literal notranslate"><span class="pre">pyarrow</span></code> under the hood, this can
+only store valid unicode data, and otherwise it will raise an error:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"</span><span class="se">\u2600</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\ud83d</span><span class="s2">"</span><span class="p">])</span>
+<span class="go">---------------------------------------------------------------------------</span>
+<span class="go">UnicodeEncodeError                        Traceback (most recent call last)</span>
+<span class="go">...</span>
+<span class="go">UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 0: surrogates not allowed</span>
+</pre></div>
+</div>
+<p>If you want to keep the previous behaviour, you can explicitly specify
+<code class="docutils literal notranslate"><span class="pre">dtype=object</span></code> to keep working with object dtype.</p>
+<p>When you have byte data that you want to convert to strings using <code class="docutils literal notranslate"><span class="pre">decode()</span></code>,
+the <a class="reference internal" href="../reference/api/pandas.Series.str.decode.html#pandas.Series.str.decode" title="pandas.Series.str.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> method now has a <code class="docutils literal notranslate"><span class="pre">dtype</span></code> parameter to be
+able to specify object dtype instead of the default of string dtype for this use
+case.</p>
+</section>
+<section id="series-values-now-returns-an-extensionarray">
+<h4><a class="reference internal" href="../reference/api/pandas.Series.values.html#pandas.Series.values" title="pandas.Series.values"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.values()</span></code></a> now returns an <a class="reference internal" href="../reference/api/pandas.api.extensions.ExtensionArray.html#pandas.api.extensions.ExtensionArray" title="pandas.api.extensions.ExtensionArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionArray</span></code></a><a class="headerlink" href="#series-values-now-returns-an-extensionarray" title="Link to this heading">#</a></h4>
+<p>With object dtype, using <code class="docutils literal notranslate"><span class="pre">.values</span></code> on a Series will return the underlying NumPy array.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"object"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">ser</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="go">&lt;class 'numpy.ndarray'&gt;</span>
+</pre></div>
+</div>
+<p>However with the new string dtype, the underlying ExtensionArray is returned instead.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">NA</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="o">.</span><span class="n">values</span>
+<span class="go">&lt;ArrowStringArray&gt;</span>
+<span class="go">['a', 'b', nan]</span>
+<span class="go">Length: 3, dtype: str</span>
+</pre></div>
+</div>
+<p>If your code requires a NumPy array, you should use <a class="reference internal" href="../reference/api/pandas.Series.to_numpy.html#pandas.Series.to_numpy" title="pandas.Series.to_numpy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.to_numpy()</span></code></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">NA</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="go">['a' 'b' nan]</span>
+</pre></div>
+</div>
+<p>In general, you should always prefer <a class="reference internal" href="../reference/api/pandas.Series.to_numpy.html#pandas.Series.to_numpy" title="pandas.Series.to_numpy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.to_numpy()</span></code></a> to get a NumPy array or <a class="reference internal" href="../reference/api/pandas.Series.array.html#pandas.Series.array" title="pandas.Series.array"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.array()</span></code></a> to get an ExtensionArray over using <a class="reference internal" href="../reference/api/pandas.Series.values.html#pandas.Series.values" title="pandas.Series.values"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.values()</span></code></a>.</p>
+</section>
+<section id="notable-bug-fixes">
+<h4>Notable bug fixes<a class="headerlink" href="#notable-bug-fixes" title="Link to this heading">#</a></h4>
+<section id="astype-str-preserving-missing-values">
+<span id="string-migration-guide-astype-str"></span><h5><code class="docutils literal notranslate"><span class="pre">astype(str)</span></code> preserving missing values<a class="headerlink" href="#astype-str-preserving-missing-values" title="Link to this heading">#</a></h5>
+<p>The stringifying of missing values is a long standing “bug” or misfeature, as
+discussed in <a class="github reference external">pandas-dev/pandas#25353</a>, but fixing it
+introduces a significant behaviour change.</p>
+<p>With pandas &lt; 3, when using <code class="docutils literal notranslate"><span class="pre">astype(str)</span></code> or <code class="docutils literal notranslate"><span class="pre">astype(&quot;str&quot;)</span></code>, the operation
+would convert every element to a string, including the missing values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># OLD behavior in pandas &lt; 3</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">])</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span>
+<span class="mi">0</span>    <span class="mf">1.5</span>
+<span class="mi">1</span>    <span class="n">NaN</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="n">float64</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="mi">0</span>    <span class="mf">1.5</span>
+<span class="mi">1</span>    <span class="n">nan</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="nb">object</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"str"</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">array</span><span class="p">([</span><span class="s1">'1.5'</span><span class="p">,</span> <span class="s1">'nan'</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note how <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (<code class="docutils literal notranslate"><span class="pre">np.nan</span></code>) was converted to the string <code class="docutils literal notranslate"><span class="pre">&quot;nan&quot;</span></code>. This was
+not the intended behavior, and it was inconsistent with how other dtypes handled
+missing values.</p>
+<p>With pandas 3, this behavior has been fixed, and now <code class="docutils literal notranslate"><span class="pre">astype(&quot;str&quot;)</span></code> will cast
+to the new string dtype, which preserves the missing values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># NEW behavior in pandas 3</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">future</span><span class="o">.</span><span class="n">infer_string</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">])</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="mi">0</span>    <span class="mf">1.5</span>
+<span class="mi">1</span>    <span class="n">NaN</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="nb">str</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ser</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"str"</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">array</span><span class="p">([</span><span class="s1">'1.5'</span><span class="p">,</span> <span class="n">nan</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you want to preserve the old behaviour of converting every object to a
+string, you can use <code class="docutils literal notranslate"><span class="pre">ser.map(str)</span></code> instead. If you want do such conversion
+while preserving the missing values in a way that works with both pandas 2.x and
+3.x, you can use <code class="docutils literal notranslate"><span class="pre">ser.map(str,</span> <span class="pre">na_action=&quot;ignore&quot;)</span></code> (for pandas 3.x only, you
+can do <code class="docutils literal notranslate"><span class="pre">ser.astype(&quot;str&quot;)</span></code>).</p>
+<p>If you want to convert to object or string dtype for pandas 2.x and 3.x,
+respectively, without needing to stringify each individual element, you will
+have to use a conditional check on the pandas version.
+For example, to convert a categorical Series with string categories to its
+dense non-categorical version with object or string dtype:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"category"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">__version__</span> <span class="o">&lt;</span> <span class="s2">"3"</span> <span class="k">else</span> <span class="s2">"str"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="prod-raising-for-string-data">
+<h5><code class="docutils literal notranslate"><span class="pre">prod()</span></code> raising for string data<a class="headerlink" href="#prod-raising-for-string-data" title="Link to this heading">#</a></h5>
+<p>In pandas &lt; 3, calling the <a class="reference internal" href="../reference/api/pandas.Series.prod.html#pandas.Series.prod" title="pandas.Series.prod"><code class="xref py py-meth docutils literal notranslate"><span class="pre">prod()</span></code></a> method on a Series with
+string data would generally raise an error, except when the Series was empty or
+contained only a single string (potentially with missing values):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span>
+<span class="go">'a'</span>
+</pre></div>
+</div>
+<p>When the Series contains multiple strings, it will raise a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. This
+behaviour stays the same in pandas 3 when using the flexible <code class="docutils literal notranslate"><span class="pre">object</span></code> dtype.
+But by virtue of using the new string dtype, this will generally consistently
+raise an error regardless of the number of strings:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"str"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ser</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span>
+<span class="go">---------------------------------------------------------------------------</span>
+<span class="go">TypeError                                 Traceback (most recent call last)</span>
+<span class="go">...</span>
+<span class="go">TypeError: Cannot perform reduction 'prod' with string dtype</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="for-existing-users-of-the-nullable-stringdtype">
+<span id="string-migration-guide-for-existing-users"></span><h3>For existing users of the nullable <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code><a class="headerlink" href="#for-existing-users-of-the-nullable-stringdtype" title="Link to this heading">#</a></h3>
+<p>While pandas 3.0 introduces a new _default_ string data type, pandas had an
+opt-in nullable string data type since pandas 1.0, which can be specified using
+<code class="docutils literal notranslate"><span class="pre">dtype=&quot;string&quot;</span></code>. This nullable string dtype uses <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> as the missing
+value indicator. In addition, also through <a class="reference internal" href="../reference/api/pandas.ArrowDtype.html#pandas.ArrowDtype" title="pandas.ArrowDtype"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArrowDtype</span></code></a> (by using
+<code class="docutils literal notranslate"><span class="pre">dtypes_backend=&quot;pyarrow&quot;</span></code>) since pandas 1.5, one could already make use of
+a dedicated string dtype.</p>
+<p>If you are already using one of the nullable string dtypes, for example by
+specifying <code class="docutils literal notranslate"><span class="pre">dtype=&quot;string&quot;</span></code>, by using <a class="reference internal" href="../reference/api/pandas.DataFrame.convert_dtypes.html#pandas.DataFrame.convert_dtypes" title="pandas.DataFrame.convert_dtypes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">convert_dtypes()</span></code></a>, or
+by specifying the <code class="docutils literal notranslate"><span class="pre">dtype_backend</span></code> argument in IO functions, you can continue
+to do so without change.</p>
+<p>The migration guide above applies to code that is currently (&lt; 3.0) using object
+dtype for string data.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="gotchas.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Frequently Asked Questions (FAQ)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cookbook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Cookbook</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-on-write-cow">Copy-on-Write (CoW)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#previous-behavior">Previous behavior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#migrating-to-copy-on-write">Migrating to Copy-on-Write</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chained-assignment">Chained Assignment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-only-numpy-arrays">Read-only NumPy arrays</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#patterns-to-avoid">Patterns to avoid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-on-write-optimizations">Copy-on-Write optimizations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-new-string-data-type">The new string data type</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-introduction-to-the-new-default-string-dtype">Brief introduction to the new default string dtype</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overview-of-behavior-differences-and-how-to-address-them">Overview of behavior differences and how to address them</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-dtype-is-no-longer-a-numpy-object-dtype">The dtype is no longer a numpy “object” dtype</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-the-dtype">Checking the dtype</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#hardcoded-use-of-object-dtype">Hardcoded use of object dtype</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-missing-value-sentinel-is-now-always-nan">The missing value sentinel is now always NaN</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setitem-operations-will-now-raise-an-error-for-non-string-data">“setitem” operations will now raise an error for non-string data</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#invalid-unicode-input">Invalid unicode input</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#series-values-now-returns-an-extensionarray"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.values()</span></code> now returns an <code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionArray</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#notable-bug-fixes">Notable bug fixes</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#astype-str-preserving-missing-values"><code class="docutils literal notranslate"><span class="pre">astype(str)</span></code> preserving missing values</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#prod-raising-for-string-data"><code class="docutils literal notranslate"><span class="pre">prod()</span></code> raising for string data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for-existing-users-of-the-nullable-stringdtype">For existing users of the nullable <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="copyright">
+    &copy 2026, pandas via <a>NumFOCUS, Inc.</a>
+</p></div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a>Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a>PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,492 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="install.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation Guide &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="install.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c1362a89"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Building From Source" href="build.html" />
+    <link rel="prev" title="XGBoost Documentation" href="index.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/install.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="install.html#">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation-guide">
+<h1><a class="toc-backref" href="install.html#id15" role="doc-backlink">Installation Guide</a><a class="headerlink" href="install.html#installation-guide" title="Link to this heading"></a></h1>
+<p>XGBoost provides binary packages for some language bindings.  The binary packages support
+the GPU algorithm (<code class="docutils literal notranslate"><span class="pre">device=cuda:0</span></code>) on machines with NVIDIA GPUs. Please note that
+<strong>training with multiple GPUs is only supported for Linux platform</strong>. See
+<a class="reference internal" href="gpu/index.html"><span class="doc">XGBoost GPU Support</span></a>.  Also we have both stable releases and nightly builds, see below for how
+to install them.  For building from source, visit <a class="reference internal" href="build.html"><span class="doc">this page</span></a>.</p>
+<nav class="contents" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="install.html#installation-guide" id="id15">Installation Guide</a></p>
+<ul>
+<li><p><a class="reference internal" href="install.html#stable-release" id="id16">Stable Release</a></p>
+<ul>
+<li><p><a class="reference internal" href="install.html#python" id="id17">Python</a></p>
+<ul>
+<li><p><a class="reference internal" href="install.html#cuda-toolkit-variants-linux" id="id18">CUDA toolkit variants (Linux)</a></p></li>
+<li><p><a class="reference internal" href="install.html#minimal-installation-cpu-only" id="id19">Minimal installation (CPU-only)</a></p></li>
+<li><p><a class="reference internal" href="install.html#conda" id="id20">Conda</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="install.html#r" id="id21">R</a></p></li>
+<li><p><a class="reference internal" href="install.html#jvm" id="id22">JVM</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="install.html#nightly-build" id="id23">Nightly Build</a></p>
+<ul>
+<li><p><a class="reference internal" href="install.html#id1" id="id24">Python</a></p></li>
+<li><p><a class="reference internal" href="install.html#id2" id="id25">R</a></p></li>
+<li><p><a class="reference internal" href="install.html#id4" id="id26">JVM</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="stable-release">
+<h2><a class="toc-backref" href="install.html#id16" role="doc-backlink">Stable Release</a><a class="headerlink" href="install.html#stable-release" title="Link to this heading"></a></h2>
+<section id="python">
+<h3><a class="toc-backref" href="install.html#id17" role="doc-backlink">Python</a><a class="headerlink" href="install.html#python" title="Link to this heading"></a></h3>
+<p>Pre-built binary wheels are uploaded to PyPI (Python Package Index) for each release. Supported platforms are Linux (x86_64, aarch64), Windows (x86_64, aarch64) and MacOS (x86_64, Apple Silicon).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>xgboost
+</pre></div>
+</div>
+<p>You might need to run the command with <code class="docutils literal notranslate"><span class="pre">--user</span></code> flag or use <code class="docutils literal notranslate"><span class="pre">virtualenv</span></code> if you run into permission errors.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Windows users need to install Visual C++ Redistributable</p>
+<p>XGBoost requires DLLs from <a class="reference external">Visual C++ Redistributable</a>
+in order to function, so make sure to install it. Exception: If
+you have Visual Studio installed, you already have access to
+necessary libraries and thus don’t need to install Visual C++
+Redistributable.</p>
+</div>
+<p>Capabilities of binary wheels for each platform:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>GPU</p></th>
+<th class="head"><p>Multi-Node-Multi-GPU</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Linux x86_64</p></td>
+<td><p>✔</p></td>
+<td><p>✔</p></td>
+</tr>
+<tr class="row-odd"><td><p>Linux aarch64</p></td>
+<td><p>✔</p></td>
+<td><p>✔</p></td>
+</tr>
+<tr class="row-even"><td><p>MacOS x86_64</p></td>
+<td><p>✘</p></td>
+<td><p>✘</p></td>
+</tr>
+<tr class="row-odd"><td><p>MacOS Apple Silicon</p></td>
+<td><p>✘</p></td>
+<td><p>✘</p></td>
+</tr>
+<tr class="row-even"><td><p>Windows</p></td>
+<td><p>✔</p></td>
+<td><p>✘</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows aarch64</p></td>
+<td><p>✘</p></td>
+<td><p>✘</p></td>
+</tr>
+</tbody>
+</table>
+<p>Linux aarch64 wheels now ship with CUDA support, so <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">xgboost</span></code> on modern
+Jetson or Graviton machines provides the same GPU functionality as the Linux x86_64
+wheel.</p>
+<section id="cuda-toolkit-variants-linux">
+<span id="wheel-cuda"></span><h4><a class="toc-backref" href="install.html#id18" role="doc-backlink">CUDA toolkit variants (Linux)</a><a class="headerlink" href="install.html#cuda-toolkit-variants-linux" title="Link to this heading"></a></h4>
+<p>The default <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> wheel for Linux x86_64 and aarch64 is built with CUDA Toolkit 13.x:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>xgboost
+</pre></div>
+</div>
+<p>Users with GPU whose NVIDIA driver supports CUDA 12 but not CUDA 13 can instead install the CUDA 12 package:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>uninstall<span class="w"> </span>xgboost<span class="w"> </span>xgboost-cu12
+pip<span class="w"> </span>install<span class="w"> </span>xgboost-cu12
+</pre></div>
+</div>
+<p>The CUDA 12 package is a driver-compatibility option.</p>
+</section>
+<section id="minimal-installation-cpu-only">
+<h4><a class="toc-backref" href="install.html#id19" role="doc-backlink">Minimal installation (CPU-only)</a><a class="headerlink" href="install.html#minimal-installation-cpu-only" title="Link to this heading"></a></h4>
+<p>The default installation with <code class="docutils literal notranslate"><span class="pre">pip</span></code> will install the full XGBoost package, including support for GPU algorithms.</p>
+<p>You may choose to reduce the size of the installed package and save the disk space, by opting to install <code class="docutils literal notranslate"><span class="pre">xgboost-cpu</span></code> instead:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>xgboost-cpu
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">xgboost-cpu</span></code> variant has a drastically smaller disk footprint, but does not provide GPU algorithms.</p>
+</section>
+<section id="conda">
+<h4><a class="toc-backref" href="install.html#id20" role="doc-backlink">Conda</a><a class="headerlink" href="install.html#conda" title="Link to this heading"></a></h4>
+<p>You may use the Conda packaging manager to install XGBoost:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>py-xgboost
+</pre></div>
+</div>
+<p>Conda should be able to detect the existence of a GPU on your machine and install the correct variant of XGBoost. If you run into issues, try indicating the variant explicitly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># CPU variant</span>
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>py-xgboost<span class="o">=</span>*<span class="o">=</span>cpu*
+<span class="c1"># GPU variant</span>
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>py-xgboost<span class="o">=</span>*<span class="o">=</span>cuda*
+</pre></div>
+</div>
+<p>To force the installation of the GPU variant on a machine that does not have an NVIDIA GPU, use environment variable <code class="docutils literal notranslate"><span class="pre">CONDA_OVERRIDE_CUDA</span></code>,
+as described in <a class="reference external">“Managing Virtual Packages” in the conda docs</a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">CONDA_OVERRIDE_CUDA</span><span class="o">=</span><span class="s2">"12.8"</span>
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>py-xgboost<span class="o">=</span>*<span class="o">=</span>cuda*
+</pre></div>
+</div>
+<p>You can install Conda from the following link: <a class="reference external">Download the conda-forge Installer</a>.</p>
+</section>
+</section>
+<section id="r">
+<h3><a class="toc-backref" href="install.html#id21" role="doc-backlink">R</a><a class="headerlink" href="install.html#r" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>From R Universe</p></li>
+</ul>
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">'xgboost'</span><span class="p">,</span><span class="w"> </span><span class="n">repos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'https://dmlc.r-universe.dev'</span><span class="p">,</span><span class="w"> </span><span class="s">'https://cloud.r-project.org'</span><span class="p">))</span>
+</pre></div>
+</div>
+<ul>
+<li><p>We also provide <strong>experimental</strong> pre-built binary with GPU support. With this binary,
+you will be able to use the GPU algorithm without building XGBoost from the source.
+Download the binary package from the Releases page. The file name will be of the form
+<code class="docutils literal notranslate"><span class="pre">xgboost_r_gpu_[os]_[version].tar.gz</span></code>, where <code class="docutils literal notranslate"><span class="pre">[os]</span></code> is either <code class="docutils literal notranslate"><span class="pre">linux</span></code> or <code class="docutils literal notranslate"><span class="pre">win64</span></code>.
+(We build the binaries for 64-bit Linux and Windows.)
+Then install XGBoost by running:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install dependencies</span>
+R<span class="w"> </span>-q<span class="w"> </span>-e<span class="w"> </span><span class="s2">"install.packages(c('data.table', 'jsonlite'))"</span>
+<span class="c1"># Install XGBoost</span>
+R<span class="w"> </span>CMD<span class="w"> </span>INSTALL<span class="w"> </span>./xgboost_r_gpu_linux.tar.gz
+</pre></div>
+</div>
+</li>
+<li><p>From CRAN (outdated):</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>We are working on bringing the CRAN version of XGBoost up-to-date, in the meantime,
+please use packages from the R-universe.</p>
+</div>
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">"xgboost"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="jvm">
+<h3><a class="toc-backref" href="install.html#id22" role="doc-backlink">JVM</a><a class="headerlink" href="install.html#jvm" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>XGBoost4j-Spark</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">Maven</span><a class="headerlink" href="install.html#id5" title="Link to this code"></a></div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;properties&gt;</span>
+<span class="w">  </span>...
+<span class="w">  </span><span class="cm">&lt;!-- Specify Scala version in package name --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;scala.binary.version&gt;</span>2.12<span class="nt">&lt;/scala.binary.version&gt;</span>
+<span class="nt">&lt;/properties&gt;</span>
+
+<span class="nt">&lt;dependencies&gt;</span>
+<span class="w">  </span>...
+<span class="w">  </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>ml.dmlc<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>xgboost4j-spark_${scala.binary.version}<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;version&gt;</span>latest_version_num<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;/dependencies&gt;</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">sbt</span><a class="headerlink" href="install.html#id6" title="Link to this code"></a></div>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">libraryDependencies</span><span class="w"> </span><span class="o">++=</span><span class="w"> </span><span class="nc">Seq</span><span class="p">(</span>
+<span class="w">  </span><span class="s">"ml.dmlc"</span><span class="w"> </span><span class="o">%%</span><span class="w"> </span><span class="s">"xgboost4j-spark"</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="s">"latest_version_num"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p>XGBoost4j-Spark-GPU</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">Maven</span><a class="headerlink" href="install.html#id7" title="Link to this code"></a></div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;properties&gt;</span>
+<span class="w">  </span>...
+<span class="w">  </span><span class="cm">&lt;!-- Specify Scala version in package name --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;scala.binary.version&gt;</span>2.12<span class="nt">&lt;/scala.binary.version&gt;</span>
+<span class="nt">&lt;/properties&gt;</span>
+
+<span class="nt">&lt;dependencies&gt;</span>
+<span class="w">  </span>...
+<span class="w">  </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>ml.dmlc<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>xgboost4j-spark-gpu_${scala.binary.version}<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;version&gt;</span>latest_version_num<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;/dependencies&gt;</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">sbt</span><a class="headerlink" href="install.html#id8" title="Link to this code"></a></div>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">libraryDependencies</span><span class="w"> </span><span class="o">++=</span><span class="w"> </span><span class="nc">Seq</span><span class="p">(</span>
+<span class="w">  </span><span class="s">"ml.dmlc"</span><span class="w"> </span><span class="o">%%</span><span class="w"> </span><span class="s">"xgboost4j-spark-gpu"</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="s">"latest_version_num"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>This will check out the latest stable version from the Maven Central.</p>
+<p>For the latest release version number, please check <a class="reference external">release page</a>.</p>
+<p>To enable the GPU algorithm (<code class="docutils literal notranslate"><span class="pre">device='cuda'</span></code>), use artifacts <code class="docutils literal notranslate"><span class="pre">xgboost4j-spark-gpu_2.12</span></code> instead (note the <code class="docutils literal notranslate"><span class="pre">gpu</span></code> suffix).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Windows not supported in the JVM package</p>
+<p>Currently, XGBoost4J-Spark does not support Windows platform, as the distributed training algorithm is inoperational for Windows. Please use Linux or MacOS.</p>
+</div>
+</section>
+</section>
+<section id="nightly-build">
+<h2><a class="toc-backref" href="install.html#id23" role="doc-backlink">Nightly Build</a><a class="headerlink" href="install.html#nightly-build" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3><a class="toc-backref" href="install.html#id24" role="doc-backlink">Python</a><a class="headerlink" href="install.html#id1" title="Link to this heading"></a></h3>
+<p>Nightly builds are available. You can go to <a class="reference external">this page</a>,
+find the wheel with the commit ID you want and install it with pip:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>&lt;url<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>wheel&gt;
+</pre></div>
+</div>
+<p>The capability of Python pre-built wheel is the same as stable release.</p>
+</section>
+<section id="id2">
+<h3><a class="toc-backref" href="install.html#id25" role="doc-backlink">R</a><a class="headerlink" href="install.html#id2" title="Link to this heading"></a></h3>
+<p>Other than standard CRAN installation, we also provide <em>experimental</em> pre-built binary on
+with GPU support.  You can go to <a class="reference external">this page</a>, Find the commit
+ID you want to install and then locate the file <code class="docutils literal notranslate"><span class="pre">xgboost_r_gpu_[os]_[commit].tar.gz</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">[os]</span></code> is either <code class="docutils literal notranslate"><span class="pre">linux</span></code> or <code class="docutils literal notranslate"><span class="pre">win64</span></code>. (We build the binaries for 64-bit Linux
+and Windows.) Download it and run the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install dependencies</span>
+R<span class="w"> </span>-q<span class="w"> </span>-e<span class="w"> </span><span class="s2">"install.packages(c('data.table', 'jsonlite', 'remotes'))"</span>
+<span class="c1"># Install XGBoost</span>
+R<span class="w"> </span>CMD<span class="w"> </span>INSTALL<span class="w"> </span>./xgboost_r_gpu_linux.tar.gz
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3><a class="toc-backref" href="install.html#id26" role="doc-backlink">JVM</a><a class="headerlink" href="install.html#id4" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>XGBoost4j/XGBoost4j-Spark</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">Maven</span><a class="headerlink" href="install.html#id9" title="Link to this code"></a></div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;repository&gt;</span>
+<span class="w">  </span><span class="nt">&lt;id&gt;</span>XGBoost4J<span class="w"> </span>Snapshot<span class="w"> </span>Repo<span class="nt">&lt;/id&gt;</span>
+<span class="w">  </span><span class="nt">&lt;name&gt;</span>XGBoost4J<span class="w"> </span>Snapshot<span class="w"> </span>Repo<span class="nt">&lt;/name&gt;</span>
+<span class="w">  </span><span class="nt">&lt;url&gt;</span>https://s3-us-west-2.amazonaws.com/xgboost-maven-repo/snapshot/<span class="nt">&lt;/url&gt;</span>
+<span class="nt">&lt;/repository&gt;</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">sbt</span><a class="headerlink" href="install.html#id10" title="Link to this code"></a></div>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">resolvers</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">"XGBoost4J Snapshot Repo"</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="s">"https://s3-us-west-2.amazonaws.com/xgboost-maven-repo/snapshot/"</span>
+</pre></div>
+</div>
+</div>
+<p>Then add XGBoost4J-Spark as a dependency:</p>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">maven</span><a class="headerlink" href="install.html#id11" title="Link to this code"></a></div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;properties&gt;</span>
+<span class="w">  </span>...
+<span class="w">  </span><span class="cm">&lt;!-- Specify Scala version in package name --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;scala.binary.version&gt;</span>2.12<span class="nt">&lt;/scala.binary.version&gt;</span>
+<span class="nt">&lt;/properties&gt;</span>
+
+<span class="nt">&lt;dependencies&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>ml.dmlc<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>xgboost4j-spark_${scala.binary.version}<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;version&gt;</span>latest_version_num-SNAPSHOT<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;/dependencies&gt;</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">sbt</span><a class="headerlink" href="install.html#id12" title="Link to this code"></a></div>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">libraryDependencies</span><span class="w"> </span><span class="o">++=</span><span class="w"> </span><span class="nc">Seq</span><span class="p">(</span>
+<span class="w">  </span><span class="s">"ml.dmlc"</span><span class="w"> </span><span class="o">%%</span><span class="w"> </span><span class="s">"xgboost4j-spark"</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="s">"latest_version_num-SNAPSHOT"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p>XGBoost4j-Spark-GPU</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">maven</span><a class="headerlink" href="install.html#id13" title="Link to this code"></a></div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;properties&gt;</span>
+<span class="w">  </span>...
+<span class="w">  </span><span class="cm">&lt;!-- Specify Scala version in package name --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;scala.binary.version&gt;</span>2.12<span class="nt">&lt;/scala.binary.version&gt;</span>
+<span class="nt">&lt;/properties&gt;</span>
+
+<span class="nt">&lt;dependencies&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>ml.dmlc<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>xgboost4j-spark-gpu_${scala.binary.version}<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;version&gt;</span>latest_version_num-SNAPSHOT<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;/dependencies&gt;</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">sbt</span><a class="headerlink" href="install.html#id14" title="Link to this code"></a></div>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">libraryDependencies</span><span class="w"> </span><span class="o">++=</span><span class="w"> </span><span class="nc">Seq</span><span class="p">(</span>
+<span class="w">  </span><span class="s">"ml.dmlc"</span><span class="w"> </span><span class="o">%%</span><span class="w"> </span><span class="s">"xgboost4j-spark-gpu"</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="s">"latest_version_num-SNAPSHOT"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Look up the <code class="docutils literal notranslate"><span class="pre">version</span></code> field in <a class="reference external">pom.xml</a> to get the correct version number.</p>
+<p>The SNAPSHOT JARs are hosted by the XGBoost project. Every commit in the <code class="docutils literal notranslate"><span class="pre">master</span></code> branch will automatically trigger generation of a new SNAPSHOT JAR. You can control how often Maven should upgrade your SNAPSHOT installation by specifying <code class="docutils literal notranslate"><span class="pre">updatePolicy</span></code>. See <a class="reference external">here</a> for details.</p>
+<p>You can browse the file listing of the Maven repository at <a class="reference external">https://s3-us-west-2.amazonaws.com/xgboost-maven-repo/list.html</a>.</p>
+<p>To enable the GPU algorithm (<code class="docutils literal notranslate"><span class="pre">device='cuda'</span></code>), use artifacts <code class="docutils literal notranslate"><span class="pre">xgboost4j-gpu_2.12</span></code> and <code class="docutils literal notranslate"><span class="pre">xgboost4j-spark-gpu_2.12</span></code> instead (note the <code class="docutils literal notranslate"><span class="pre">gpu</span></code> suffix).</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="XGBoost Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="build.html" class="btn btn-neutral float-right" title="Building From Source" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

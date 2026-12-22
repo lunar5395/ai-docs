@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Docs</title>
+<link rel="stylesheet" href="_hub/docs.css">
+<style>
+  html, body { height: 100%; }
+  body { display: grid; grid-template-columns: 320px 1fr; grid-template-rows: 100%; overflow: hidden; }
+  /* ---------- sidebar ---------- */
+  #side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--border); background: var(--bg-sidebar); }
+  .side-head { padding: 12px 12px 10px; border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--fg); margin-bottom: 10px; font-size: 15px; }
+  .brand:hover { text-decoration: none; }
+  .brand .logo { width: 24px; height: 24px; border-radius: 6px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+  .brand .meta { margin-left: auto; font-weight: 450; font-size: 12px; color: var(--fg-muted); }
+  .qwrap { position: relative; }
+  #q { width: 100%; padding: 9px 30px 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--fg); font: 14.5px var(--sans); }
+  #q:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  #scope { display: none; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; color: var(--fg-muted); }
+  #scope.on { display: flex; }
+  #scope b { color: var(--fg); }
+  #scope button { margin-left: auto; background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; }
+  .hint { position: absolute; right: 9px; top: 8px; font: 11px var(--mono); color: var(--fg-muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; pointer-events: none; }
+  #list { flex: 1; overflow-y: auto; padding: 6px 0 30px; font-size: 14px; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 5px 12px; color: var(--fg); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.row:hover, .row:hover { background: var(--bg-soft); text-decoration: none; }
+  .row.sel { background: var(--accent); color: #fff; }
+  .row.sel .tag, .row.sel .muted { color: rgba(255,255,255,.85); }
+  .row.current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .row.sel.current { background: var(--accent); color: #fff; }
+  .row .label { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+  .row .label b { font-weight: 700; }
+  .row .tag { font-size: 11.5px; color: var(--fg-muted); flex: none; }
+  .row .muted { color: var(--fg-muted); font-size: 12px; flex: none; }
+  .row .arrow { width: 10px; flex: none; color: var(--fg-muted); font-size: 10px; transition: transform .12s; }
+  .row.open > .arrow { transform: rotate(90deg); }
+  img.icon { width: 18px; height: 18px; object-fit: contain; flex: none; }
+  :root[data-theme="dark"] img.icon { background: #fff; border-radius: 4px; padding: 1px; }  /* drawn for a white page */
+  .dot { width: 18px; height: 18px; border-radius: 5px; color: #fff; display: grid; place-items: center; font-size: 9.5px; font-weight: 700; flex: none; }
+  .lib-row { font-weight: 600; padding-top: 7px; padding-bottom: 7px; }
+  .lvl1 { padding-left: 32px; }
+  .lvl2 { padding-left: 50px; font-family: var(--mono); font-size: 13px; }
+  .lvl2.guide { font-family: var(--sans); font-size: 13.5px; }
+  .more { padding: 6px 12px 6px 50px; color: var(--accent); cursor: pointer; font-size: 13px; }
+  .empty { padding: 14px; color: var(--fg-muted); font-size: 13.5px; line-height: 1.5; }
+  .section-label { padding: 12px 12px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--fg-muted); font-weight: 700; }
+  /* ---------- main ---------- */
+  #main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .crumb { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+  .crumb b { color: var(--fg); font-weight: 600; }
+  .tool { border: 1px solid var(--border); background: var(--bg); color: var(--fg-muted); border-radius: 7px; padding: 4px 10px; font: 12.5px var(--sans); cursor: pointer; white-space: nowrap; }
+  .tool:hover { color: var(--fg); border-color: var(--fg-muted); }
+  .tool.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  #menu { display: none; }
+  /* light / dark switch */
+  .switch { position: relative; flex: none; width: 54px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--bg-soft); color: var(--fg-muted); cursor: pointer; font-size: 13px; }
+  .switch:hover { border-color: var(--fg-muted); }
+  .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .switch .ico { position: absolute; top: 50%; transform: translateY(-50%); line-height: 1; pointer-events: none; }
+  .switch .sun { left: 7px; } .switch .moon { right: 7px; }
+  .switch .knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent);
+    box-shadow: var(--shadow); transition: transform .18s; }
+  .switch[aria-checked="true"] .knob { transform: translateX(26px); }
+  /* sites without a dark theme of their own: inverted colours, pictures kept as they are */
+  #frame.invert { filter: invert(.93) hue-rotate(180deg); }
+  #frame { flex: 1; width: 100%; border: 0; display: none; background: var(--bg); }
+  #home { flex: 1; overflow-y: auto; }
+  body.viewing #frame { display: block; }
+  body.viewing #home { display: none; }
+  body:not(.viewing) .doc-tool { display: none; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 44px 28px 70px; }
+  .wrap h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -.02em; }
+  .wrap > p { color: var(--fg-muted); margin: 0 0 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .card:hover { border-color: var(--accent); }
+  .card .head { display: flex; align-items: center; gap: 10px; }
+  .card .head .dot, .card .head img.icon { width: 34px; height: 34px; border-radius: 9px; font-size: 13px; }
+  /* original logos are drawn for a white page: show them on a white tile in both themes */
+  .logo-tile { display: flex; align-items: center; height: 64px; padding: 10px 14px; background: #fff; border: 1px solid var(--border); border-radius: 9px; }
+  .logo-tile[data-lib="lightgbm"] { background: #2980b9; }  /* its lettering is near-white, made for this blue */
+  .logo-tile:hover { border-color: var(--accent); }
+  .logo-tile img { max-height: 44px; max-width: 100%; object-fit: contain; }
+  .card h2 { margin: 0; font-size: 17px; border: 0; padding: 0; }
+  .card h2 a { color: var(--fg); }
+  .card .ver { font: 12px var(--mono); color: var(--fg-muted); }
+  .card p { margin: 0; color: var(--fg-muted); font-size: 13.5px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .chips a { font-size: 12.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--fg); border: 1px solid var(--border); }
+  .chips a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .tips { margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 24px; font-size: 13.5px; color: var(--fg-muted); }
+  .tips kbd, .tips code { font: 12px var(--mono); background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; color: var(--fg); }
+  @media (max-width: 820px) {
+    body { grid-template-columns: 1fr; }
+    #side { position: fixed; inset: 0 auto 0 0; width: min(88vw, 340px); z-index: 20; transform: translateX(-100%); transition: transform .18s; box-shadow: 0 0 30px rgba(0,0,0,.25); }
+    body.side-open #side { transform: none; }
+    #menu { display: inline-block; }
+    .wrap { padding: 24px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<aside id="side">
+  <div class="side-head">
+    <a class="brand" href="#"><span class="logo">◆</span>AI Docs<span class="meta" id="meta"></span></a>
+    <div class="qwrap"><input id="q" type="search" placeholder="Search all docs…" autocomplete="off" spellcheck="false"><span class="hint" id="hint">/</span></div>
+    <div id="scope">Searching in <b id="scope-name"></b><button id="scope-clear">clear</button></div>
+  </div>
+  <nav id="list"></nav>
+</aside>
+<section id="main">
+  <div class="bar">
+    <button class="tool" id="menu" aria-label="Menu">☰</button>
+    <div class="crumb" id="crumb"></div>
+    <button class="tool doc-tool" id="newtab" title="Open the original page in a new tab">Open ↗</button>
+    <button class="switch" id="theme" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch between light and dark mode"><span class="ico sun">☀</span><span class="ico moon">☾</span><span class="knob"></span></button>
+  </div>
+  <div id="home">
+    <div class="wrap">
+      <h1>AI library docs</h1>
+      <p>Search every library at once from the sidebar, or browse a library below.</p>
+      <div class="grid" id="grid"></div>
+      <div class="tips">
+        <div><kbd>/</kbd> focus search · <kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open</div>
+        <div>Scope to one library: <code>pandas merge</code>, <code>torch conv</code>, or <kbd>Tab</kbd> after a library name</div>
+        <div>Aliases work: <code>np.linalg.svd</code>, <code>pd.read_csv</code>, <code>plt.subplots</code>, <code>nn.Conv2d</code>, <code>F.relu</code>, <code>tv.models</code>, <code>lgb.train</code></div>
+        <div>Pages look as on their official sites, without the controls that only work online; <b>Open ↗</b> shows the current page on its own.</div>
+        <div><b>☀ / ☾</b> (top right) switches light and dark mode, using each site's own dark theme where it has one.</div>
+      </div>
+    </div>
+  </div>
+  <iframe id="frame" title="Documentation"></iframe>
+</section>
+
+<script src="_hub/search-index.js"></script>
+<script>
+(function () {
+const IDX = window.DOCS_INDEX, LIBS = IDX.libs, TYPES = IDX.types;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem('aidocs.' + k); return v === null ? d : v; } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('aidocs.' + k, v); } catch (e) {} } };
+const abbr = n => n.replace(/[^A-Za-z]/g, '').slice(0, 2);
+const dot = l => l.icon ? `<img class="icon" src="${esc(l.icon)}" alt="">`
+  : `<span class="dot" style="background:${l.color}">${esc(abbr(l.name))}</span>`;
+
+// ---------- entries ----------
+const E = IDX.entries.map(([li, ti, label, uri]) => {
+  const low = label.toLowerCase();
+  const short = low.split(/[.›]\s*/).pop().trim();
+  return { li, ti, label, low, short, path: LIBS[li].base + '/' + uri };
+});
+const byLib = LIBS.map(() => TYPES.map(() => []));
+E.forEach(e => byLib[e.li][e.ti].push(e));
+$('#meta').textContent = `${LIBS.length} libraries · ${E.length.toLocaleString()} entries`;
+
+// library aliases for scoping and prefixes
+const LIB_ALIASES = { numpy: ['numpy', 'np'], pandas: ['pandas', 'pd'], matplotlib: ['matplotlib', 'mpl', 'plt', 'pyplot'],
+  pytorch: ['pytorch', 'torch'], sklearn: ['sklearn', 'scikit-learn', 'scikit', 'sk'], xgboost: ['xgboost', 'xgb'],
+  catboost: ['catboost', 'cb'], pillow: ['pillow', 'pil'], opencv: ['opencv', 'cv2', 'cv'], lightgbm: ['lightgbm', 'lgb', 'lgbm'],
+  python: ['python', 'py', 'stdlib'], torchvision: ['torchvision', 'tv', 'vision'], tqdm: ['tqdm'], transformers: ['transformers', 'hf', 'huggingface'] };
+const PREFIX = [[/^np\./, 'numpy.'], [/^pd\./, 'pandas.'], [/^plt\./, 'matplotlib.pyplot.'], [/^mpl\./, 'matplotlib.'],
+  [/^nn\.functional\./, 'torch.nn.functional.'], [/^f\./, 'torch.nn.functional.'], [/^nn\./, 'torch.nn.'], [/^image\./, 'pil.image.'], [/^lgb\./, 'lightgbm.'], [/^tv\./, 'torchvision.'],
+  [/^t\.(?=[a-z])/, 'torchvision.transforms.'], [/^hf\./, 'transformers.']];
+const libByAlias = {};
+LIBS.forEach((l, i) => (LIB_ALIASES[l.id] || [l.id]).forEach(a => libByAlias[a] = i));
+
+// ---------- search ----------
+const TYPE_BOOST = { Classes: 6, Functions: 6, Modules: 5, Methods: 3, Attributes: 1, Exceptions: 2, Guides: 4, Sections: 0 };
+let scope = null;  // library index
+function parseQuery(raw) {
+  let q = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+  let lib = scope;
+  const sp = q.indexOf(' ');
+  if (lib === null && sp > 0 && libByAlias[q.slice(0, sp)] !== undefined) { lib = libByAlias[q.slice(0, sp)]; q = q.slice(sp + 1); }
+  for (const [re, rep] of PREFIX) if (re.test(q)) { q = q.replace(re, rep); break; }
+  return { q, lib };
+}
+function fuzzy(hay, needle) {  // subsequence match, returns gap penalty or -1
+  let j = 0, gaps = 0, last = -1;
+  for (let i = 0; i < hay.length && j < needle.length; i++) if (hay[i] === needle[j]) { if (last >= 0) gaps += i - last - 1; last = i; j++; }
+  return j === needle.length ? gaps : -1;
+}
+function search(raw) {
+  const { q, lib } = parseQuery(raw);
+  if (!q) return { lib, hits: [] };
+  const words = q.split(' '), multi = words.length > 1;
+  const hits = [];
+  for (const e of E) {
+    if (lib !== null && e.li !== lib) continue;
+    const L = e.low; let s = 0;
+    if (!multi) {
+      if (L === q) s = 100; else if (e.short === q) s = 92;
+      else if (L.endsWith('.' + q)) s = 88;
+      else if (e.short.startsWith(q)) s = 75; else if (L.startsWith(q)) s = 72;
+      else if (L.includes('.' + q) || L.includes('_' + q) || L.includes(' ' + q)) s = 60;
+      else if (L.includes(q)) s = 50;
+      else if (q.length >= 3) { const g = fuzzy(e.short, q); if (g >= 0 && g <= 6) s = 30 - g * 2; }
+    } else if (words.every(w => L.includes(w))) s = 45 + (L.startsWith(words[0]) ? 10 : 0);
+    if (s > 0) {
+      const depth = (L.match(/\./g) || []).length;
+      s += TYPE_BOOST[TYPES[e.ti]] - Math.min(L.length, 80) * 0.05 - Math.max(0, depth - 2) * 2.5
+           - (/\.(experimental|_[a-z]|ao|testing|internal|compat|contrib|backends)\b|\._/.test(L) ? 8 : 0);
+      hits.push([s, e]);
+    }
+  }
+  hits.sort((a, b) => b[0] - a[0]);
+  return { lib, hits: hits.slice(0, 80).map(h => h[1]), total: hits.length };
+}
+function highlight(label, q) {
+  const words = q.split(' ').filter(Boolean), low = label.toLowerCase();
+  for (const w of words.sort((a, b) => b.length - a.length)) {
+    const i = low.lastIndexOf(w);
+    if (i >= 0) return esc(label.slice(0, i)) + '<b>' + esc(label.slice(i, i + w.length)) + '</b>' + esc(label.slice(i + w.length));
+  }
+  return esc(label);
+}
+
+// ---------- sidebar rendering ----------
+const list = $('#list'), input = $('#q');
+let sel = 0, currentPath = '';
+const open = JSON.parse(store.get('open', '{}'));
+function entryRow(e, cls, q) {
+  const l = LIBS[e.li];
+  const shown = e.label.length > 24 ? e.label.replace(PKG_PREFIX, '') : e.label;
+  const label = q !== undefined ? highlight(shown, q) : esc(shown);
+  const tail = q !== undefined ? `<span class="tag">${esc(SINGULAR[TYPES[e.ti]] || TYPES[e.ti])} · ${esc(l.name)}</span>` : '';
+  const cur = e.path === currentPath ? ' current' : '';
+  return `<a class="row ${cls}${cur}" href="#/${esc(e.path)}" title="${esc(e.label)}">${q !== undefined ? dot(l) : ''}<span class="label">${label}</span>${tail}</a>`;
+}
+const PAGE = 300;
+const PKG_PREFIX = /^(numpy|pandas|torch|torchvision|sklearn|matplotlib|transformers|lightgbm|xgboost|catboost|tqdm)\./;
+const SINGULAR = { Guides: 'Guide', Sections: 'Section', Modules: 'Module', Classes: 'Class', Functions: 'Function', Methods: 'Method', Attributes: 'Attribute', Exceptions: 'Exception' };
+function renderTree() {
+  let h = '<div class="section-label">Libraries</div>';
+  LIBS.forEach((l, li) => {
+    const lo = !!open[li];
+    h += `<div class="row lib-row${lo ? ' open' : ''}" data-lib="${li}"><span class="arrow">▶</span>${dot(l)}<span class="label">${esc(l.name)}</span><span class="muted">${esc(l.ver)}</span></div>`;
+    if (!lo) return;
+    h += `<a class="row lvl1" href="#/${esc(l.base + '/' + l.home)}"><span class="arrow"></span><span class="label">Home</span></a>`;
+    TYPES.forEach((t, ti) => {
+      const items = byLib[li][ti]; if (!items.length) return;
+      const key = li + ':' + ti, to = !!open[key];
+      h += `<div class="row lvl1${to ? ' open' : ''}" data-type="${key}"><span class="arrow">▶</span><span class="label">${t}</span><span class="muted">${items.length}</span></div>`;
+      if (!to) return;
+      const n = +(open[key + ':n'] || PAGE);
+      const cls = 'lvl2' + (t === 'Guides' || t === 'Sections' ? ' guide' : '');
+      h += items.slice(0, n).map(e => entryRow(e, cls)).join('');
+      if (items.length > n) h += `<div class="more" data-more="${key}">Show ${Math.min(PAGE, items.length - n)} more of ${items.length - n}…</div>`;
+    });
+  });
+  list.innerHTML = h;
+}
+function renderResults() {
+  const { lib, hits, total } = search(input.value);
+  const { q } = parseQuery(input.value);
+  $('#scope').classList.toggle('on', lib !== null);
+  if (lib !== null) $('#scope-name').textContent = LIBS[lib].name;
+  if (!q) { if (lib !== null) { list.innerHTML = '<div class="empty">Type to search ' + esc(LIBS[lib].name) + '.</div>'; } else renderTree(); return; }
+  sel = 0;
+  list.innerHTML = hits.length
+    ? `<div class="section-label">${total > hits.length ? 'Top ' + hits.length + ' of ' + total.toLocaleString() : total + ' result' + (total === 1 ? '' : 's')}</div>` +
+      hits.map((e, i) => entryRow(e, i === 0 ? 'sel' : '', q)).join('')
+    : `<div class="empty">No results for “${esc(q)}”${lib !== null ? ' in ' + esc(LIBS[lib].name) : ''}.</div>`;
+}
+list.addEventListener('click', ev => {
+  const lib = ev.target.closest('[data-lib]'), typ = ev.target.closest('[data-type]'), more = ev.target.closest('[data-more]');
+  if (lib) { open[lib.dataset.lib] = !open[lib.dataset.lib]; }
+  else if (typ) { open[typ.dataset.type] = !open[typ.dataset.type]; }
+  else if (more) { const k = more.dataset.more + ':n'; open[k] = (+(open[k] || PAGE)) + PAGE; }
+  else { if (ev.target.closest('a.row')) document.body.classList.remove('side-open'); return; }
+  store.set('open', JSON.stringify(Object.fromEntries(Object.entries(open).filter(([k, v]) => v && !k.endsWith(':n')))));
+  const st = list.scrollTop; renderTree(); list.scrollTop = st;
+});
+input.addEventListener('input', renderResults);
+input.addEventListener('keydown', ev => {
+  const rows = list.querySelectorAll('a.row');
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    if (!input.value.trim() || !rows.length) return;
+    ev.preventDefault();
+    rows[sel] && rows[sel].classList.remove('sel');
+    sel = (sel + (ev.key === 'ArrowDown' ? 1 : rows.length - 1)) % rows.length;
+    rows[sel].classList.add('sel'); rows[sel].scrollIntoView({ block: 'nearest' });
+  } else if (ev.key === 'Enter') {
+    if (rows[sel] && input.value.trim()) { location.hash = rows[sel].getAttribute('href'); document.body.classList.remove('side-open'); }
+  } else if (ev.key === 'Tab' && !ev.shiftKey) {
+    const word = input.value.trim().toLowerCase();
+    if (scope === null && libByAlias[word] !== undefined) { ev.preventDefault(); scope = libByAlias[word]; input.value = ''; renderResults(); }
+  } else if (ev.key === 'Backspace' && !input.value && scope !== null) { scope = null; renderResults(); }
+  else if (ev.key === 'Escape') { input.value = ''; scope = null; renderResults(); }
+});
+$('#scope-clear').addEventListener('click', () => { scope = null; renderResults(); input.focus(); });
+function focusSearch() { document.body.classList.add('side-open'); input.focus(); input.select(); }
+function globalKeys(ev) {
+  const t = ev.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+  if (ev.key === '/' && !typing) { ev.preventDefault(); focusSearch(); }
+}
+document.addEventListener('keydown', globalKeys);
+$('#menu').addEventListener('click', () => document.body.classList.toggle('side-open'));
+
+// ---------- home cards ----------
+const QUICK = {
+  numpy: [['User guide', 'user/index.html'], ['API reference', 'reference/index.html'], ['Absolute beginners', 'user/absolute_beginners.html']],
+  pandas: [['10 minutes', 'user_guide/10min.html'], ['User guide', 'user_guide/index.html'], ['API reference', 'reference/index.html']],
+  matplotlib: [['Quick start', 'users/explain/quick_start.html'], ['Gallery', 'gallery/index.html'], ['API reference', 'api/index.html']],
+  pytorch: [['torch', 'torch.html'], ['torch.nn', 'nn.html'], ['Notes', 'notes.html']],
+  sklearn: [['Getting started', 'getting_started.html'], ['User guide', 'user_guide.html'], ['API reference', 'api/index.html']],
+  xgboost: [['Get started', 'get_started.html'], ['Python API', 'python/python_api.html'], ['Parameters', 'parameter.html']],
+  catboost: [['Quickstart', 'concepts/python-quickstart.html'], ['Python package', 'concepts/python-reference_catboost.html'], ['Training parameters', 'references/training-parameters/index.html']],
+  pillow: [['Tutorial', 'handbook/tutorial.html'], ['Handbook', 'handbook/index.html'], ['API reference', 'reference/index.html']],
+  lightgbm: [['Python quick start', 'Python-Intro.html'], ['Python API', 'Python-API.html'], ['Parameters', 'Parameters.html'], ['Parameter tuning', 'Parameters-Tuning.html']],
+  python: [['Tutorial', 'tutorial/index.html'], ['Library reference', 'library/index.html'], ['Language reference', 'reference/index.html'], ['Built-in functions', 'library/functions.html']],
+  torchvision: [['Transforms', 'transforms.html'], ['Models', 'models.html'], ['Datasets', 'datasets.html'], ['Ops', 'ops.html']],
+  tqdm: [['Overview & usage', 'index.html'], ['tqdm API', 'docs/tqdm/index.html'], ['contrib', 'docs/contrib/index.html']],
+  transformers: [['Quick tour', 'quicktour.html'], ['Pipelines', 'pipeline_tutorial.html'], ['Training', 'training.html'], ['Installation', 'installation.html']],
+  opencv: [['Modules (API)', 'index.html'], ['Python tutorials', 'd6/d00/tutorial_py_root.html'], ['Image processing', 'd2/d96/tutorial_py_table_of_contents_imgproc.html'], ['C++ tutorials', 'd9/df8/tutorial_root.html']],
+};
+const DESC = {
+  numpy: 'N-dimensional arrays, broadcasting, linear algebra, random numbers.', pandas: 'DataFrames for loading, cleaning, grouping and analysing tabular data.',
+  matplotlib: 'Static, animated and interactive plots.', pytorch: 'Tensors, autograd and neural networks with GPU acceleration.',
+  sklearn: 'Classification, regression, clustering, preprocessing, model selection.', xgboost: 'Optimised distributed gradient boosting.',
+  catboost: 'Gradient boosting with native categorical features.', pillow: 'Open, manipulate and save images.',
+  opencv: 'Computer vision: image processing, features, video, DNN, with C++ and Python APIs.',
+  lightgbm: 'Fast, memory-efficient gradient boosting with histogram-based trees.', python: 'The Python language, tutorial and standard library.',
+  torchvision: 'Datasets, pretrained models and image transforms for PyTorch.', tqdm: 'Fast, extensible progress bars for loops and iterables.',
+  transformers: 'Pretrained models for text, vision and audio: pipelines, training, generation.' };
+$('#grid').innerHTML = LIBS.map(l => `<div class="card">${l.logo ? `<a class="logo-tile" data-lib="${esc(l.id)}" href="#/${esc(l.base + '/' + l.home)}"><img src="${esc(l.logo)}" alt="${esc(l.name)} logo"></a>` : ''}<div class="head">${l.logo ? '' : dot(l)}<div><h2><a href="#/${esc(l.base + '/' + l.home)}">${esc(l.name)}</a></h2>
+  <div class="ver">v${esc(l.ver)} · ${l.count.toLocaleString()} entries</div></div></div><p>${esc(DESC[l.id] || '')}</p>
+  <div class="chips">${(QUICK[l.id] || []).map(([t, p]) => `<a href="#/${esc(l.base + '/' + p)}">${esc(t)}</a>`).join('')}</div></div>`).join('');
+
+// ---------- content frame ----------
+const frame = $('#frame'), base = location.pathname.replace(/[^/]*$/, '');
+// On GitHub Pages the docs are split over sibling repos (1 GB limit per site): top folder -> repo holding it
+const SPLIT = /\.github\.io$/.test(location.hostname)
+  ? { pytorch: 'ai-docs-pytorch', transformers: 'ai-docs-transformers', matplotlib: 'ai-docs-matplotlib', sklearn: 'ai-docs-matplotlib', opencv: 'ai-docs-opencv' } : {};
+const siteRoot = base.replace(/[^/]+\/$/, '');
+const ROOTS = [base, ...new Set(Object.values(SPLIT).map(r => siteRoot + r + '/'))];
+function rootFor(path) { const r = SPLIT[path.split('/')[0]]; return r ? siteRoot + r + '/' : base; }
+function libFor(path) { return LIBS.find(l => path.startsWith(l.base + '/')); }
+function prepare(doc, win) {
+  doc.querySelectorAll('a[href]').forEach(a => {  // external links open in a new tab, not inside the frame
+    if (a.protocol.startsWith('http') && a.host !== location.host) a.target = '_blank';
+    else if (a.target === '_top' || a.target === '_parent') a.removeAttribute('target');
+  });
+  doc.addEventListener('keydown', globalKeys);
+  win.addEventListener('beforeunload', () => { frame.style.visibility = 'hidden'; });
+  win.addEventListener('hashchange', syncFromFrame);
+}
+let lastSet = null;
+function syncFromFrame() {
+  try {
+    const loc = frame.contentWindow.location;
+    const root = ROOTS.find(r => loc.pathname.startsWith(r));
+    if (!root) return;
+    const path = decodeURIComponent(loc.pathname.slice(root.length)) + loc.hash;
+    if (path === 'index.html' || path === '') { location.hash = ''; return; }
+    lastSet = path; history.replaceState(null, '', '#/' + path);
+    setCurrent(path);
+  } catch (e) {}
+}
+frame.addEventListener('load', () => {
+  try {
+    const doc = frame.contentDocument, win = frame.contentWindow;
+    prepare(doc, win);
+    applyFrameTheme(); watchSiteButton(doc);
+    if (win.location.hash) { const t = doc.getElementById(decodeURIComponent(win.location.hash.slice(1))); if (t) t.scrollIntoView(); }
+    syncFromFrame();
+    const t = (doc.title || '').replace(/\s+[—–|-]\s+.*$/, '');
+    const lib = libFor(lastSet || '');
+    document.title = (t ? t + ' · ' : '') + (lib ? lib.name : 'AI Docs');
+    $('#crumb').innerHTML = lib ? `${dot(lib)}<b>${esc(lib.name)}</b><span>›</span><span style="overflow:hidden;text-overflow:ellipsis">${esc(t)}</span>` : esc(t);
+  } catch (e) { /* cross-origin */ }
+  frame.style.visibility = '';
+});
+function setCurrent(path) {
+  currentPath = path;
+  list.querySelectorAll('a.row.current').forEach(a => a.classList.remove('current'));
+  const a = list.querySelector(`a.row[href="#/${CSS.escape(path)}"]`); if (a) a.classList.add('current');
+}
+function route() {
+  const path = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  if (!path) { document.body.classList.remove('viewing'); document.title = 'AI Docs'; $('#crumb').textContent = ''; return; }
+  document.body.classList.add('viewing');
+  if (path !== lastSet) { lastSet = path; frame.style.visibility = 'hidden'; frame.contentWindow.location.replace(location.origin + rootFor(path) + path); }
+}
+window.addEventListener('hashchange', route);
+
+// ---------- light / dark ----------
+// One switch for the hub and the docs. Each site's own saved setting is written too, so its
+// pages open in the chosen theme by themselves (also via Open ↗); the page in the frame is
+// switched at once. Sites without a dark theme get inverted colours (pictures kept as they are).
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const themeBtn = $('#theme');
+let theme = store.get('theme', null) || (darkMQ.matches ? 'dark' : 'light');
+const PALETTE = [{ media: '', scheme: 'default', primary: 'indigo', accent: 'indigo' },   // tqdm (Material for MkDocs)
+                 { media: '', scheme: 'slate', primary: 'orange', accent: 'indigo' }];
+function cookie(k, v) { document.cookie = `${k}=${v}; path=/; max-age=${v === null ? 0 : 31536000}; SameSite=Lax`; }
+function saveSiteSettings(t) {
+  const dark = t === 'dark';
+  try {
+    localStorage.setItem('mode', t); localStorage.setItem('theme', t);   // pydata-sphinx-theme (NumPy, pandas, scikit-learn, Matplotlib, PyTorch), Furo (Pillow)
+    localStorage.setItem('currentTheme', t);                             // Python
+    localStorage.setItem(rootFor('tqdm/') + 'tqdm/.__palette', JSON.stringify({ index: dark ? 1 : 0, color: PALETTE[dark ? 1 : 0] }));
+    localStorage.setItem('doxygen_prefers-' + t, '1'); localStorage.removeItem('doxygen_prefers-' + (dark ? 'light' : 'dark'));  // OpenCV
+  } catch (e) {}
+  cookie('theme', t);                                        // Transformers (Hugging Face)
+  cookie('documentation_theme', t);                          // CatBoost
+  cookie('doxygen_prefers-' + t, '1'); cookie('doxygen_prefers-' + (dark ? 'light' : 'dark'), null);  // OpenCV outside Chrome
+}
+function applyFrameTheme() {
+  let doc, win;
+  try { doc = frame.contentDocument; win = frame.contentWindow; if (!doc || !doc.body) return; } catch (e) { return; }
+  const t = theme, dark = t === 'dark', html = doc.documentElement, body = doc.body;
+  let native = true;
+  try {
+    if (doc.querySelector('script[src*="pydata-sphinx-theme"]')) {                 // pydata-sphinx-theme
+      html.dataset.mode = t; html.dataset.theme = t;
+      doc.querySelectorAll('.dropdown-menu').forEach(e => e.classList.toggle('dropdown-menu-dark', dark));
+    } else if (typeof win.activateTheme === 'function' && doc.getElementById('pydoctheme_dark_css')) {  // Python
+      win.activateTheme(t);
+    } else if (doc.querySelector('link[href*="furo"]')) {                           // Furo (Pillow)
+      body.dataset.theme = t;
+    } else if (doc.querySelector('script[src*="darkmode_toggle"]')) {               // doxygen-awesome (OpenCV)
+      html.classList.toggle('dark-mode', dark); html.classList.toggle('light-mode', !dark);
+      doc.querySelectorAll('.dark-mode-visible').forEach(e => e.style.display = dark ? 'inline-block' : 'none');
+      doc.querySelectorAll('.light-mode-visible').forEach(e => e.style.display = dark ? 'none' : 'inline-block');
+    } else if (body.classList.contains('g-root')) {                                 // Diplodoc (CatBoost)
+      [body, ...doc.querySelectorAll('#app .g-root')].forEach(e => {
+        e.classList.remove('g-root_theme_light', 'g-root_theme_dark'); e.classList.add('g-root_theme_' + t); });
+    } else if (doc.querySelector('input.md-option[data-md-color-scheme]')) {        // Material for MkDocs (tqdm)
+      const c = PALETTE[dark ? 1 : 0];
+      Object.entries(c).forEach(([k, v]) => body.setAttribute('data-md-color-' + k, v));
+      const input = doc.querySelector(`input.md-option[data-md-color-scheme="${c.scheme}"]`); if (input) input.checked = true;
+    } else if (/(^|\/)transformers\/docs\//.test(win.location.pathname) && doc.querySelector('link[href*="kube-"]')) {  // Hugging Face
+      html.classList.toggle('dark', dark);
+    } else native = false;
+  } catch (e) { native = false; }
+  frame.classList.toggle('invert', dark && !native);
+  const side = doc.querySelector('.wy-nav-side');   // Read the Docs theme: a sidebar that is dark already (LightGBM) stays as it is
+  if (side) {
+    const c = (win.getComputedStyle(side).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+    side.classList.toggle('aidocs-dark', c.length >= 3 && c[3] !== 0 && (c[0] + c[1] + c[2]) / 3 < 110);
+  }
+  if (!doc.getElementById('aidocs-invert')) {    // undo the inversion for pictures, videos and embedded frames
+    const st = doc.createElement('style'); st.id = 'aidocs-invert';
+    (doc.head || html).appendChild(st);
+  }
+  doc.getElementById('aidocs-invert').textContent = dark && !native
+    ? 'img,video,canvas,embed,object,iframe,svg image,'
+      + '.aidocs-dark,.aidocs-dark li.toctree-l1.current{filter:invert(1) hue-rotate(180deg)}.aidocs-dark img{filter:none}' : '';
+}
+function setTheme(t, save) {
+  theme = t;
+  if (save) store.set('theme', t);
+  document.documentElement.dataset.theme = t;
+  themeBtn.setAttribute('aria-checked', String(t === 'dark'));
+  themeBtn.title = t === 'dark' ? 'Dark mode (click for light)' : 'Light mode (click for dark)';
+  saveSiteSettings(t);
+  applyFrameTheme();
+}
+themeBtn.addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark', true));
+darkMQ.addEventListener('change', e => { if (!store.get('theme', null)) setTheme(e.matches ? 'dark' : 'light', false); });
+// a site's own theme button changes the whole set too
+window.addEventListener('storage', e => {   // pydata, Furo, Python
+  if (!['mode', 'theme', 'currentTheme'].includes(e.key)) return;
+  const t = e.newValue === 'auto' ? (darkMQ.matches ? 'dark' : 'light') : e.newValue;
+  if ((t === 'light' || t === 'dark') && t !== theme) setTheme(t, true);
+});
+function watchSiteButton(doc) {             // OpenCV and tqdm: no storage event, so watch the page
+  const html = doc.documentElement, body = doc.body;
+  const mo = new frame.contentWindow.MutationObserver(() => {
+    const scheme = body.getAttribute('data-md-color-scheme');
+    const t = html.classList.contains('dark-mode') || scheme === 'slate' ? 'dark'
+      : html.classList.contains('light-mode') || scheme === 'default' ? 'light' : null;
+    if (t && t !== theme) setTheme(t, true);
+  });
+  mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+  mo.observe(body, { attributes: true, attributeFilter: ['data-md-color-scheme'] });
+}
+setTheme(theme, false);
+$('#newtab').addEventListener('click', () => { try { window.open(frame.contentWindow.location.href, '_blank'); } catch (e) {} });
+
+renderTree();
+route();
+})();
+</script>
+</body>
+</html>

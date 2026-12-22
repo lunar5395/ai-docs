@@ -1,0 +1,829 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="advanced_custom_obj.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Usage of Custom Objectives &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      
+
+  
+    <link rel="canonical" href="advanced_custom_obj.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script defer="defer" src="../../../../_hub/mathjax/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Intercept" href="intercept.html" />
+    <link rel="prev" title="Custom Objective and Evaluation Metric" href="custom_metric_obj.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/advanced_custom_obj.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="advanced_custom_obj.html#">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Advanced Usage of Custom Objectives</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="advanced-usage-of-custom-objectives">
+<h1>Advanced Usage of Custom Objectives<a class="headerlink" href="advanced_custom_obj.html#advanced-usage-of-custom-objectives" title="Link to this heading"></a></h1>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="advanced_custom_obj.html#overview" id="id1">Overview</a></p></li>
+<li><p><a class="reference internal" href="advanced_custom_obj.html#dirichlet-regression-formulae" id="id2">Dirichlet Regression Formulae</a></p></li>
+<li><p><a class="reference internal" href="advanced_custom_obj.html#dirichlet-regression-as-objective-function" id="id3">Dirichlet Regression as Objective Function</a></p></li>
+<li><p><a class="reference internal" href="advanced_custom_obj.html#practical-example" id="id4">Practical Example</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="advanced_custom_obj.html#overview" title="Link to this heading"></a></h2>
+<p>XGBoost allows optimizing custom user-defined functions based on
+gradients and Hessians provided by the user for the desired objective function.</p>
+<p>In order for a custom objective to work as intended:</p>
+<ul class="simple">
+<li><p>The function to optimize must be smooth and twice differentiable.</p></li>
+<li><p>The function must be additive with respect to rows / observations,
+such as a likelihood function with i.i.d. assumptions.</p></li>
+<li><p>The range of the scores for the function must be unbounded
+(i.e. it should not work exclusively with positive numbers, for example).</p></li>
+<li><p>The function must be convex. Note that, if the Hessian has negative
+values, they will be clipped, which will likely result in a model
+that does not fit the function well.</p></li>
+<li><p>For multi-output objectives, there should not be dependencies between
+different targets (i.e. Hessian should be diagonal for each row).</p></li>
+</ul>
+<p>Some of these limitations can nevertheless be worked around by foregoing
+the true Hessian of the function, using something else instead such as an
+approximation with better properties - convergence might be slower when
+not using the true Hessian of a function, but many theoretical guarantees
+should still hold and result in usable models. For example, XGBoost’s
+internal implementation of multionomial logistic regression uses an upper
+bound on the Hessian with diagonal structure instead of the true Hessian
+which is a full square matrix for each row in the data.</p>
+<p>This tutorial provides some suggestions for use-cases that do not perfectly
+fit the criteria outlined above, by showing how to solve a Dirichlet regression
+parameterized by concentrations.</p>
+<p>A Dirichlet regression model poses certain challenges for XGBoost:</p>
+<ul class="simple">
+<li><p>Concentration parameters must be positive. An easy way to achieve this is
+by applying an ‘exp’ transform on raw unbounded values, but in such case
+the objective becomes non-convex. Furthermore, note that this function is
+not in the exponential family, unlike typical distributions used for GLM
+models.</p></li>
+<li><p>The Hessian has dependencies between targets - that is, for a Dirichlet
+distribution with ‘k’ parameters, each row will have a full Hessian matrix
+of dimensions <code class="docutils literal notranslate"><span class="pre">[k,</span> <span class="pre">k]</span></code>.</p></li>
+<li><p>An optimal intercept for this type of model would involve a vector of
+values rather than the same value for every target.</p></li>
+</ul>
+<p>In order to use this type of model as a custom objective:</p>
+<ul class="simple">
+<li><p>It’s possible to use the expected Hessian (a.k.a. the Fisher information
+matrix or expected information) instead of the true Hessian. The expected
+Hessian is always positive semi-definite for an additive likelihood, even
+if the true Hessian isn’t.</p></li>
+<li><p>It’s possible to use an upper bound on the expected Hessian with a diagonal
+structure, such that a second-order approximation under this diagonal
+bound would always yield greater or equal function values than under the
+non-diagonal expected Hessian.</p></li>
+<li><p>Since the <code class="docutils literal notranslate"><span class="pre">base_score</span></code> parameter that XGBoost uses for an intercept is
+limited to a scalar, one can use the <code class="docutils literal notranslate"><span class="pre">base_margin</span></code> functionality instead,
+but note that using it requires a bit more effort.</p></li>
+</ul>
+</section>
+<section id="dirichlet-regression-formulae">
+<h2>Dirichlet Regression Formulae<a class="headerlink" href="advanced_custom_obj.html#dirichlet-regression-formulae" title="Link to this heading"></a></h2>
+<p>The Dirichlet distribution is a generalization of the Beta distribution to
+multiple dimensions. It models proportions data in which the values sum to
+1, and is typically used as part of composite models (e.g. Dirichlet-multinomial)
+or as a prior in Bayesian models, but it also can be used on its own for
+proportions data for example.</p>
+<p>Its likelihood for a given observation with values <code class="docutils literal notranslate"><span class="pre">y</span></code> and a given prediction <code class="docutils literal notranslate"><span class="pre">x</span></code>
+is given as follows:</p>
+<div class="math notranslate nohighlight">
+\[L(\mathbf{y} | \mathbf{x}) = \frac{1}{\beta(\mathbf{x})} \prod_{i=1}^k y_i^{x_i - 1}\]</div>
+<p>Where:</p>
+<div class="math notranslate nohighlight">
+\[\beta(\mathbf{x}) = \frac{ \prod_{i=1}^k \Gamma(x_i) }{\Gamma( \sum_{i=1}^k x_i )}\]</div>
+<p>In this case, we want to optimize the negative of the log-likelihood summed across rows.
+The resulting function, gradient and Hessian could be implemented as follows:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-0-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">loggamma</span><span class="p">,</span> <span class="n">psi</span> <span class="k">as</span> <span class="n">digamma</span><span class="p">,</span> <span class="n">polygamma</span>
+<span class="n">trigamma</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">polygamma</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dirichlet_fun</span><span class="p">(</span><span class="n">pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">Y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">epred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+    <span class="n">sum_epred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">epred</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">loggamma</span><span class="p">(</span><span class="n">epred</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="o">-</span> <span class="n">loggamma</span><span class="p">(</span><span class="n">sum_epred</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">epred</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dirichlet_grad</span><span class="p">(</span><span class="n">pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">Y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">epred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">epred</span> <span class="o">*</span> <span class="p">(</span>
+        <span class="n">digamma</span><span class="p">(</span><span class="n">epred</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">digamma</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">epred</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+    <span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dirichlet_hess</span><span class="p">(</span><span class="n">pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">Y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">epred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+    <span class="n">grad</span> <span class="o">=</span> <span class="n">dirichlet_grad</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">H</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="o">-</span> <span class="n">trigamma</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">],</span> <span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">])</span>
+            <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">grad</span><span class="p">[</span><span class="n">row</span><span class="p">]</span> <span class="o">+</span> <span class="n">trigamma</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">])</span> <span class="o">*</span> <span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">H</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-0-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">softmax</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">max.x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="w">    </span><span class="n">e</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">max.x</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="n">dirichlet.fun</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">epred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+<span class="w">    </span><span class="n">sum_epred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rowSums</span><span class="p">(</span><span class="n">epred</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span>
+<span class="w">        </span><span class="nf">sum</span><span class="p">(</span><span class="nf">lgamma</span><span class="p">(</span><span class="n">epred</span><span class="p">))</span>
+<span class="w">        </span><span class="o">-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">lgamma</span><span class="p">(</span><span class="n">sum_epred</span><span class="p">))</span>
+<span class="w">        </span><span class="o">-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">log</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">epred</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="n">dirichlet.grad</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">epred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span>
+<span class="w">        </span><span class="n">epred</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="nf">digamma</span><span class="p">(</span><span class="n">epred</span><span class="p">)</span>
+<span class="w">            </span><span class="o">-</span><span class="w"> </span><span class="nf">digamma</span><span class="p">(</span><span class="nf">rowSums</span><span class="p">(</span><span class="n">epred</span><span class="p">))</span>
+<span class="w">            </span><span class="o">-</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="n">dirichlet.hess</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">epred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+<span class="w">    </span><span class="n">grad</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">dirichlet.grad</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="w">    </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ncol</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">array</span><span class="p">(</span><span class="n">dim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">))</span>
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">row</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">y</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">H</span><span class="p">[</span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="o">-</span><span class="w"> </span><span class="nf">trigamma</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">,]))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">tcrossprod</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">,])</span>
+<span class="w">            </span><span class="o">+</span><span class="w"> </span><span class="nf">diag</span><span class="p">(</span><span class="n">grad</span><span class="p">[</span><span class="n">row</span><span class="p">,]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">trigamma</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">,])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">,]</span><span class="o">^</span><span class="m">2</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></div>
+<p>Convince yourself that the implementation is correct:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-1-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-1-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-1-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-1-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-1-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isclose</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_grad</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">softmax</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gen_random_dirichlet</span><span class="p">(</span><span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">dirichlet</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">m</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_dirichlet_fun_grad_hess</span><span class="p">():</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">gen_random_dirichlet</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+    <span class="n">x0</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">fun_row</span> <span class="o">=</span> <span class="n">dirichlet_fun</span><span class="p">(</span><span class="n">x0</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">Y</span><span class="p">[[</span><span class="n">row</span><span class="p">]])</span>
+        <span class="n">ref_logpdf</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">dirichlet</span><span class="o">.</span><span class="n">logpdf</span><span class="p">(</span>
+            <span class="n">Y</span><span class="p">[</span><span class="n">row</span><span class="p">]</span> <span class="o">/</span> <span class="n">Y</span><span class="p">[</span><span class="n">row</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="c1"># &lt;- avoid roundoff error</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x0</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">assert</span> <span class="n">isclose</span><span class="p">(</span><span class="n">fun_row</span><span class="p">,</span> <span class="o">-</span><span class="n">ref_logpdf</span><span class="p">)</span>
+
+        <span class="n">gdiff</span> <span class="o">=</span> <span class="n">check_grad</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">pred</span><span class="p">:</span> <span class="n">dirichlet_fun</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">Y</span><span class="p">[[</span><span class="n">row</span><span class="p">]]),</span>
+            <span class="k">lambda</span> <span class="n">pred</span><span class="p">:</span> <span class="n">dirichlet_grad</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">Y</span><span class="p">[[</span><span class="n">row</span><span class="p">]]),</span>
+            <span class="n">x0</span>
+        <span class="p">)</span>
+        <span class="k">assert</span> <span class="n">gdiff</span> <span class="o">&lt;=</span> <span class="mf">1e-6</span>
+
+        <span class="n">H_numeric</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">k</span><span class="p">,</span><span class="n">k</span><span class="p">))</span>
+        <span class="n">eps</span> <span class="o">=</span> <span class="mf">1e-7</span>
+        <span class="k">for</span> <span class="n">ii</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+            <span class="n">x0_plus_eps</span> <span class="o">=</span> <span class="n">x0</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">x0_plus_eps</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">ii</span><span class="p">]</span> <span class="o">+=</span> <span class="n">eps</span>
+            <span class="k">for</span> <span class="n">jj</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+                <span class="n">H_numeric</span><span class="p">[</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">dirichlet_grad</span><span class="p">(</span><span class="n">x0_plus_eps</span><span class="p">,</span> <span class="n">Y</span><span class="p">[[</span><span class="n">row</span><span class="p">]])[</span><span class="mi">0</span><span class="p">][</span><span class="n">jj</span><span class="p">]</span>
+                    <span class="o">-</span> <span class="n">dirichlet_grad</span><span class="p">(</span><span class="n">x0</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">Y</span><span class="p">[[</span><span class="n">row</span><span class="p">]])[</span><span class="mi">0</span><span class="p">][</span><span class="n">jj</span><span class="p">]</span>
+                <span class="p">)</span> <span class="o">/</span> <span class="n">eps</span>
+        <span class="n">H</span> <span class="o">=</span> <span class="n">dirichlet_hess</span><span class="p">(</span><span class="n">x0</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">Y</span><span class="p">[[</span><span class="n">row</span><span class="p">]])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_almost_equal</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">H_numeric</span><span class="p">,</span> <span class="n">decimal</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">test_dirichlet_fun_grad_hess</span><span class="p">()</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-1-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">DirichletReg</span><span class="p">)</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">testthat</span><span class="p">)</span>
+
+<span class="nf">test_that</span><span class="p">(</span><span class="s">"dirichlet formulae"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">3L</span>
+<span class="w">    </span><span class="n">m</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">10L</span>
+<span class="w">    </span><span class="nf">set.seed</span><span class="p">(</span><span class="m">123</span><span class="p">)</span>
+<span class="w">    </span><span class="n">alpha</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="nf">rnorm</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rdirichlet</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="p">)</span>
+<span class="w">    </span><span class="n">x0</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">row</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="n">m</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">logpdf</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">dirichlet.fun</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">row</span><span class="p">,,</span><span class="n">drop</span><span class="o">=</span><span class="bp">F</span><span class="p">])</span>
+<span class="w">        </span><span class="n">ref_logpdf</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ddirichlet</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">row</span><span class="p">,,</span><span class="n">drop</span><span class="o">=</span><span class="bp">F</span><span class="p">],</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">x0</span><span class="p">),</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">T</span><span class="p">)</span>
+<span class="w">        </span><span class="nf">expect_equal</span><span class="p">(</span><span class="n">logpdf</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">ref_logpdf</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">eps</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1e-7</span>
+<span class="w">        </span><span class="n">grad_num</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">numeric</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">col</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">xplus</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">x0</span>
+<span class="w">            </span><span class="n">xplus</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">x0</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">eps</span>
+<span class="w">            </span><span class="n">grad_num</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span>
+<span class="w">                </span><span class="nf">dirichlet.fun</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="n">xplus</span><span class="p">,</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">row</span><span class="p">,,</span><span class="n">drop</span><span class="o">=</span><span class="bp">F</span><span class="p">])</span>
+<span class="w">                </span><span class="o">-</span><span class="w"> </span><span class="nf">dirichlet.fun</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">row</span><span class="p">,,</span><span class="n">drop</span><span class="o">=</span><span class="bp">F</span><span class="p">])</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">eps</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">grad</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">dirichlet.grad</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">row</span><span class="p">,,</span><span class="n">drop</span><span class="o">=</span><span class="bp">F</span><span class="p">])</span>
+<span class="w">        </span><span class="nf">expect_equal</span><span class="p">(</span><span class="n">grad</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">as.vector</span><span class="p">(),</span><span class="w"> </span><span class="n">grad_num</span><span class="p">,</span><span class="w"> </span><span class="n">tolerance</span><span class="o">=</span><span class="m">1e-6</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">H_numeric</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">array</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">))</span>
+<span class="w">        </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">ii</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">xplus</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">x0</span>
+<span class="w">            </span><span class="n">xplus</span><span class="p">[</span><span class="n">ii</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">x0</span><span class="p">[</span><span class="n">ii</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">eps</span>
+<span class="w">            </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">jj</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">H_numeric</span><span class="p">[</span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="n">jj</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span>
+<span class="w">                    </span><span class="nf">dirichlet.grad</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="n">xplus</span><span class="p">,</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">row</span><span class="p">,,</span><span class="n">drop</span><span class="o">=</span><span class="bp">F</span><span class="p">])[</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">jj</span><span class="p">]</span>
+<span class="w">                    </span><span class="o">-</span><span class="w"> </span><span class="n">grad</span><span class="p">[</span><span class="m">1L</span><span class="p">,</span><span class="w"> </span><span class="n">jj</span><span class="p">]</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">eps</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">H</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">dirichlet.hess</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="n">xplus</span><span class="p">,</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">row</span><span class="p">,,</span><span class="n">drop</span><span class="o">=</span><span class="bp">F</span><span class="p">])</span>
+<span class="w">        </span><span class="nf">expect_equal</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="m">1</span><span class="p">,,],</span><span class="w"> </span><span class="n">H_numeric</span><span class="p">,</span><span class="w"> </span><span class="n">tolerance</span><span class="o">=</span><span class="m">1e-6</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="dirichlet-regression-as-objective-function">
+<h2>Dirichlet Regression as Objective Function<a class="headerlink" href="advanced_custom_obj.html#dirichlet-regression-as-objective-function" title="Link to this heading"></a></h2>
+<p>As mentioned earlier, the Hessian of this function is problematic for
+XGBoost: it can have a negative determinant, and might even have negative
+values in the diagonal, which is problematic for optimization methods - in
+XGBoost, those values would be clipped and the resulting model might not
+end up producing sensible predictions.</p>
+<p>A potential workaround is to use the expected Hessian instead - that is,
+the expected outer product of the gradient if the response variable were
+distributed according to what is predicted. See the Wikipedia article
+for more information:</p>
+<p><a class="reference external">https://en.wikipedia.org/wiki/Fisher_information</a></p>
+<p>In general, for objective functions in the exponential family, this is easy
+to obtain from the gradient of the link function and the variance of the
+probability distribution, but for other functions in general, it might
+involve other types of calculations (e.g. covariances and covariances of
+logarithms for Dirichlet).</p>
+<p>It nevertheless results in a form very similar to the Hessian. One can also
+see from the differences here that, at an optimal point (gradient being zero),
+the expected and true Hessian for Dirichlet will match, which is a nice
+property for optimization (i.e. the Hessian will be positive at a stationary
+point, which means it will be a minimum rather than a maximum or saddle point).</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-2-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-2-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-2-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-2-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-2-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dirichlet_expected_hess</span><span class="p">(</span><span class="n">pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">epred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">Ehess</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">Ehess</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="o">-</span> <span class="n">trigamma</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">],</span> <span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">])</span>
+            <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">trigamma</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">])</span> <span class="o">*</span> <span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">Ehess</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_dirichlet_expected_hess</span><span class="p">():</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
+    <span class="n">x0</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">y_sample</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">dirichlet</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x0</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">200_000</span><span class="p">)</span>
+    <span class="n">x_broadcast</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="p">(</span><span class="n">y_sample</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">k</span><span class="p">))</span>
+    <span class="n">g_sample</span> <span class="o">=</span> <span class="n">dirichlet_grad</span><span class="p">(</span><span class="n">x_broadcast</span><span class="p">,</span> <span class="n">y_sample</span><span class="p">)</span>
+    <span class="n">ref</span> <span class="o">=</span> <span class="p">(</span><span class="n">g_sample</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">g_sample</span><span class="p">)</span> <span class="o">/</span> <span class="n">y_sample</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">Ehess</span> <span class="o">=</span> <span class="n">dirichlet_expected_hess</span><span class="p">(</span><span class="n">x0</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)))[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">Ehess</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">5e-2</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">5e-2</span><span class="p">)</span>
+<span class="n">test_dirichlet_expected_hess</span><span class="p">()</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-2-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">dirichlet.expected.hess</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">epred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+<span class="w">    </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ncol</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">array</span><span class="p">(</span><span class="n">dim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">pred</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">))</span>
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">row</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">pred</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">H</span><span class="p">[</span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="o">-</span><span class="w"> </span><span class="nf">trigamma</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">,]))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">tcrossprod</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">,])</span>
+<span class="w">            </span><span class="o">+</span><span class="w"> </span><span class="nf">diag</span><span class="p">(</span><span class="nf">trigamma</span><span class="p">(</span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">,])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">epred</span><span class="p">[</span><span class="n">row</span><span class="p">,]</span><span class="o">^</span><span class="m">2</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nf">test_that</span><span class="p">(</span><span class="s">"expected hess"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">3L</span>
+<span class="w">    </span><span class="nf">set.seed</span><span class="p">(</span><span class="m">123</span><span class="p">)</span>
+<span class="w">    </span><span class="n">x0</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="w">    </span><span class="n">alpha</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">n.samples</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">2e5</span>
+<span class="w">    </span><span class="n">y.samples</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rdirichlet</span><span class="p">(</span><span class="n">n.samples</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">x.broadcast</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rep</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">n.samples</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">byrow</span><span class="o">=</span><span class="bp">T</span><span class="p">)</span>
+<span class="w">    </span><span class="n">grad.samples</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">dirichlet.grad</span><span class="p">(</span><span class="n">x.broadcast</span><span class="p">,</span><span class="w"> </span><span class="n">y.samples</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ref</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">crossprod</span><span class="p">(</span><span class="n">grad.samples</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n.samples</span>
+<span class="w">    </span><span class="n">Ehess</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">dirichlet.expected.hess</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">1</span><span class="p">))</span>
+<span class="w">    </span><span class="nf">expect_equal</span><span class="p">(</span><span class="n">Ehess</span><span class="p">[</span><span class="m">1</span><span class="p">,,],</span><span class="w"> </span><span class="n">ref</span><span class="p">,</span><span class="w"> </span><span class="n">tolerance</span><span class="o">=</span><span class="m">5e-2</span><span class="p">)</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+</div></div>
+<p>But note that this is still not usable for XGBoost, since the expected
+Hessian, just like the true Hessian, has shape <code class="docutils literal notranslate"><span class="pre">[nrows,</span> <span class="pre">k,</span> <span class="pre">k]</span></code>, while
+XGBoost requires something with shape <code class="docutils literal notranslate"><span class="pre">[nrows,</span> <span class="pre">k]</span></code>.</p>
+<p>One may use the diagonal of the expected Hessian for each row, but it’s
+possible to do better: one can use instead an upper bound with diagonal
+structure, since it should lead to better convergence properties, just like
+for other Hessian-based optimization methods.</p>
+<p>In the absence of any obvious way of obtaining an upper bound, a possibility
+here is to construct such a bound numerically based directly on the definition
+of a diagonally dominant matrix:</p>
+<p><a class="reference external">https://en.wikipedia.org/wiki/Diagonally_dominant_matrix</a></p>
+<p>That is: take the absolute value of the expected Hessian for each row of the data,
+and sum by rows of the <code class="docutils literal notranslate"><span class="pre">[k,</span> <span class="pre">k]</span></code>-shaped Hessian for that row in the data:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-3-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-3-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-3-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-3-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-3-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dirichlet_diag_upper_bound_expected_hess</span><span class="p">(</span>
+    <span class="n">pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">Y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">Ehess</span> <span class="o">=</span> <span class="n">dirichlet_expected_hess</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+    <span class="n">diag_bound_Ehess</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">diag_bound_Ehess</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">Ehess</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">diag_bound_Ehess</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-3-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">dirichlet.diag.upper.bound.expected.hess</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ehess</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">dirichlet.expected.hess</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+<span class="w">    </span><span class="n">diag.bound.Ehess</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">array</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="nf">dim</span><span class="p">(</span><span class="n">pred</span><span class="p">))</span>
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">row</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">pred</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">diag.bound.Ehess</span><span class="p">[</span><span class="n">row</span><span class="p">,]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">abs</span><span class="p">(</span><span class="n">Ehess</span><span class="p">[</span><span class="n">row</span><span class="p">,,])</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">rowSums</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span><span class="n">diag.bound.Ehess</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></div>
+<p>(<em>note: the calculation can be made more efficiently than what is shown here
+by not calculating the full matrix, and in R, by making the rows be the last
+dimension and transposing after the fact</em>)</p>
+<p>With all these pieces in place, one can now frame this model into the format
+required for XGBoost’s custom objectives:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-4-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-4-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-4-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-4-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-4-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-4-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dirichlet_xgb_objective</span><span class="p">(</span>
+    <span class="n">pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">get_label</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">dirichlet_grad</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">Y</span><span class="p">),</span>
+        <span class="n">dirichlet_diag_upper_bound_expected_hess</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">Y</span><span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-4-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-4-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">xgboost</span><span class="p">)</span>
+
+<span class="n">dirichlet.xgb.objective</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">dtrain</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">getinfo</span><span class="p">(</span><span class="n">dtrain</span><span class="p">,</span><span class="w"> </span><span class="s">"label"</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span>
+<span class="w">        </span><span class="nf">list</span><span class="p">(</span>
+<span class="w">            </span><span class="n">grad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">dirichlet.grad</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">),</span>
+<span class="w">            </span><span class="n">hess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">dirichlet.diag.upper.bound.expected.hess</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></div>
+<p>And for an evaluation metric monitoring based on the Dirichlet log-likelihood:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-5-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-5-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-5-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-5-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-5-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-5-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dirichlet_eval_metric</span><span class="p">(</span>
+    <span class="n">pred</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">get_label</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"dirichlet_ll"</span><span class="p">,</span> <span class="n">dirichlet_fun</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-5-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-5-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">dirichlet.eval.metric</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">dtrain</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">getinfo</span><span class="p">(</span><span class="n">dtrain</span><span class="p">,</span><span class="w"> </span><span class="s">"label"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ll</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">dirichlet.fun</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span>
+<span class="w">        </span><span class="nf">list</span><span class="p">(</span>
+<span class="w">            </span><span class="n">metric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"dirichlet_ll"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ll</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="practical-example">
+<h2>Practical Example<a class="headerlink" href="advanced_custom_obj.html#practical-example" title="Link to this heading"></a></h2>
+<p>A good source for test datasets for proportions data is the R package <code class="docutils literal notranslate"><span class="pre">DirichletReg</span></code>:</p>
+<p><a class="reference external">https://cran.r-project.org/package=DirichletReg</a></p>
+<p>For this example, we’ll now use the Arctic Lake dataset
+(Aitchison, J. (2003). The Statistical Analysis of Compositional Data. The Blackburn Press, Caldwell, NJ.),
+taken from the <code class="docutils literal notranslate"><span class="pre">DirichletReg</span></code> R package, which consists of 39 rows with one predictor variable ‘depth’
+and a three-valued response variable denoting the sediment composition of the measurements in this arctic
+lake (sand, silt, clay).</p>
+<p>The data:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-6-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-6-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-6-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-6-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-6-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-6-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="c1"># depth</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="mf">10.4</span><span class="p">,</span><span class="mf">11.7</span><span class="p">,</span><span class="mf">12.8</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mf">15.7</span><span class="p">,</span><span class="mf">16.3</span><span class="p">,</span><span class="mi">18</span><span class="p">,</span><span class="mf">18.7</span><span class="p">,</span><span class="mf">20.7</span><span class="p">,</span><span class="mf">22.1</span><span class="p">,</span>
+    <span class="mf">22.4</span><span class="p">,</span><span class="mf">24.4</span><span class="p">,</span><span class="mf">25.8</span><span class="p">,</span><span class="mf">32.5</span><span class="p">,</span><span class="mf">33.6</span><span class="p">,</span><span class="mf">36.8</span><span class="p">,</span><span class="mf">37.8</span><span class="p">,</span><span class="mf">36.9</span><span class="p">,</span><span class="mf">42.2</span><span class="p">,</span><span class="mi">47</span><span class="p">,</span>
+    <span class="mf">47.1</span><span class="p">,</span><span class="mf">48.4</span><span class="p">,</span><span class="mf">49.4</span><span class="p">,</span><span class="mf">49.5</span><span class="p">,</span><span class="mf">59.2</span><span class="p">,</span><span class="mf">60.1</span><span class="p">,</span><span class="mf">61.7</span><span class="p">,</span><span class="mf">62.4</span><span class="p">,</span><span class="mf">69.3</span><span class="p">,</span><span class="mf">73.6</span><span class="p">,</span>
+    <span class="mf">74.4</span><span class="p">,</span><span class="mf">78.5</span><span class="p">,</span><span class="mf">82.9</span><span class="p">,</span><span class="mf">87.7</span><span class="p">,</span><span class="mf">88.1</span><span class="p">,</span><span class="mf">90.4</span><span class="p">,</span><span class="mf">90.6</span><span class="p">,</span><span class="mf">97.7</span><span class="p">,</span><span class="mf">103.7</span><span class="p">,</span>
+<span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="c1"># sand, silt, clay</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="p">[</span><span class="mf">0.775</span><span class="p">,</span><span class="mf">0.195</span><span class="p">,</span><span class="mf">0.03</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.719</span><span class="p">,</span><span class="mf">0.249</span><span class="p">,</span><span class="mf">0.032</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.507</span><span class="p">,</span><span class="mf">0.361</span><span class="p">,</span><span class="mf">0.132</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.522</span><span class="p">,</span><span class="mf">0.409</span><span class="p">,</span><span class="mf">0.066</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.265</span><span class="p">,</span><span class="mf">0.035</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.665</span><span class="p">,</span><span class="mf">0.322</span><span class="p">,</span><span class="mf">0.013</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.431</span><span class="p">,</span><span class="mf">0.553</span><span class="p">,</span><span class="mf">0.016</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.534</span><span class="p">,</span><span class="mf">0.368</span><span class="p">,</span><span class="mf">0.098</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.155</span><span class="p">,</span><span class="mf">0.544</span><span class="p">,</span><span class="mf">0.301</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.317</span><span class="p">,</span><span class="mf">0.415</span><span class="p">,</span><span class="mf">0.268</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.657</span><span class="p">,</span><span class="mf">0.278</span><span class="p">,</span><span class="mf">0.065</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.704</span><span class="p">,</span><span class="mf">0.29</span><span class="p">,</span><span class="mf">0.006</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.174</span><span class="p">,</span><span class="mf">0.536</span><span class="p">,</span><span class="mf">0.29</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.106</span><span class="p">,</span><span class="mf">0.698</span><span class="p">,</span><span class="mf">0.196</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.382</span><span class="p">,</span><span class="mf">0.431</span><span class="p">,</span><span class="mf">0.187</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.108</span><span class="p">,</span><span class="mf">0.527</span><span class="p">,</span><span class="mf">0.365</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.184</span><span class="p">,</span><span class="mf">0.507</span><span class="p">,</span><span class="mf">0.309</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.046</span><span class="p">,</span><span class="mf">0.474</span><span class="p">,</span><span class="mf">0.48</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.156</span><span class="p">,</span><span class="mf">0.504</span><span class="p">,</span><span class="mf">0.34</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.319</span><span class="p">,</span><span class="mf">0.451</span><span class="p">,</span><span class="mf">0.23</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.095</span><span class="p">,</span><span class="mf">0.535</span><span class="p">,</span><span class="mf">0.37</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.171</span><span class="p">,</span><span class="mf">0.48</span><span class="p">,</span><span class="mf">0.349</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.105</span><span class="p">,</span><span class="mf">0.554</span><span class="p">,</span><span class="mf">0.341</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.048</span><span class="p">,</span><span class="mf">0.547</span><span class="p">,</span><span class="mf">0.41</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.026</span><span class="p">,</span><span class="mf">0.452</span><span class="p">,</span><span class="mf">0.522</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.114</span><span class="p">,</span><span class="mf">0.527</span><span class="p">,</span><span class="mf">0.359</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.067</span><span class="p">,</span><span class="mf">0.469</span><span class="p">,</span><span class="mf">0.464</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.069</span><span class="p">,</span><span class="mf">0.497</span><span class="p">,</span><span class="mf">0.434</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.04</span><span class="p">,</span><span class="mf">0.449</span><span class="p">,</span><span class="mf">0.511</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.074</span><span class="p">,</span><span class="mf">0.516</span><span class="p">,</span><span class="mf">0.409</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.048</span><span class="p">,</span><span class="mf">0.495</span><span class="p">,</span><span class="mf">0.457</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.045</span><span class="p">,</span><span class="mf">0.485</span><span class="p">,</span><span class="mf">0.47</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.066</span><span class="p">,</span><span class="mf">0.521</span><span class="p">,</span><span class="mf">0.413</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.067</span><span class="p">,</span><span class="mf">0.473</span><span class="p">,</span><span class="mf">0.459</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.074</span><span class="p">,</span><span class="mf">0.456</span><span class="p">,</span><span class="mf">0.469</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.06</span><span class="p">,</span><span class="mf">0.489</span><span class="p">,</span><span class="mf">0.451</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.063</span><span class="p">,</span><span class="mf">0.538</span><span class="p">,</span><span class="mf">0.399</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.025</span><span class="p">,</span><span class="mf">0.48</span><span class="p">,</span><span class="mf">0.495</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.02</span><span class="p">,</span><span class="mf">0.478</span><span class="p">,</span><span class="mf">0.502</span><span class="p">],</span>
+<span class="p">])</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-6-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-6-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">data</span><span class="p">(</span><span class="s">"ArcticLake"</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="o">=</span><span class="s">"DirichletReg"</span><span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">ArcticLake</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"depth"</span><span class="p">),</span><span class="w"> </span><span class="n">drop</span><span class="o">=</span><span class="bp">F</span><span class="p">]</span>
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">ArcticLake</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"sand"</span><span class="p">,</span><span class="w"> </span><span class="s">"silt"</span><span class="p">,</span><span class="w"> </span><span class="s">"clay"</span><span class="p">)]</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">as.matrix</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></div>
+<p>Fitting an XGBoost model and making predictions:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-7-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-7-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-7-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-7-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-7-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-7-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
+
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">Y</span><span class="p">)</span>
+<span class="n">results</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">booster</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">params</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">,</span>
+        <span class="s2">"num_target"</span><span class="p">:</span> <span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"base_score"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"disable_default_eval_metric"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"max_depth"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="s2">"seed"</span><span class="p">:</span> <span class="mi">123</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">dtrain</span><span class="o">=</span><span class="n">dtrain</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">obj</span><span class="o">=</span><span class="n">dirichlet_xgb_objective</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dtrain</span><span class="p">,</span> <span class="s2">"Train"</span><span class="p">)],</span>
+    <span class="n">evals_result</span><span class="o">=</span><span class="n">results</span><span class="p">,</span>
+    <span class="n">custom_metric</span><span class="o">=</span><span class="n">dirichlet_eval_metric</span><span class="p">,</span>
+    <span class="n">verbose_eval</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">yhat</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">booster</span><span class="o">.</span><span class="n">inplace_predict</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-7-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-7-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">dtrain</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.DMatrix</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="n">booster</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.train</span><span class="p">(</span>
+<span class="w">    </span><span class="n">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+<span class="w">        </span><span class="n">tree_method</span><span class="o">=</span><span class="s">"hist"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">num_target</span><span class="o">=</span><span class="nf">ncol</span><span class="p">(</span><span class="n">y</span><span class="p">),</span>
+<span class="w">        </span><span class="n">base_score</span><span class="o">=</span><span class="m">0</span><span class="p">,</span>
+<span class="w">        </span><span class="n">disable_default_eval_metric</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_depth</span><span class="o">=</span><span class="m">3</span><span class="p">,</span>
+<span class="w">        </span><span class="n">seed</span><span class="o">=</span><span class="m">123</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dtrain</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">obj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dirichlet.xgb.objective</span><span class="p">,</span>
+<span class="w">    </span><span class="n">evals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">Train</span><span class="o">=</span><span class="n">dtrain</span><span class="p">),</span>
+<span class="w">    </span><span class="n">eval_metric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dirichlet.eval.metric</span>
+<span class="p">)</span>
+<span class="n">raw.pred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">reshape</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="n">yhat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">raw.pred</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">softmax</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">t</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></div>
+<p>Should produce an evaluation log as follows (note: the function is decreasing as
+expected - but unlike other objectives, the minimum value here can reach below zero):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[0] Train-dirichlet_ll:-40.25009
+[1] Train-dirichlet_ll:-47.69122
+[2] Train-dirichlet_ll:-52.64620
+[3] Train-dirichlet_ll:-56.36977
+[4] Train-dirichlet_ll:-59.33048
+[5] Train-dirichlet_ll:-61.93359
+[6] Train-dirichlet_ll:-64.17280
+[7] Train-dirichlet_ll:-66.29709
+[8] Train-dirichlet_ll:-68.21001
+[9] Train-dirichlet_ll:-70.03442
+</pre></div>
+</div>
+<p>One can confirm that the obtained <code class="docutils literal notranslate"><span class="pre">yhat</span></code> resembles the actual concentrations
+to a large degree, beyond what would be expected from random predictions by a
+simple look at both <code class="docutils literal notranslate"><span class="pre">yhat</span></code> and <code class="docutils literal notranslate"><span class="pre">Y</span></code>.</p>
+<p>For better results, one might want to add an intercept. XGBoost only
+allows using scalars for intercepts, but for a vector-valued model,
+the optimal intercept should also have vector form.</p>
+<p>This can be done by supplying <code class="docutils literal notranslate"><span class="pre">base_margin</span></code> instead - unlike the
+intercept, one must specifically supply values for every row here,
+and said <code class="docutils literal notranslate"><span class="pre">base_margin</span></code> must be supplied again at the moment of making
+predictions (i.e. does not get added automatically like <code class="docutils literal notranslate"><span class="pre">base_score</span></code>
+does).</p>
+<p>For the case of a Dirichlet model, the optimal intercept can be obtained
+efficiently using a general solver (e.g. SciPy’s Newton solver) with
+dedicated likelihood, gradient and Hessian functions for just the intercept part.
+Further, note that if one frames it instead as bounded optimization without
+applying ‘exp’ transform to the concentrations, it becomes instead a convex
+problem, for which the true Hessian can be used without issues in other
+classes of solvers.</p>
+<p>For simplicity, this example will nevertheless reuse the same likelihood
+and gradient functions that were defined earlier alongside with SciPy’s / R’s
+L-BFGS solver to obtain the optimal vector-valued intercept:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-8-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-8-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-8-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-8-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-8-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-8-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_optimal_intercepts</span><span class="p">(</span><span class="n">Y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">minimize</span><span class="p">(</span>
+        <span class="n">fun</span><span class="o">=</span><span class="k">lambda</span> <span class="n">pred</span><span class="p">:</span> <span class="n">dirichlet_fun</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="p">(</span><span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">k</span><span class="p">)),</span>
+            <span class="n">Y</span>
+        <span class="p">),</span>
+        <span class="n">x0</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">k</span><span class="p">),</span>
+        <span class="n">jac</span><span class="o">=</span><span class="k">lambda</span> <span class="n">pred</span><span class="p">:</span> <span class="n">dirichlet_grad</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="p">(</span><span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">k</span><span class="p">)),</span>
+            <span class="n">Y</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span>
+<span class="n">intercepts</span> <span class="o">=</span> <span class="n">get_optimal_intercepts</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-8-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-8-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">get.optimal.intercepts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ncol</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="w">    </span><span class="n">broadcast.vec</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">rep</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">y</span><span class="p">))</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">byrow</span><span class="o">=</span><span class="bp">T</span><span class="p">)</span>
+<span class="w">    </span><span class="n">res</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">optim</span><span class="p">(</span>
+<span class="w">        </span><span class="n">par</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">numeric</span><span class="p">(</span><span class="n">k</span><span class="p">),</span>
+<span class="w">        </span><span class="n">fn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">dirichlet.fun</span><span class="p">(</span><span class="nf">broadcast.vec</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">),</span>
+<span class="w">        </span><span class="n">gr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">dirichlet.grad</span><span class="p">(</span><span class="nf">broadcast.vec</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">colSums</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"L-BFGS-B"</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="p">(</span><span class="n">res</span><span class="o">$</span><span class="n">par</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">intercepts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">get.optimal.intercepts</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></div>
+<p>Now fitting a model again, this time with the intercept:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-9-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-9-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-9-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-9-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-9-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-9-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="n">base_margin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">intercepts</span><span class="p">,</span> <span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">dtrain_w_intercept</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">Y</span><span class="p">,</span> <span class="n">base_margin</span><span class="o">=</span><span class="n">base_margin</span><span class="p">)</span>
+<span class="n">results</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">booster</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">params</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">,</span>
+        <span class="s2">"num_target"</span><span class="p">:</span> <span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"base_score"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"disable_default_eval_metric"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"max_depth"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="s2">"seed"</span><span class="p">:</span> <span class="mi">123</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">dtrain</span><span class="o">=</span><span class="n">dtrain_w_intercept</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">obj</span><span class="o">=</span><span class="n">dirichlet_xgb_objective</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dtrain</span><span class="p">,</span> <span class="s2">"Train"</span><span class="p">)],</span>
+    <span class="n">evals_result</span><span class="o">=</span><span class="n">results</span><span class="p">,</span>
+    <span class="n">custom_metric</span><span class="o">=</span><span class="n">dirichlet_eval_metric</span><span class="p">,</span>
+    <span class="n">verbose_eval</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">yhat</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span>
+    <span class="n">booster</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
+        <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">base_margin</span><span class="o">=</span><span class="n">base_margin</span><span class="p">)</span>
+    <span class="p">),</span>
+    <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-9-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-9-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">base.margin</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rep</span><span class="p">(</span><span class="n">intercepts</span><span class="p">,</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">y</span><span class="p">))</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="n">nrow</span><span class="o">=</span><span class="nf">nrow</span><span class="p">(</span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="n">byrow</span><span class="o">=</span><span class="bp">T</span><span class="p">)</span>
+<span class="n">dtrain</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.DMatrix</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">base_margin</span><span class="o">=</span><span class="n">base.margin</span><span class="p">)</span>
+<span class="n">booster</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.train</span><span class="p">(</span>
+<span class="w">    </span><span class="n">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+<span class="w">        </span><span class="n">tree_method</span><span class="o">=</span><span class="s">"hist"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">num_target</span><span class="o">=</span><span class="nf">ncol</span><span class="p">(</span><span class="n">y</span><span class="p">),</span>
+<span class="w">        </span><span class="n">base_score</span><span class="o">=</span><span class="m">0</span><span class="p">,</span>
+<span class="w">        </span><span class="n">disable_default_eval_metric</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_depth</span><span class="o">=</span><span class="m">3</span><span class="p">,</span>
+<span class="w">        </span><span class="n">seed</span><span class="o">=</span><span class="m">123</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dtrain</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">obj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dirichlet.xgb.objective</span><span class="p">,</span>
+<span class="w">    </span><span class="n">evals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">Train</span><span class="o">=</span><span class="n">dtrain</span><span class="p">),</span>
+<span class="w">    </span><span class="n">eval_metric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dirichlet.eval.metric</span>
+<span class="p">)</span>
+<span class="n">raw.pred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
+<span class="w">    </span><span class="n">booster</span><span class="p">,</span>
+<span class="w">    </span><span class="n">x</span><span class="p">,</span>
+<span class="w">    </span><span class="n">base_margin</span><span class="o">=</span><span class="n">base.margin</span><span class="p">,</span>
+<span class="w">    </span><span class="n">reshape</span><span class="o">=</span><span class="kc">TRUE</span>
+<span class="p">)</span>
+<span class="n">yhat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">raw.pred</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">softmax</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">t</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[0] Train-dirichlet_ll:-37.01861
+[1] Train-dirichlet_ll:-42.86120
+[2] Train-dirichlet_ll:-46.55133
+[3] Train-dirichlet_ll:-49.15111
+[4] Train-dirichlet_ll:-51.02638
+[5] Train-dirichlet_ll:-52.53880
+[6] Train-dirichlet_ll:-53.77409
+[7] Train-dirichlet_ll:-54.88851
+[8] Train-dirichlet_ll:-55.95961
+[9] Train-dirichlet_ll:-56.95497
+</pre></div>
+</div>
+<p>For this small example problem, predictions should be very similar between the
+two and the version without intercepts achieved a lower objective function in the
+training data (for the Python version at least), but for more serious usage with
+real-world data, one is likely to observe better results when adding the intercepts.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="custom_metric_obj.html" class="btn btn-neutral float-left" title="Custom Objective and Evaluation Metric" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="intercept.html" class="btn btn-neutral float-right" title="Intercept" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="sklearn_cpu_training.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use scikit-learn regressor interface with CPU histogram tree method &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="sklearn_cpu_training.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Use scikit-learn regressor interface with GPU histogram tree method" href="sklearn_gpu_training.html" />
+    <link rel="prev" title="XGBoost Dask Feature Walkthrough" href="index.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/dask-examples/sklearn_cpu_training.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">XGBoost Dask Feature Walkthrough</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="sklearn_cpu_training.html#">Use scikit-learn regressor interface with CPU histogram tree method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_gpu_training.html">Use scikit-learn regressor interface with GPU histogram tree method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpu_training.html">Example of training with Dask on CPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpu_survival.html">Example of training survival model with Dask on CPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dask_callbacks.html">Example of using callbacks with Dask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpu_training.html">Example of training with Dask on GPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="forward_logging.html">Example of forwarding evaluation logs to the client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dask_learning_to_rank.html">Learning to rank with the Dask Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XGBoost Python Package</a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Dask Feature Walkthrough</a></li>
+      <li class="breadcrumb-item active">Use scikit-learn regressor interface with CPU histogram tree method</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="sklearn_cpu_training.html#sphx-glr-download-python-dask-examples-sklearn-cpu-training-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="use-scikit-learn-regressor-interface-with-cpu-histogram-tree-method">
+<span id="sphx-glr-python-dask-examples-sklearn-cpu-training-py"></span><h1>Use scikit-learn regressor interface with CPU histogram tree method<a class="headerlink" href="sklearn_cpu_training.html#use-scikit-learn-regressor-interface-with-cpu-histogram-tree-method" title="Link to this heading"></a></h1>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">dask</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span> <span class="k">as</span> <span class="n">da</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">dask</span><span class="nn">.</span><span class="nn">distributed</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">LocalCluster</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">Booster</span><span class="p">:</span><span class="w">
+</span>    <span class="c1"># generate some random data for demonstration</span><span class="w">
+</span>    <span class="n">n</span> <span class="o">=</span> <span class="mi">100</span><span class="w">
+</span>    <span class="n">m</span> <span class="o">=</span> <span class="mi">10000</span><span class="w">
+</span>    <span class="n">partition_size</span> <span class="o">=</span> <span class="mi">100</span><span class="w">
+</span>    <span class="n">X</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-array-random sphx-glr-backref-type-py-function reference external" title="dask.array.random.random"><span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span></a><span class="p">(</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="p">,</span> <span class="n">partition_size</span><span class="p">)</span><span class="w">
+</span>    <span class="n">y</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-array-random sphx-glr-backref-type-py-function reference external" title="dask.array.random.random"><span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span></a><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">partition_size</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">regressor</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskXGBRegressor</span><span class="p">(</span><span class="n">verbosity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_estimators</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span>    <span class="n">regressor</span><span class="o">.</span><span class="n">set_params</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hist</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># assigning client here is optional</span><span class="w">
+</span>    <span class="n">regressor</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">regressor</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">prediction</span> <span class="o">=</span> <span class="n">regressor</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">bst</span> <span class="o">=</span> <span class="n">regressor</span><span class="o">.</span><span class="n">get_booster</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">history</span> <span class="o">=</span> <span class="n">regressor</span><span class="o">.</span><span class="n">evals_result</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Evaluation history:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">history</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># returned prediction is always a dask array.</span><span class="w">
+</span>    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">prediction</span><span class="p">,</span> <a class="sphx-glr-backref-module-dask-array sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.array.Array"><span class="n">da</span><span class="o">.</span><span class="n">Array</span></a><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">bst</span>  <span class="c1"># returning the trained model</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/stdtypes.html#str" title="str"><span class="vm">__name__</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>    <span class="c1"># or use other clusters for scaling</span><span class="w">
+</span>    <span class="k">with</span> <span class="n">LocalCluster</span><span class="p">(</span><span class="n">n_workers</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">threads_per_worker</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">cluster</span><span class="p">:</span><span class="w">
+</span>        <span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span><span class="w">
+</span>            <span class="n">main</span><span class="p">(</span><span class="n">client</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-python-dask-examples-sklearn-cpu-training-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">sklearn_cpu_training.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">sklearn_cpu_training.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">sklearn_cpu_training.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="XGBoost Dask Feature Walkthrough" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sklearn_gpu_training.html" class="btn btn-neutral float-right" title="Use scikit-learn regressor interface with GPU histogram tree method" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

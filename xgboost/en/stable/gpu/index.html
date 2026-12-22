@@ -1,0 +1,241 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="index.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XGBoost GPU Support &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="index.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="XGBoost Parameters" href="../parameter.html" />
+    <link rel="prev" title="Frequently Asked Questions" href="../faq.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/gpu/index.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="index.html#">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">XGBoost GPU Support</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xgboost-gpu-support">
+<h1>XGBoost GPU Support<a class="headerlink" href="index.html#xgboost-gpu-support" title="Link to this heading"></a></h1>
+<p>This page contains information about GPU algorithms supported in XGBoost.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>CUDA &gt;= 12.9 is required. See <a class="reference internal" href="../install.html#wheel-cuda"><span class="std std-ref">CUDA toolkit variants (Linux)</span></a>.</p>
+</div>
+<section id="cuda-accelerated-tree-construction-algorithms">
+<h2>CUDA Accelerated Tree Construction Algorithms<a class="headerlink" href="index.html#cuda-accelerated-tree-construction-algorithms" title="Link to this heading"></a></h2>
+<p>Most of the algorithms in XGBoost including training, prediction and evaluation can be accelerated with CUDA-capable GPUs.</p>
+<section id="usage">
+<h3>Usage<a class="headerlink" href="index.html#usage" title="Link to this heading"></a></h3>
+<p>To enable GPU acceleration, specify the <code class="docutils literal notranslate"><span class="pre">device</span></code> parameter as <code class="docutils literal notranslate"><span class="pre">cuda</span></code>. In addition, the device ordinal (which GPU to use if you have multiple devices in the same node) can be specified using the <code class="docutils literal notranslate"><span class="pre">cuda:&lt;ordinal&gt;</span></code> syntax, where <code class="docutils literal notranslate"><span class="pre">&lt;ordinal&gt;</span></code> is an integer that represents the device ordinal. XGBoost defaults to 0 (the first device reported by CUDA runtime).</p>
+<p>The GPU algorithms currently work with CLI, Python, R, and JVM packages. See <a class="reference internal" href="../install.html"><span class="doc">Installation Guide</span></a> for details.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Python example</span><a class="headerlink" href="index.html#id1" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+<span class="n">params</span><span class="p">[</span><span class="s2">"device"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"cuda"</span>
+<span class="n">params</span><span class="p">[</span><span class="s2">"tree_method"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"hist"</span>
+<span class="n">Xy</span> <span class="o">=</span> <span class="n">xgboost</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">xgboost</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">Xy</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">With the Scikit-Learn interface</span><a class="headerlink" href="index.html#id2" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">XGBRegressor</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="gpu-accelerated-shap-values">
+<h3>GPU-Accelerated SHAP values<a class="headerlink" href="index.html#gpu-accelerated-shap-values" title="Link to this heading"></a></h3>
+<p>XGBoost uses its in-tree <code class="docutils literal notranslate"><span class="pre">QuadratureTreeSHAP</span></code> implementation for computing SHAP values
+on both CPU and GPU. The GPU path uses the same Quadrature-TreeSHAP formulation described
+by Wettenstein et al. (2026) for exact TreeSHAP feature attributions when the GPU is
+selected.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">booster</span><span class="o">.</span><span class="n">set_param</span><span class="p">({</span><span class="s2">"device"</span><span class="p">:</span> <span class="s2">"cuda:0"</span><span class="p">})</span>
+<span class="n">shap_values</span> <span class="o">=</span> <span class="n">booster</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dtrain</span><span class="p">,</span> <span class="n">pred_contribs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">shap_interaction_values</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dtrain</span><span class="p">,</span> <span class="n">pred_interactions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../python/examples/gpu_tree_shap.html#sphx-glr-python-examples-gpu-tree-shap-py"><span class="std std-ref">Use GPU to speedup SHAP value computation</span></a> for a worked example.</p>
+</section>
+<section id="multi-node-multi-gpu-training">
+<h3>Multi-node Multi-GPU Training<a class="headerlink" href="index.html#multi-node-multi-gpu-training" title="Link to this heading"></a></h3>
+<p>XGBoost supports fully distributed GPU training using <a class="reference external">Dask</a>, <code class="docutils literal notranslate"><span class="pre">Spark</span></code> and <code class="docutils literal notranslate"><span class="pre">PySpark</span></code>. For getting started with Dask see our tutorial <a class="reference internal" href="../tutorials/dask.html"><span class="doc">Distributed XGBoost with Dask</span></a> and worked examples <a class="reference internal" href="../python/dask-examples/index.html"><span class="doc">XGBoost Dask Feature Walkthrough</span></a>, also Python documentation <a class="reference internal" href="../python/python_api.html#dask-api"><span class="std std-ref">Dask API</span></a> for complete reference. For usage with <code class="docutils literal notranslate"><span class="pre">Spark</span></code> using Scala see <a class="reference internal" href="../jvm/xgboost4j_spark_gpu_tutorial.html"><span class="doc">XGBoost4J-Spark-GPU Tutorial</span></a>. Lastly for distributed GPU training with <code class="docutils literal notranslate"><span class="pre">PySpark</span></code>, see <a class="reference internal" href="../tutorials/spark_estimator.html"><span class="doc">Distributed XGBoost with PySpark</span></a>.</p>
+</section>
+<section id="memory-usage">
+<h3>Memory usage<a class="headerlink" href="index.html#memory-usage" title="Link to this heading"></a></h3>
+<p>The following are some guidelines on the device memory usage of the <code class="docutils literal notranslate"><span class="pre">hist</span></code> tree method on GPU.</p>
+<p>Memory inside xgboost training is generally allocated for two reasons - storing the dataset and working memory.</p>
+<p>The dataset itself is stored on device in a compressed ELLPACK format. The ELLPACK format is a type of sparse matrix that stores elements with a constant row stride. This format is convenient for parallel computation when compared to CSR because the row index of each element is known directly from its address in memory. The disadvantage of the ELLPACK format is that it becomes less memory efficient if the maximum row length is significantly more than the average row length. Elements are quantised and stored as integers. These integers are compressed to a minimum bit length. Depending on the number of features, we usually don’t need the full range of a 32 bit integer to store elements and so compress this down. The compressed, quantised ELLPACK format will commonly use 1/4 the space of a CSR matrix stored in floating point.</p>
+<p>Working memory is allocated inside the algorithm proportional to the number of rows to keep track of gradients, tree positions and other per row statistics. Memory is allocated for histogram bins proportional to the number of bins, number of features and nodes in the tree. For performance reasons we keep histograms in memory from previous nodes in the tree, when a certain threshold of memory usage is passed we stop doing this to conserve memory at some performance loss.</p>
+<p>If you are getting out-of-memory errors on a big dataset, try the
+<a class="reference internal" href="../python/python_api.html#xgboost.QuantileDMatrix" title="xgboost.QuantileDMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.QuantileDMatrix</span></code></a> first. If you have access to NVLink-C2C devices, see
+<a class="reference internal" href="../tutorials/external_memory.html"><span class="doc">external memory version</span></a>. In addition,
+<a class="reference internal" href="../python/python_api.html#xgboost.Booster.inplace_predict" title="xgboost.Booster.inplace_predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">inplace_predict()</span></code></a> should be preferred over <code class="docutils literal notranslate"><span class="pre">predict</span></code> when data
+is already on GPU. Both <a class="reference internal" href="../python/python_api.html#xgboost.QuantileDMatrix" title="xgboost.QuantileDMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.QuantileDMatrix</span></code></a> and
+<a class="reference internal" href="../python/python_api.html#xgboost.Booster.inplace_predict" title="xgboost.Booster.inplace_predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">inplace_predict()</span></code></a> are automatically enabled if you are using the
+scikit-learn interface. Last but not least, using <a class="reference internal" href="../python/python_api.html#xgboost.QuantileDMatrix" title="xgboost.QuantileDMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code></a>
+with a data iterator as input is a great way to increase memory capacity, see
+<a class="reference internal" href="../python/examples/quantile_data_iterator.html#sphx-glr-python-examples-quantile-data-iterator-py"><span class="std std-ref">Demo for using data iterator with Quantile DMatrix</span></a>.</p>
+</section>
+<section id="cpu-gpu-interoperability">
+<h3>CPU-GPU Interoperability<a class="headerlink" href="index.html#cpu-gpu-interoperability" title="Link to this heading"></a></h3>
+<p>The model can be used on any device regardless of the one used to train it. For instance, a model trained using GPU can still work on a CPU-only machine and vice versa. For more information about model serialization, see <a class="reference internal" href="../tutorials/saving_model.html"><span class="doc">Introduction to Model IO</span></a>.</p>
+</section>
+<section id="developer-notes">
+<h3>Developer notes<a class="headerlink" href="index.html#developer-notes" title="Link to this heading"></a></h3>
+<p>The application may be profiled with annotations by specifying <code class="docutils literal notranslate"><span class="pre">USE_NTVX</span></code> to cmake. Regions covered by the ‘Monitor’ class in CUDA code will automatically appear in the nsight profiler when <cite>verbosity</cite> is set to 3.</p>
+</section>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="index.html#references" title="Link to this heading"></a></h2>
+<p><a class="reference external">Mitchell R, Frank E. (2017) Accelerating the XGBoost algorithm using GPU computing. PeerJ Computer Science 3:e127 https://doi.org/10.7717/peerj-cs.127</a></p>
+<p><a class="reference external">Lundberg SM, Erion GG, Lee S-I. (2018) Consistent Individualized Feature Attribution for Tree Ensembles. arXiv:1802.03888</a></p>
+<p><a class="reference external">Wettenstein R, Mitchell R, Yu P. (2026) Quadrature-TreeSHAP: Depth-Independent TreeSHAP and Shapley Interactions. arXiv:2605.04497</a></p>
+<p><a class="reference external">NVIDIA Parallel Forall: Gradient Boosting, Decision Trees and XGBoost with CUDA</a></p>
+<p><a class="reference external">Out-of-Core GPU Gradient Boosting</a></p>
+<section id="contributors">
+<h3>Contributors<a class="headerlink" href="index.html#contributors" title="Link to this heading"></a></h3>
+<p>Many thanks to the following contributors (alphabetical order):</p>
+<ul class="simple">
+<li><p>Andrey Adinets</p></li>
+<li><p>Jiaming Yuan</p></li>
+<li><p>Jonathan C. McKinney</p></li>
+<li><p>Matthew Jones</p></li>
+<li><p>Philip Cho</p></li>
+<li><p>Rong Ou</p></li>
+<li><p>Rory Mitchell</p></li>
+<li><p>Shankara Rao Thejaswi Nanditale</p></li>
+<li><p>Sriram Chandramouli</p></li>
+<li><p>Vinay Deshpande</p></li>
+</ul>
+<p>Please report bugs to the XGBoost <a class="reference external">issues list</a>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../faq.html" class="btn btn-neutral float-left" title="Frequently Asked Questions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../parameter.html" class="btn btn-neutral float-right" title="XGBoost Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

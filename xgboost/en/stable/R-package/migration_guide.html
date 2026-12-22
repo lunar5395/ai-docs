@@ -1,0 +1,238 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="migration_guide.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Migrating code from previous XGBoost versions &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="migration_guide.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Handling of indexable elements" href="index_base.html" />
+    <link rel="prev" title="XGBoost from JSON" href="xgboostfromJSON.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/R-package/migration_guide.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">R Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="xgboost_introduction.html">XGBoost for R introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboostfromJSON.html">XGBoost from JSON</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="migration_guide.html#">Migrating code from previous XGBoost versions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_base.html">Handling of indexable elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding_parameters.html">Developer guide: parameters from core library</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost R Package</a></li>
+      <li class="breadcrumb-item active">Migrating code from previous XGBoost versions</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="migrating-code-from-previous-xgboost-versions">
+<span id="migation-guide"></span><h1>Migrating code from previous XGBoost versions<a class="headerlink" href="migration_guide.html#migrating-code-from-previous-xgboost-versions" title="Link to this heading"></a></h1>
+<p>XGBoost’s R language bindings had large breaking changes between versions 1.x and 2.x. R code that was working with past XGBoost versions might require modifications to work with the newer versions. This guide outlines the main differences:</p>
+<ul>
+<li><dl class="simple">
+<dt>Function <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code>:</dt><dd><ul class="simple">
+<li><p>Previously, this function accepted arguments ‘data’ and ‘label’, which have now been renamed to ‘x’ and ‘y’, in line with other popular R packages.</p></li>
+<li><p>Previously, the ‘data’ argument which is now ‘x’ had to be passed as either an XGBoost ‘DMatrix’ or as an R matrix. Now the argument allows R data.frames, matrices, and sparse matrices from the ‘Matrix’ package, but not XGBoost’s own DMatrices. Categorical columns will be deduced from the types of the columns when passing a data.frame.</p></li>
+<li><p>Previously, the ‘label’ data which is now ‘y’ had to be passed to <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> encoded in the format used by the XGBoost core library - meaning: binary variables had to be encoded to 0/1, bounds for survival objectives had to be passed as different arguments, among others. In the newest versions, ‘y’ now doesn’t need to be manually encoded beforehand: it should be passed as an R object of the corresponding class as regression functions from base R and core R packages for the corresponding XGBoost objective - e.g. classification problems should be passed a <code class="docutils literal notranslate"><span class="pre">factor</span></code>, survival problems a <code class="docutils literal notranslate"><span class="pre">Surv</span></code>, regression problems a numeric vector, and so on. Learning-to-rank is not supported by <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code>, but is supported by <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code>.</p></li>
+<li><p>Previously, <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> accepted both a <code class="docutils literal notranslate"><span class="pre">params</span></code> argument and named arguments under <code class="docutils literal notranslate"><span class="pre">...</span></code>. Now all training parameters should be passed as named arguments, and all accepted parameters are explicit function arguments with in-package documentation. Some parameters are not allowed as they are determined automatically from the rest of the data, such as the number of classes for multi-classes classification which is determined automatically from ‘y’. As well, parameters that have synonyms or which are accepted under different possible arguments (e.g. “eta” and “learning_rate”) now accept only their more descriptive form (so “eta” is not accepted, but “learning_rate” is).</p></li>
+<li><p>Models produced by this function <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> are now returned with a different class “xgboost”, which is a subclass of “xgb.Booster” but with more metadata and a <code class="docutils literal notranslate"><span class="pre">predict</span></code> method with different defaults.</p></li>
+<li><p>This function <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> is now meant for interactive usage only. For package developers who wish to incorporate the XGBoost package, it is highly recommended to use <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code> instead, which is a lower-level function that closely mimics the same function from the Python package and is meant to be less subject to breaking changes.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Function <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code>:</dt><dd><ul class="simple">
+<li><p>Previously, <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> allowed arguments under both a “params” list and as named arguments under <code class="docutils literal notranslate"><span class="pre">...</span></code>. Now, all training arguments should be passed under <code class="docutils literal notranslate"><span class="pre">params</span></code>.</p></li>
+<li><p>In order to make it easier to discover and pass parameters, there is now a function <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code> which can generate a list to pass to the <code class="docutils literal notranslate"><span class="pre">params</span></code> argument. <code class="docutils literal notranslate"><span class="pre">xgb.params</span></code> is simply a function with named arguments that lists everything accepted by <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code> and offers in-package documentation for all of the arguments, returning a simple named list.</p></li>
+<li><p>Arguments that are meant to be consumed by the DMatrix constructor must be passed directly to <code class="docutils literal notranslate"><span class="pre">xgb.DMatrix</span></code> instead (e.g. argument for categorical features or for feature names).</p></li>
+<li><p>Some arguments have been renamed (e.g. previous ‘watchlist’ is now ‘evals’, in line with the Python package).</p></li>
+<li><p>The format of the callbacks to pass to <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code> has largely been re-written. See the documentation of <code class="docutils literal notranslate"><span class="pre">xgb.Callback</span></code> for details.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Function <code class="docutils literal notranslate"><span class="pre">xgb.DMatrix()</span></code>:</dt><dd><ul class="simple">
+<li><p>This function now accepts ‘data.frame’ inputs and determines which features are categorical from their types - anything with type ‘factor’ or ‘character’ will be considered as categorical. Note that when passing data to the ‘predict’ method, the ‘factor’ variables must have the same encoding (i.e. same levels) as XGBoost will not re-encode them for you.</p></li>
+<li><p>Whereas previously some arguments such as the type of the features had to be passed as a list under argument ‘info’, they are all now direct function arguments to ‘xgb.DMatrix’ instead.</p></li>
+<li><p>There are now other varieties of DMatrix constructors that might better fit some uses cases -for example, there is ‘xgb.QuantileDMatrix’ which will quantize the features straight away (therefore avoiding redundant copies and reducing memory consumption) for the histogram method in XGBoost (but note that quantized DMatrices are not usable with the ‘exact’ sorted-indices method).</p></li>
+<li><p>Note that data for ‘label’ still needs to be encoded in the format consumed by the core XGBoost library - e.g. classification objectives should receive ‘label’ data encoded as zeros and ones.</p></li>
+<li><p>Creation of DMatrices from text files has been deprecated.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Function <code class="docutils literal notranslate"><span class="pre">xgb.cv()</span></code>:</dt><dd><ul class="simple">
+<li><p>While previously this function accepted ‘data’ and ‘label’ similarly to the old <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code>, now it accepts only <code class="docutils literal notranslate"><span class="pre">xgb.DMatrix</span></code> objects.</p></li>
+<li><p>The function’s scope has been expanded to support more functionalities offered by XGBoost, such as survival and learning-to-rank objectives.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Method <code class="docutils literal notranslate"><span class="pre">predict</span></code>:</dt><dd><ul class="simple">
+<li><p>There are now two predict methods with different default arguments according to whether the model was produced through <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> or through <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code>. Function <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> is more geared towards interactive usage, and thus the defaults for the ‘predict’ method on such objects (class “xgboost”) by default will perform more data validations such as checking that column names match and reordering them otherwise. The ‘predict’ method for models created through <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> (class “xgb.Booster”) has the same defaults as before, so for example it will not reorder columns to match names under the default behavior.</p></li>
+<li><p>The ‘predict’ method for objects of class “xgboost” (produced by <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code>, not by <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code>) now can control the types of predictions to make through an argument <code class="docutils literal notranslate"><span class="pre">type</span></code>, similarly as the ‘predict’ methods in the ‘stats’ module of base R - e.g. one can now do <code class="docutils literal notranslate"><span class="pre">predict(model,</span> <span class="pre">type=&quot;class&quot;)</span></code>; while the ‘predict’ method for “xgb.Booster” objects (produced by <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code>), just like before, controls those through separate arguments such as <code class="docutils literal notranslate"><span class="pre">outputmargin</span></code>.</p></li>
+<li><p>Previously, predictions using a subset of the trees were using base-0 indexing and range syntax mimicking Python’s ranges, whereas now they use base-1 indexing as is common in R, and their behavior for ranges matches that of R’s <code class="docutils literal notranslate"><span class="pre">seq</span></code> function. Note that the syntax for “use all trees” and “use trees up to early-stopped criteria” have changed (see documentation for details).</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl>
+<dt>Booster objects:</dt><dd><ul>
+<li><p>The structure of these objects has been modified - now they are represented as a simple R “ALTLIST” (a special kind of ‘list’ object) with additional attributes.</p></li>
+<li><p>These objects now cannot be modified by adding more fields to them, but metadata for them can be added as attributes.</p></li>
+<li><p>The objects distinguish between two types of attributes:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>R-side attributes (which can be accessed and modified through R function <code class="docutils literal notranslate"><span class="pre">attributes(model)</span></code> and <code class="docutils literal notranslate"><span class="pre">attributes(model)$field</span> <span class="pre">&lt;-</span> <span class="pre">val</span></code>), which allow arbitrary objects. Many attributes are automatically added by the model building functions, such as evaluation logs (a <code class="docutils literal notranslate"><span class="pre">data.table</span></code> with metrics calculated per iteration), which previously were model fields.</p></li>
+<li><p>C-level attributes, which allow only JSON-compliant data and which can be accessed and set through function <code class="docutils literal notranslate"><span class="pre">xgb.attributes(model)</span></code>. These C-level attributes are shareable through serialized models in different XGBoost interfaces, while the R-level ones are specific to the R interface. Some attributes that are standard among language bindings of XGBoost, such as the best iteration, are kept as C attributes.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Previously, models that were just de-serialized from an on-disk format required calling method ‘xgb.Booster.complete’ on them to finish the full de-serialization process before being usable, or would otherwise call this method on their own automatically automatically at the first call to ‘predict’. Serialization is now handled more gracefully, and there are no additional functions/methods involved - i.e. if one saves a model to disk with <code class="docutils literal notranslate"><span class="pre">saveRDS()</span></code> and then reads it back with <code class="docutils literal notranslate"><span class="pre">readRDS()</span></code>, the model will be fully loaded straight away, without needing to call additional methods on it.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<section id="other-recommendations">
+<h2>Other recommendations<a class="headerlink" href="migration_guide.html#other-recommendations" title="Link to this heading"></a></h2>
+<p>By default, XGBoost might recognize that some parameter has been removed or renamed from how it was in a previous version, and still accept the same function call as it used to do before with the renamed or removed arguments, but issuing a deprecation warning along the way that highlights the changes.</p>
+<p>These behaviors will be removed in future versions, and function calls which currently return deprecation warnings will stop working in the future, so in order to make sure that code calling XGBoost will still keep working, it should be ensured that it doesn’t issue deprecation warnings.</p>
+<p>Optionally, these deprecation warnings can be turned into errors (while still keeping other types of warnings as warnings) through an option “xgboost.strict_mode” - example:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">options</span><span class="p">(</span><span class="s">"xgboost.strict_mode"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It can also be controlled through an environment variable <cite>XGB_STRICT_MODE=1</cite>, which takes precedence over the R option - e.g.:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">Sys.setenv</span><span class="p">(</span><span class="s">"XGB_STRICT_MODE"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It is highly recommended for package developers to enable this option during their package checks to ensure better compatibility with XGBoost.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="xgboostfromJSON.html" class="btn btn-neutral float-left" title="XGBoost from JSON" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="index_base.html" class="btn btn-neutral float-right" title="Handling of indexable elements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

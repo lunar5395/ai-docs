@@ -1,0 +1,868 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="dask.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed XGBoost with Dask &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="dask.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script defer="defer" src="../../../../_hub/mathjax/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Distributed XGBoost with PySpark" href="spark_estimator.html" />
+    <link rel="prev" title="Distributed XGBoost on Kubernetes" href="kubernetes.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/dask.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="dask.html#">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Distributed XGBoost with Dask</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="distributed-xgboost-with-dask">
+<h1>Distributed XGBoost with Dask<a class="headerlink" href="dask.html#distributed-xgboost-with-dask" title="Link to this heading"></a></h1>
+<p><a class="reference external">Dask</a> is a parallel computing library built on Python. Dask allows
+easy management of distributed workers and excels at handling large distributed data
+science workflows.  The implementation in XGBoost originates from <a class="reference external">dask-xgboost</a> with some extended functionalities and a
+different interface.  The tutorial here focuses on basic usage of dask with CPU tree
+algorithms.  For an overview of GPU based training and internal workings, see <a class="reference external">A New,
+Official Dask API for XGBoost</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The integration is not tested with Windows.</p>
+</div>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="dask.html#requirements" id="id1">Requirements</a></p></li>
+<li><p><a class="reference internal" href="dask.html#overview" id="id2">Overview</a></p></li>
+<li><p><a class="reference internal" href="dask.html#running-prediction" id="id3">Running prediction</a></p></li>
+<li><p><a class="reference internal" href="dask.html#scikit-learn-estimator-interface" id="id4">Scikit-Learn Estimator Interface</a></p></li>
+<li><p><a class="reference internal" href="dask.html#gpu-acceleration" id="id5">GPU acceleration</a></p></li>
+<li><p><a class="reference internal" href="dask.html#working-with-other-clusters" id="id6">Working with other clusters</a></p></li>
+<li><p><a class="reference internal" href="dask.html#threads" id="id7">Threads</a></p></li>
+<li><p><a class="reference internal" href="dask.html#working-with-asyncio" id="id8">Working with asyncio</a></p></li>
+<li><p><a class="reference internal" href="dask.html#evaluation-and-early-stopping" id="id9">Evaluation and Early Stopping</a></p></li>
+<li><p><a class="reference internal" href="dask.html#other-customization" id="id10">Other customization</a></p></li>
+<li><p><a class="reference internal" href="dask.html#hyper-parameter-tuning" id="id11">Hyper-parameter tuning</a></p></li>
+<li><p><a class="reference internal" href="dask.html#learning-to-rank" id="id12">Learning to Rank</a></p></li>
+<li><p><a class="reference internal" href="dask.html#troubleshooting" id="id13">Troubleshooting</a></p></li>
+<li><p><a class="reference internal" href="dask.html#ipv6-support" id="id14">IPv6 Support</a></p></li>
+<li><p><a class="reference internal" href="dask.html#logging-the-evaluation-results" id="id15">Logging the evaluation results</a></p></li>
+<li><p><a class="reference internal" href="dask.html#why-is-the-initialization-of-daskdmatrix-so-slow-and-throws-weird-errors" id="id16">Why is the initialization of <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code>  so slow and throws weird errors</a></p></li>
+<li><p><a class="reference internal" href="dask.html#reproducible-result" id="id17">Reproducible Result</a></p></li>
+<li><p><a class="reference internal" href="dask.html#memory-usage" id="id18">Memory Usage</a></p></li>
+</ul>
+</nav>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="dask.html#requirements" title="Link to this heading"></a></h2>
+<p>Dask can be installed using either pip or conda (see the dask <a class="reference external">installation
+documentation</a> for more information).  For
+accelerating XGBoost with GPUs, <a class="reference external">dask-cuda</a> is
+recommended for creating GPU clusters.</p>
+</section>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="dask.html#overview" title="Link to this heading"></a></h2>
+<p>A dask cluster consists of three different components: a centralized scheduler, one or
+more workers, and one or more clients which act as the user-facing entry point for submitting
+tasks to the cluster.  When using XGBoost with dask, one needs to call the XGBoost dask interface
+from the client side.  Below is a small example which illustrates basic usage of running XGBoost
+on a dask cluster:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">dask.array</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">da</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dask.distributed</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">cluster</span> <span class="o">=</span> <span class="n">dask</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">LocalCluster</span><span class="p">()</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">dask</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span>
+
+    <span class="c1"># X and y must be Dask dataframes or arrays</span>
+    <span class="n">num_obs</span> <span class="o">=</span> <span class="mf">1e5</span>
+    <span class="n">num_features</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">num_obs</span><span class="p">,</span> <span class="n">num_features</span><span class="p">),</span> <span class="n">chunks</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="n">num_features</span><span class="p">))</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">num_obs</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">chunks</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+    <span class="n">dtrain</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskDMatrix</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="c1"># or</span>
+    <span class="c1"># dtrain = dxgb.DaskQuantileDMatrix(client, X, y)</span>
+
+    <span class="n">output</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+        <span class="n">client</span><span class="p">,</span>
+        <span class="p">{</span><span class="s2">"verbosity"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">,</span> <span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"reg:squarederror"</span><span class="p">},</span>
+        <span class="n">dtrain</span><span class="p">,</span>
+        <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+        <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dtrain</span><span class="p">,</span> <span class="s2">"train"</span><span class="p">)],</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Here we first create a cluster in single-node mode with
+<a class="reference external" title="(in Dask.distributed v2026.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">distributed.LocalCluster</span></code></a>, then connect a <a class="reference external" title="(in Dask.distributed v2026.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">distributed.Client</span></code></a> to
+this cluster, setting up an environment for later computation.  Notice that the cluster
+construction is guarded by <code class="docutils literal notranslate"><span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;</span></code>, which is necessary otherwise there
+might be obscure errors.</p>
+<p>We then create a <code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.dask.DaskDMatrix</span></code> object and pass it to
+<code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.dask.train()</span></code>, along with some other parameters, much like XGBoost’s
+normal, non-dask interface. Unlike that interface, <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">label</span></code> must be either
+<a class="reference external" title="(in Dask)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dask</span> <span class="pre">DataFrame</span></code></a> or <a class="reference external" title="(in Dask)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dask</span> <span class="pre">Array</span></code></a> instances.</p>
+<p>The primary difference with XGBoost’s dask interface is
+we pass our dask client as an additional argument for carrying out the computation. Note that if
+client is set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, XGBoost will use the default client returned by dask.</p>
+<p>There are two sets of APIs implemented in XGBoost.  The first set is functional API
+illustrated in above example.  Given the data and a set of parameters, the <code class="docutils literal notranslate"><span class="pre">train</span></code> function
+returns a model and the computation history as a Python dictionary:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">"booster"</span><span class="p">:</span> <span class="n">Booster</span><span class="p">,</span>
+  <span class="s2">"history"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>For prediction, pass the <code class="docutils literal notranslate"><span class="pre">output</span></code> returned by <code class="docutils literal notranslate"><span class="pre">train</span></code> into <code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.dask.predict()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prediction</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">)</span>
+<span class="c1"># Or equivalently, pass ``output['booster']``:</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">output</span><span class="p">[</span><span class="s1">'booster'</span><span class="p">],</span> <span class="n">dtrain</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Eliminating the construction of DaskDMatrix is also possible, this can make the
+computation a bit faster when meta information like <code class="docutils literal notranslate"><span class="pre">base_margin</span></code> is not needed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prediction</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+<span class="c1"># Use inplace version.</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">inplace_predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">prediction</span></code> is a dask <code class="docutils literal notranslate"><span class="pre">Array</span></code> object containing predictions from model if input
+is a <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code> or <code class="docutils literal notranslate"><span class="pre">da.Array</span></code>.  When putting dask collection directly into the
+<code class="docutils literal notranslate"><span class="pre">predict</span></code> function or using <code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.dask.inplace_predict()</span></code>, the output type
+depends on input data.  See next section for details.</p>
+<p>Alternatively, XGBoost also implements the Scikit-Learn interface with
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DaskXGBClassifier</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">DaskXGBRegressor</span></code>,
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DaskXGBRanker</span></code> and 2 random forest variances.  This wrapper is
+similar to the single node Scikit-Learn interface in xgboost, with dask collection as
+inputs and has an additional <code class="docutils literal notranslate"><span class="pre">client</span></code> attribute.  See following sections and
+<a class="reference internal" href="../python/dask-examples/index.html#dask-examples"><span class="std std-ref">XGBoost Dask Feature Walkthrough</span></a> for more examples.</p>
+</section>
+<section id="running-prediction">
+<h2>Running prediction<a class="headerlink" href="dask.html#running-prediction" title="Link to this heading"></a></h2>
+<p>In previous example we used <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code> as input to <code class="docutils literal notranslate"><span class="pre">predict</span></code> function.  In
+practice, it’s also possible to call <code class="docutils literal notranslate"><span class="pre">predict</span></code> function directly on dask collections
+like <code class="docutils literal notranslate"><span class="pre">Array</span></code> and <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> and might have better prediction performance.  When
+<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> is used as prediction input, the result is a dask <code class="docutils literal notranslate"><span class="pre">Series</span></code> instead of
+array.  Also, there’s in-place predict support on dask interface, which can help reducing
+both memory usage and prediction time.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># dtrain is the DaskDMatrix defined above.</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">booster</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>or equivalently:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># where X is a dask DataFrame or dask Array.</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">booster</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Also for inplace prediction:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># where X is a dask DataFrame or dask Array backed by cupy or cuDF.</span>
+<span class="n">booster</span><span class="o">.</span><span class="n">set_param</span><span class="p">({</span><span class="s2">"device"</span><span class="p">:</span> <span class="s2">"cuda"</span><span class="p">})</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">inplace_predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">booster</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When input is <code class="docutils literal notranslate"><span class="pre">da.Array</span></code> object, output is always <code class="docutils literal notranslate"><span class="pre">da.Array</span></code>.  However, if the input
+type is <code class="docutils literal notranslate"><span class="pre">dd.DataFrame</span></code>, output can be <code class="docutils literal notranslate"><span class="pre">dd.Series</span></code>, <code class="docutils literal notranslate"><span class="pre">dd.DataFrame</span></code> or <code class="docutils literal notranslate"><span class="pre">da.Array</span></code>,
+depending on output shape.  For example, when SHAP-based prediction is used, the return
+value can have 3 or 4 dimensions , in such cases an <code class="docutils literal notranslate"><span class="pre">Array</span></code> is always returned.</p>
+<p>The performance of running prediction, either using <code class="docutils literal notranslate"><span class="pre">predict</span></code> or <code class="docutils literal notranslate"><span class="pre">inplace_predict</span></code>, is
+sensitive to number of blocks.  Internally, it’s implemented using <code class="docutils literal notranslate"><span class="pre">da.map_blocks</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dd.map_partitions</span></code>.  When number of partitions is large and each of them have only
+small amount of data, the overhead of calling predict becomes visible.  On the other hand,
+if not using GPU, the number of threads used for prediction on each block matters.  Right
+now, xgboost uses single thread for each partition.  If the number of blocks on each
+workers is smaller than number of cores, then the CPU workers might not be fully utilized.</p>
+<p>One simple optimization for running consecutive predictions is using
+<a class="reference external" title="(in Dask.distributed v2026.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">distributed.Future</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="p">[</span><span class="n">X_0</span><span class="p">,</span> <span class="n">X_1</span><span class="p">,</span> <span class="n">X_2</span><span class="p">]</span>
+<span class="n">booster_f</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span> <span class="n">broadcast</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">futures</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">X</span> <span class="ow">in</span> <span class="n">dataset</span><span class="p">:</span>
+    <span class="c1"># Here we pass in a future instead of concrete booster</span>
+    <span class="n">shap_f</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">booster_f</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">pred_contribs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">futures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">shap_f</span><span class="p">)</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">futures</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This is only available on functional interface, as the Scikit-Learn wrapper doesn’t know
+how to maintain a valid future for booster.  To obtain the booster object from
+Scikit-Learn wrapper object:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">cls</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskXGBClassifier</span><span class="p">()</span>
+<span class="bp">cls</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">booster</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_booster</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="scikit-learn-estimator-interface">
+<h2>Scikit-Learn Estimator Interface<a class="headerlink" href="dask.html#scikit-learn-estimator-interface" title="Link to this heading"></a></h2>
+<p>As mentioned previously, there’s another interface that mimics the scikit-learn estimators
+with higher level of of abstraction.  The interface is easier to use compared to the
+functional interface but with more constraints.  It’s worth mentioning that, although the
+interface mimics scikit-learn estimators, it doesn’t work with normal scikit-learn
+utilities like <code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code> as scikit-learn doesn’t understand distributed dask data
+collection.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">distributed</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalCluster</span><span class="p">,</span> <span class="n">Client</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_data</span><span class="p">()</span>
+    <span class="n">clf</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskXGBClassifier</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">)</span>
+    <span class="n">clf</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>  <span class="c1"># assign the client</span>
+    <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)])</span>
+    <span class="n">proba</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">LocalCluster</span><span class="p">()</span> <span class="k">as</span> <span class="n">cluster</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="n">main</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="gpu-acceleration">
+<h2>GPU acceleration<a class="headerlink" href="dask.html#gpu-acceleration" title="Link to this heading"></a></h2>
+<p>For most of the use cases with GPUs, the <a class="reference external">Dask-CUDA</a> project should be used to create the cluster, which automatically configures the correct device ordinal for worker processes. As a result, users should NOT specify the ordinal (good: <code class="docutils literal notranslate"><span class="pre">device=cuda</span></code>, bad: <code class="docutils literal notranslate"><span class="pre">device=cuda:1</span></code>). See <a class="reference internal" href="../python/dask-examples/gpu_training.html#sphx-glr-python-dask-examples-gpu-training-py"><span class="std std-ref">Example of training with Dask on GPU</span></a> and <a class="reference internal" href="../python/dask-examples/sklearn_gpu_training.html#sphx-glr-python-dask-examples-sklearn-gpu-training-py"><span class="std std-ref">Use scikit-learn regressor interface with GPU histogram tree method</span></a> for worked examples.</p>
+</section>
+<section id="working-with-other-clusters">
+<h2>Working with other clusters<a class="headerlink" href="dask.html#working-with-other-clusters" title="Link to this heading"></a></h2>
+<p>Using Dask’s <code class="docutils literal notranslate"><span class="pre">LocalCluster</span></code> is convenient for getting started quickly on a local machine. Once you’re ready to scale your work, though, there are a number of ways to deploy Dask on a distributed cluster. You can use <a class="reference external">Dask-CUDA</a>, for example, for GPUs and you can use Dask Cloud Provider to <a class="reference external">deploy Dask clusters in the cloud</a>. See the <a class="reference external">Dask documentation for a more comprehensive list</a>.</p>
+<p>In the example below, a <code class="docutils literal notranslate"><span class="pre">KubeCluster</span></code> is used for <a class="reference external">deploying Dask on Kubernetes</a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dask_kubernetes.operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">KubeCluster</span>  <span class="c1"># Need to install the ``dask-kubernetes`` package</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dask_kubernetes.operator.kubecluster.kubecluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">CreateMode</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dask.distributed</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dask.array</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">da</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<span class="w">  </span><span class="sd">'''Connect to a remote kube cluster with GPU nodes and run training on it.'''</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="mi">1000</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">kWorkers</span> <span class="o">=</span> <span class="mi">2</span>                <span class="c1"># assuming you have 2 GPU nodes on that cluster.</span>
+    <span class="c1"># You need to work out the worker-spec yourself.  See document in dask_kubernetes for</span>
+    <span class="c1"># its usage.  Here we just want to show that XGBoost works on various clusters.</span>
+
+    <span class="c1"># See notes below for why we use pre-allocated cluster.</span>
+    <span class="k">with</span> <span class="n">KubeCluster</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"xgboost-test"</span><span class="p">,</span>
+        <span class="n">image</span><span class="o">=</span><span class="s2">"my-image-name:latest"</span><span class="p">,</span>
+        <span class="n">n_workers</span><span class="o">=</span><span class="n">kWorkers</span><span class="p">,</span>
+        <span class="n">create_mode</span><span class="o">=</span><span class="n">CreateMode</span><span class="o">.</span><span class="n">CONNECT_ONLY</span><span class="p">,</span>
+        <span class="n">shutdown_on_close</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">cluster</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="n">X</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">chunks</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+            <span class="n">regressor</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskXGBRegressor</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">regressor</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+            <span class="n">regressor</span><span class="o">.</span><span class="n">set_params</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s1">'hist'</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
+            <span class="n">regressor</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)])</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="c1"># Launch the kube cluster on somewhere like GKE, then run this as client process.</span>
+    <span class="c1"># main function will connect to that cluster and start training xgboost model.</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Different cluster classes might have subtle differences like network configuration, or
+specific cluster implementation might contains bugs that we are not aware of.  Open an
+issue if such case is found and there’s no documentation on how to resolve it in that
+cluster implementation.</p>
+<p>An interesting aspect of the Kubernetes cluster is that the pods may become available
+after the Dask workflow has begun, which can cause issues with distributed XGBoost since
+XGBoost expects the nodes used by input data to remain unchanged during training. To use
+Kubernetes clusters, it is necessary to wait for all the pods to be online before
+submitting XGBoost tasks. One can either create a wait function in Python or simply
+pre-allocate a cluster with k8s tools (like <code class="docutils literal notranslate"><span class="pre">kubectl</span></code>) before running dask workflows. To
+pre-allocate a cluster, we can first generate the cluster spec using dask kubernetes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dask_kubernetes.operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_cluster_spec</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">make_cluster_spec</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"xgboost-test"</span><span class="p">,</span> <span class="n">image</span><span class="o">=</span><span class="s2">"my-image-name:latest"</span><span class="p">,</span> <span class="n">n_workers</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"cluster-spec.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fd</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">fd</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>./cluster-spec.json
+</pre></div>
+</div>
+<p>Check whether the pods are available:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>pods
+</pre></div>
+</div>
+<p>Once all pods have been initialized, the Dask XGBoost workflow can be run, as in the
+previous example. It is important to ensure that the cluster sets the parameter
+<code class="docutils literal notranslate"><span class="pre">create_mode=CreateMode.CONNECT_ONLY</span></code> and optionally <code class="docutils literal notranslate"><span class="pre">shutdown_on_close=False</span></code> if you
+do not want to shut down the cluster after a single job.</p>
+</section>
+<section id="threads">
+<h2>Threads<a class="headerlink" href="dask.html#threads" title="Link to this heading"></a></h2>
+<p>XGBoost has built in support for parallel computation through threads by the setting
+<code class="docutils literal notranslate"><span class="pre">nthread</span></code> parameter (<code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> for scikit-learn).  If these parameters are set, they
+will override the configuration in Dask.  For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">dask</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">LocalCluster</span><span class="p">(</span><span class="n">n_workers</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">threads_per_worker</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span> <span class="k">as</span> <span class="n">cluster</span><span class="p">:</span>
+</pre></div>
+</div>
+<p>There are 4 threads allocated for each dask worker.  Then by default XGBoost will use 4
+threads in each process for training.  But if <code class="docutils literal notranslate"><span class="pre">nthread</span></code> parameter is set:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">client</span><span class="p">,</span>
+    <span class="p">{</span><span class="s2">"verbosity"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"nthread"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">},</span>
+    <span class="n">dtrain</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dtrain</span><span class="p">,</span> <span class="s2">"train"</span><span class="p">)],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>XGBoost will use 8 threads in each training process.</p>
+</section>
+<section id="working-with-asyncio">
+<h2>Working with asyncio<a class="headerlink" href="dask.html#working-with-asyncio" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.2.0.</span></p>
+</div>
+<p>XGBoost’s dask interface supports the new <a class="reference external" href="../../../../python/python-3.15-docs-html/library/asyncio.html#module-asyncio" title="(in Python v3.12)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">asyncio</span></code></a> in Python and can be
+integrated into asynchronous workflows.  For using dask with asynchronous operations,
+please refer to <a class="reference external">this dask example</a> and document in <a class="reference external">distributed</a>. To use XGBoost’s Dask
+interface asynchronously, the <code class="docutils literal notranslate"><span class="pre">client</span></code> which is passed as an argument for training and
+prediction must be operating in asynchronous mode by specifying <code class="docutils literal notranslate"><span class="pre">asynchronous=True</span></code> when
+the <code class="docutils literal notranslate"><span class="pre">client</span></code> is created (example below). All functions (including <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code>)
+provided by the functional interface will then return coroutines which can then be awaited
+to retrieve their result. Please note that XGBoost is a compute-bounded application, where
+parallelism is more important than concurrency. The support for <cite>asyncio</cite> is more about
+compatibility instead of performance gain.</p>
+<p>Functional interface:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">with</span> <span class="n">dask</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="n">scheduler_address</span><span class="p">,</span> <span class="n">asynchronous</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">generate_array</span><span class="p">()</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="k">await</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskDMatrix</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="k">await</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="p">{},</span> <span class="n">dtrain</span><span class="o">=</span><span class="n">m</span><span class="p">)</span>
+
+    <span class="n">with_m</span> <span class="o">=</span> <span class="k">await</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+    <span class="n">with_X</span> <span class="o">=</span> <span class="k">await</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+    <span class="n">inplace</span> <span class="o">=</span> <span class="k">await</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">inplace_predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+
+    <span class="c1"># Use ``client.compute`` instead of the ``compute`` method from dask collection</span>
+    <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">with_m</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>While for the Scikit-Learn interface, trivial methods like <code class="docutils literal notranslate"><span class="pre">set_params</span></code> and accessing class
+attributes like <code class="docutils literal notranslate"><span class="pre">evals_result()</span></code> do not require <code class="docutils literal notranslate"><span class="pre">await</span></code>.  Other methods involving
+actual computation will return a coroutine and hence require awaiting:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">with</span> <span class="n">dask</span><span class="o">.</span><span class="n">distributed</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="n">scheduler_address</span><span class="p">,</span> <span class="n">asynchronous</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">generate_array</span><span class="p">()</span>
+    <span class="n">regressor</span> <span class="o">=</span> <span class="k">await</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskXGBRegressor</span><span class="p">(</span><span class="n">verbosity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_estimators</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">regressor</span><span class="o">.</span><span class="n">set_params</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s1">'hist'</span><span class="p">)</span>  <span class="c1"># trivial method, synchronous operation</span>
+    <span class="n">regressor</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>  <span class="c1">#  accessing attribute, synchronous operation</span>
+    <span class="n">regressor</span> <span class="o">=</span> <span class="k">await</span> <span class="n">regressor</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)])</span>
+    <span class="n">prediction</span> <span class="o">=</span> <span class="k">await</span> <span class="n">regressor</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+    <span class="c1"># Use `client.compute` instead of the `compute` method from dask collection</span>
+    <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">prediction</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="evaluation-and-early-stopping">
+<h2>Evaluation and Early Stopping<a class="headerlink" href="dask.html#evaluation-and-early-stopping" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.3.0.</span></p>
+</div>
+<p>The Dask interface allows the use of validation sets that are stored in distributed collections (Dask DataFrame or Dask Array). These can be used for evaluation and early stopping.</p>
+<p>To enable early stopping, pass one or more validation sets containing <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code> objects.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dask.array</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">da</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span>
+
+<span class="n">num_rows</span> <span class="o">=</span> <span class="mf">1e6</span>
+<span class="n">num_features</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">num_partitions</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">rows_per_chunk</span> <span class="o">=</span> <span class="n">num_rows</span> <span class="o">/</span> <span class="n">num_partitions</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span>
+    <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">num_rows</span><span class="p">,</span> <span class="n">num_features</span><span class="p">),</span>
+    <span class="n">chunks</span><span class="o">=</span><span class="p">(</span><span class="n">rows_per_chunk</span><span class="p">,</span> <span class="n">num_features</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">labels</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span>
+    <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">num_rows</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">chunks</span><span class="o">=</span><span class="p">(</span><span class="n">rows_per_chunk</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">X_eval</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span>
+    <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">num_rows</span><span class="p">,</span> <span class="n">num_features</span><span class="p">),</span>
+    <span class="n">chunks</span><span class="o">=</span><span class="p">(</span><span class="n">rows_per_chunk</span><span class="p">,</span> <span class="n">num_features</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">y_eval</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span>
+    <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">num_rows</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">chunks</span><span class="o">=</span><span class="p">(</span><span class="n">rows_per_chunk</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskDMatrix</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="n">labels</span>
+<span class="p">)</span>
+
+<span class="n">dvalid</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskDMatrix</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">X_eval</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="n">y_eval</span>
+<span class="p">)</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">params</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"reg:squarederror"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">dtrain</span><span class="o">=</span><span class="n">dtrain</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dvalid</span><span class="p">,</span> <span class="s2">"valid1"</span><span class="p">)],</span>
+    <span class="n">early_stopping_rounds</span><span class="o">=</span><span class="mi">3</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>When validation sets are provided to <code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.dask.train()</span></code> in this way, the model object returned by <code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.dask.train()</span></code> contains a history of evaluation metrics for each validation set, across all boosting rounds.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"history"</span><span class="p">])</span>
+<span class="c1"># {'valid1': OrderedDict([('rmse', [0.28857, 0.28858, 0.288592, 0.288598])])}</span>
+</pre></div>
+</div>
+<p>If early stopping is enabled by also passing <code class="docutils literal notranslate"><span class="pre">early_stopping_rounds</span></code>, you can check the best iteration in the returned booster.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">booster</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booster"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">booster</span><span class="o">.</span><span class="n">best_iteration</span><span class="p">)</span>
+<span class="n">best_model</span> <span class="o">=</span> <span class="n">booster</span><span class="p">[:</span> <span class="n">booster</span><span class="o">.</span><span class="n">best_iteration</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="other-customization">
+<h2>Other customization<a class="headerlink" href="dask.html#other-customization" title="Link to this heading"></a></h2>
+<p>XGBoost dask interface accepts other advanced features found in single node Python
+interface, including callback functions, custom evaluation metric and objective:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">eval_error_metric</span><span class="p">(</span><span class="n">predt</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">):</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">get_label</span><span class="p">()</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">gt</span> <span class="o">=</span> <span class="n">predt</span> <span class="o">&gt;</span> <span class="mf">0.5</span>
+    <span class="n">r</span><span class="p">[</span><span class="n">gt</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">label</span><span class="p">[</span><span class="n">gt</span><span class="p">]</span>
+    <span class="n">le</span> <span class="o">=</span> <span class="n">predt</span> <span class="o">&lt;=</span> <span class="mf">0.5</span>
+    <span class="n">r</span><span class="p">[</span><span class="n">le</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span><span class="p">[</span><span class="n">le</span><span class="p">]</span>
+    <span class="k">return</span> <span class="s1">'CustomErr'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+
+<span class="c1"># custom callback</span>
+<span class="n">early_stop</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">EarlyStopping</span><span class="p">(</span>
+    <span class="n">rounds</span><span class="o">=</span><span class="n">early_stopping_rounds</span><span class="p">,</span>
+    <span class="n">metric_name</span><span class="o">=</span><span class="s2">"CustomErr"</span><span class="p">,</span>
+    <span class="n">data_name</span><span class="o">=</span><span class="s2">"Train"</span><span class="p">,</span>
+    <span class="n">save_best</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">booster</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">client</span><span class="p">,</span>
+    <span class="n">params</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"binary:logistic"</span><span class="p">,</span>
+        <span class="s2">"eval_metric"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"error"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">],</span>
+        <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">dtrain</span><span class="o">=</span><span class="n">D_train</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">D_train</span><span class="p">,</span> <span class="s2">"Train"</span><span class="p">),</span> <span class="p">(</span><span class="n">D_valid</span><span class="p">,</span> <span class="s2">"Valid"</span><span class="p">)],</span>
+    <span class="n">feval</span><span class="o">=</span><span class="n">eval_error_metric</span><span class="p">,</span>  <span class="c1"># custom evaluation metric</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">early_stop</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="hyper-parameter-tuning">
+<h2>Hyper-parameter tuning<a class="headerlink" href="dask.html#hyper-parameter-tuning" title="Link to this heading"></a></h2>
+<p>See <a class="reference external">https://github.com/coiled/dask-xgboost-nyctaxi</a> for a set of examples of using XGBoost
+with dask and optuna.</p>
+</section>
+<section id="learning-to-rank">
+<span id="ltr-dask"></span><h2>Learning to Rank<a class="headerlink" href="dask.html#learning-to-rank" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.0.0.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Position debiasing is not yet supported.</p>
+</div>
+</div></blockquote>
+<p>There are two operation modes in the Dask learning to rank for performance reasons. The
+difference is whether a distributed global sort is needed. Please see <a class="reference internal" href="learning_to_rank.html#ltr-dist"><span class="std std-ref">Distributed Training</span></a> for
+how ranking works with distributed training in general. Below we will discuss some of the
+Dask-specific features.</p>
+<p>First, if you use the <code class="xref py py-class docutils literal notranslate"><span class="pre">DaskQuantileDMatrix</span></code> interface or the
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DaskXGBRanker</span></code> with <code class="docutils literal notranslate"><span class="pre">allow_group_split</span></code> set to <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+XGBoost will try to sort and group the samples for each worker based on the query ID. This
+mode tries to skip the global sort and sort only worker-local data, and hence no
+inter-worker data shuffle. Please note that even worker-local sort is costly, particularly
+in terms of memory usage as there’s no spilling when
+<a class="reference external" href="../../../../pandas/reference/api/pandas.DataFrame.sort_values.html#pandas.DataFrame.sort_values" title="(in pandas v3.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sort_values()</span></code></a> is used, and we need to concatenate the
+data. XGBoost first checks whether the QID is already sorted before actually performing
+the sorting operation. One can choose this if the query groups are relatively consecutive,
+meaning most of the samples within a query group are close to each other and are likely to
+be resided to the same worker. Don’t use this if you have performed a random shuffle on
+your data.</p>
+<p>If the input data is random, then there’s no way we can guarantee most of data within the
+same group being in the same worker. For large query groups, this might not be an
+issue. But for small query groups, it’s possible that each worker gets only one or two
+samples from their group for all groups, which can lead to disastrous performance. In that
+case, we can partition the data according to query group, which is the default behavior of
+the <code class="xref py py-class docutils literal notranslate"><span class="pre">DaskXGBRanker</span></code> unless the <code class="docutils literal notranslate"><span class="pre">allow_group_split</span></code> is set to
+<code class="docutils literal notranslate"><span class="pre">True</span></code>. This mode performs a sort and a groupby on the entire dataset in addition to an
+encoding operation for the query group IDs. Along with partition fragmentation, this
+option can lead to slow performance. See
+<a class="reference internal" href="../python/dask-examples/dask_learning_to_rank.html#sphx-glr-python-dask-examples-dask-learning-to-rank-py"><span class="std std-ref">Learning to rank with the Dask Interface</span></a> for a worked example.</p>
+</section>
+<section id="troubleshooting">
+<span id="tracker-ip"></span><h2>Troubleshooting<a class="headerlink" href="dask.html#troubleshooting" title="Link to this heading"></a></h2>
+<ul>
+<li><p>In some environments XGBoost might fail to resolve the IP address of the scheduler, a
+symptom is user receiving <code class="docutils literal notranslate"><span class="pre">OSError:</span> <span class="pre">[Errno</span> <span class="pre">99]</span> <span class="pre">Cannot</span> <span class="pre">assign</span> <span class="pre">requested</span> <span class="pre">address</span></code> error
+during training.  A quick workaround is to specify the address explicitly.  To do that
+the collective <a class="reference internal" href="../python/python_api.html#xgboost.collective.Config" title="xgboost.collective.Config"><code class="xref py py-class docutils literal notranslate"><span class="pre">Config</span></code></a> is used:</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.0.0.</span></p>
+</div>
+</li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dask</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">distributed</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xgboost.collective</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span>
+
+<span class="c1"># let xgboost know the scheduler address</span>
+<span class="n">coll_cfg</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="n">retry</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">tracker_host_ip</span><span class="o">=</span><span class="s2">"10.23.170.98"</span><span class="p">,</span> <span class="n">tracker_port</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="n">scheduler_file</span><span class="o">=</span><span class="s2">"sched.json"</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">reg</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskXGBRegressor</span><span class="p">(</span><span class="n">coll_cfg</span><span class="o">=</span><span class="n">coll_cfg</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Please note that XGBoost requires a different port than dask. By default, on a unix-like
+system XGBoost uses the port 0 to find available ports, which may fail if a user is
+running in a restricted docker environment. In this case, please open additional ports
+in the container and specify it as in the above snippet.</p></li>
+<li><p>If you encounter a NCCL system error while training with GPU enabled, which usually
+includes the error message <cite>NCCL failure: unhandled system error</cite>, you can specify its
+network configuration using one of the environment variables listed in the <a class="reference external">NCCL
+document</a> such as
+the <code class="docutils literal notranslate"><span class="pre">NCCL_SOCKET_IFNAME</span></code>. In addition, you can use <code class="docutils literal notranslate"><span class="pre">NCCL_DEBUG</span></code> to obtain debug
+logs.</p></li>
+<li><p>If NCCL fails to initialize in a container environment, it might be caused by limited
+system shared memory. With docker, one can try the flag: <cite>–shm-size=4g</cite>.</p></li>
+<li><p>MIG (Multi-Instance GPU) is not yet supported by NCCL. You will receive an error message
+that includes <cite>Multiple processes within a communication group …</cite> upon initialization.</p></li>
+</ul>
+<ul id="nccl-load">
+<li><p>Starting from version 2.1.0, to reduce the size of the binary wheel, the XGBoost package
+(installed using pip) loads NCCL from the environment instead of bundling it
+directly. This means that if you encounter an error message like
+“Failed to load nccl …”, it indicates that NCCL is not installed or properly
+configured in your environment.</p>
+<p>To resolve this issue, you can install NCCL using pip:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>nvidia-nccl-cu12<span class="w"> </span><span class="c1"># (or with any compatible CUDA version)</span>
+</pre></div>
+</div>
+<p>The default conda installation of XGBoost should not encounter this error. If you are
+using a customized XGBoost, please make sure one of the following is true:</p>
+<ul class="simple">
+<li><p>XGBoost is NOT compiled with the <cite>USE_DLOPEN_NCCL</cite> flag.</p></li>
+<li><p>The <cite>dmlc_nccl_path</cite> parameter is set to full NCCL path when initializing the collective.</p></li>
+</ul>
+<p>Here are some additional tips for troubleshooting NCCL dependency issues:</p>
+<ul class="simple">
+<li><p>Check the NCCL installation path and verify that it’s installed correctly. We try to
+find NCCL by using <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">nvidia.nccl</span> <span class="pre">import</span> <span class="pre">lib</span></code> in Python when XGBoost is installed
+using pip.</p></li>
+<li><p>Ensure that you have the correct CUDA version installed. NCCL requires a compatible
+CUDA version to function properly.</p></li>
+<li><p>If you are not using distributed training with XGBoost and yet see this error, please
+open an issue on GitHub.</p></li>
+<li><p>If you continue to encounter NCCL dependency issues, please open an issue on GitHub.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="ipv6-support">
+<h2>IPv6 Support<a class="headerlink" href="dask.html#ipv6-support" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.7.0.</span></p>
+</div>
+<p>XGBoost has initial IPv6 support for the dask interface on Linux. Due to most of the
+cluster support for IPv6 is partial (dual stack instead of IPv6 only), we require
+additional user configuration similar to <a class="reference internal" href="dask.html#tracker-ip"><span class="std std-ref">Troubleshooting</span></a> to help XGBoost obtain the
+correct address information:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">distributed</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xgboost.collective</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span>
+
+<span class="c1"># Configure the tracker host without Dask's bracket notation.</span>
+<span class="n">coll_cfg</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="n">tracker_host_ip</span><span class="o">=</span><span class="s2">"fd20:b6f:f759:9800::"</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="s2">"[fd20:b6f:f759:9800::]"</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">reg</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskXGBRegressor</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">coll_cfg</span><span class="o">=</span><span class="n">coll_cfg</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When GPU is used, XGBoost employs <a class="reference external">NCCL</a> as the
+underlying communication framework, which may require some additional configuration via
+environment variable depending on the setting of the cluster. Please note that IPv6
+support is Unix only.</p>
+</section>
+<section id="logging-the-evaluation-results">
+<h2>Logging the evaluation results<a class="headerlink" href="dask.html#logging-the-evaluation-results" title="Link to this heading"></a></h2>
+<p>By default, the Dask interface prints evaluation results in the scheduler process. This
+makes it difficult for a user to monitor training progress. We can define custom
+evaluation monitors using callback functions. See
+<a class="reference internal" href="../python/dask-examples/forward_logging.html#sphx-glr-python-dask-examples-forward-logging-py"><span class="std std-ref">Example of forwarding evaluation logs to the client</span></a> for a worked example on how to
+forward the logs to the client process. In the example, there are two potential solutions
+using Dask builtin methods, including <a class="reference external" title="(in Dask.distributed v2026.11.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">distributed.Client.forward_logging()</span></code></a> and
+<a class="reference external" title="(in Dask.distributed v2026.11.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">distributed.print()</span></code></a>. Both of them have some caveats but can be a good starting
+point for developing more sophisticated methods like writing to files.</p>
+</section>
+<section id="why-is-the-initialization-of-daskdmatrix-so-slow-and-throws-weird-errors">
+<h2>Why is the initialization of <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code>  so slow and throws weird errors<a class="headerlink" href="dask.html#why-is-the-initialization-of-daskdmatrix-so-slow-and-throws-weird-errors" title="Link to this heading"></a></h2>
+<p>The dask API in XGBoost requires construction of <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code>.  With the Scikit-Learn
+interface, <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code> is implicitly constructed for all input data during the <code class="docutils literal notranslate"><span class="pre">fit</span></code> or
+<code class="docutils literal notranslate"><span class="pre">predict</span></code> steps.  You might have observed that <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code> construction can take large amounts of time,
+and sometimes throws errors that don’t seem to be relevant to <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code>.  Here is a
+brief explanation for why.  By default most dask computations are <a class="reference external">lazily evaluated</a>, which
+means that computation is not carried out until you explicitly ask for a result by, for example,
+calling <code class="docutils literal notranslate"><span class="pre">compute()</span></code>.  See the previous link for details in dask, and <a class="reference external">this wiki</a> for information on the general concept of lazy evaluation.
+The <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code> constructor forces lazy computations to be evaluated, which means it’s
+where all your earlier computation actually being carried out, including operations like
+<code class="docutils literal notranslate"><span class="pre">dd.read_csv()</span></code>.  To isolate the computation in <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code> from other lazy
+computations, one can explicitly wait for results of input data before constructing a <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code>.
+Also dask’s <a class="reference external">diagnostics dashboard</a> can be used to
+monitor what operations are currently being performed.</p>
+</section>
+<section id="reproducible-result">
+<h2>Reproducible Result<a class="headerlink" href="dask.html#reproducible-result" title="Link to this heading"></a></h2>
+<p>In a single node mode, we can always expect the same training result between runs as along
+as the underlying platforms are the same. However, it’s difficult to obtain reproducible
+result in a distributed environment, since the tasks might get different machine
+allocation or have different amount of available resources during different
+sessions. There are heuristics and guidelines on how to achieve it but no proven method
+for guaranteeing such deterministic behavior. The Dask interface in XGBoost tries to
+provide reproducible result with best effort. This section highlights some known criteria
+and try to share some insights into the issue.</p>
+<p>There are primarily two different tasks for XGBoost the carry out, training and
+inference. Inference is reproducible given the same software and hardware along with the
+same run-time configurations. The remaining of this section will focus on training.</p>
+<p>Many of the challenges come from the fact that we are using approximation algorithms, The
+sketching algorithm used to find histogram bins is an approximation to the exact quantile
+algorithm, the <cite>AUC</cite> metric in a distributed environment is an approximation to the exact
+<cite>AUC</cite> score, and floating-point number is an approximation to real number. Floating-point
+is an issue as its summation is not associative, meaning <span class="math notranslate nohighlight">\((a + b) + c\)</span> does not
+necessarily equal to <span class="math notranslate nohighlight">\(a + (b + c)\)</span>, even though this property holds true for real
+number. As a result, whenever we change the order of a summation, the result can
+differ. This imposes the requirement that, in order to have reproducible output from
+XGBoost, the entire pipeline needs to be reproducible.</p>
+<ul class="simple">
+<li><p>The software stack is the same for each runs. This goes without saying. XGBoost might
+generate different outputs between different versions. This is expected as we might
+change the default value of hyper-parameter, or the parallel strategy that generates
+different floating-point result. We guarantee the correctness the algorithms, but there
+are lots of wiggle room for the final output. The situation is similar for many
+dependencies, for instance, the random number generator might differ from platform to
+platform.</p></li>
+<li><p>The hardware stack is the same for each runs. This includes the number of workers, and
+the amount of available resources on each worker. XGBoost can generate different results
+using different number of workers. This is caused by the approximation issue mentioned
+previously.</p></li>
+<li><p>Similar to the hardware constraint, the network topology is also a factor in final
+output. If we change topology the workers might be ordered differently, leading to
+different ordering of floating-point operations.</p></li>
+<li><p>The random seed used in various place of the pipeline.</p></li>
+<li><p>The partitioning of data needs to be reproducible. This is related to the available
+resources on each worker. Dask might partition the data differently for each run
+according to its own scheduling policy. For instance, if there are some additional tasks
+in the cluster while you are running the second training session for XGBoost, some of
+the workers might have constrained memory and Dask may not push the training data for
+XGBoost to that worker. This change in data partitioning can lead to different output
+models. If you are using a shared Dask cluster, then the result is likely to vary
+between runs.</p></li>
+<li><p>The operations performed on dataframes need to be reproducible. There are some
+operations like <cite>DataFrame.merge</cite> not being deterministic on parallel hardwares like GPU
+where the order of the index might differ from run to run.</p></li>
+</ul>
+<p>It’s expected to have different results when training the model in a distributed
+environment than training the model using a single node due to aforementioned criteria.</p>
+</section>
+<section id="memory-usage">
+<h2>Memory Usage<a class="headerlink" href="dask.html#memory-usage" title="Link to this heading"></a></h2>
+<p>Here are some practices on reducing memory usage with dask and xgboost.</p>
+<ul class="simple">
+<li><p>In a distributed work flow, data is best loaded by dask collections directly instead of
+loaded by client process.  When loading with client process is unavoidable, use
+<code class="docutils literal notranslate"><span class="pre">client.scatter</span></code> to distribute data from client process to workers.  See [2] for a
+nice summary.</p></li>
+<li><p>When using GPU input, like dataframe loaded by <code class="docutils literal notranslate"><span class="pre">dask_cudf</span></code>, you can try
+<code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.dask.DaskQuantileDMatrix</span></code> as a drop in replacement for <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code>
+to reduce overall memory usage.  See
+<a class="reference internal" href="../python/dask-examples/gpu_training.html#sphx-glr-python-dask-examples-gpu-training-py"><span class="std std-ref">Example of training with Dask on GPU</span></a> for an example.</p></li>
+<li><p>Use in-place prediction when possible.</p></li>
+</ul>
+<p>References:</p>
+<ol class="arabic simple">
+<li><p><a class="reference external">https://github.com/dask/dask/issues/6833</a></p></li>
+<li><p><a class="reference external">https://stackoverflow.com/questions/45941528/how-to-efficiently-send-a-large-numpy-array-to-the-cluster-with-dask-array</a></p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="kubernetes.html" class="btn btn-neutral float-left" title="Distributed XGBoost on Kubernetes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="spark_estimator.html" class="btn btn-neutral float-right" title="Distributed XGBoost with PySpark" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

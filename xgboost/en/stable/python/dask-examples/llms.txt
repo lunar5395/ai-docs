@@ -1,0 +1,22 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [XGBoost Dask Feature Walkthrough](index.html.md): This directory contains some demonstrations for using dask with XGBoost. For an
+- [Use scikit-learn regressor interface with CPU histogram tree method](sklearn_cpu_training.html.md): Page content
+- [Use scikit-learn regressor interface with GPU histogram tree method](sklearn_gpu_training.html.md): Page content
+- [Example of training with Dask on CPU](cpu_training.html.md): Page content
+- [Example of training survival model with Dask on CPU](cpu_survival.html.md): Page content
+- [Example of using callbacks with Dask](dask_callbacks.html.md): Page content
+- [Example of training with Dask on GPU](gpu_training.html.md): Page content
+- [Example of forwarding evaluation logs to the client](forward_logging.html.md): The example runs on GPU. Two classes are defined to show how to use Dask builtins to
+- [Learning to rank with the Dask Interface](dask_learning_to_rank.html.md): &gt; #### Versionadded
+- [Computation times](sg_execution_times.html.md): 00:00.000 total execution time for 8 files from python/dask-examples:
+
+## Optional
+
+- [Top-level llms.txt](../../llms.txt): Complete documentation index.

@@ -1,0 +1,345 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="python_intro.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Package Introduction &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="python_intro.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Using the Scikit-Learn Estimator Interface" href="sklearn_estimator.html" />
+    <link rel="prev" title="XGBoost Python Package" href="index.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/python_intro.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Python Package</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="python_intro.html#">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Python Package</a></li>
+      <li class="breadcrumb-item active">Python Package Introduction</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="python-package-introduction">
+<h1>Python Package Introduction<a class="headerlink" href="python_intro.html#python-package-introduction" title="Link to this heading"></a></h1>
+<p>This document gives a basic walkthrough of the xgboost package for Python.  The Python
+package is consisted of 3 different interfaces, including native interface, scikit-learn
+interface and dask interface.  For introduction to dask interface please see
+<a class="reference internal" href="../tutorials/dask.html"><span class="doc">Distributed XGBoost with Dask</span></a>.</p>
+<p><strong>List of other Helpful Links</strong></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="examples/index.html"><span class="doc">XGBoost Python Feature Walkthrough</span></a></p></li>
+<li><p><a class="reference internal" href="python_api.html"><span class="doc">Python API Reference</span></a></p></li>
+</ul>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="python_intro.html#install-xgboost" id="id1">Install XGBoost</a></p></li>
+<li><p><a class="reference internal" href="python_intro.html#data-interface" id="id2">Data Interface</a></p></li>
+<li><p><a class="reference internal" href="python_intro.html#setting-parameters" id="id3">Setting Parameters</a></p></li>
+<li><p><a class="reference internal" href="python_intro.html#training" id="id4">Training</a></p></li>
+<li><p><a class="reference internal" href="python_intro.html#early-stopping" id="id5">Early Stopping</a></p></li>
+<li><p><a class="reference internal" href="python_intro.html#prediction" id="id6">Prediction</a></p></li>
+<li><p><a class="reference internal" href="python_intro.html#plotting" id="id7">Plotting</a></p></li>
+<li><p><a class="reference internal" href="python_intro.html#scikit-learn-interface" id="id8">Scikit-Learn interface</a></p></li>
+</ul>
+</nav>
+<section id="install-xgboost">
+<h2>Install XGBoost<a class="headerlink" href="python_intro.html#install-xgboost" title="Link to this heading"></a></h2>
+<p>To install XGBoost, follow instructions in <a class="reference internal" href="../install.html"><span class="doc">Installation Guide</span></a>.</p>
+<p>To verify your installation, run the following in Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+</pre></div>
+</div>
+</section>
+<section id="data-interface">
+<span id="python-data-interface"></span><h2>Data Interface<a class="headerlink" href="python_intro.html#data-interface" title="Link to this heading"></a></h2>
+<p>The XGBoost Python module is able to load data from many different types of data format including both CPU and GPU data structures. For a comprehensive list of supported data types, please reference the <a class="reference internal" href="data_input.html"><span class="doc">Supported Python data structures</span></a>. For a detailed description of text input formats, please visit <a class="reference internal" href="../tutorials/input_format.html"><span class="doc">Text Input Format of DMatrix</span></a>.</p>
+<p>The input data is stored in a <a class="reference internal" href="python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code></a> object. For the sklearn estimator interface, a <code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code> or a <code class="xref py py-class docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code> is created depending on the chosen algorithm and the input, see the sklearn API reference for details. We will illustrate some of the basic input types using the <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code> here.</p>
+<ul>
+<li><p>To load a NumPy array into <a class="reference internal" href="python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># 5 entities, each contains 10 features</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># binary target</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>To load a <a class="reference external" title="(in SciPy v1.18.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy.sparse</span></code></a> array into <a class="reference internal" href="python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">csr</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">dat</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">)))</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">csr</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>To load a Pandas data frame into <a class="reference internal" href="python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">)),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">])</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Saving <a class="reference internal" href="python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code></a> into a XGBoost binary file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># 5 entities, each contains 10 features</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># binary target</span>
+<span class="n">dtrain</span><span class="o">.</span><span class="n">save_binary</span><span class="p">(</span><span class="s1">'train.buffer'</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Missing values can be replaced by a default value in the <a class="reference internal" href="python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code></a> constructor:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Weights can be set when needed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="setting-parameters">
+<h2>Setting Parameters<a class="headerlink" href="python_intro.html#setting-parameters" title="Link to this heading"></a></h2>
+<p>XGBoost can use either a list of pairs or a dictionary to set <a class="reference internal" href="../parameter.html"><span class="doc">parameters</span></a>. For instance:</p>
+<ul>
+<li><p>Booster parameters</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">param</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'max_depth'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'eta'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'objective'</span><span class="p">:</span> <span class="s1">'binary:logistic'</span><span class="p">}</span>
+<span class="n">param</span><span class="p">[</span><span class="s1">'nthread'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">param</span><span class="p">[</span><span class="s1">'eval_metric'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'auc'</span>
+</pre></div>
+</div>
+</li>
+<li><p>You can also specify multiple eval metrics:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">param</span><span class="p">[</span><span class="s1">'eval_metric'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'auc'</span><span class="p">,</span> <span class="s1">'ams@0'</span><span class="p">]</span>
+
+<span class="c1"># alternatively:</span>
+<span class="c1"># plst = param.items()</span>
+<span class="c1"># plst += [('eval_metric', 'ams@0')]</span>
+</pre></div>
+</div>
+</li>
+<li><p>Specify validations set to watch performance</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">evallist</span> <span class="o">=</span> <span class="p">[(</span><span class="n">dtrain</span><span class="p">,</span> <span class="s1">'train'</span><span class="p">),</span> <span class="p">(</span><span class="n">dtest</span><span class="p">,</span> <span class="s1">'eval'</span><span class="p">)]</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="training">
+<h2>Training<a class="headerlink" href="python_intro.html#training" title="Link to this heading"></a></h2>
+<p>Training a model requires a parameter list and data set.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">num_round</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">bst</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span> <span class="n">num_round</span><span class="p">,</span> <span class="n">evallist</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>After training, the model can be saved into <code class="docutils literal notranslate"><span class="pre">JSON</span></code> or <code class="docutils literal notranslate"><span class="pre">UBJSON</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bst</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s1">'model.ubj'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The model and its feature map can also be dumped to a text file.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># dump model</span>
+<span class="n">bst</span><span class="o">.</span><span class="n">dump_model</span><span class="p">(</span><span class="s1">'dump.raw.txt'</span><span class="p">)</span>
+<span class="c1"># dump model with feature map</span>
+<span class="n">bst</span><span class="o">.</span><span class="n">dump_model</span><span class="p">(</span><span class="s1">'dump.raw.txt'</span><span class="p">,</span> <span class="s1">'featmap.txt'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A saved model can be loaded as follows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bst</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span><span class="p">({</span><span class="s1">'nthread'</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>  <span class="c1"># init model</span>
+<span class="n">bst</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s1">'model.ubj'</span><span class="p">)</span>  <span class="c1"># load model data</span>
+</pre></div>
+</div>
+<p>Methods including <cite>update</cite> and <cite>boost</cite> from <a class="reference internal" href="python_api.html#xgboost.Booster" title="xgboost.Booster"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.Booster</span></code></a> are designed for
+internal usage only.  The wrapper function <a class="reference internal" href="python_api.html#xgboost.train" title="xgboost.train"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.train</span></code></a> does some
+pre-configuration including setting up caches and some other parameters.</p>
+</section>
+<section id="early-stopping">
+<h2>Early Stopping<a class="headerlink" href="python_intro.html#early-stopping" title="Link to this heading"></a></h2>
+<p>If you have a validation set, you can use early stopping to find the optimal number of boosting rounds.
+Early stopping requires at least one set in <code class="docutils literal notranslate"><span class="pre">evals</span></code>. If there’s more than one, it will use the last.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">train</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">evals</span><span class="o">=</span><span class="n">evals</span><span class="p">,</span> <span class="n">early_stopping_rounds</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The model will train until the validation score stops improving. Validation error needs to decrease at least every <code class="docutils literal notranslate"><span class="pre">early_stopping_rounds</span></code> to continue training.</p>
+<p>If early stopping occurs, the model will have two additional fields: <code class="docutils literal notranslate"><span class="pre">bst.best_score</span></code>, <code class="docutils literal notranslate"><span class="pre">bst.best_iteration</span></code>.  Note that <a class="reference internal" href="python_api.html#xgboost.train" title="xgboost.train"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.train()</span></code></a> will return a model from the last iteration, not the best one.</p>
+<p>This works with both metrics to minimize (RMSE, log loss, etc.) and to maximize (MAP, NDCG, AUC). Note that if you specify more than one evaluation metric the last one in <code class="docutils literal notranslate"><span class="pre">param['eval_metric']</span></code> is used for early stopping.</p>
+</section>
+<section id="prediction">
+<h2>Prediction<a class="headerlink" href="python_intro.html#prediction" title="Link to this heading"></a></h2>
+<p>A model that has been trained or loaded can perform predictions on data sets.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 7 entities, each contains 10 features</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">dtest</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">ypred</span> <span class="o">=</span> <span class="n">bst</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dtest</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If early stopping is enabled during training, you can get predictions from the best iteration with <code class="docutils literal notranslate"><span class="pre">bst.best_iteration</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ypred</span> <span class="o">=</span> <span class="n">bst</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dtest</span><span class="p">,</span> <span class="n">iteration_range</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bst</span><span class="o">.</span><span class="n">best_iteration</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="plotting">
+<h2>Plotting<a class="headerlink" href="python_intro.html#plotting" title="Link to this heading"></a></h2>
+<p>You can use plotting module to plot importance and output tree.</p>
+<p>To plot importance, use <a class="reference internal" href="python_api.html#xgboost.plot_importance" title="xgboost.plot_importance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.plot_importance()</span></code></a>. This function requires <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> to be installed.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">xgb</span><span class="o">.</span><span class="n">plot_importance</span><span class="p">(</span><span class="n">bst</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To plot the output tree via <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, use <a class="reference internal" href="python_api.html#xgboost.plot_tree" title="xgboost.plot_tree"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.plot_tree()</span></code></a>, specifying the ordinal number of the target tree. This function requires <code class="docutils literal notranslate"><span class="pre">graphviz</span></code> and <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">xgb</span><span class="o">.</span><span class="n">plot_tree</span><span class="p">(</span><span class="n">bst</span><span class="p">,</span> <span class="n">num_trees</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When you use <code class="docutils literal notranslate"><span class="pre">IPython</span></code>, you can use the <a class="reference internal" href="python_api.html#xgboost.to_graphviz" title="xgboost.to_graphviz"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.to_graphviz()</span></code></a> function, which converts the target tree to a <code class="docutils literal notranslate"><span class="pre">graphviz</span></code> instance. The <code class="docutils literal notranslate"><span class="pre">graphviz</span></code> instance is automatically rendered in <code class="docutils literal notranslate"><span class="pre">IPython</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">xgb</span><span class="o">.</span><span class="n">to_graphviz</span><span class="p">(</span><span class="n">bst</span><span class="p">,</span> <span class="n">num_trees</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="scikit-learn-interface">
+<h2>Scikit-Learn interface<a class="headerlink" href="python_intro.html#scikit-learn-interface" title="Link to this heading"></a></h2>
+<p>XGBoost provides an easy to use scikit-learn interface for some pre-defined models
+including regression, classification and ranking. See <a class="reference internal" href="sklearn_estimator.html"><span class="doc">Using the Scikit-Learn Estimator Interface</span></a>
+for more info.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use "hist" for training the model.</span>
+<span class="n">reg</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBRegressor</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
+<span class="c1"># Fit the model using predictor X and response y.</span>
+<span class="n">reg</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="c1"># Save model into JSON format.</span>
+<span class="n">reg</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s2">"regressor.json"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>User can still access the underlying booster model when needed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">booster</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span> <span class="o">=</span> <span class="n">reg</span><span class="o">.</span><span class="n">get_booster</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="XGBoost Python Package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sklearn_estimator.html" class="btn btn-neutral float-right" title="Using the Scikit-Learn Estimator Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

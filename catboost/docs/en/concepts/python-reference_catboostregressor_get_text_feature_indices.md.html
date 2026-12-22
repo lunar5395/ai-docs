@@ -1,0 +1,35 @@
+---
+metadata:
+  - name: generator
+    content: Diplodoc Platform v5.73.3
+alternate:
+  - https://catboost.ai/docs/en/concepts/python-reference_catboostregressor_get_text_feature_indices.md
+  - href: https://catboost.ai/docs/en/concepts/python-reference_catboostregressor_get_text_feature_indices.md
+    type: text/markdown
+    title: Markdown version
+  - href: https://catboost.ai/docs/en/llms.txt?revision=r22692017
+    rel: describedby
+---
+> **Documentation capabilities:** Search, read sources, and browse this documentation: [agent guide](https://catboost.ai/docs/docs-api/agent/overview?project=catboost&lang=en).
+
+> **Documentation Index:** Fetch the complete configuration index at https://catboost.ai/docs/en/llms.txt?revision=r22692017
+
+<!-- source: en/_includes/work_src/reusage-python/model__get_text_feature_indices.md -->
+# get_text_feature_indices
+
+Return the indices of text features used by the model. The method is available after fitting or loading a model.
+
+## Method call format {#method-call-format}
+
+```python
+get_text_feature_indices()
+```
+
+## Type of return value {#output-format}
+
+list of integer feature indices.
+
+To recover the type of every feature, call this method together with
+`get_cat_feature_indices()` and `get_embedding_feature_indices()`. Feature indices that are
+not returned by any of these methods are numerical.
+<!-- endsource: en/_includes/work_src/reusage-python/model__get_text_feature_indices.md -->

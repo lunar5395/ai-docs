@@ -1,0 +1,210 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages
+
+- [XGBoost Documentation](index.html.md): XGBoost is an optimized distributed gradient boosting library designed to be highly efficient, flexi...
+- [Installation Guide](install.html.md): XGBoost provides binary packages for some language bindings. The binary packages support
+- [Building From Source](build.html.md): This page gives instructions on how to build and install XGBoost from the source code on
+- [Get Started with XGBoost](get_started.html.md): This is a quick start tutorial showing snippets for you to quickly try out XGBoost
+- [XGBoost Tutorials](tutorials/index.html.md): This section contains official tutorials inside XGBoost package.
+- [Introduction to Boosted Trees](tutorials/model.html.md): XGBoost stands for “Extreme Gradient Boosting”, where the term “Gradient Boosting” originates from t...
+- [Introduction to Model IO](tutorials/saving_model.html.md): &gt; &#42; A note on backward compatibility of models and memory snapshots
+- [Slicing Models](tutorials/slicing_model.html.md): When booster is set to gbtree or dart, XGBoost builds a tree model, which is a
+- [Learning to Rank](tutorials/learning_to_rank.html.md): &gt; &#42; Overview
+- [DART](tutorials/dart.html.md): XGBoost mostly combines a huge number of regression trees with a small learning rate.
+- [Monotonic Constraints](tutorials/monotonic.html.md): It is often the case in a modeling problem or project that the functional form of an acceptable mode...
+- [Feature Interaction Constraints](tutorials/feature_interaction_constraint.html.md): The decision tree is a powerful tool to discover interaction among independent
+- [Survival Analysis with Accelerated Failure Time](tutorials/aft_survival_analysis.html.md): &gt; &#42; What is survival analysis?
+- [Categorical Data](tutorials/categorical.html.md): &gt; &#42; Training with scikit-learn Interface
+- [Multiple Outputs](tutorials/multioutput.html.md): &gt; &#42; Training with One-Model-Per-Target
+- [Random Forests(TM) in XGBoost](tutorials/rf.html.md): XGBoost is normally used to train gradient-boosted decision trees and other gradient
+- [Distributed XGBoost on Kubernetes](tutorials/kubernetes.html.md): Distributed XGBoost training on Kubernetes is supported
+- [Distributed XGBoost with Dask](tutorials/dask.html.md): Dask is a parallel computing library built on Python. Dask allows
+- [Distributed XGBoost with PySpark](tutorials/spark_estimator.html.md): Starting from version 1.7.0, xgboost supports pyspark estimator APIs.
+- [Using XGBoost External Memory Version](tutorials/external_memory.html.md): &gt; &#42; Overview
+- [C API Tutorial](tutorials/c_api_tutorial.html.md): In this tutorial, we are going to install XGBoost library &amp; configure the CMakeLists.txt file of our...
+- [Text Input Format of DMatrix](tutorials/input_format.html.md): Here we will briefly describe the text input formats for XGBoost. However, for users with access to ...
+- [Notes on Parameter Tuning](tutorials/param_tuning.html.md): Parameter tuning is a dark art in machine learning, the optimal parameters
+- [Custom Objective and Evaluation Metric](tutorials/custom_metric_obj.html.md): &gt; &#42; Overview
+- [Advanced Usage of Custom Objectives](tutorials/advanced_custom_obj.html.md): &gt; &#42; Overview
+- [Intercept](tutorials/intercept.html.md): Added in version 2.0.0.
+- [Privacy Preserving Inference with Concrete ML](tutorials/privacy_preserving.html.md): Concrete ML is a specialized library developed by Zama that allows the execution of machine learning...
+- [Frequently Asked Questions](faq.html.md): This document contains frequently asked questions about XGBoost.
+- [XGBoost GPU Support](gpu/index.html.md): This page contains information about GPU algorithms supported in XGBoost.
+- [XGBoost Parameters](parameter.html.md): the parameter should also be added under file 'R-package/R/xgb.train.R'. --&gt;
+- [Prediction](prediction.html.md): There are a number of prediction functions in XGBoost with various parameters. This
+- [Tree Methods](treemethod.html.md): For training boosted tree models, there are 2 parameters used for choosing algorithms,
+- [XGBoost Python Package](python/index.html.md): This page contains links to all the python related documents on python package.
+- [Python Package Introduction](python/python_intro.html.md): This document gives a basic walkthrough of the xgboost package for Python. The Python
+- [Using the Scikit-Learn Estimator Interface](python/sklearn_estimator.html.md): &gt; &#42; Overview
+- [Python API Reference](python/python_api.html.md): This page gives the Python API reference of xgboost, please also refer to Python Package Introductio...
+- [Supported Python data structures](python/data_input.html.md): This page is a support matrix for various input types.
+- [Callback Functions](python/callbacks.html.md): This document gives a basic walkthrough of callback API used in
+- [XGBoost Python Feature Walkthrough](python/examples/index.html.md): This is a collection of examples for using the XGBoost Python package.
+- [Demo for obtaining leaf index](python/examples/predict_leaf_indices.html.md): Page content
+- [Demo for using xgboost with sklearn](python/examples/sklearn_parallel.html.md): Page content
+- [Using xgboost on GPU devices](python/examples/cover_type.html.md): Shows how to train a model on the forest cover type dataset using GPU
+- [This script demonstrate how to access the eval metrics](python/examples/evals_result.html.md): Page content
+- [Demo for gamma regression](python/examples/gamma_regression.html.md): Page content
+- [Demo for boosting from prediction](python/examples/boost_from_prediction.html.md): Page content
+- [Demo for accessing the xgboost eval metrics by using sklearn interface](python/examples/sklearn_evals_result.html.md): Page content
+- [Demo for using feature weight to change column sampling](python/examples/feature_weights.html.md): &gt; #### Versionadded
+- [Demo for GLM](python/examples/generalized_linear_model.html.md): Page content
+- [Use GPU to speedup SHAP value computation](python/examples/gpu_tree_shap.html.md): Demonstrates using GPU acceleration to compute SHAP values for feature importance.
+- [Demo for prediction using number of trees](python/examples/predict_first_ntree.html.md): Page content
+- [Getting started with XGBoost](python/examples/basic_walkthrough.html.md): This is a simple example of using the native XGBoost interface, there are other
+- [Getting started with categorical data](python/examples/categorical.html.md): Experimental support for categorical data.
+- [Collection of examples for using sklearn interface](python/examples/sklearn_examples.html.md): For an introduction to XGBoost’s scikit-learn estimator interface, see
+- [Demo for using cross validation](python/examples/cross_validation.html.md): Page content
+- [Demo for using process_type with prune and refresh](python/examples/update_process.html.md): Modifying existing trees is not a well established use for XGBoost, so feel free to
+- [Demo for prediction using individual trees and model slices](python/examples/individual_trees.html.md): Page content
+- [Demo for using data iterator with Quantile DMatrix](python/examples/quantile_data_iterator.html.md): &gt; #### Versionadded
+- [Collection of examples for using xgboost.spark estimator interface](python/examples/spark_estimator_examples.html.md): @author: Weichen Xu
+- [Train XGBoost with cat_in_the_dat dataset](python/examples/cat_in_the_dat.html.md): A simple demo for categorical data support using dataset from Kaggle categorical data
+- [Demo for training continuation](python/examples/continuation.html.md): Page content
+- [A demo for multi-output regression](python/examples/multioutput_regression.html.md): The demo is adopted from scikit-learn:
+- [Feature engineering pipeline for categorical data](python/examples/cat_pipeline.html.md): The script showcases how to keep the categorical data encoding consistent across
+- [Demo for using and defining callback functions](python/examples/callbacks.html.md): &gt; #### Versionadded
+- [Getting started with learning to rank](python/examples/learning_to_rank.html.md): &gt; #### Versionadded
+- [Demo for defining a custom regression objective and metric](python/examples/custom_rmsle.html.md): Demo for defining customized metric and objective. Notice that for simplicity reason
+- [Experimental support for external memory](python/examples/external_memory.html.md): This is similar to the one in quantile_data_iterator.py, but for external memory
+- [Demo for creating customized multi-class objective function](python/examples/custom_softmax.html.md): This demo is only applicable after (excluding) XGBoost 1.0.0, as before this version
+- [Prediction Intervals with Quantile and Expectile Regression](python/examples/prediction_intervals.html.md): &gt; #### Versionadded
+- [Experimental support for distributed training with external memory](python/examples/distributed_extmem_basic.html.md): &gt; #### Versionadded
+- [Demonstration for parsing JSON/UBJSON tree model files](python/examples/model_parser.html.md): See Introduction to Model IO for details about the model serialization.
+- [XGBoost Dask Feature Walkthrough](python/dask-examples/index.html.md): This directory contains some demonstrations for using dask with XGBoost. For an
+- [Use scikit-learn regressor interface with CPU histogram tree method](python/dask-examples/sklearn_cpu_training.html.md): Page content
+- [Use scikit-learn regressor interface with GPU histogram tree method](python/dask-examples/sklearn_gpu_training.html.md): Page content
+- [Example of training with Dask on CPU](python/dask-examples/cpu_training.html.md): Page content
+- [Example of training survival model with Dask on CPU](python/dask-examples/cpu_survival.html.md): Page content
+- [Example of using callbacks with Dask](python/dask-examples/dask_callbacks.html.md): Page content
+- [Example of training with Dask on GPU](python/dask-examples/gpu_training.html.md): Page content
+- [Example of forwarding evaluation logs to the client](python/dask-examples/forward_logging.html.md): The example runs on GPU. Two classes are defined to show how to use Dask builtins to
+- [Learning to rank with the Dask Interface](python/dask-examples/dask_learning_to_rank.html.md): &gt; #### Versionadded
+- [Survival Analysis Walkthrough](python/survival-examples/index.html.md): This is a collection of examples for using the XGBoost Python package for training
+- [Demo for survival analysis (regression).](python/survival-examples/aft_survival_demo.html.md): Demo for survival analysis (regression). using Accelerated Failure Time (AFT) model.
+- [Demo for survival analysis (regression) with Optuna.](python/survival-examples/aft_survival_demo_with_optuna.html.md): Demo for survival analysis (regression) using Accelerated Failure Time (AFT) model,
+- [Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model.](python/survival-examples/aft_survival_viz_demo.html.md): This demo uses 1D toy data and visualizes how XGBoost fits a tree ensemble. The ensemble
+- [Using XGBoost with RAPIDS Memory Manager (RMM) plugin](python/rmm-examples/index.html.md): Deprecated since version 3.5.0: The RMM plugin has been deprecated, use the CUDA async pool instead.
+- [Using rmm on a single node device](python/rmm-examples/rmm_singlegpu.html.md): Page content
+- [Using rmm with Dask](python/rmm-examples/rmm_mgpu_with_dask.html.md): Page content
+- [XGBoost R Package](R-package/index.html.md): You have found the XGBoost R Package!
+- [XGBoost for R introduction](R-package/xgboost_introduction.html.md): XGBoost is an optimized distributed gradient boosting library designed to be highly efficient, flexi...
+- [XGBoost from JSON](R-package/xgboostfromJSON.html.md): The purpose of this Vignette is to show you how to correctly load and work with an XGBoost model tha...
+- [Migrating code from previous XGBoost versions](R-package/migration_guide.html.md): XGBoost’s R language bindings had large breaking changes between versions 1.x and 2.x. R code that w...
+- [Handling of indexable elements](R-package/index_base.html.md): There are many functionalities in XGBoost which refer to indexable elements in a countable set, such...
+- [Developer guide: parameters from core library](R-package/adding_parameters.html.md): The XGBoost core library accepts a long list of input parameters (e.g. max_depth for decision trees,...
+- [XGBoost JVM Package](jvm/index.html.md): You have found the XGBoost JVM Package!
+- [Getting Started with XGBoost4J](jvm/java_intro.html.md): This tutorial introduces Java API for XGBoost.
+- [XGBoost4J-Spark Tutorial](jvm/xgboost4j_spark_tutorial.html.md): XGBoost4J-Spark is a project aiming to seamlessly integrate XGBoost and Apache Spark by fitting XGBo...
+- [XGBoost4J-Spark-GPU Tutorial](jvm/xgboost4j_spark_gpu_tutorial.html.md): XGBoost4J-Spark-GPU is an open source library aiming to accelerate distributed XGBoost training on A...
+- [API Docs for the JVM packages](jvm/api.html.md): &#42; XGBoost4J Java API
+- [Migration Guide: How to migrate to XGBoost4j-Spark jvm 3.x](jvm/xgboost_spark_migration.html.md): XGBoost4j-Spark jvm packages underwent significant modifications in version 3.0,
+- [XGBoost.jl](julia.html.md): See XGBoost.jl Project page.
+- [XGBoost C Package](c.html.md): XGBoost implements a set of C API designed for various bindings, we maintain its stability
+- [XGBoost C++ API](c%2B%2B.html.md): Starting from 1.0 release, CMake will generate installation rules to export all C++ headers. But
+- [Security disclosure](security.html.md): We use pickle and cloudpickle in several places, including a convenient helper function for the broa...
+- [Contribute to XGBoost](contrib/index.html.md): XGBoost has been developed by community members. Everyone is welcome to contribute. We value all for...
+- [XGBoost Community Guideline](contrib/community.html.md): XGBoost adopts the Apache style model and governs by merit. We believe that it is important to creat...
+- [Donations](contrib/donate.html.md): DMLC/XGBoost has grown from a research project incubated in academia to one of the most widely used ...
+- [Coding Guideline](contrib/coding_guide.html.md): &gt; &#42; C++ Coding Guideline
+- [Consistency for Language Bindings](contrib/consistency.html.md): XGBoost has many different language bindings developed over the years, some are in the main reposito...
+- [Notes on packaging XGBoost’s Python package](contrib/python_packaging.html.md): &gt; ##### Contents
+- [Adding and running tests](contrib/unit_tests.html.md): A high-quality suite of tests is crucial in ensuring correctness and robustness of the codebase. Her...
+- [Documentation and Examples](contrib/docs.html.md): &gt; &#42; Documentation
+- [XGBoost Internal Feature Map](contrib/featuremap.html.md): The following is a reference to the features supported by XGBoost. It is not a beginner’s guide, but...
+- [Git Workflow Howtos](contrib/git_guide.html.md): &gt; &#42; How to resolve conflict with master
+- [XGBoost Release Policy](contrib/release.html.md): Starting from XGBoost 1.0.0, each XGBoost release will be versioned as &#91;MAJOR&#93;.&#91;FEATURE&#93;.&#91;MAINTENANC...
+- [Automated testing in XGBoost project](contrib/ci.html.md): This document collects tips for using the Continuous Integration (CI) service of the XGBoost
+- [Release Notes](changes/index.html.md): For release notes prior to the 2.1 release, please see news .
+- [3.5.0 (Dec 18, 2026)](changes/v3.5.0.html.md): XGBoost 3.5 introduces new regression objectives and improves the numerical stability of existing ob...
+- [3.4.1 Patch Release (Aug 14, 2026)](changes/v3.4.0.html.md): - Fix model slicing with category container. (#12462)
+- [3.3.0 (Jun 17, 2026)](changes/v3.3.0.html.md): XGBoost 3.3 adds expectile regression, enables categorical feature support by default,
+- [3.2.0 (Feb 9, 2026)](changes/v3.2.0.html.md): We are excited to announce the XGBoost 3.2 release. This release features significant
+- [3.1.3 Patch Release (Jan 8, 2026)](changes/v3.1.0.html.md): - Scikit-learn 1.8 compatibility fix (#11858)
+- [3.0.3 Patch Release (Jul 30, 2025)](changes/v3.0.0.html.md): - Fix NDCG metric with non-exp gain. (#11534)
+- [2.1.4 Patch Release (Feb 6, 2025)](changes/v2.1.0.html.md): The 2.1.4 patch release incorporates the following fixes on top of the 2.1.3 release:
+- [XGBoost R API](R-package/r_docs/index.html.md): Main documentation page
+- [XGBoost4J Java API](jvm/javadocs/index.html.md): Main documentation page
+- [XGBoost4J-Flink Scala API](jvm/scaladocs/xgboost4j-flink/index.html.md): Main documentation page
+- [XGBoost4J-Spark Scala API](jvm/scaladocs/xgboost4j-spark/index.html.md): Main documentation page
+- [XGBoost4J Scala API](jvm/scaladocs/xgboost4j/index.html.md): Main documentation page
+- [Computation times](python/dask-examples/sg_execution_times.html.md): 00:00.000 total execution time for 8 files from python/dask-examples:
+- [Computation times](python/examples/sg_execution_times.html.md): 00:00.000 total execution time for 31 files from python/examples:
+- [Computation times](python/rmm-examples/sg_execution_times.html.md): 00:00.000 total execution time for 2 files from python/rmm-examples:
+- [Computation times](python/survival-examples/sg_execution_times.html.md): 00:00.000 total execution time for 3 files from python/survival-examples:
+- [Computation times](sg_execution_times.html.md): 00:00.000 total execution time for 44 files from all galleries:
+- [jQuery v3.7.1](tmp/jvm_docs/javadocs/legal/jquery.html.md): Page content
+- [jQuery UI v1.14.1](tmp/jvm_docs/javadocs/legal/jqueryUI.html.md): Page content
+- [Page not found (404)](tmp/r_docs/R-package/docs/404.html.md): Content not found. Please use links in the navbar.
+- [Articles](tmp/r_docs/R-package/docs/articles/index.html.md): - XGBoost for R
+- [XGBoost for R introduction](tmp/r_docs/R-package/docs/articles/xgboost_introduction.html.md): XGBoost is an optimized distributed gradient boosting library
+- [XGBoost from JSON](tmp/r_docs/R-package/docs/articles/xgboostfromJSON.html.md): The purpose of this Vignette is to show you how to correctly load and
+- [Authors and Citation](tmp/r_docs/R-package/docs/authors.html.md): - Tianqi Chen. Author.
+- [XGBoost R Package](tmp/r_docs/R-package/docs/index.html.md): CRAN StatusBadge
+- [Model Serialization and Compatibility](tmp/r_docs/R-package/docs/reference/a-compatibility-note-for-saveRDS-save.html.md): When it comes to serializing XGBoost models, it’s possible to use R
+- [Test part from Mushroom Data Set](tmp/r_docs/R-package/docs/reference/agaricus.test.html.md): This data set is originally from the Mushroom data set, UCI Machine
+- [Training part from Mushroom Data Set](tmp/r_docs/R-package/docs/reference/agaricus.train.html.md): This data set is originally from the Mushroom data set, UCI Machine
+- [Extract coefficients from linear booster](tmp/r_docs/R-package/docs/reference/coef.xgb.Booster.html.md): Extracts the coefficients from a ‘gblinear’ booster object, as produced
+- [Dimensions of xgb.DMatrix](tmp/r_docs/R-package/docs/reference/dim.xgb.DMatrix.html.md): Returns a vector of numbers of rows and of columns in an xgb.DMatrix.
+- [Handling of column names of &#96;xgb.DMatrix&#96;](tmp/r_docs/R-package/docs/reference/dimnames.xgb.DMatrix.html.md): Only column names are supported for xgb.DMatrix, thus setting of row
+- [Get or set information of xgb.DMatrix and xgb.Booster objects](tmp/r_docs/R-package/docs/reference/getinfo.html.md): Get or set information of xgb.DMatrix and xgb.Booster objects
+- [Package index](tmp/r_docs/R-package/docs/reference/index.html.md): High level XGBoost interface
+- [Predict method for XGBoost model](tmp/r_docs/R-package/docs/reference/predict.xgb.Booster.html.md): Predict values on data based on XGBoost model.
+- [Compute predictions from XGBoost model on new data](tmp/r_docs/R-package/docs/reference/predict.xgboost.html.md): Predict values on data based on XGBoost model.
+- [Print xgb.Booster](tmp/r_docs/R-package/docs/reference/print.xgb.Booster.html.md): Print information about xgb.Booster.
+- [Print xgb.DMatrix](tmp/r_docs/R-package/docs/reference/print.xgb.DMatrix.html.md): Print information about xgb.DMatrix. Currently it displays dimensions
+- [Print xgb.cv result](tmp/r_docs/R-package/docs/reference/print.xgb.cv.html.md): Prints formatted results of
+- [Print info from XGBoost model](tmp/r_docs/R-package/docs/reference/print.xgboost.html.md): Prints basic properties of an XGBoost model object.
+- [Get Features Names from Booster](tmp/r_docs/R-package/docs/reference/variable.names.xgb.Booster.html.md): Returns the feature / variable / column names from a fitted booster
+- [XGBoost Callback Constructor](tmp/r_docs/R-package/docs/reference/xgb.Callback.html.md): Constructor for defining the structure of callback functions that can be
+- [Construct xgb.DMatrix object](tmp/r_docs/R-package/docs/reference/xgb.DMatrix.html.md): Construct an ‘xgb.DMatrix’ object from a given data source, which can
+- [Check whether DMatrix object has a field](tmp/r_docs/R-package/docs/reference/xgb.DMatrix.hasinfo.html.md): Checks whether an xgb.DMatrix object has a given field assigned to it,
+- [Save xgb.DMatrix object to binary file](tmp/r_docs/R-package/docs/reference/xgb.DMatrix.save.html.md): Save xgb.DMatrix object to binary file
+- [Structure for Data Batches](tmp/r_docs/R-package/docs/reference/xgb.DataBatch.html.md): Helper function to supply data in batches of a data iterator when
+- [XGBoost Data Iterator](tmp/r_docs/R-package/docs/reference/xgb.DataIter.html.md): Interface to create a custom data iterator in order to construct a
+- [DMatrix from External Data](tmp/r_docs/R-package/docs/reference/xgb.ExtMemDMatrix.html.md): Create a special type of XGBoost ‘DMatrix’ object from external data
+- [QuantileDMatrix from External Data](tmp/r_docs/R-package/docs/reference/xgb.QuantileDMatrix.from_iterator.html.md): Create an xgb.QuantileDMatrix object (exact same class as would be
+- [Accessors for serializable attributes of a model](tmp/r_docs/R-package/docs/reference/xgb.attr.html.md): These methods allow to manipulate the key-value attribute strings of an
+- [Callback for returning cross-validation based predictions](tmp/r_docs/R-package/docs/reference/xgb.cb.cv.predict.html.md): This callback function saves predictions for all of the test folds, and
+- [Callback to activate early stopping](tmp/r_docs/R-package/docs/reference/xgb.cb.early.stop.html.md): This callback function determines the condition for early stopping.
+- [Callback for logging the evaluation history](tmp/r_docs/R-package/docs/reference/xgb.cb.evaluation.log.html.md): Callback for logging the evaluation history
+- [Callback for collecting coefficients history of a gblinear booster](tmp/r_docs/R-package/docs/reference/xgb.cb.gblinear.history.html.md): Callback for collecting coefficients history of a gblinear booster
+- [Callback for printing the result of evaluation](tmp/r_docs/R-package/docs/reference/xgb.cb.print.evaluation.html.md): The callback function prints the result of evaluation at every period
+- [Callback for resetting booster parameters at each iteration](tmp/r_docs/R-package/docs/reference/xgb.cb.reset.parameters.html.md): Callback for resetting booster parameters at each iteration
+- [Callback for saving a model file](tmp/r_docs/R-package/docs/reference/xgb.cb.save.model.html.md): This callback function allows to save an xgb-model file, either
+- [Accessors for model parameters as JSON string](tmp/r_docs/R-package/docs/reference/xgb.config.html.md): Accessors for model parameters as JSON string
+- [Deep-copies a Booster Object](tmp/r_docs/R-package/docs/reference/xgb.copy.Booster.html.md): Creates a deep copy of an ‘xgb.Booster’ object, such that the C object
+- [Create new features from a previously learned model](tmp/r_docs/R-package/docs/reference/xgb.create.features.html.md): May improve the learning by adding new features to the training data
+- [Cross Validation](tmp/r_docs/R-package/docs/reference/xgb.cv.html.md): The cross validation function of xgboost.
+- [Dump an XGBoost model in text format.](tmp/r_docs/R-package/docs/reference/xgb.dump.html.md): Dump an XGBoost model in text format.
+- [Extract gblinear coefficients history](tmp/r_docs/R-package/docs/reference/xgb.gblinear.history.html.md): A helper function to extract the matrix of linear coefficients’ history
+- [Get DMatrix Data](tmp/r_docs/R-package/docs/reference/xgb.get.DMatrix.data.html.md): Get DMatrix Data
+- [Get Number of Non-Missing Entries in DMatrix](tmp/r_docs/R-package/docs/reference/xgb.get.DMatrix.num.non.missing.html.md): Get Number of Non-Missing Entries in DMatrix
+- [Get Quantile Cuts from DMatrix](tmp/r_docs/R-package/docs/reference/xgb.get.DMatrix.qcut.html.md): Get the quantile cuts (a.k.a. borders) from an xgb.DMatrix that has
+- [Get number of boosting in a fitted booster](tmp/r_docs/R-package/docs/reference/xgb.get.num.boosted.rounds.html.md): Get number of boosting in a fitted booster
+- [Feature importance](tmp/r_docs/R-package/docs/reference/xgb.importance.html.md): Creates a data.table of feature importances.
+- [Check if two boosters share the same C object](tmp/r_docs/R-package/docs/reference/xgb.is.same.Booster.html.md): Checks whether two booster objects refer to the same underlying C
+- [Load XGBoost model from binary file](tmp/r_docs/R-package/docs/reference/xgb.load.html.md): Load XGBoost model from binary model file.
+- [Load serialised XGBoost model from R’s raw vector](tmp/r_docs/R-package/docs/reference/xgb.load.raw.html.md): User can generate raw memory buffer by calling
+- [Parse model text dump](tmp/r_docs/R-package/docs/reference/xgb.model.dt.tree.html.md): Parse a boosted tree model text dump into a data.table structure.
+- [Accessors for model parameters](tmp/r_docs/R-package/docs/reference/xgb.model.parameters.html.md): Only the setter for XGBoost parameters is currently implemented.
+- [XGBoost Parameters](tmp/r_docs/R-package/docs/reference/xgb.params.html.md): Convenience function to generate a list of named XGBoost parameters,
+- [Plot model tree depth](tmp/r_docs/R-package/docs/reference/xgb.plot.deepness.html.md): Visualizes distributions related to the depth of tree leaves.
+- [Plot feature importance](tmp/r_docs/R-package/docs/reference/xgb.plot.importance.html.md): Represents previously calculated feature importance as a bar graph.
+- [Project all trees on one tree](tmp/r_docs/R-package/docs/reference/xgb.plot.multi.trees.html.md): Visualization of the ensemble of trees as a single collective unit.
+- [SHAP dependence plots](tmp/r_docs/R-package/docs/reference/xgb.plot.shap.html.md): Visualizes SHAP values against feature values to gain an impression of
+- [SHAP summary plot](tmp/r_docs/R-package/docs/reference/xgb.plot.shap.summary.html.md): Visualizes SHAP contributions of different features.
+- [Plot boosted trees](tmp/r_docs/R-package/docs/reference/xgb.plot.tree.html.md): Read a tree model text dump and plot the model.
+- [Save XGBoost model to binary file](tmp/r_docs/R-package/docs/reference/xgb.save.html.md): Save XGBoost model to a file in binary or JSON format.
+- [Save XGBoost model to R’s raw vector](tmp/r_docs/R-package/docs/reference/xgb.save.raw.html.md): Save XGBoost model from
+- [Slice Booster by Rounds](tmp/r_docs/R-package/docs/reference/xgb.slice.Booster.html.md): Creates a new booster including only a selected range of rounds /
+- [Slice DMatrix](tmp/r_docs/R-package/docs/reference/xgb.slice.DMatrix.html.md): Get a new DMatrix containing the specified rows of original xgb.DMatrix
+- [Fit XGBoost Model](tmp/r_docs/R-package/docs/reference/xgb.train.html.md): Fits an XGBoost model to given data in DMatrix format (e.g. as produced
+- [Set and get global configuration](tmp/r_docs/R-package/docs/reference/xgbConfig.html.md): Global configuration consists of a collection of parameters that can be
+- [Fit XGBoost Model](tmp/r_docs/R-package/docs/reference/xgboost.html.md): Fits an XGBoost model (boosted decision tree ensemble) to given x/y
+- [XGBoost Options](tmp/r_docs/R-package/docs/reference/xgboost-options.html.md): XGBoost offers an option setting

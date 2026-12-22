@@ -1,0 +1,13 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [XGBoost GPU Support](index.html.md): This page contains information about GPU algorithms supported in XGBoost.
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

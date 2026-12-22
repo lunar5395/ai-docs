@@ -1,0 +1,431 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="spark_estimator.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed XGBoost with PySpark &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="spark_estimator.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Using XGBoost External Memory Version" href="external_memory.html" />
+    <link rel="prev" title="Distributed XGBoost with Dask" href="dask.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/spark_estimator.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="spark_estimator.html#">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Distributed XGBoost with PySpark</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="distributed-xgboost-with-pyspark">
+<h1>Distributed XGBoost with PySpark<a class="headerlink" href="spark_estimator.html#distributed-xgboost-with-pyspark" title="Link to this heading"></a></h1>
+<p>Starting from version 1.7.0, xgboost supports pyspark estimator APIs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The integration is only tested on Linux distributions.</p>
+</div>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="spark_estimator.html#xgboost-pyspark-estimator" id="id1">XGBoost PySpark Estimator</a></p>
+<ul>
+<li><p><a class="reference internal" href="spark_estimator.html#sparkxgbregressor" id="id2">SparkXGBRegressor</a></p></li>
+<li><p><a class="reference internal" href="spark_estimator.html#sparkxgbclassifier" id="id3">SparkXGBClassifier</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="spark_estimator.html#xgboost-pyspark-gpu-support" id="id4">XGBoost PySpark GPU support</a></p>
+<ul>
+<li><p><a class="reference internal" href="spark_estimator.html#prepare-the-necessary-packages" id="id5">Prepare the necessary packages</a></p></li>
+<li><p><a class="reference internal" href="spark_estimator.html#write-your-pyspark-application" id="id6">Write your PySpark application</a></p></li>
+<li><p><a class="reference internal" href="spark_estimator.html#submit-the-pyspark-application" id="id7">Submit the PySpark application</a></p></li>
+<li><p><a class="reference internal" href="spark_estimator.html#model-persistence" id="id8">Model Persistence</a></p></li>
+<li><p><a class="reference internal" href="spark_estimator.html#accelerate-the-whole-pipeline-for-xgboost-pyspark" id="id9">Accelerate the whole pipeline for xgboost pyspark</a></p></li>
+<li><p><a class="reference internal" href="spark_estimator.html#advanced-usage" id="id10">Advanced Usage</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="xgboost-pyspark-estimator">
+<h2>XGBoost PySpark Estimator<a class="headerlink" href="spark_estimator.html#xgboost-pyspark-estimator" title="Link to this heading"></a></h2>
+<section id="sparkxgbregressor">
+<h3>SparkXGBRegressor<a class="headerlink" href="spark_estimator.html#sparkxgbregressor" title="Link to this heading"></a></h3>
+<p>SparkXGBRegressor is a PySpark ML estimator. It implements the XGBoost classification
+algorithm based on XGBoost python library, and it can be used in PySpark Pipeline
+and PySpark ML meta algorithms like CrossValidator/TrainValidationSplit/OneVsRest.</p>
+<p>We can create a <code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor</span></code> estimator like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost.spark</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkXGBRegressor</span>
+<span class="n">xgb_regressor</span> <span class="o">=</span> <span class="n">SparkXGBRegressor</span><span class="p">(</span>
+  <span class="n">features_col</span><span class="o">=</span><span class="s2">"features"</span><span class="p">,</span>
+  <span class="n">label_col</span><span class="o">=</span><span class="s2">"label"</span><span class="p">,</span>
+  <span class="n">num_workers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The above snippet creates a spark estimator which can fit on a spark dataset, and return a
+spark model that can transform a spark dataset and generate dataset with prediction
+column. We can set almost all of xgboost sklearn estimator parameters as
+<code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor</span></code> parameters, but some parameter such as <code class="docutils literal notranslate"><span class="pre">nthread</span></code> is forbidden in
+spark estimator, and some parameters are replaced with pyspark specific parameters such as
+<code class="docutils literal notranslate"><span class="pre">weight_col</span></code>, <code class="docutils literal notranslate"><span class="pre">validation_indicator_col</span></code>, for details please see <code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor</span></code>
+doc.</p>
+<p>The following code snippet shows how to train a spark xgboost regressor model,
+first we need to prepare a training dataset as a spark dataframe contains
+“label” column and “features” column(s), the “features” column(s) must be <code class="docutils literal notranslate"><span class="pre">pyspark.ml.linalg.Vector</span></code>
+type or spark array type or a list of feature column names.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">xgb_regressor_model</span> <span class="o">=</span> <span class="n">xgb_regressor</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_spark_dataframe</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The following code snippet shows how to predict test data using a spark xgboost regressor model,
+first we need to prepare a test dataset as a spark dataframe contains
+“features” and “label” column, the “features” column must be <code class="docutils literal notranslate"><span class="pre">pyspark.ml.linalg.Vector</span></code>
+type or spark array type.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">transformed_test_spark_dataframe</span> <span class="o">=</span> <span class="n">xgb_regressor_model</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test_spark_dataframe</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The above snippet code returns a <code class="docutils literal notranslate"><span class="pre">transformed_test_spark_dataframe</span></code> that contains the input
+dataset columns and an appended column “prediction” representing the prediction results.</p>
+</section>
+<section id="sparkxgbclassifier">
+<h3>SparkXGBClassifier<a class="headerlink" href="spark_estimator.html#sparkxgbclassifier" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier</span></code> estimator has similar API with <code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor</span></code>, but it has some
+pyspark classifier specific params, e.g. <code class="docutils literal notranslate"><span class="pre">raw_prediction_col</span></code> and <code class="docutils literal notranslate"><span class="pre">probability_col</span></code> parameters.
+Correspondingly, by default, <code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel</span></code> transforming test dataset will
+generate result dataset with 3 new columns:</p>
+<ul class="simple">
+<li><p>“prediction”: represents the predicted label.</p></li>
+<li><p>“raw_prediction”: represents the output margin values.</p></li>
+<li><p>“probability”: represents the prediction probability on each label.</p></li>
+</ul>
+</section>
+</section>
+<section id="xgboost-pyspark-gpu-support">
+<h2>XGBoost PySpark GPU support<a class="headerlink" href="spark_estimator.html#xgboost-pyspark-gpu-support" title="Link to this heading"></a></h2>
+<p>XGBoost PySpark fully supports GPU acceleration. Users are not only able to enable
+efficient training but also utilize their GPUs for the whole PySpark pipeline including
+ETL and inference. In below sections, we will walk through an example of training on a
+Spark standalone cluster with GPU support. To get started, first we need to install some
+additional packages, then we can set the <code class="docutils literal notranslate"><span class="pre">device</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">cuda</span></code> or <code class="docutils literal notranslate"><span class="pre">gpu</span></code>.</p>
+<section id="prepare-the-necessary-packages">
+<h3>Prepare the necessary packages<a class="headerlink" href="spark_estimator.html#prepare-the-necessary-packages" title="Link to this heading"></a></h3>
+<p>Aside from the PySpark and XGBoost modules, we also need the <a class="reference external">cuDF</a> package for handling Spark dataframe. We
+recommend using either Conda or Virtualenv to manage python dependencies for PySpark
+jobs. Please refer to <a class="reference external">How to Manage Python Dependencies in PySpark</a>
+for more details on PySpark dependency management.</p>
+<p>In short, to create a Python environment that can be sent to a remote cluster using
+virtualenv and pip:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>xgboost_env
+<span class="nb">source</span><span class="w"> </span>xgboost_env/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>pyarrow<span class="w"> </span>pandas<span class="w"> </span>venv-pack<span class="w"> </span>xgboost
+<span class="c1"># https://docs.rapids.ai/install#pip-install</span>
+pip<span class="w"> </span>install<span class="w"> </span>cudf-cu13<span class="w"> </span>--extra-index-url<span class="o">=</span>https://pypi.nvidia.com
+venv-pack<span class="w"> </span>-o<span class="w"> </span>xgboost_env.tar.gz
+</pre></div>
+</div>
+<p>With Conda:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span>-n<span class="w"> </span>xgboost_env<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>conda-pack<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.9
+conda<span class="w"> </span>activate<span class="w"> </span>xgboost_env
+<span class="c1"># use conda when the supported version of xgboost (1.7) is released on conda-forge</span>
+pip<span class="w"> </span>install<span class="w"> </span>xgboost
+conda<span class="w"> </span>install<span class="w"> </span>cudf<span class="w"> </span>pyarrow<span class="w"> </span>pandas<span class="w"> </span>-c<span class="w"> </span>rapids<span class="w"> </span>-c<span class="w"> </span>nvidia<span class="w"> </span>-c<span class="w"> </span>conda-forge
+conda<span class="w"> </span>pack<span class="w"> </span>-f<span class="w"> </span>-o<span class="w"> </span>xgboost_env.tar.gz
+</pre></div>
+</div>
+</section>
+<section id="write-your-pyspark-application">
+<h3>Write your PySpark application<a class="headerlink" href="spark_estimator.html#write-your-pyspark-application" title="Link to this heading"></a></h3>
+<p>Below snippet is a small example for training xgboost model with PySpark. Notice that we are
+using a list of feature names instead of vector type as the input. The parameter <code class="docutils literal notranslate"><span class="pre">&quot;device=cuda&quot;</span></code>
+specifically indicates that the training will be performed on a GPU.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost.spark</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkXGBRegressor</span>
+<span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span><span class="o">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+
+<span class="c1"># read data into spark dataframe</span>
+<span class="n">train_data_path</span> <span class="o">=</span> <span class="s2">"xxxx/train"</span>
+<span class="n">train_df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="n">data_path</span><span class="p">)</span>
+
+<span class="n">test_data_path</span> <span class="o">=</span> <span class="s2">"xxxx/test"</span>
+<span class="n">test_df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="n">test_data_path</span><span class="p">)</span>
+
+<span class="c1"># assume the label column is named "class"</span>
+<span class="n">label_name</span> <span class="o">=</span> <span class="s2">"class"</span>
+
+<span class="c1"># get a list with feature column names</span>
+<span class="n">feature_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">schema</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="n">label_name</span><span class="p">]</span>
+
+<span class="c1"># create a xgboost pyspark regressor estimator and set device="cuda"</span>
+<span class="n">regressor</span> <span class="o">=</span> <span class="n">SparkXGBRegressor</span><span class="p">(</span>
+  <span class="n">features_col</span><span class="o">=</span><span class="n">feature_names</span><span class="p">,</span>
+  <span class="n">label_col</span><span class="o">=</span><span class="n">label_name</span><span class="p">,</span>
+  <span class="n">num_workers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+  <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># train and return the model</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">regressor</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_df</span><span class="p">)</span>
+
+<span class="c1"># predict on test data</span>
+<span class="n">predict_df</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test_df</span><span class="p">)</span>
+<span class="n">predict_df</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Like other distributed interfaces, the <code class="docutils literal notranslate"><span class="pre">device</span></code> parameter doesn’t support specifying ordinal as GPUs are managed by Spark instead of XGBoost (good: <code class="docutils literal notranslate"><span class="pre">device=cuda</span></code>, bad: <code class="docutils literal notranslate"><span class="pre">device=cuda:0</span></code>).</p>
+</section>
+<section id="submit-the-pyspark-application">
+<span id="stage-level-scheduling"></span><h3>Submit the PySpark application<a class="headerlink" href="spark_estimator.html#submit-the-pyspark-application" title="Link to this heading"></a></h3>
+<p>Assuming you have configured the Spark standalone cluster with GPU support. Otherwise, please
+refer to <a class="reference external">spark standalone configuration with GPU support</a>.</p>
+<p>Starting from XGBoost 2.0.1, stage-level scheduling is automatically enabled. Therefore,
+if you are using Spark standalone cluster version 3.4.0 or higher, we strongly recommend
+configuring the <code class="docutils literal notranslate"><span class="pre">&quot;spark.task.resource.gpu.amount&quot;</span></code> as a fractional value. This will
+enable running multiple tasks in parallel during the ETL phase. An example configuration
+would be <code class="docutils literal notranslate"><span class="pre">&quot;spark.task.resource.gpu.amount=1/spark.executor.cores&quot;</span></code>. However, if you are
+using a XGBoost version earlier than 2.0.1 or a Spark standalone cluster version below 3.4.0,
+you still need to set <code class="docutils literal notranslate"><span class="pre">&quot;spark.task.resource.gpu.amount&quot;</span></code> equal to <code class="docutils literal notranslate"><span class="pre">&quot;spark.executor.resource.gpu.amount&quot;</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As of now, the stage-level scheduling feature in XGBoost is limited to the Spark standalone cluster mode.
+However, we have plans to expand its compatibility to YARN and Kubernetes once Spark 3.5.1 is officially released.</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PYSPARK_DRIVER_PYTHON</span><span class="o">=</span>python
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYSPARK_PYTHON</span><span class="o">=</span>./environment/bin/python
+
+spark-submit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--master<span class="w"> </span>spark://&lt;master-ip&gt;:7077<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.executor.cores<span class="o">=</span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.task.cpus<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.executor.resource.gpu.amount<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.task.resource.gpu.amount<span class="o">=</span><span class="m">0</span>.08<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--archives<span class="w"> </span>xgboost_env.tar.gz#environment<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>xgboost_app.py
+</pre></div>
+</div>
+<p>The above command submits the xgboost pyspark application with the python environment created by pip or conda,
+specifying a request for 1 GPU and 12 CPUs per executor. So you can see, a total of 12 tasks per executor will be
+executed concurrently during the ETL phase.</p>
+</section>
+<section id="model-persistence">
+<h3>Model Persistence<a class="headerlink" href="spark_estimator.html#model-persistence" title="Link to this heading"></a></h3>
+<p>Similar to standard PySpark ml estimators, one can persist and reuse the model with <code class="docutils literal notranslate"><span class="pre">save</span></code>
+and <code class="docutils literal notranslate"><span class="pre">load</span></code> methods:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">regressor</span> <span class="o">=</span> <span class="n">SparkXGBRegressor</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">regressor</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_df</span><span class="p">)</span>
+<span class="c1"># save the model</span>
+<span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"/tmp/xgboost-pyspark-model"</span><span class="p">)</span>
+<span class="c1"># load the model</span>
+<span class="n">model2</span> <span class="o">=</span> <span class="n">SparkXGBRankerModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"/tmp/xgboost-pyspark-model"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To export the underlying booster model used by XGBoost:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">regressor</span> <span class="o">=</span> <span class="n">SparkXGBRegressor</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">regressor</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_df</span><span class="p">)</span>
+<span class="c1"># the same booster object returned by xgboost.train</span>
+<span class="n">booster</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_booster</span><span class="p">()</span>
+<span class="n">booster</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<span class="n">booster</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s2">"model.json"</span><span class="p">)</span> <span class="c1"># or model.ubj, depending on your choice of format.</span>
+</pre></div>
+</div>
+<p>This booster is not only shared by other Python interfaces but also used by all the
+XGBoost bindings including the C, Java, and the R package. Lastly, one can extract the
+booster file directly from a saved spark estimator without going through the getter:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+<span class="n">bst</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span><span class="p">()</span>
+<span class="c1"># Loading the model saved in previous snippet</span>
+<span class="n">bst</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"/tmp/xgboost-pyspark-model/model/part-00000"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="accelerate-the-whole-pipeline-for-xgboost-pyspark">
+<h3>Accelerate the whole pipeline for xgboost pyspark<a class="headerlink" href="spark_estimator.html#accelerate-the-whole-pipeline-for-xgboost-pyspark" title="Link to this heading"></a></h3>
+<p>With <a class="reference external">RAPIDS Accelerator for Apache Spark</a>, you
+can leverage GPUs to accelerate the whole pipeline (ETL, Train, Transform) for xgboost
+pyspark without the need for any code modifications. Likewise, you have the option to configure
+the <code class="docutils literal notranslate"><span class="pre">&quot;spark.task.resource.gpu.amount&quot;</span></code> setting as a fractional value, enabling a higher
+number of tasks to be executed in parallel during the ETL phase. please refer to
+<a class="reference internal" href="spark_estimator.html#stage-level-scheduling"><span class="std std-ref">Submit the PySpark application</span></a> for more details.</p>
+<p>An example submit command is shown below with additional spark configurations and dependencies:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PYSPARK_DRIVER_PYTHON</span><span class="o">=</span>python
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYSPARK_PYTHON</span><span class="o">=</span>./environment/bin/python
+
+spark-submit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--master<span class="w"> </span>spark://&lt;master-ip&gt;:7077<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.executor.cores<span class="o">=</span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.task.cpus<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.executor.resource.gpu.amount<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.task.resource.gpu.amount<span class="o">=</span><span class="m">0</span>.08<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages<span class="w"> </span>com.nvidia:rapids-4-spark_2.12:24.04.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.plugins<span class="o">=</span>com.nvidia.spark.SQLPlugin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.sql.execution.arrow.maxRecordsPerBatch<span class="o">=</span><span class="m">1000000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--archives<span class="w"> </span>xgboost_env.tar.gz#environment<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>xgboost_app.py
+</pre></div>
+</div>
+<p>When rapids plugin is enabled, both of the JVM rapids plugin and the cuDF Python package
+are required. More configuration options can be found in the RAPIDS link above along with
+details on the plugin.</p>
+</section>
+<section id="advanced-usage">
+<h3>Advanced Usage<a class="headerlink" href="spark_estimator.html#advanced-usage" title="Link to this heading"></a></h3>
+<p>XGBoost needs to repartition the input dataset to the num_workers to ensure there will be
+num_workers training tasks running at the same time. However, repartition is a costly operation.</p>
+<p>If there is a scenario where reading the data from source and directly fitting it to XGBoost
+without introducing the shuffle stage, users can avoid the need for repartitioning by setting
+the Spark configuration parameters <code class="docutils literal notranslate"><span class="pre">spark.sql.files.maxPartitionNum</span></code> and
+<code class="docutils literal notranslate"><span class="pre">spark.sql.files.minPartitionNum</span></code> to num_workers. This tells Spark to automatically partition
+the dataset into the desired number of partitions.</p>
+<p>However, if the input dataset is skewed (i.e. the data is not evenly distributed), setting
+the partition number to num_workers may not be efficient. In this case, users can set
+the <code class="docutils literal notranslate"><span class="pre">force_repartition=true</span></code> option to explicitly force XGBoost to repartition the dataset,
+even if the partition number is already equal to num_workers. This ensures the data is evenly
+distributed across the workers.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dask.html" class="btn btn-neutral float-left" title="Distributed XGBoost with Dask" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="external_memory.html" class="btn btn-neutral float-right" title="Using XGBoost External Memory Version" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

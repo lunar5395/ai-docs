@@ -1,0 +1,345 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="unit_tests.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adding and running tests &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="unit_tests.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Documentation and Examples" href="docs.html" />
+    <link rel="prev" title="Notes on packaging XGBoost’s Python package" href="python_packaging.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/contrib/unit_tests.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contribute to XGBoost</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal">Community Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal">Donations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding_guide.html">Coding Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consistency.html">Consistency for Language Bindings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_packaging.html">Notes on packaging XGBoost’s Python package</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="unit_tests.html#">Adding and running tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs.html">Docs and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="featuremap.html">XGBoost Internal Feature Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git_guide.html">Git Workflow Howtos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release.html">XGBoost Release Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Automated testing in XGBoost project</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contribute to XGBoost</a></li>
+      <li class="breadcrumb-item active">Adding and running tests</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="adding-and-running-tests">
+<h1>Adding and running tests<a class="headerlink" href="unit_tests.html#adding-and-running-tests" title="Link to this heading"></a></h1>
+<p>A high-quality suite of tests is crucial in ensuring correctness and robustness of the codebase. Here, we provide instructions how to run unit tests, and also how to add a new one.</p>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="unit_tests.html#adding-a-new-unit-test" id="id3">Adding a new unit test</a></p>
+<ul>
+<li><p><a class="reference internal" href="unit_tests.html#python-package-pytest" id="id4">Python package: pytest</a></p></li>
+<li><p><a class="reference internal" href="unit_tests.html#c-google-test" id="id5">C++: Google Test</a></p></li>
+<li><p><a class="reference internal" href="unit_tests.html#jvm-packages-junit-scalatest" id="id6">JVM packages: JUnit / scalatest</a></p></li>
+<li><p><a class="reference internal" href="unit_tests.html#r-package-testthat" id="id7">R package: testthat</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="unit_tests.html#running-unit-tests-locally" id="id8">Running Unit Tests Locally</a></p>
+<ul>
+<li><p><a class="reference internal" href="unit_tests.html#r-package" id="id9">R package</a></p></li>
+<li><p><a class="reference internal" href="unit_tests.html#jvm-packages" id="id10">JVM packages</a></p></li>
+<li><p><a class="reference internal" href="unit_tests.html#running-pytest" id="id11">Python package: pytest</a></p></li>
+<li><p><a class="reference internal" href="unit_tests.html#running-gtest" id="id12">C++: Google Test</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="unit_tests.html#sanitizers-detect-memory-errors-and-data-races" id="id13">Sanitizers: Detect memory errors and data races</a></p>
+<ul>
+<li><p><a class="reference internal" href="unit_tests.html#how-to-build-xgboost-with-sanitizers" id="id14">How to build XGBoost with sanitizers</a></p></li>
+<li><p><a class="reference internal" href="unit_tests.html#how-to-use-sanitizers-with-cuda-support" id="id15">How to use sanitizers with CUDA support</a></p></li>
+<li><p><a class="reference internal" href="unit_tests.html#other-sanitizer-runtime-options" id="id16">Other sanitizer runtime options</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="adding-a-new-unit-test">
+<h2>Adding a new unit test<a class="headerlink" href="unit_tests.html#adding-a-new-unit-test" title="Link to this heading"></a></h2>
+<section id="python-package-pytest">
+<h3>Python package: pytest<a class="headerlink" href="unit_tests.html#python-package-pytest" title="Link to this heading"></a></h3>
+<p>Add your test under the directories</p>
+<ul class="simple">
+<li><p><a class="reference external">tests/python/</a></p></li>
+<li><p><a class="reference external">tests/python-gpu/</a> (if you are testing GPU code)</p></li>
+<li><p><a class="reference external">tests/test_distributed</a>. (if a distributed framework is used)</p></li>
+</ul>
+<p>Refer to <a class="reference external">the PyTest tutorial</a>
+to learn how to write tests for Python code.</p>
+<p>You may try running your test by following instructions in <a class="reference internal" href="unit_tests.html#running-pytest"><span class="std std-ref">this section</span></a>.</p>
+</section>
+<section id="c-google-test">
+<h3>C++: Google Test<a class="headerlink" href="unit_tests.html#c-google-test" title="Link to this heading"></a></h3>
+<p>Add your test under the directory <a class="reference external">tests/cpp/</a>. Refer to <a class="reference external">this excellent tutorial on using Google Test</a>.</p>
+<p>You may try running your test by following instructions in <a class="reference internal" href="unit_tests.html#running-gtest"><span class="std std-ref">this section</span></a>. Note. Google Test version 1.8.1 or later is required.</p>
+</section>
+<section id="jvm-packages-junit-scalatest">
+<h3>JVM packages: JUnit / scalatest<a class="headerlink" href="unit_tests.html#jvm-packages-junit-scalatest" title="Link to this heading"></a></h3>
+<p>The JVM packages for XGBoost (XGBoost4J / XGBoost4J-Spark) use <a class="reference external">the Maven Standard Directory Layout</a>. Specifically, the tests for the JVM packages are located in the following locations:</p>
+<ul class="simple">
+<li><p><a class="reference external">jvm-packages/xgboost4j/src/test/</a></p></li>
+<li><p><a class="reference external">jvm-packages/xgboost4j-spark/src/test/</a></p></li>
+</ul>
+<p>To write a test for Java code, see <a class="reference external">JUnit 5 tutorial</a>.
+To write a test for Scala, see <a class="reference external">Scalatest tutorial</a>.</p>
+<p>You may try running your test by following instructions in <a class="reference internal" href="unit_tests.html#running-jvm-tests"><span class="std std-ref">this section</span></a>.</p>
+</section>
+<section id="r-package-testthat">
+<h3>R package: testthat<a class="headerlink" href="unit_tests.html#r-package-testthat" title="Link to this heading"></a></h3>
+<p>Add your test under the directory <a class="reference external">R-package/tests/testthat</a>. Refer to <a class="reference external">this excellent tutorial on testthat</a>.</p>
+<p>You may try running your test by following instructions in <a class="reference internal" href="unit_tests.html#running-r-tests"><span class="std std-ref">this section</span></a>.</p>
+</section>
+</section>
+<section id="running-unit-tests-locally">
+<h2>Running Unit Tests Locally<a class="headerlink" href="unit_tests.html#running-unit-tests-locally" title="Link to this heading"></a></h2>
+<section id="r-package">
+<span id="running-r-tests"></span><h3>R package<a class="headerlink" href="unit_tests.html#r-package" title="Link to this heading"></a></h3>
+<p>Run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>./ops/script/test_r_package.py<span class="w"> </span>--task<span class="o">=</span>check
+</pre></div>
+</div>
+<p>at the root of the project directory. The command builds and checks the XGBoost
+r-package. Alternatively, if you want to just run the tests, you can use the following
+commands after installing XGBoost:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>R-package/tests/
+Rscript<span class="w"> </span>testthat.R
+</pre></div>
+</div>
+</section>
+<section id="jvm-packages">
+<span id="running-jvm-tests"></span><h3>JVM packages<a class="headerlink" href="unit_tests.html#jvm-packages" title="Link to this heading"></a></h3>
+<p>Maven is used</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mvn<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+</section>
+<section id="running-pytest">
+<span id="id1"></span><h3>Python package: pytest<a class="headerlink" href="unit_tests.html#running-pytest" title="Link to this heading"></a></h3>
+<p>To run Python unit tests, first install <a class="reference external">pytest</a> package:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span>pytest
+</pre></div>
+</div>
+<p>Then compile XGBoost according to instructions in <a class="reference internal" href="../build.html#build-shared-lib"><span class="std std-ref">Building the Shared Library</span></a>. Finally, invoke pytest at the project root directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Tell Python where to find XGBoost module</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>./python-package
+pytest<span class="w"> </span>-v<span class="w"> </span>-s<span class="w"> </span>--fulltrace<span class="w"> </span>tests/python
+</pre></div>
+</div>
+<p>In addition, to test CUDA code, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Tell Python where to find XGBoost module</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>./python-package
+pytest<span class="w"> </span>-v<span class="w"> </span>-s<span class="w"> </span>--fulltrace<span class="w"> </span>tests/python-gpu
+</pre></div>
+</div>
+<p>(For this step, you should have compiled XGBoost with CUDA enabled.)</p>
+<p>For testing with distributed frameworks like <code class="docutils literal notranslate"><span class="pre">Dask</span></code> and <code class="docutils literal notranslate"><span class="pre">PySpark</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Tell Python where to find XGBoost module</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>./python-package
+pytest<span class="w"> </span>-v<span class="w"> </span>-s<span class="w"> </span>--fulltrace<span class="w"> </span>tests/test_distributed
+</pre></div>
+</div>
+</section>
+<section id="running-gtest">
+<span id="id2"></span><h3>C++: Google Test<a class="headerlink" href="unit_tests.html#running-gtest" title="Link to this heading"></a></h3>
+<p>To build and run C++ unit tests enable tests while running CMake:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-GNinja<span class="w"> </span>-DGOOGLE_TEST<span class="o">=</span>ON<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON<span class="w"> </span>-DUSE_NCCL<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build
+<span class="nb">cd</span><span class="w"> </span>./build
+./testxgboost
+</pre></div>
+</div>
+<p>Flags like <code class="docutils literal notranslate"><span class="pre">USE_CUDA</span></code> are optional. For more info about how to build
+XGBoost from source, see <a class="reference internal" href="../build.html"><span class="doc">Building From Source</span></a>. One can also run all unit tests using ctest tool
+which provides higher flexibility. For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--verbose
+</pre></div>
+</div>
+<p>If you need to debug errors on Windows using the debugger from VS, you can append the gtest flags in <cite>test_main.cc</cite>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">::</span><span class="n">testing</span><span class="p">::</span><span class="n">GTEST_FLAG</span><span class="p">(</span><span class="nb">filter</span><span class="p">)</span> <span class="o">=</span> <span class="s2">"Suite.Test"</span><span class="p">;</span>
+<span class="p">::</span><span class="n">testing</span><span class="p">::</span><span class="n">GTEST_FLAG</span><span class="p">(</span><span class="n">repeat</span><span class="p">)</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="sanitizers-detect-memory-errors-and-data-races">
+<h2>Sanitizers: Detect memory errors and data races<a class="headerlink" href="unit_tests.html#sanitizers-detect-memory-errors-and-data-races" title="Link to this heading"></a></h2>
+<p>By default, sanitizers are bundled in GCC and Clang/LLVM. One can enable sanitizers with
+GCC &gt;= 4.8 or LLVM &gt;= 3.1, But some distributions might package sanitizers separately.
+Here is a list of supported sanitizers with corresponding library names:</p>
+<ul class="simple">
+<li><p>Address sanitizer: libasan</p></li>
+<li><p>Undefined sanitizer: libubsan</p></li>
+<li><p>Leak sanitizer:    liblsan</p></li>
+<li><p>Thread sanitizer:  libtsan</p></li>
+</ul>
+<p>Memory sanitizer is exclusive to LLVM, hence not supported in XGBoost.  With latest
+compilers like gcc-9, when sanitizer flags are specified, the compiler driver should be
+able to link the runtime libraries automatically.</p>
+<section id="how-to-build-xgboost-with-sanitizers">
+<h3>How to build XGBoost with sanitizers<a class="headerlink" href="unit_tests.html#how-to-build-xgboost-with-sanitizers" title="Link to this heading"></a></h3>
+<p>One can build XGBoost with sanitizer support by specifying -DUSE_SANITIZER=ON.
+By default, address sanitizer and leak sanitizer are used when you turn the
+USE_SANITIZER flag on.  You can always change the default by providing a
+semicolon separated list of sanitizers to ENABLED_SANITIZERS.  Note that thread
+sanitizer is not compatible with the other two sanitizers.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-DUSE_SANITIZER<span class="o">=</span>ON<span class="w"> </span>-DENABLED_SANITIZERS<span class="o">=</span><span class="s2">"address;undefined"</span><span class="w"> </span>/path/to/xgboost
+</pre></div>
+</div>
+<p>By default, CMake will search regular system paths for sanitizers, you can also
+supply a specified SANITIZER_PATH.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-DUSE_SANITIZER<span class="o">=</span>ON<span class="w"> </span>-DENABLED_SANITIZERS<span class="o">=</span><span class="s2">"address;undefined"</span><span class="w"> </span><span class="se">\</span>
+-DSANITIZER_PATH<span class="o">=</span>/path/to/sanitizers<span class="w"> </span>/path/to/xgboost
+</pre></div>
+</div>
+</section>
+<section id="how-to-use-sanitizers-with-cuda-support">
+<h3>How to use sanitizers with CUDA support<a class="headerlink" href="unit_tests.html#how-to-use-sanitizers-with-cuda-support" title="Link to this heading"></a></h3>
+<p>Running XGBoost on CUDA with address sanitizer (asan) will raise memory error.
+To use asan with CUDA correctly, you need to configure asan via ASAN_OPTIONS
+environment variable:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ASAN_OPTIONS</span><span class="o">=</span><span class="nv">protect_shadow_gap</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="si">${</span><span class="nv">BUILD_DIR</span><span class="si">}</span>/testxgboost
+</pre></div>
+</div>
+</section>
+<section id="other-sanitizer-runtime-options">
+<h3>Other sanitizer runtime options<a class="headerlink" href="unit_tests.html#other-sanitizer-runtime-options" title="Link to this heading"></a></h3>
+<p>By default undefined sanitizer doesn’t print out the backtrace. You can enable it by
+exporting environment variable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>UBSAN_OPTIONS=print_stacktrace=1 ${BUILD_DIR}/testxgboost
+</pre></div>
+</div>
+<p>For details, please consult <a class="reference external">official documentation</a> for sanitizers.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="python_packaging.html" class="btn btn-neutral float-left" title="Notes on packaging XGBoost’s Python package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="docs.html" class="btn btn-neutral float-right" title="Documentation and Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

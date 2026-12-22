@@ -1,0 +1,18 @@
+/* Controls that cannot work in this set; written by _scripts/remove_dead_ui.py */
+/* dead links in running text look like text */
+a:not([href]):not([onclick]):not([role]) { color: inherit !important; text-decoration: none !important; border-bottom: 0 !important; cursor: inherit !important; }
+a:not([href]):not([onclick]):not([role]) * { text-decoration: none !important; }
+a:not([href])::after { content: none !important; }
+li[class*="toctree-l"]:not(:has(a[href])) { display: none !important; }
+.toctree-wrapper:not(:has(a[href])) { display: none !important; }
+p.caption:has(+ ul):not(:has(+ ul a[href])) { display: none !important; }
+a:not([href]):has(.viewcode-link) { display: none !important; }
+a.btn:not([href]) { display: none !important; }
+a.sd-btn:not([href]) { display: none !important; }
+a.download:not([href]) { display: none !important; }
+.sphx-glr-footer:not(:has(a[href])) { display: none !important; }
+.sphx-glr-signature { display: none !important; }
+body:not(:has(.sphx-glr-footer a[href])) .sphx-glr-download-link-note { display: none !important; }
+.wy-breadcrumbs-aside:not(:has(a[href])) { display: none !important; }
+.navbar li.nav-item:has(> a:not([href])) { display: none !important; }
+.links:not(:has(a[href])) { display: none !important; }

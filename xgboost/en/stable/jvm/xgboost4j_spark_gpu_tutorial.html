@@ -1,0 +1,416 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="xgboost4j_spark_gpu_tutorial.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XGBoost4J-Spark-GPU Tutorial &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="xgboost4j_spark_gpu_tutorial.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API Docs for the JVM packages" href="api.html" />
+    <link rel="prev" title="XGBoost4J-Spark Tutorial" href="xgboost4j_spark_tutorial.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/jvm/xgboost4j_spark_gpu_tutorial.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">JVM Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="java_intro.html">Getting Started with XGBoost4J</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost4j_spark_tutorial.html">XGBoost4J-Spark Tutorial</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="xgboost4j_spark_gpu_tutorial.html#">XGBoost4J-Spark-GPU Tutorial</a></li>
+<li class="toctree-l2"><a class="reference external">Code Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_spark_migration.html">How to migrate to XGBoost-Spark jvm 3.x</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost JVM Package</a></li>
+      <li class="breadcrumb-item active">XGBoost4J-Spark-GPU Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xgboost4j-spark-gpu-tutorial">
+<h1>XGBoost4J-Spark-GPU Tutorial<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#xgboost4j-spark-gpu-tutorial" title="Link to this heading"></a></h1>
+<p><strong>XGBoost4J-Spark-GPU</strong> is an open source library aiming to accelerate distributed XGBoost training on Apache Spark cluster from
+end to end with GPUs by leveraging the <a class="reference external">RAPIDS Accelerator for Apache Spark</a> product.</p>
+<p>This tutorial will show you how to use <strong>XGBoost4J-Spark-GPU</strong>.</p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#build-an-ml-application-with-xgboost4j-spark-gpu" id="id1">Build an ML Application with XGBoost4J-Spark-GPU</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#add-xgboost-to-your-project" id="id2">Add XGBoost to Your Project</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#data-preparation" id="id3">Data Preparation</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#read-dataset-with-spark-s-built-in-reader" id="id4">Read Dataset with Spark’s Built-In Reader</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#transform-raw-iris-dataset" id="id5">Transform Raw Iris Dataset</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#training" id="id6">Training</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#prediction" id="id7">Prediction</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#submit-the-application" id="id8">Submit the application</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html#rmm-support" id="id9">RMM Support</a></p></li>
+</ul>
+</nav>
+<section id="build-an-ml-application-with-xgboost4j-spark-gpu">
+<h2>Build an ML Application with XGBoost4J-Spark-GPU<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#build-an-ml-application-with-xgboost4j-spark-gpu" title="Link to this heading"></a></h2>
+<section id="add-xgboost-to-your-project">
+<h3>Add XGBoost to Your Project<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#add-xgboost-to-your-project" title="Link to this heading"></a></h3>
+<p>Prior to delving into the tutorial on utilizing XGBoost4J-Spark-GPU, it is advisable to refer to
+<a class="reference internal" href="index.html#install-jvm-packages"><span class="std std-ref">Installation from Maven repository</span></a> for instructions on adding XGBoost4J-Spark-GPU
+as a project dependency. We offer both stable releases and snapshots for your convenience.</p>
+</section>
+<section id="data-preparation">
+<h3>Data Preparation<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#data-preparation" title="Link to this heading"></a></h3>
+<p>In this section, we use the <a class="reference external">Iris</a> dataset as an example to
+showcase how we use Apache Spark to transform a raw dataset and make it fit the data interface of XGBoost.</p>
+<p>The Iris dataset is shipped in CSV format. Each instance contains 4 features, “sepal length”, “sepal width”,
+“petal length” and “petal width”. In addition, it contains the “class” column, which is essentially the
+label with three possible values: “Iris Setosa”, “Iris Versicolour” and “Iris Virginica”.</p>
+<section id="read-dataset-with-spark-s-built-in-reader">
+<h4>Read Dataset with Spark’s Built-In Reader<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#read-dataset-with-spark-s-built-in-reader" title="Link to this heading"></a></h4>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">sql</span><span class="p">.</span><span class="nc">SparkSession</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">sql</span><span class="p">.</span><span class="nn">types</span><span class="p">.{</span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="nc">StringType</span><span class="p">,</span><span class="w"> </span><span class="nc">StructField</span><span class="p">,</span><span class="w"> </span><span class="nc">StructType</span><span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">spark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">SparkSession</span><span class="p">.</span><span class="n">builder</span><span class="p">().</span><span class="n">getOrCreate</span><span class="p">()</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">labelName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"class"</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">StructType</span><span class="p">(</span><span class="nc">Array</span><span class="p">(</span>
+<span class="w">    </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"sepal length"</span><span class="p">,</span><span class="w"> </span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">    </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"sepal width"</span><span class="p">,</span><span class="w"> </span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">    </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"petal length"</span><span class="p">,</span><span class="w"> </span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">    </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"petal width"</span><span class="p">,</span><span class="w"> </span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">    </span><span class="nc">StructField</span><span class="p">(</span><span class="n">labelName</span><span class="p">,</span><span class="w"> </span><span class="nc">StringType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)))</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spark</span><span class="p">.</span><span class="n">read</span><span class="p">.</span><span class="n">option</span><span class="p">(</span><span class="s">"header"</span><span class="p">,</span><span class="w"> </span><span class="s">"false"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">schema</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">csv</span><span class="p">(</span><span class="n">dataPath</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>At first, we create an instance of a <a class="reference external">SparkSession</a>
+which is the entry point of any Spark application working with DataFrames. The <code class="docutils literal notranslate"><span class="pre">schema</span></code> variable
+defines the schema of the DataFrame wrapping Iris data. With this explicitly set schema, we
+can define the column names as well as their types; otherwise the column names would be
+the default ones derived by Spark, such as <code class="docutils literal notranslate"><span class="pre">_col0</span></code>, etc. Finally, we can use Spark’s
+built-in CSV reader to load the Iris CSV file as a DataFrame named <code class="docutils literal notranslate"><span class="pre">xgbInput</span></code>.</p>
+<p>Apache Spark also contains many built-in readers for other formats such as ORC, Parquet, Avro, JSON.</p>
+</section>
+<section id="transform-raw-iris-dataset">
+<h4>Transform Raw Iris Dataset<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#transform-raw-iris-dataset" title="Link to this heading"></a></h4>
+<p>To make the Iris dataset recognizable to XGBoost, we need to encode the String-typed
+label, i.e. “class”, to the Double-typed label.</p>
+<p>One way to convert the String-typed label to Double is to use Spark’s built-in feature transformer
+<a class="reference external">StringIndexer</a>.
+But this feature is not accelerated in RAPIDS Accelerator, which means it will fall back
+to CPU. Instead, we use an alternative way to achieve the same goal with the following code:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">sql</span><span class="p">.</span><span class="nn">expressions</span><span class="p">.</span><span class="nc">Window</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">sql</span><span class="p">.</span><span class="nn">functions</span><span class="p">.</span><span class="n">_</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">spec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Window</span><span class="p">.</span><span class="n">orderBy</span><span class="p">(</span><span class="n">labelName</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nc">Array</span><span class="p">(</span><span class="n">train</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbInput</span>
+<span class="w">    </span><span class="p">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s">"tmpClassName"</span><span class="p">,</span><span class="w"> </span><span class="n">dense_rank</span><span class="p">().</span><span class="n">over</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">drop</span><span class="p">(</span><span class="n">labelName</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">withColumnRenamed</span><span class="p">(</span><span class="s">"tmpClassName"</span><span class="p">,</span><span class="w"> </span><span class="n">labelName</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">randomSplit</span><span class="p">(</span><span class="nc">Array</span><span class="p">(</span><span class="mf">0.7</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">),</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">train</span><span class="p">.</span><span class="n">show</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>+------------+-----------+------------+-----------+-----+
+|sepal length|sepal width|petal length|petal width|class|
++------------+-----------+------------+-----------+-----+
+|         4.3|        3.0|         1.1|        0.1|    0|
+|         4.4|        2.9|         1.4|        0.2|    0|
+|         4.4|        3.0|         1.3|        0.2|    0|
+|         4.4|        3.2|         1.3|        0.2|    0|
+|         4.6|        3.2|         1.4|        0.2|    0|
++------------+-----------+------------+-----------+-----+
+</pre></div>
+</div>
+<p>With window operations, we have mapped the string column of labels to label indices.</p>
+</section>
+</section>
+<section id="training">
+<h3>Training<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#training" title="Link to this heading"></a></h3>
+<p>XGBoost4j-Spark-Gpu supports regression, classification and ranking
+models. Although we use the Iris dataset in this tutorial to show how we use
+<code class="docutils literal notranslate"><span class="pre">XGBoost4J-Spark-GPU</span></code> to resolve a multi-classes classification problem, the
+usage in Regression and Ranking is very similar to classification.</p>
+<p>To train a XGBoost model for classification, we need to define a XGBoostClassifier first:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">ml</span><span class="p">.</span><span class="nn">dmlc</span><span class="p">.</span><span class="nn">xgboost4j</span><span class="p">.</span><span class="nn">scala</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nc">XGBoostClassifier</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbParam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Map</span><span class="p">(</span>
+<span class="w">    </span><span class="s">"objective"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"multi:softprob"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"num_class"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"num_round"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"device"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"cuda"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"num_workers"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">featuresNames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">schema</span><span class="p">.</span><span class="n">fieldNames</span><span class="p">.</span><span class="n">filter</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">labelName</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">(</span><span class="n">xgbParam</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="n">featuresNames</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setLabelCol</span><span class="p">(</span><span class="n">labelName</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">device</span></code> parameter is for informing XGBoost that CUDA devices should be used instead of CPU.
+Unlike the single-node mode, GPUs are managed by spark instead of by XGBoost. Therefore,
+explicitly specified device ordinal like <code class="docutils literal notranslate"><span class="pre">cuda:1</span></code> is not support.</p>
+<p>The available parameters for training a XGBoost model can be found in <a class="reference internal" href="../parameter.html"><span class="doc">here</span></a>.
+Similar to the XGBoost4J-Spark package, in addition to the default set of parameters,
+XGBoost4J-Spark-GPU also supports the camel-case variant of these parameters to be consistent with Spark’s MLlib naming convention.</p>
+<p>Specifically, each parameter in <a class="reference internal" href="../parameter.html"><span class="doc">this page</span></a> has its equivalent form in
+XGBoost4J-Spark-GPU with camel case. For example, to set <code class="docutils literal notranslate"><span class="pre">max_depth</span></code> for each tree, you
+can pass parameter just like what we did in the above code snippet (as <code class="docutils literal notranslate"><span class="pre">max_depth</span></code>
+wrapped in a Map), or you can do it through setters in XGBoostClassifer:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">(</span><span class="n">xgbParam</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="n">featuresNames</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setLabelCol</span><span class="p">(</span><span class="n">labelName</span><span class="p">)</span>
+<span class="n">xgbClassifier</span><span class="p">.</span><span class="n">setMaxDepth</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In contrast with XGBoost4j-Spark which accepts both a feature column with VectorUDT type and
+an array of feature column names, XGBoost4j-Spark-GPU only accepts an array of feature
+column names by <code class="docutils literal notranslate"><span class="pre">setFeaturesCol(value:</span> <span class="pre">Array[String])</span></code>.</p>
+</div>
+<p>After setting XGBoostClassifier parameters and feature/label columns, we can build a
+transformer, XGBoostClassificationModel by fitting XGBoostClassifier with the input
+DataFrame. This <code class="docutils literal notranslate"><span class="pre">fit</span></code> operation is essentially the training process and the generated
+model can then be used in other tasks like prediction.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassificationModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="prediction">
+<h3>Prediction<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#prediction" title="Link to this heading"></a></h3>
+<p>When we get a model, a XGBoostClassificationModel or a XGBoostRegressionModel or a XGBoostRankerModel, it takes a DataFrame as an input,
+reads the column containing feature vectors, predicts for each feature vector, and outputs a new DataFrame
+with the following columns by default:</p>
+<ul class="simple">
+<li><p>XGBoostClassificationModel will output margins (<code class="docutils literal notranslate"><span class="pre">rawPredictionCol</span></code>), probabilities(<code class="docutils literal notranslate"><span class="pre">probabilityCol</span></code>) and the eventual prediction labels (<code class="docutils literal notranslate"><span class="pre">predictionCol</span></code>) for each possible label.</p></li>
+<li><p>XGBoostRegressionModel will output prediction a label(<code class="docutils literal notranslate"><span class="pre">predictionCol</span></code>).</p></li>
+<li><p>XGBoostRankerModel will output prediction a label(<code class="docutils literal notranslate"><span class="pre">predictionCol</span></code>).</p></li>
+</ul>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassificationModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbClassificationModel</span><span class="p">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test</span><span class="p">)</span>
+<span class="n">results</span><span class="p">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>With the above code snippet, we get a DataFrame as result, which contains the margin, probability for each class,
+and the prediction for each instance.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>+------------+-----------+------------------+-------------------+-----+--------------------+--------------------+----------+
+|sepal length|sepal width|      petal length|        petal width|class|       rawPrediction|         probability|prediction|
++------------+-----------+------------------+-------------------+-----+--------------------+--------------------+----------+
+|         4.5|        2.3|               1.3|0.30000000000000004|    0|[3.16666603088378...|[0.98853939771652...|       0.0|
+|         4.6|        3.1|               1.5|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         4.8|        3.1|               1.6|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         4.8|        3.4|               1.6|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         4.8|        3.4|1.9000000000000001|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         4.9|        2.4|               3.3|                1.0|    1|[-2.1498908996582...|[0.00596602633595...|       1.0|
+|         4.9|        2.5|               4.5|                1.7|    2|[-2.1498908996582...|[0.00596602633595...|       1.0|
+|         5.0|        3.5|               1.3|0.30000000000000004|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.1|        2.5|               3.0|                1.1|    1|[3.16666603088378...|[0.98853939771652...|       0.0|
+|         5.1|        3.3|               1.7|                0.5|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.1|        3.5|               1.4|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.1|        3.8|               1.6|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.2|        3.4|               1.4|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.2|        3.5|               1.5|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.2|        4.1|               1.5|                0.1|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.4|        3.9|               1.7|                0.4|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.5|        2.4|               3.8|                1.1|    1|[-2.1498908996582...|[0.00596602633595...|       1.0|
+|         5.5|        4.2|               1.4|                0.2|    0|[3.25857257843017...|[0.98969423770904...|       0.0|
+|         5.7|        2.5|               5.0|                2.0|    2|[-2.1498908996582...|[0.00280966912396...|       2.0|
+|         5.7|        3.0|               4.2|                1.2|    1|[-2.1498908996582...|[0.00643939292058...|       1.0|
++------------+-----------+------------------+-------------------+-----+--------------------+--------------------+----------+
+</pre></div>
+</div>
+</section>
+</section>
+<section id="submit-the-application">
+<h2>Submit the application<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#submit-the-application" title="Link to this heading"></a></h2>
+<p>Assuming you have configured the Spark standalone cluster with GPU support. Otherwise,
+please refer to <a class="reference external">spark standalone configuration with GPU support</a>.</p>
+<p>Starting from XGBoost 2.1.0, stage-level scheduling is automatically enabled. Therefore,
+if you are using Spark standalone cluster version 3.4.0 or higher, we strongly recommend
+configuring the <code class="docutils literal notranslate"><span class="pre">&quot;spark.task.resource.gpu.amount&quot;</span></code> as a fractional value. This will
+enable running multiple tasks in parallel during the ETL phase. An example configuration
+would be <code class="docutils literal notranslate"><span class="pre">&quot;spark.task.resource.gpu.amount=1/spark.executor.cores&quot;</span></code>. However, if you are
+using a XGBoost version earlier than 2.1.0 or a Spark standalone cluster version below 3.4.0,
+you still need to set <code class="docutils literal notranslate"><span class="pre">&quot;spark.task.resource.gpu.amount&quot;</span></code> equal to <code class="docutils literal notranslate"><span class="pre">&quot;spark.executor.resource.gpu.amount&quot;</span></code>.</p>
+<p>Assuming that the application main class is “Iris” and the application jar is “iris-1.0.0.jar”,
+provided below is an instance demonstrating how to submit the xgboost application to an Apache
+Spark Standalone cluster.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">rapids_version</span><span class="o">=</span><span class="m">24</span>.08.0
+<span class="nv">xgboost_version</span><span class="o">=</span><span class="nv">$LATEST_VERSION</span>
+<span class="nv">main_class</span><span class="o">=</span>Iris
+<span class="nv">app_jar</span><span class="o">=</span>iris-1.0.0.jar
+
+spark-submit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--master<span class="w"> </span><span class="nv">$master</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages<span class="w"> </span>com.nvidia:rapids-4-spark_2.12:<span class="si">${</span><span class="nv">rapids_version</span><span class="si">}</span>,ml.dmlc:xgboost4j-spark-gpu_2.12:<span class="si">${</span><span class="nv">xgboost_version</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.executor.cores<span class="o">=</span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.task.cpus<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.executor.resource.gpu.amount<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.task.resource.gpu.amount<span class="o">=</span><span class="m">0</span>.08<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.rapids.sql.csv.read.double.enabled<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.rapids.sql.hasNans<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.plugins<span class="o">=</span>com.nvidia.spark.SQLPlugin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--class<span class="w"> </span><span class="si">${</span><span class="nv">main_class</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="si">${</span><span class="nv">app_jar</span><span class="si">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>First, we need to specify the <code class="docutils literal notranslate"><span class="pre">RAPIDS</span> <span class="pre">Accelerator,</span> <span class="pre">xgboost4j-spark-gpu</span></code> packages by <code class="docutils literal notranslate"><span class="pre">--packages</span></code></p></li>
+<li><p>Second, <code class="docutils literal notranslate"><span class="pre">RAPIDS</span> <span class="pre">Accelerator</span></code> is a Spark plugin, so we need to configure it by specifying <code class="docutils literal notranslate"><span class="pre">spark.plugins=com.nvidia.spark.SQLPlugin</span></code></p></li>
+</ul>
+<p>For details about other <code class="docutils literal notranslate"><span class="pre">RAPIDS</span> <span class="pre">Accelerator</span></code> other configurations, please refer to the <a class="reference external">configuration</a>.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">RAPIDS</span> <span class="pre">Accelerator</span> <span class="pre">Frequently</span> <span class="pre">Asked</span> <span class="pre">Questions</span></code>, please refer to the
+<a class="reference external">frequently-asked-questions</a>.</p>
+</section>
+<section id="rmm-support">
+<h2>RMM Support<a class="headerlink" href="xgboost4j_spark_gpu_tutorial.html#rmm-support" title="Link to this heading"></a></h2>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.5.0: </span>The RMM plugin has been deprecated, use the CUDA async pool instead.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.0.</span></p>
+</div>
+<p>When compiled with the RMM plugin (see <a class="reference internal" href="../build.html"><span class="doc">Building From Source</span></a>), the XGBoost spark package can reuse
+the RMM memory pool automatically based on <cite>spark.rapids.memory.gpu.pooling.enabled</cite> and
+<cite>spark.rapids.memory.gpu.pool</cite>. Please note that both submit options need to be set
+accordingly. In addition, XGBoost employs NCCL for GPU communication, which requires some
+GPU memory for communication buffers and one should not let RMM take all the available
+memory. Example configuration related to memory pool:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>spark-submit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--master<span class="w"> </span><span class="nv">$master</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.rapids.memory.gpu.allocFraction<span class="o">=</span><span class="m">0</span>.5<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.rapids.memory.gpu.maxAllocFraction<span class="o">=</span><span class="m">0</span>.8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.rapids.memory.gpu.pool<span class="o">=</span>ARENA<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--conf<span class="w"> </span>spark.rapids.memory.gpu.pooling.enabled<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>...
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="xgboost4j_spark_tutorial.html" class="btn btn-neutral float-left" title="XGBoost4J-Spark Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API Docs for the JVM packages" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,529 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LightGBM FAQ &mdash; LightGBM 4.7.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=bd5f082a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/js/script.js?v=477e6421"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Development Guide" href="Development-Guide.html" />
+    <link rel="prev" title="Advanced Topics" href="Advanced-Topics.html" /> 
+<meta name="readthedocs-project-slug" content="lightgbm" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/FAQ.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/LightGBM_logo_grey_text.svg" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Installation-Guide.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Quick-Start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Python-Intro.html">Python Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Features.html">Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Experiments.html">Experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Parameters.html">Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Parameters-Tuning.html">Parameters Tuning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="C-API.html">C API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Python-API.html">Python API</a></li>
+<li class="toctree-l1"><a class="reference external" href="R/reference/index.html">R API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Parallel-Learning-Guide.html">Distributed Learning Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GPU-Tutorial.html">GPU Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Advanced-Topics.html">Advanced Topics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="FAQ.html#">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="FAQ.html#general-lightgbm-questions">General LightGBM Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#where-do-i-find-more-details-about-lightgbm-parameters">1. Where do I find more details about LightGBM parameters?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#on-datasets-with-millions-of-features-training-does-not-start-or-starts-after-a-very-long-time">2. On datasets with millions of features, training does not start (or starts after a very long time).</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#when-running-lightgbm-on-a-large-dataset-my-computer-runs-out-of-ram">3. When running LightGBM on a large dataset, my computer runs out of RAM.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#i-am-using-windows-should-i-use-visual-studio-or-mingw-for-compiling-lightgbm">4. I am using Windows. Should I use Visual Studio or MinGW for compiling LightGBM?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#when-using-lightgbm-gpu-i-cannot-reproduce-results-over-several-runs">5. When using LightGBM GPU, I cannot reproduce results over several runs.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#bagging-is-not-reproducible-when-changing-the-number-of-threads">6. Bagging is not reproducible when changing the number of threads.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#i-tried-to-use-random-forest-mode-and-lightgbm-crashes">7. I tried to use Random Forest mode, and LightGBM crashes!</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#cpu-usage-is-low-like-10-in-windows-when-using-lightgbm-on-very-large-datasets-with-many-core-systems">8. CPU usage is low (like 10%) in Windows when using LightGBM on very large datasets with many-core systems.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#when-i-m-trying-to-specify-a-categorical-column-with-the-categorical-feature-parameter-i-get-the-following-sequence-of-warnings-but-there-are-no-negative-values-in-the-column">9. When I’m trying to specify a categorical column with the <code class="docutils literal notranslate"><span class="pre">categorical_feature</span></code> parameter, I get the following sequence of warnings, but there are no negative values in the column.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#lightgbm-crashes-randomly-with-the-error-like-initializing-libiomp5-dylib-but-found-libomp-dylib-already-initialized">10. LightGBM crashes randomly with the error like: <code class="docutils literal notranslate"><span class="pre">Initializing</span> <span class="pre">libiomp5.dylib,</span> <span class="pre">but</span> <span class="pre">found</span> <span class="pre">libomp.dylib</span> <span class="pre">already</span> <span class="pre">initialized.</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#lightgbm-hangs-when-multithreading-openmp-and-using-forking-in-linux-at-the-same-time">11. LightGBM hangs when multithreading (OpenMP) and using forking in Linux at the same time.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#why-is-early-stopping-not-enabled-by-default-in-lightgbm">12. Why is early stopping not enabled by default in LightGBM?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#does-lightgbm-support-direct-loading-data-from-zero-based-or-one-based-libsvm-format-file">13. Does LightGBM support direct loading data from zero-based or one-based LibSVM format file?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#why-cmake-cannot-find-the-compiler-when-compiling-lightgbm-with-mingw">14. Why CMake cannot find the compiler when compiling LightGBM with MinGW?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#where-can-i-find-lightgbm-s-logo-to-use-it-in-my-presentation">15. Where can I find LightGBM’s logo to use it in my presentation?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#lightgbm-crashes-randomly-or-operating-system-hangs-during-or-after-running-lightgbm">16. LightGBM crashes randomly or operating system hangs during or after running LightGBM.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#loading-lightgbm-fails-like-cannot-allocate-memory-in-static-tls-block">17. Loading LightGBM fails like: <code class="docutils literal notranslate"><span class="pre">cannot</span> <span class="pre">allocate</span> <span class="pre">memory</span> <span class="pre">in</span> <span class="pre">static</span> <span class="pre">TLS</span> <span class="pre">block</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="FAQ.html#r-package">R-package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#any-training-command-using-lightgbm-does-not-work-after-an-error-occurred-during-the-training-of-a-previous-lightgbm-model">1. Any training command using LightGBM does not work after an error occurred during the training of a previous LightGBM model.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#i-used-setinfo-tried-to-print-my-lgb-dataset-and-now-the-r-console-froze">2. I used <code class="docutils literal notranslate"><span class="pre">setinfo()</span></code>, tried to print my <code class="docutils literal notranslate"><span class="pre">lgb.Dataset</span></code>, and now the R console froze!</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#error-in-data-table-data-table-argument-2-is-null">3. <code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">in</span> <span class="pre">data.table::data.table()...argument</span> <span class="pre">2</span> <span class="pre">is</span> <span class="pre">NULL</span></code>.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#package-dependency-matrix-is-not-available">4. <code class="docutils literal notranslate"><span class="pre">package/dependency</span> <span class="pre">‘Matrix’</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">available</span> <span class="pre">...</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="FAQ.html#python-package">Python-package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#error-setup-script-specifies-an-absolute-path-when-installing-from-github-using-python-setup-py-install">1. <code class="docutils literal notranslate"><span class="pre">Error:</span> <span class="pre">setup</span> <span class="pre">script</span> <span class="pre">specifies</span> <span class="pre">an</span> <span class="pre">absolute</span> <span class="pre">path</span></code> when installing from GitHub using <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">setup.py</span> <span class="pre">install</span></code>.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#error-messages-cannot-before-construct-dataset">2. Error messages: <code class="docutils literal notranslate"><span class="pre">Cannot</span> <span class="pre">...</span> <span class="pre">before</span> <span class="pre">construct</span> <span class="pre">dataset</span></code>.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#i-encounter-segmentation-faults-segfaults-randomly-after-installing-lightgbm-from-pypi-using-pip-install-lightgbm">3. I encounter segmentation faults (segfaults) randomly after installing LightGBM from PyPI using <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">lightgbm</span></code>.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#i-would-like-to-install-lightgbm-from-conda-what-channel-should-i-choose">4. I would like to install LightGBM from conda. What channel should I choose?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FAQ.html#how-do-i-subclass-scikit-learn-estimators">5. How do I subclass <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> estimators?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development-Guide.html">Development Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">LightGBM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">LightGBM FAQ</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lightgbm-faq">
+<h1>LightGBM FAQ<a class="headerlink" href="FAQ.html#lightgbm-faq" title="Link to this heading"></a></h1>
+<nav class="contents local" id="lightgbm-frequently-asked-questions">
+<p class="topic-title">LightGBM Frequently Asked Questions</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="FAQ.html#general-lightgbm-questions" id="id5">General LightGBM Questions</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#r-package" id="id6">R-package</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#python-package" id="id7">Python-package</a></p></li>
+</ul>
+</nav>
+<hr class="docutils" />
+<p>Please post questions, feature requests, and bug reports at <a class="reference external">https://github.com/lightgbm-org/LightGBM/issues</a>.</p>
+<p>This project is mostly maintained by volunteers, so please be patient.
+If your request is time-sensitive or more than a month goes by without a response, please tag the maintainers below for help.</p>
+<ul class="simple">
+<li><p><a class="reference external">&#64;guolinke</a> <strong>Guolin Ke</strong></p></li>
+<li><p><a class="reference external">&#64;shiyu1994</a> <strong>Yu Shi</strong></p></li>
+<li><p><a class="reference external">&#64;jameslamb</a> <strong>James Lamb</strong></p></li>
+<li><p><a class="reference external">&#64;jmoralez</a> <strong>José Morales</strong></p></li>
+<li><p><a class="reference external">&#64;borchero</a> <strong>Oliver Borchert</strong></p></li>
+<li><p><a class="reference external">&#64;mayer79</a> <strong>Michael Mayer</strong></p></li>
+</ul>
+<hr class="docutils" />
+<section id="general-lightgbm-questions">
+<h2>General LightGBM Questions<a class="headerlink" href="FAQ.html#general-lightgbm-questions" title="Link to this heading"></a></h2>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="FAQ.html#where-do-i-find-more-details-about-lightgbm-parameters" id="id8">1. Where do I find more details about LightGBM parameters?</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#on-datasets-with-millions-of-features-training-does-not-start-or-starts-after-a-very-long-time" id="id9">2. On datasets with millions of features, training does not start (or starts after a very long time).</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#when-running-lightgbm-on-a-large-dataset-my-computer-runs-out-of-ram" id="id10">3. When running LightGBM on a large dataset, my computer runs out of RAM.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#i-am-using-windows-should-i-use-visual-studio-or-mingw-for-compiling-lightgbm" id="id11">4. I am using Windows. Should I use Visual Studio or MinGW for compiling LightGBM?</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#when-using-lightgbm-gpu-i-cannot-reproduce-results-over-several-runs" id="id12">5. When using LightGBM GPU, I cannot reproduce results over several runs.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#bagging-is-not-reproducible-when-changing-the-number-of-threads" id="id13">6. Bagging is not reproducible when changing the number of threads.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#i-tried-to-use-random-forest-mode-and-lightgbm-crashes" id="id14">7. I tried to use Random Forest mode, and LightGBM crashes!</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#cpu-usage-is-low-like-10-in-windows-when-using-lightgbm-on-very-large-datasets-with-many-core-systems" id="id15">8. CPU usage is low (like 10%) in Windows when using LightGBM on very large datasets with many-core systems.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#when-i-m-trying-to-specify-a-categorical-column-with-the-categorical-feature-parameter-i-get-the-following-sequence-of-warnings-but-there-are-no-negative-values-in-the-column" id="id16">9. When I’m trying to specify a categorical column with the <code class="docutils literal notranslate"><span class="pre">categorical_feature</span></code> parameter, I get the following sequence of warnings, but there are no negative values in the column.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#lightgbm-crashes-randomly-with-the-error-like-initializing-libiomp5-dylib-but-found-libomp-dylib-already-initialized" id="id17">10. LightGBM crashes randomly with the error like: <code class="docutils literal notranslate"><span class="pre">Initializing</span> <span class="pre">libiomp5.dylib,</span> <span class="pre">but</span> <span class="pre">found</span> <span class="pre">libomp.dylib</span> <span class="pre">already</span> <span class="pre">initialized.</span></code></a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#lightgbm-hangs-when-multithreading-openmp-and-using-forking-in-linux-at-the-same-time" id="id18">11. LightGBM hangs when multithreading (OpenMP) and using forking in Linux at the same time.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#why-is-early-stopping-not-enabled-by-default-in-lightgbm" id="id19">12. Why is early stopping not enabled by default in LightGBM?</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#does-lightgbm-support-direct-loading-data-from-zero-based-or-one-based-libsvm-format-file" id="id20">13. Does LightGBM support direct loading data from zero-based or one-based LibSVM format file?</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#why-cmake-cannot-find-the-compiler-when-compiling-lightgbm-with-mingw" id="id21">14. Why CMake cannot find the compiler when compiling LightGBM with MinGW?</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#where-can-i-find-lightgbm-s-logo-to-use-it-in-my-presentation" id="id22">15. Where can I find LightGBM’s logo to use it in my presentation?</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#lightgbm-crashes-randomly-or-operating-system-hangs-during-or-after-running-lightgbm" id="id23">16. LightGBM crashes randomly or operating system hangs during or after running LightGBM.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#loading-lightgbm-fails-like-cannot-allocate-memory-in-static-tls-block" id="id24">17. Loading LightGBM fails like: <code class="docutils literal notranslate"><span class="pre">cannot</span> <span class="pre">allocate</span> <span class="pre">memory</span> <span class="pre">in</span> <span class="pre">static</span> <span class="pre">TLS</span> <span class="pre">block</span></code></a></p></li>
+</ul>
+</nav>
+<section id="where-do-i-find-more-details-about-lightgbm-parameters">
+<h3>1. Where do I find more details about LightGBM parameters?<a class="headerlink" href="FAQ.html#where-do-i-find-more-details-about-lightgbm-parameters" title="Link to this heading"></a></h3>
+<p>Take a look at <a class="reference external" href="Parameters.html">Parameters</a>.</p>
+</section>
+<section id="on-datasets-with-millions-of-features-training-does-not-start-or-starts-after-a-very-long-time">
+<h3>2. On datasets with millions of features, training does not start (or starts after a very long time).<a class="headerlink" href="FAQ.html#on-datasets-with-millions-of-features-training-does-not-start-or-starts-after-a-very-long-time" title="Link to this heading"></a></h3>
+<p>Use a smaller value for <code class="docutils literal notranslate"><span class="pre">bin_construct_sample_cnt</span></code> and a larger value for <code class="docutils literal notranslate"><span class="pre">min_data</span></code>.</p>
+</section>
+<section id="when-running-lightgbm-on-a-large-dataset-my-computer-runs-out-of-ram">
+<h3>3. When running LightGBM on a large dataset, my computer runs out of RAM.<a class="headerlink" href="FAQ.html#when-running-lightgbm-on-a-large-dataset-my-computer-runs-out-of-ram" title="Link to this heading"></a></h3>
+<p><strong>Multiple Solutions</strong>: set the <code class="docutils literal notranslate"><span class="pre">histogram_pool_size</span></code> parameter to the MB you want to use for LightGBM (histogram_pool_size + dataset size = approximately RAM used),
+lower <code class="docutils literal notranslate"><span class="pre">num_leaves</span></code> or lower <code class="docutils literal notranslate"><span class="pre">max_bin</span></code> (see <a class="reference external">lightgbm-org/LightGBM#562</a>).</p>
+</section>
+<section id="i-am-using-windows-should-i-use-visual-studio-or-mingw-for-compiling-lightgbm">
+<h3>4. I am using Windows. Should I use Visual Studio or MinGW for compiling LightGBM?<a class="headerlink" href="FAQ.html#i-am-using-windows-should-i-use-visual-studio-or-mingw-for-compiling-lightgbm" title="Link to this heading"></a></h3>
+<p>Visual Studio <a class="reference external">performs best for LightGBM</a>.</p>
+</section>
+<section id="when-using-lightgbm-gpu-i-cannot-reproduce-results-over-several-runs">
+<h3>5. When using LightGBM GPU, I cannot reproduce results over several runs.<a class="headerlink" href="FAQ.html#when-using-lightgbm-gpu-i-cannot-reproduce-results-over-several-runs" title="Link to this heading"></a></h3>
+<p>This is normal and expected behaviour, but you may try to use <code class="docutils literal notranslate"><span class="pre">gpu_use_dp</span> <span class="pre">=</span> <span class="pre">true</span></code> for reproducibility
+(see <a class="reference external">lightgbm-org/LightGBM#560</a>).
+You may also use the CPU version.</p>
+</section>
+<section id="bagging-is-not-reproducible-when-changing-the-number-of-threads">
+<h3>6. Bagging is not reproducible when changing the number of threads.<a class="headerlink" href="FAQ.html#bagging-is-not-reproducible-when-changing-the-number-of-threads" title="Link to this heading"></a></h3>
+<p><span class="raw-html"><strike></span>
+LightGBM bagging is multithreaded, so its output depends on the number of threads used.
+There is <a class="reference external">no workaround currently</a>.
+<span class="raw-html"></strike></span></p>
+<p>Starting from <a class="reference external">#2804</a> bagging result doesn’t depend on the number of threads.
+So this issue should be solved in the latest version.</p>
+</section>
+<section id="i-tried-to-use-random-forest-mode-and-lightgbm-crashes">
+<h3>7. I tried to use Random Forest mode, and LightGBM crashes!<a class="headerlink" href="FAQ.html#i-tried-to-use-random-forest-mode-and-lightgbm-crashes" title="Link to this heading"></a></h3>
+<p>This is expected behaviour for arbitrary parameters. To enable Random Forest,
+you must use <code class="docutils literal notranslate"><span class="pre">bagging_fraction</span></code> and <code class="docutils literal notranslate"><span class="pre">feature_fraction</span></code> different from 1, along with a <code class="docutils literal notranslate"><span class="pre">bagging_freq</span></code>.
+<a class="reference external">This thread</a> includes an example.</p>
+</section>
+<section id="cpu-usage-is-low-like-10-in-windows-when-using-lightgbm-on-very-large-datasets-with-many-core-systems">
+<h3>8. CPU usage is low (like 10%) in Windows when using LightGBM on very large datasets with many-core systems.<a class="headerlink" href="FAQ.html#cpu-usage-is-low-like-10-in-windows-when-using-lightgbm-on-very-large-datasets-with-many-core-systems" title="Link to this heading"></a></h3>
+<p>Please use <a class="reference external">Visual Studio</a>
+as it may be <a class="reference external">10x faster than MinGW</a> especially for very large trees.</p>
+</section>
+<section id="when-i-m-trying-to-specify-a-categorical-column-with-the-categorical-feature-parameter-i-get-the-following-sequence-of-warnings-but-there-are-no-negative-values-in-the-column">
+<h3>9. When I’m trying to specify a categorical column with the <code class="docutils literal notranslate"><span class="pre">categorical_feature</span></code> parameter, I get the following sequence of warnings, but there are no negative values in the column.<a class="headerlink" href="FAQ.html#when-i-m-trying-to-specify-a-categorical-column-with-the-categorical-feature-parameter-i-get-the-following-sequence-of-warnings-but-there-are-no-negative-values-in-the-column" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[LightGBM] [Warning] Met negative value in categorical features, will convert it to NaN</span>
+<span class="go">[LightGBM] [Warning] There are no meaningful features, as all feature values are constant.</span>
+</pre></div>
+</div>
+<p>The column you’re trying to pass via <code class="docutils literal notranslate"><span class="pre">categorical_feature</span></code> likely contains very large values.
+Categorical features in LightGBM are limited by int32 range,
+so you cannot pass values that are greater than <code class="docutils literal notranslate"><span class="pre">Int32.MaxValue</span></code> (2147483647) as categorical features (see <a class="reference external">lightgbm-org/LightGBM#1359</a>).
+You should convert them to integers ranging from zero to the number of categories first.</p>
+</section>
+<section id="lightgbm-crashes-randomly-with-the-error-like-initializing-libiomp5-dylib-but-found-libomp-dylib-already-initialized">
+<h3>10. LightGBM crashes randomly with the error like: <code class="docutils literal notranslate"><span class="pre">Initializing</span> <span class="pre">libiomp5.dylib,</span> <span class="pre">but</span> <span class="pre">found</span> <span class="pre">libomp.dylib</span> <span class="pre">already</span> <span class="pre">initialized.</span></code><a class="headerlink" href="FAQ.html#lightgbm-crashes-randomly-with-the-error-like-initializing-libiomp5-dylib-but-found-libomp-dylib-already-initialized" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">OMP: Error #15: Initializing libiomp5.dylib, but found libomp.dylib already initialized.</span>
+<span class="go">OMP: Hint: This means that multiple copies of the OpenMP runtime have been linked into the program. That is dangerous, since it can degrade performance or cause incorrect results. The best thing to do is to ensure that only a single OpenMP runtime is linked into the process, e.g. by avoiding static linking of the OpenMP runtime in any library. As an unsafe, unsupported, undocumented workaround you can set the environment variable KMP_DUPLICATE_LIB_OK=TRUE to allow the program to continue to execute, but that may cause crashes or silently produce incorrect results. For more information, please see http://www.intel.com/software/products/support/.</span>
+</pre></div>
+</div>
+<p><strong>Possible Cause</strong>: This error means that you have multiple OpenMP libraries installed on your machine and they conflict with each other.
+(File extensions in the error message may differ depending on the operating system).</p>
+<p>If you are using Python distributed by Conda, then it is highly likely that the error is caused by the <code class="docutils literal notranslate"><span class="pre">numpy</span></code> package from Conda which includes the <code class="docutils literal notranslate"><span class="pre">mkl</span></code> package which in turn conflicts with the system-wide library.
+In this case you can update the <code class="docutils literal notranslate"><span class="pre">numpy</span></code> package in Conda or replace the Conda’s OpenMP library instance with system-wide one by creating a symlink to it in Conda environment folder <code class="docutils literal notranslate"><span class="pre">$CONDA_PREFIX/lib</span></code>.</p>
+<p><strong>Solution</strong>: Assuming you are using macOS with Homebrew, the command which overwrites OpenMP library files in the current active Conda environment with symlinks to the system-wide library ones installed by Homebrew:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ln<span class="w"> </span>-sf<span class="w"> </span><span class="sb">`</span>ls<span class="w"> </span>-d<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>brew<span class="w"> </span>--cellar<span class="w"> </span>libomp<span class="k">)</span><span class="s2">&quot;</span>/*/lib<span class="sb">`</span>/*<span class="w"> </span><span class="nv">$CONDA_PREFIX</span>/lib
+</pre></div>
+</div>
+<p>The described above fix worked fine before the release of OpenMP 8.0.0 version.
+Starting from 8.0.0 version, Homebrew formula for OpenMP includes <code class="docutils literal notranslate"><span class="pre">-DLIBOMP_INSTALL_ALIASES=OFF</span></code> option which leads to that the fix doesn’t work anymore.
+However, you can create symlinks to library aliases manually:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>LIBOMP_ALIAS<span class="w"> </span><span class="k">in</span><span class="w"> </span>libgomp.dylib<span class="w"> </span>libiomp5.dylib<span class="w"> </span>libomp.dylib<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sudo<span class="w"> </span>ln<span class="w"> </span>-sf<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>brew<span class="w"> </span>--cellar<span class="w"> </span>libomp<span class="k">)</span><span class="s2">&quot;</span>/*/lib/libomp.dylib<span class="w"> </span><span class="nv">$CONDA_PREFIX</span>/lib/<span class="nv">$LIBOMP_ALIAS</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Another workaround would be removing MKL optimizations from Conda’s packages completely:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>nomkl
+</pre></div>
+</div>
+<p>If this is not your case, then you should find conflicting OpenMP library installations on your own and leave only one of them.</p>
+</section>
+<section id="lightgbm-hangs-when-multithreading-openmp-and-using-forking-in-linux-at-the-same-time">
+<h3>11. LightGBM hangs when multithreading (OpenMP) and using forking in Linux at the same time.<a class="headerlink" href="FAQ.html#lightgbm-hangs-when-multithreading-openmp-and-using-forking-in-linux-at-the-same-time" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">nthreads=1</span></code> to disable multithreading of LightGBM. There is a bug with OpenMP which hangs forked sessions
+with multithreading activated. A more expensive solution is to use new processes instead of using fork, however,
+keep in mind it is creating new processes where you have to copy memory and load libraries (example: if you want to
+fork 16 times your current process, then you will require to make 16 copies of your dataset in memory)
+(see <a class="reference external">lightgbm-org/LightGBM#1789</a>).</p>
+<p>An alternative, if multithreading is really necessary inside the forked sessions, would be to compile LightGBM with
+Intel toolchain. Intel compilers are unaffected by this bug.</p>
+<p>For C/C++ users, any OpenMP feature cannot be used before the fork happens. If an OpenMP feature is used before the
+fork happens (example: using OpenMP for forking), OpenMP will hang inside the forked sessions. Use new processes instead
+and copy memory as required by creating new processes instead of forking (or, use Intel compilers).</p>
+<p>Cloud platform container services may cause LightGBM to hang, if they use Linux fork to run multiple containers on a
+single instance. For example, LightGBM hangs in AWS Batch array jobs, which <a class="reference external">use the ECS agent</a> to manage multiple running jobs. Setting <code class="docutils literal notranslate"><span class="pre">nthreads=1</span></code> mitigates the issue.</p>
+</section>
+<section id="why-is-early-stopping-not-enabled-by-default-in-lightgbm">
+<h3>12. Why is early stopping not enabled by default in LightGBM?<a class="headerlink" href="FAQ.html#why-is-early-stopping-not-enabled-by-default-in-lightgbm" title="Link to this heading"></a></h3>
+<p>Early stopping involves choosing a validation set, a special type of holdout which is used to evaluate the current state of the model after each iteration to see if training can stop.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">LightGBM</span></code>, <a class="reference external" href="Parameters.html#valid">we have decided to require that users specify this set directly</a>. Many options exist for splitting training data into training, test, and validation sets.</p>
+<p>The appropriate splitting strategy depends on the task and domain of the data, information that a modeler has but which <code class="docutils literal notranslate"><span class="pre">LightGBM</span></code> as a general-purpose tool does not.</p>
+</section>
+<section id="does-lightgbm-support-direct-loading-data-from-zero-based-or-one-based-libsvm-format-file">
+<h3>13. Does LightGBM support direct loading data from zero-based or one-based LibSVM format file?<a class="headerlink" href="FAQ.html#does-lightgbm-support-direct-loading-data-from-zero-based-or-one-based-libsvm-format-file" title="Link to this heading"></a></h3>
+<p>LightGBM supports loading data from zero-based LibSVM format file directly.</p>
+</section>
+<section id="why-cmake-cannot-find-the-compiler-when-compiling-lightgbm-with-mingw">
+<h3>14. Why CMake cannot find the compiler when compiling LightGBM with MinGW?<a class="headerlink" href="FAQ.html#why-cmake-cannot-find-the-compiler-when-compiling-lightgbm-with-mingw" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>CMake<span class="w"> </span>Error:<span class="w"> </span>CMAKE_C_COMPILER<span class="w"> </span>not<span class="w"> </span>set,<span class="w"> </span>after<span class="w"> </span>EnableLanguage
+CMake<span class="w"> </span>Error:<span class="w"> </span>CMAKE_CXX_COMPILER<span class="w"> </span>not<span class="w"> </span>set,<span class="w"> </span>after<span class="w"> </span>EnableLanguage
+</pre></div>
+</div>
+<p>This is a known issue of CMake when using MinGW. The easiest solution is to run again your <code class="docutils literal notranslate"><span class="pre">cmake</span></code> command to bypass the one time stopper from CMake. Or you can upgrade your version of CMake to at least version 3.17.0.</p>
+<p>See <a class="reference external">lightgbm-org/LightGBM#3060</a> for more details.</p>
+</section>
+<section id="where-can-i-find-lightgbm-s-logo-to-use-it-in-my-presentation">
+<h3>15. Where can I find LightGBM’s logo to use it in my presentation?<a class="headerlink" href="FAQ.html#where-can-i-find-lightgbm-s-logo-to-use-it-in-my-presentation" title="Link to this heading"></a></h3>
+<p>You can find LightGBM’s logo in different file formats and resolutions <a class="reference external">here</a>.</p>
+</section>
+<section id="lightgbm-crashes-randomly-or-operating-system-hangs-during-or-after-running-lightgbm">
+<h3>16. LightGBM crashes randomly or operating system hangs during or after running LightGBM.<a class="headerlink" href="FAQ.html#lightgbm-crashes-randomly-or-operating-system-hangs-during-or-after-running-lightgbm" title="Link to this heading"></a></h3>
+<p><strong>Possible Cause</strong>: This behavior may indicate that you have multiple OpenMP libraries installed on your machine and they conflict with each other, similarly to the <code class="docutils literal notranslate"><span class="pre">FAQ</span> <span class="pre">#10</span></code>.</p>
+<p>If you are using any Python-package that depends on <code class="docutils literal notranslate"><span class="pre">threadpoolctl</span></code>, you also may see the following warning in your logs in this case:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">/root/miniconda/envs/test-env/lib/python3.8/site-packages/threadpoolctl.py:546: RuntimeWarning:</span>
+<span class="go">Found Intel OpenMP (&#39;libiomp&#39;) and LLVM OpenMP (&#39;libomp&#39;) loaded at</span>
+<span class="go">the same time. Both libraries are known to be incompatible and this</span>
+<span class="go">can cause random crashes or deadlocks on Linux when loaded in the</span>
+<span class="go">same Python program.</span>
+<span class="go">Using threadpoolctl may cause crashes or deadlocks. For more</span>
+<span class="go">information and possible workarounds, please see</span>
+<span class="go">    https://github.com/joblib/threadpoolctl/blob/master/multiple_openmp.md</span>
+</pre></div>
+</div>
+<p>Detailed description of conflicts between multiple OpenMP instances is provided in the <a class="reference external">following document</a>.</p>
+<p><strong>Solution</strong>: Assuming you are using LightGBM Python-package and conda as a package manager, we strongly recommend using <code class="docutils literal notranslate"><span class="pre">conda-forge</span></code> channel as the only source of all your Python package installations because it contains built-in patches to workaround OpenMP conflicts. Some other workarounds are listed <a class="reference external">here</a> under the “Workarounds for Intel OpenMP and LLVM OpenMP case” section.</p>
+<p>If this is not your case, then you should find conflicting OpenMP library installations on your own and leave only one of them.</p>
+</section>
+<section id="loading-lightgbm-fails-like-cannot-allocate-memory-in-static-tls-block">
+<h3>17. Loading LightGBM fails like: <code class="docutils literal notranslate"><span class="pre">cannot</span> <span class="pre">allocate</span> <span class="pre">memory</span> <span class="pre">in</span> <span class="pre">static</span> <span class="pre">TLS</span> <span class="pre">block</span></code><a class="headerlink" href="FAQ.html#loading-lightgbm-fails-like-cannot-allocate-memory-in-static-tls-block" title="Link to this heading"></a></h3>
+<p>When loading LightGBM, you may encounter errors like the following.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">lib/libgomp.so.1: cannot allocate memory in static TLS block</span>
+</pre></div>
+</div>
+<p>This most commonly happens on aarch64 Linux systems.</p>
+<p><code class="docutils literal notranslate"><span class="pre">gcc</span></code>’s OpenMP library (<code class="docutils literal notranslate"><span class="pre">libgomp.so</span></code>) tries to allocate a small amount of static thread-local storage (“TLS”)
+when it’s dynamically loaded.</p>
+<p>That error can happen when the loader isn’t able to find a large enough block of memory.</p>
+<p>On aarch64 Linux, processes and loaded libraries share the same pool of static TLS,
+which makes such failures more likely. See these discussions:</p>
+<ul class="simple">
+<li><p><a class="reference external">https://bugzilla.redhat.com/show_bug.cgi?id=1722181#c6</a></p></li>
+<li><p><a class="reference external">https://gcc.gcc.gnu.narkive.com/vOXMQqLA/failure-to-dlopen-libgomp-due-to-static-tls-data</a></p></li>
+</ul>
+<p>If you are experiencing this issue when using the <code class="docutils literal notranslate"><span class="pre">lightgbm</span></code> Python-package, try upgrading
+to at least <code class="docutils literal notranslate"><span class="pre">v4.6.0</span></code>.</p>
+<p>For older versions of the Python-package, or for other LightGBM APIs, this issue can
+often be avoided by loading <code class="docutils literal notranslate"><span class="pre">libgomp.so.1</span></code>. That can be done directly by setting environment
+variable <code class="docutils literal notranslate"><span class="pre">LD_PRELOAD</span></code>, like this:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">export LD_PRELOAD=/root/miniconda3/envs/test-env/lib/libgomp.so.1</span>
+</pre></div>
+</div>
+<p>It can also be done indirectly by changing the order that other libraries are loaded
+into processes, which varies by programming language and application type.</p>
+<p>For more details, see these discussions:</p>
+<ul class="simple">
+<li><p><a class="reference external">https://github.com/lightgbm-org/LightGBM/pull/6654#issuecomment-2352014275</a></p></li>
+<li><p><a class="reference external">https://github.com/lightgbm-org/LightGBM/issues/6509</a></p></li>
+<li><p><a class="reference external">https://maskray.me/blog/2021-02-14-all-about-thread-local-storage</a></p></li>
+<li><p><a class="reference external">https://bugzilla.redhat.com/show_bug.cgi?id=1722181#c6</a></p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="r-package">
+<h2>R-package<a class="headerlink" href="FAQ.html#r-package" title="Link to this heading"></a></h2>
+<nav class="contents local" id="id1">
+<ul class="simple">
+<li><p><a class="reference internal" href="FAQ.html#any-training-command-using-lightgbm-does-not-work-after-an-error-occurred-during-the-training-of-a-previous-lightgbm-model" id="id25">1. Any training command using LightGBM does not work after an error occurred during the training of a previous LightGBM model.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#i-used-setinfo-tried-to-print-my-lgb-dataset-and-now-the-r-console-froze" id="id26">2. I used <code class="docutils literal notranslate"><span class="pre">setinfo()</span></code>, tried to print my <code class="docutils literal notranslate"><span class="pre">lgb.Dataset</span></code>, and now the R console froze!</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#error-in-data-table-data-table-argument-2-is-null" id="id27">3. <code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">in</span> <span class="pre">data.table::data.table()...argument</span> <span class="pre">2</span> <span class="pre">is</span> <span class="pre">NULL</span></code>.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#package-dependency-matrix-is-not-available" id="id28">4. <code class="docutils literal notranslate"><span class="pre">package/dependency</span> <span class="pre">‘Matrix’</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">available</span> <span class="pre">...</span></code></a></p></li>
+</ul>
+</nav>
+<section id="any-training-command-using-lightgbm-does-not-work-after-an-error-occurred-during-the-training-of-a-previous-lightgbm-model">
+<h3>1. Any training command using LightGBM does not work after an error occurred during the training of a previous LightGBM model.<a class="headerlink" href="FAQ.html#any-training-command-using-lightgbm-does-not-work-after-an-error-occurred-during-the-training-of-a-previous-lightgbm-model" title="Link to this heading"></a></h3>
+<p>In older versions of the R-package (prior to <code class="docutils literal notranslate"><span class="pre">v3.3.0</span></code>), this could happen occasionally and the solution was to run <code class="docutils literal notranslate"><span class="pre">lgb.unloader(wipe</span> <span class="pre">=</span> <span class="pre">TRUE)</span></code> to remove all LightGBM-related objects. Some conversation about this could be found in <a class="reference external">lightgbm-org/LightGBM#698</a>.</p>
+<p>That is no longer necessary as of <code class="docutils literal notranslate"><span class="pre">v3.3.0</span></code>, and function <code class="docutils literal notranslate"><span class="pre">lgb.unloader()</span></code> has since been removed from the R-package.</p>
+</section>
+<section id="i-used-setinfo-tried-to-print-my-lgb-dataset-and-now-the-r-console-froze">
+<h3>2. I used <code class="docutils literal notranslate"><span class="pre">setinfo()</span></code>, tried to print my <code class="docutils literal notranslate"><span class="pre">lgb.Dataset</span></code>, and now the R console froze!<a class="headerlink" href="FAQ.html#i-used-setinfo-tried-to-print-my-lgb-dataset-and-now-the-r-console-froze" title="Link to this heading"></a></h3>
+<p>As of at least LightGBM v3.3.0, this issue has been resolved and printing a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> object does not cause the console to freeze.</p>
+<p>In older versions, avoid printing the <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> after calling <code class="docutils literal notranslate"><span class="pre">setinfo()</span></code>.</p>
+<p>As of LightGBM v4.0.0, <code class="docutils literal notranslate"><span class="pre">setinfo()</span></code> has been replaced by a new method, <code class="docutils literal notranslate"><span class="pre">set_field()</span></code>.</p>
+</section>
+<section id="error-in-data-table-data-table-argument-2-is-null">
+<h3>3. <code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">in</span> <span class="pre">data.table::data.table()...argument</span> <span class="pre">2</span> <span class="pre">is</span> <span class="pre">NULL</span></code>.<a class="headerlink" href="FAQ.html#error-in-data-table-data-table-argument-2-is-null" title="Link to this heading"></a></h3>
+<p>If you are experiencing this error when running <code class="docutils literal notranslate"><span class="pre">lightgbm</span></code>, you may be facing the same issue reported in <a class="reference external">#2715</a> and later in <a class="reference external">#2989</a>. We have seen that in some situations, using <code class="docutils literal notranslate"><span class="pre">data.table</span></code> 1.11.x results in this error. To get around this, you can upgrade your version of <code class="docutils literal notranslate"><span class="pre">data.table</span></code> to at least version 1.12.0.</p>
+</section>
+<section id="package-dependency-matrix-is-not-available">
+<h3>4. <code class="docutils literal notranslate"><span class="pre">package/dependency</span> <span class="pre">‘Matrix’</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">available</span> <span class="pre">...</span></code><a class="headerlink" href="FAQ.html#package-dependency-matrix-is-not-available" title="Link to this heading"></a></h3>
+<p>In April 2024, <code class="docutils literal notranslate"><span class="pre">Matrix==1.7-0</span></code> was published to CRAN.
+That version had a floor of <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">(&gt;=4.4.0)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">{Matrix}</span></code> is a hard runtime dependency of <code class="docutils literal notranslate"><span class="pre">{lightgbm}</span></code>, so on any version of R older than <code class="docutils literal notranslate"><span class="pre">4.4.0</span></code>, running <code class="docutils literal notranslate"><span class="pre">install.packages(&quot;lightgbm&quot;)</span></code> results in something like the following.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>package ‘Matrix’ is not available for this version of R
+</pre></div>
+</div>
+<p>To fix that without upgrading to R 4.4.0 or greater, manually install an older version of <code class="docutils literal notranslate"><span class="pre">{Matrix}</span></code>.</p>
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">&#39;https://cran.r-project.org/src/contrib/Archive/Matrix/Matrix_1.6-5.tar.gz&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">repos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="python-package">
+<h2>Python-package<a class="headerlink" href="FAQ.html#python-package" title="Link to this heading"></a></h2>
+<nav class="contents local" id="id4">
+<ul class="simple">
+<li><p><a class="reference internal" href="FAQ.html#error-setup-script-specifies-an-absolute-path-when-installing-from-github-using-python-setup-py-install" id="id29">1. <code class="docutils literal notranslate"><span class="pre">Error:</span> <span class="pre">setup</span> <span class="pre">script</span> <span class="pre">specifies</span> <span class="pre">an</span> <span class="pre">absolute</span> <span class="pre">path</span></code> when installing from GitHub using <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">setup.py</span> <span class="pre">install</span></code>.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#error-messages-cannot-before-construct-dataset" id="id30">2. Error messages: <code class="docutils literal notranslate"><span class="pre">Cannot</span> <span class="pre">...</span> <span class="pre">before</span> <span class="pre">construct</span> <span class="pre">dataset</span></code>.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#i-encounter-segmentation-faults-segfaults-randomly-after-installing-lightgbm-from-pypi-using-pip-install-lightgbm" id="id31">3. I encounter segmentation faults (segfaults) randomly after installing LightGBM from PyPI using <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">lightgbm</span></code>.</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#i-would-like-to-install-lightgbm-from-conda-what-channel-should-i-choose" id="id32">4. I would like to install LightGBM from conda. What channel should I choose?</a></p></li>
+<li><p><a class="reference internal" href="FAQ.html#how-do-i-subclass-scikit-learn-estimators" id="id33">5. How do I subclass <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> estimators?</a></p></li>
+</ul>
+</nav>
+<section id="error-setup-script-specifies-an-absolute-path-when-installing-from-github-using-python-setup-py-install">
+<h3>1. <code class="docutils literal notranslate"><span class="pre">Error:</span> <span class="pre">setup</span> <span class="pre">script</span> <span class="pre">specifies</span> <span class="pre">an</span> <span class="pre">absolute</span> <span class="pre">path</span></code> when installing from GitHub using <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">setup.py</span> <span class="pre">install</span></code>.<a class="headerlink" href="FAQ.html#error-setup-script-specifies-an-absolute-path-when-installing-from-github-using-python-setup-py-install" title="Link to this heading"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As of v4.0.0, <code class="docutils literal notranslate"><span class="pre">lightgbm</span></code> does not support directly invoking <code class="docutils literal notranslate"><span class="pre">setup.py</span></code>.
+This answer refers only to versions of <code class="docutils literal notranslate"><span class="pre">lightgbm</span></code> prior to v4.0.0.</p>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">error: Error: setup script specifies an absolute path:</span>
+<span class="go">/Users/Microsoft/LightGBM/python-package/lightgbm/../../lib_lightgbm.so</span>
+<span class="go">setup() arguments must *always* be /-separated paths relative to the setup.py directory, *never* absolute paths.</span>
+</pre></div>
+</div>
+<p>This error should be solved in latest version.
+If you still meet this error, try to remove <code class="docutils literal notranslate"><span class="pre">lightgbm.egg-info</span></code> folder in your Python-package and reinstall,
+or check <a class="reference external">this thread on stackoverflow</a>.</p>
+</section>
+<section id="error-messages-cannot-before-construct-dataset">
+<h3>2. Error messages: <code class="docutils literal notranslate"><span class="pre">Cannot</span> <span class="pre">...</span> <span class="pre">before</span> <span class="pre">construct</span> <span class="pre">dataset</span></code>.<a class="headerlink" href="FAQ.html#error-messages-cannot-before-construct-dataset" title="Link to this heading"></a></h3>
+<p>I see error messages like…</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Cannot get/set label/weight/init_score/group/num_data/num_feature before construct dataset</span>
+</pre></div>
+</div>
+<p>but I’ve already constructed a dataset by some code like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">train</span> <span class="o">=</span> <span class="n">lightgbm</span><span class="o">.</span><span class="n">Dataset</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>or error messages like</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Cannot set predictor/reference/categorical feature after freed raw data, set free_raw_data=False when construct Dataset to avoid this.</span>
+</pre></div>
+</div>
+<p><strong>Solution</strong>: Because LightGBM constructs bin mappers to build trees, and train and valid Datasets within one Booster share the same bin mappers,
+categorical features and feature names etc., the Dataset objects are constructed when constructing a Booster.
+If you set <code class="docutils literal notranslate"><span class="pre">free_raw_data=True</span></code> (default), the raw data (with Python data struct) will be freed.
+So, if you want to:</p>
+<ul class="simple">
+<li><p>get label (or weight/init_score/group/data) before constructing a dataset, it’s same as get <code class="docutils literal notranslate"><span class="pre">self.label</span></code>;</p></li>
+<li><p>set label (or weight/init_score/group) before constructing a dataset, it’s same as <code class="docutils literal notranslate"><span class="pre">self.label=some_label_array</span></code>;</p></li>
+<li><p>get num_data (or num_feature) before constructing a dataset, you can get data with <code class="docutils literal notranslate"><span class="pre">self.data</span></code>.
+Then, if your data is <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>, use some code like <code class="docutils literal notranslate"><span class="pre">self.data.shape</span></code>. But do not do this after subsetting the Dataset, because you’ll get always <code class="docutils literal notranslate"><span class="pre">None</span></code>;</p></li>
+<li><p>set predictor (or reference/categorical feature) after constructing a dataset,
+you should set <code class="docutils literal notranslate"><span class="pre">free_raw_data=False</span></code> or init a Dataset object with the same raw data.</p></li>
+</ul>
+</section>
+<section id="i-encounter-segmentation-faults-segfaults-randomly-after-installing-lightgbm-from-pypi-using-pip-install-lightgbm">
+<h3>3. I encounter segmentation faults (segfaults) randomly after installing LightGBM from PyPI using <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">lightgbm</span></code>.<a class="headerlink" href="FAQ.html#i-encounter-segmentation-faults-segfaults-randomly-after-installing-lightgbm-from-pypi-using-pip-install-lightgbm" title="Link to this heading"></a></h3>
+<p>We are doing our best to provide universal wheels which have high running speed and are compatible with any hardware, OS, compiler, etc. at the same time.
+However, sometimes it’s just impossible to guarantee the possibility of usage of LightGBM in any specific environment (see <a class="reference external">lightgbm-org/LightGBM#1743</a>).</p>
+<p>Therefore, the first thing you should try in case of segfaults is <strong>compiling from the source</strong> using <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--no-binary</span> <span class="pre">lightgbm</span> <span class="pre">lightgbm</span></code>.
+For the OS-specific prerequisites see <a class="reference external">https://github.com/lightgbm-org/LightGBM/blob/main/python-package/README.rst</a>.</p>
+<p>Also, feel free to post a new issue in our GitHub repository. We always look at each case individually and try to find a root cause.</p>
+</section>
+<section id="i-would-like-to-install-lightgbm-from-conda-what-channel-should-i-choose">
+<h3>4. I would like to install LightGBM from conda. What channel should I choose?<a class="headerlink" href="FAQ.html#i-would-like-to-install-lightgbm-from-conda-what-channel-should-i-choose" title="Link to this heading"></a></h3>
+<p>We strongly recommend installation from the <code class="docutils literal notranslate"><span class="pre">conda-forge</span></code> channel and not from the <code class="docutils literal notranslate"><span class="pre">default</span></code> one.</p>
+<p>For some specific examples, see <a class="reference external">this comment</a>.</p>
+<p>In addition, as of <code class="docutils literal notranslate"><span class="pre">lightgbm==4.4.0</span></code>, the <code class="docutils literal notranslate"><span class="pre">conda-forge</span></code> package automatically supports CUDA-based GPU acceleration.</p>
+</section>
+<section id="how-do-i-subclass-scikit-learn-estimators">
+<h3>5. How do I subclass <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> estimators?<a class="headerlink" href="FAQ.html#how-do-i-subclass-scikit-learn-estimators" title="Link to this heading"></a></h3>
+<p>For <code class="docutils literal notranslate"><span class="pre">lightgbm</span> <span class="pre">&lt;=</span> <span class="pre">4.5.0</span></code>, copy all of the constructor arguments from the corresponding
+<code class="docutils literal notranslate"><span class="pre">lightgbm</span></code> class into the constructor of your custom estimator.</p>
+<p>For later versions, just ensure that the constructor of your custom estimator calls <code class="docutils literal notranslate"><span class="pre">super().__init__()</span></code>.</p>
+<p>Consider the example below, which implements a regressor that allows creation of truncated predictions.
+This pattern will work with <code class="docutils literal notranslate"><span class="pre">lightgbm</span> <span class="pre">&gt;</span> <span class="pre">4.5.0</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lightgbm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LGBMRegressor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_regression</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TruncatedRegressor</span><span class="p">(</span><span class="n">LGBMRegressor</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">max_score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">):</span>
+        <span class="n">preds</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">preds</span><span class="p">,</span> <span class="n">a_min</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">a_max</span><span class="o">=</span><span class="n">max_score</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">preds</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">preds</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_regression</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="n">reg_trunc</span> <span class="o">=</span> <span class="n">TruncatedRegressor</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">preds</span> <span class="o">=</span> <span class="n">reg_trunc</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;mean: </span><span class="si">{</span><span class="n">preds</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, max: </span><span class="si">{</span><span class="n">preds</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="c1"># mean: -6.81, max: 345.10</span>
+
+<span class="n">preds_trunc</span> <span class="o">=</span> <span class="n">reg_trunc</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">max_score</span><span class="o">=</span><span class="n">preds</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;mean: </span><span class="si">{</span><span class="n">preds_trunc</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, max: </span><span class="si">{</span><span class="n">preds_trunc</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="c1"># mean: -56.50, max: -6.81</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Advanced-Topics.html" class="btn btn-neutral float-left" title="Advanced Topics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Development-Guide.html" class="btn btn-neutral float-right" title="Development Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Microsoft Corporation.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="v3.1.0.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.1.3 Patch Release (Jan 8, 2026) &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="v3.1.0.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.0.3 Patch Release (Jul 30, 2025)" href="v3.0.0.html" />
+    <link rel="prev" title="3.2.0 (Feb 9, 2026)" href="v3.2.0.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/changes/v3.1.0.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Release Notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="v3.5.0.html">3.5.0 (Dec 18, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.4.0.html">3.4.1 Patch Release (Aug 14, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.4.0.html#aug-4-2026">3.4.0 (Aug 4, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.3.0.html">3.3.0 (Jun 17, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.2.0.html">3.2.0 (Feb 9, 2026)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="v3.1.0.html#">3.1.3 Patch Release (Jan 8, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#patch-release-nov-20-2025">3.1.2 Patch Release (Nov 20, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#patch-release-oct-22-2025">3.1.1 Patch Release (Oct 22, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#sep-22-2025">3.1.0 (Sep 22, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html">3.0.3 Patch Release (Jul 30, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#patch-release-may-25-2025">3.0.2 Patch Release (May 25, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#patch-release-may-13-2025">3.0.1 Patch Release (May 13, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#feb-27-2025">3.0.0 (Feb 27, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html">2.1.4 Patch Release (Feb 6, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-nov-26-2024">2.1.3 Patch Release (Nov 26, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-oct-23-2024">2.1.2 Patch Release (Oct 23, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-jul-31-2024">2.1.1 Patch Release (Jul 31, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#jun-20-2024">2.1.0 (Jun 20, 2024)</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Release Notes</a></li>
+      <li class="breadcrumb-item active">3.1.3 Patch Release (Jan 8, 2026)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="patch-release-jan-8-2026">
+<h1>3.1.3 Patch Release (Jan 8, 2026)<a class="headerlink" href="v3.1.0.html#patch-release-jan-8-2026" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>Scikit-learn 1.8 compatibility fix (<a class="reference external">#11858</a>)</p></li>
+<li><p>Add ARM CUDA wheels for PyPI. (<a class="reference external">#11827</a>) Add nccl as dep for aarch64. (<a class="reference external">#11753</a>)</p></li>
+<li><p>[R] Fix off-by-one bug: nrounds=0 resulted in 2 iterations <a class="reference external">#11856</a></p></li>
+<li><p>[R] Fix mingw warnings, winbuilder check warnings, memory safety issues. (<a class="reference external">#11859</a>, <a class="reference external">#11847</a>, <a class="reference external">#11830</a>, <a class="reference external">#11906</a>)</p></li>
+<li><p>Avoid overflow in rounding estimation. (<a class="reference external">#11910</a>)</p></li>
+<li><p>Workaround compiler issue on Windows, affects the use of max_delta_step with CUDA. (<a class="reference external">#11916</a>)</p></li>
+</ul>
+</section>
+<section id="patch-release-nov-20-2025">
+<h1>3.1.2 Patch Release (Nov 20, 2025)<a class="headerlink" href="v3.1.0.html#patch-release-nov-20-2025" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>Fix loading nccl 2.28. (<a class="reference external">#11806</a>)</p></li>
+<li><p>Fix ordering of Python callbacks. (<a class="reference external">#11812</a>)</p></li>
+<li><p>Infer the <code class="docutils literal notranslate"><span class="pre">enable_categorical</span></code> during model load. (<a class="reference external">#11816</a>)</p></li>
+</ul>
+</section>
+<section id="patch-release-oct-22-2025">
+<h1>3.1.1 Patch Release (Oct 22, 2025)<a class="headerlink" href="v3.1.0.html#patch-release-oct-22-2025" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>Emit correct error when performing inplace-predict using a CPU-only version of XGBoost,
+but with a GPU input. (<a class="reference external">#11761</a>)</p></li>
+<li><p>Enhance the error message for loading the removed binary model format. (<a class="reference external">#11760</a>)</p></li>
+<li><p>Use the correct group ID for SHAP when the intercept is a vector. (<a class="reference external">#11764</a>)</p></li>
+</ul>
+</section>
+<section id="sep-22-2025">
+<h1>3.1.0 (Sep 22, 2025)<a class="headerlink" href="v3.1.0.html#sep-22-2025" title="Link to this heading"></a></h1>
+<p>We are delighted to share the latest 3.1.0 update for XGBoost.</p>
+<section id="categorical-re-coder">
+<h2>Categorical Re-coder<a class="headerlink" href="v3.1.0.html#categorical-re-coder" title="Link to this heading"></a></h2>
+<p>This release features a major update to categorical data support by introducing a
+re-coder. This re-coder saves categories in the trained model and re-codes the data during
+inference, to keep the categorical encoding consistent. Aside from primitive types like
+integers, it also supports string-based categories. The implementation works with all
+supported Python DataFrame implementations. (<a class="reference external">#11609</a>, <a class="reference external">#11665</a>, <a class="reference external">#11605</a>,
+<a class="reference external">#11628</a>, <a class="reference external">#11598</a>, <a class="reference external">#11591</a>, <a class="reference external">#11568</a>, <a class="reference external">#11561</a>, <a class="reference external">#11650</a>, <a class="reference external">#11621</a>,
+<a class="reference external">#11611</a>, <a class="reference external">#11313</a>, <a class="reference external">#11311</a>, <a class="reference external">#11310</a>, <a class="reference external">#11315</a>, <a class="reference external">#11303</a>, <a class="reference external">#11612</a>,
+<a class="reference external">#11098</a>, <a class="reference external">#11347</a>) See <a class="reference internal" href="../tutorials/categorical.html#cat-recode"><span class="std std-ref">Auto-recoding (Data Consistency)</span></a> for more information. (<a class="reference external">#11297</a>)</p>
+<p>In addition, categorical support for Polars data frames is now available (<a class="reference external">#11565</a>).</p>
+<p>Lastly, we removed the experimental tag for categorical feature support in this
+release. (<a class="reference external">#11690</a>)</p>
+</section>
+<section id="external-memory">
+<h2>External Memory<a class="headerlink" href="v3.1.0.html#external-memory" title="Link to this heading"></a></h2>
+<p>We continue the work on external memory support on 3.1. In this release, XGBoost features
+an adaptive cache for CUDA external memory. The improved cache can split the data between
+CPU memory and GPU memory according to the underlying hardware and data
+size. (<a class="reference external">#11556</a>, <a class="reference external">#11465</a>, <a class="reference external">#11664</a>, <a class="reference external">#11594</a>, <a class="reference external">#11469</a>, <a class="reference external">#11547</a>,
+<a class="reference external">#11339</a>, <a class="reference external">#11477</a>, <a class="reference external">#11453</a>, <a class="reference external">#11446</a>, <a class="reference external">#11458</a>, <a class="reference external">#11426</a>, <a class="reference external">#11566</a>,
+<a class="reference external">#11497</a>)</p>
+<p>Also, there’s an optional support (opt-in) for using <code class="docutils literal notranslate"><span class="pre">nvcomp</span></code> and the GB200
+decompression engine to handle sparse data (requires nvcomp as a plugin) (<a class="reference external">#11451</a>,
+<a class="reference external">#11464</a>, <a class="reference external">#11460</a>, <a class="reference external">#11512</a>, <a class="reference external">#11520</a>). We improved the memory usage of
+quantile sketching with external memory (<a class="reference external">#11641</a>) and optimized the predictor for
+training (<a class="reference external">#11548</a>). To help ensure the training performance, the latest XGBoost
+features detection for NUMA (Non-Uniform Memory Access) node (<a class="reference external">#11538</a>, <a class="reference external">#11576</a>) for checking cross-socket data
+access. We are working on additional tooling to enhance NUMA node performance. Aside from
+features, we have also added various documentation improvements. (<a class="reference external">#11412</a>,
+<a class="reference external">#11631</a>)</p>
+<p>Lastly, external memory support with text file input has been removed
+(<a class="reference external">#11562</a>). Moving forward, we will focus on iterator inputs.</p>
+</section>
+<section id="multi-target-class-intercept">
+<h2>Multi-Target/Class Intercept<a class="headerlink" href="v3.1.0.html#multi-target-class-intercept" title="Link to this heading"></a></h2>
+<p>Starting with 3.1, the base-score (intercept) is estimated and stored as a vector when the
+model has multiple outputs, be it multi-target regression or multi-class
+classification. This change enhances the initial estimation for multi-output models and
+will be the starting point for future work on vector-leaf. (<a class="reference external">#11277</a>, <a class="reference external">#11651</a>,
+<a class="reference external">#11625</a>, <a class="reference external">#11649</a>, <a class="reference external">#11630</a>, <a class="reference external">#11647</a>, <a class="reference external">#11656</a>, <a class="reference external">#11663</a>)</p>
+</section>
+<section id="features">
+<h2>Features<a class="headerlink" href="v3.1.0.html#features" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Support leaf prediction with QDM on CPU. (<a class="reference external">#11620</a>)</p></li>
+<li><p>Improve seed with mean sampling for the first iteration. (<a class="reference external">#11639</a>)</p></li>
+<li><p>Optionally include git hash in CMake build. (<a class="reference external">#11587</a>)</p></li>
+</ul>
+</section>
+<section id="removing-deprecated-features">
+<h2>Removing Deprecated Features<a class="headerlink" href="v3.1.0.html#removing-deprecated-features" title="Link to this heading"></a></h2>
+<p>This version removes some deprecated features, notably, the binary IO format, along with
+features deprecated in 2.0.</p>
+<ul class="simple">
+<li><p>Binary serialization format has been removed in 3.1. The format has been formally
+deprecated in <a class="reference external">1.6</a>. (<a class="reference external">#11307</a>,
+<a class="reference external">#11553</a>, <a class="reference external">#11552</a>, <a class="reference external">#11602</a>)</p></li>
+<li><p>Removed old GPU-related parameters including <code class="docutils literal notranslate"><span class="pre">use_gpu</span></code> (pyspark), <code class="docutils literal notranslate"><span class="pre">gpu_id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gpu_hist</span></code>, and <code class="docutils literal notranslate"><span class="pre">gpu_coord_descent</span></code>. These parameters have been deprecated in
+2.0. Use the <code class="docutils literal notranslate"><span class="pre">device</span></code> parameter instead. (<a class="reference external">#11395</a>, <a class="reference external">#11554</a>, <a class="reference external">#11549</a>,
+<a class="reference external">#11543</a>, <a class="reference external">#11539</a>, <a class="reference external">#11402</a>)</p></li>
+<li><p>Remove deprecated C functions: <code class="docutils literal notranslate"><span class="pre">XGDMatrixCreateFromCSREx</span></code>,
+<code class="docutils literal notranslate"><span class="pre">XGDMatrixCreateFromCSCEx</span></code>. (<a class="reference external">#11514</a>, <a class="reference external">#11513</a>)</p></li>
+<li><p>XGBoost starts emit warning for text inputs. (<a class="reference external">#11590</a>)</p></li>
+</ul>
+</section>
+<section id="optimizations">
+<h2>Optimizations<a class="headerlink" href="v3.1.0.html#optimizations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Optimize CPU inference with Array-Based Tree Traversal (<a class="reference external">#11519</a>)</p></li>
+<li><p>Specialize for GPU dense histogram. (<a class="reference external">#11443</a>)</p></li>
+<li><p>[sycl] Improve L1 cache locality for histogram building. (<a class="reference external">#11555</a>)</p></li>
+<li><p>[sycl] Reduce predictor memory consumption and improve L2 locality (<a class="reference external">#11603</a>)</p></li>
+</ul>
+</section>
+<section id="fixes">
+<h2>Fixes<a class="headerlink" href="v3.1.0.html#fixes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Fix static linking C++ libraries on macOS (<a class="reference external">#11522</a>)</p></li>
+<li><p>Rename param.hh/cc to hist_param.hh/cc to fix xcode build (<a class="reference external">#11378</a>)</p></li>
+<li><p>[sycl] Fix build with updated compiler (<a class="reference external">#11618</a>)</p></li>
+<li><p>[sycl] Various fixes for fp32-only devices. (<a class="reference external">#11527</a>, <a class="reference external">#11524</a>)</p></li>
+<li><p>Fix compilation on android older than API 26 (<a class="reference external">#11366</a>)</p></li>
+<li><p>Fix loading Gamma model from 1.3. (<a class="reference external">#11377</a>)</p></li>
+</ul>
+</section>
+<section id="python-package">
+<h2>Python Package<a class="headerlink" href="v3.1.0.html#python-package" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Support mixing Python metrics and built-in metrics for the skl interface. (<a class="reference external">#11536</a>)</p></li>
+<li><p>CUDA 13 Support for PyPI with the new <code class="docutils literal notranslate"><span class="pre">xgboost-cu13</span></code> package. (<a class="reference external">#11677</a>, <a class="reference external">#11662</a>)</p></li>
+<li><p>Remove wheels for manylinux2014. (<a class="reference external">#11673</a>)</p></li>
+<li><p>Initial support for building variant wheels (<a class="reference external">#11531</a>, <a class="reference external">#11645</a>, <a class="reference external">#11294</a>)</p></li>
+<li><p>Minimum PySpark version is now set to 3.4 (<a class="reference external">#11364</a>). In addition, the PySpark
+interface now checks the validation indicator column type and has a fix for None column
+input. (<a class="reference external">#11535</a>, <a class="reference external">#11523</a>)</p></li>
+<li><p>[dask] Small cleanup for the predict function. (<a class="reference external">#11423</a>)</p></li>
+</ul>
+</section>
+<section id="r-package">
+<h2>R Package<a class="headerlink" href="v3.1.0.html#r-package" title="Link to this heading"></a></h2>
+<p>Now that most of the deprecated features have been removed in this release, we will try to
+bring the latest R package back to CRAN.</p>
+<ul class="simple">
+<li><p>Implement Booster reset. (<a class="reference external">#11357</a>)</p></li>
+<li><p>Improvements for documentation, including having code examples in XGBoost’s sphinx
+documentation side, and notes for R-universe release. (<a class="reference external">#11369</a>, <a class="reference external">#11410</a>,
+<a class="reference external">#11685</a>, <a class="reference external">#11316</a>)</p></li>
+</ul>
+</section>
+<section id="jvm-packages">
+<h2>JVM Packages<a class="headerlink" href="v3.1.0.html#jvm-packages" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Support columnar inputs for cpu pipeline (<a class="reference external">#11352</a>)</p></li>
+<li><p>Rewrite the <cite>LabeledPoint</cite> as a Java class (<a class="reference external">#11545</a>)</p></li>
+<li><p>Various fixes and document updates. (<a class="reference external">#11525</a>, <a class="reference external">#11508</a>, <a class="reference external">#11489</a>, <a class="reference external">#11682</a>)</p></li>
+</ul>
+</section>
+<section id="documents">
+<h2>Documents<a class="headerlink" href="v3.1.0.html#documents" title="Link to this heading"></a></h2>
+<p>Changes for general documentation:</p>
+<ul class="simple">
+<li><p>Update notes about GPU memory usage. (<a class="reference external">#11375</a>)</p></li>
+<li><p>Various fixes and updates. (<a class="reference external">#11503</a>, <a class="reference external">#11532</a>, <a class="reference external">#11328</a>, <a class="reference external">#11344</a>, <a class="reference external">#11626</a>)</p></li>
+</ul>
+</section>
+<section id="ci-and-maintenance">
+<h2>CI and Maintenance<a class="headerlink" href="v3.1.0.html#ci-and-maintenance" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Code cleanups. (<a class="reference external">#11367</a>, <a class="reference external">#11342</a>, <a class="reference external">#11658</a>, <a class="reference external">#11528</a>, <a class="reference external">#11585</a>,
+<a class="reference external">#11672</a>, <a class="reference external">#11642</a>, <a class="reference external">#11667</a>, <a class="reference external">#11495</a>, <a class="reference external">#11567</a>)</p></li>
+<li><p>Various cleanup and fixes for tests. (<a class="reference external">#11405</a>, <a class="reference external">#11389</a>, <a class="reference external">#11396</a>, <a class="reference external">#11456</a>)</p></li>
+<li><p>Support CMake 4.0 (<a class="reference external">#11382</a>)</p></li>
+<li><p>Various CI updates and fixes (<a class="reference external">#11318</a>, <a class="reference external">#11349</a>, <a class="reference external">#11653</a>, <a class="reference external">#11637</a>,
+<a class="reference external">#11683</a>, <a class="reference external">#11638</a>, <a class="reference external">#11644</a>, <a class="reference external">#11306</a>, <a class="reference external">#11560</a>, <a class="reference external">#11323</a>, <a class="reference external">#11617</a>,
+<a class="reference external">#11341</a>, <a class="reference external">#11693</a>)</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="v3.2.0.html" class="btn btn-neutral float-left" title="3.2.0 (Feb 9, 2026)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="v3.0.0.html" class="btn btn-neutral float-right" title="3.0.3 Patch Release (Jul 30, 2025)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

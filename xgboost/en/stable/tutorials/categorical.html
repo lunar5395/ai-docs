@@ -1,0 +1,460 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="categorical.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categorical Data &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="categorical.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script defer="defer" src="../../../../_hub/mathjax/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Multiple Outputs" href="multioutput.html" />
+    <link rel="prev" title="Survival Analysis with Accelerated Failure Time" href="aft_survival_analysis.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/categorical.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="categorical.html#">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Categorical Data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="categorical-data">
+<h1>Categorical Data<a class="headerlink" href="categorical.html#categorical-data" title="Link to this heading"></a></h1>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="categorical.html#training-with-scikit-learn-interface" id="id1">Training with scikit-learn Interface</a></p></li>
+<li><p><a class="reference internal" href="categorical.html#optimal-partitioning" id="id2">Optimal Partitioning</a></p>
+<ul>
+<li><p><a class="reference internal" href="categorical.html#vector-leaf" id="id3">Vector Leaf</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="categorical.html#using-native-interface" id="id4">Using native interface</a></p></li>
+<li><p><a class="reference internal" href="categorical.html#auto-recoding-data-consistency" id="id5">Auto-recoding (Data Consistency)</a></p></li>
+<li><p><a class="reference internal" href="categorical.html#miscellaneous" id="id6">Miscellaneous</a></p></li>
+<li><p><a class="reference internal" href="categorical.html#references" id="id7">References</a></p></li>
+</ul>
+</nav>
+<p>Since version 1.5, XGBoost has support for categorical data.  For numerical data, the
+split condition is defined as <span class="math notranslate nohighlight">\(value &lt; threshold\)</span>, while for categorical data the
+split is defined depending on whether partitioning or onehot encoding is used. For
+partition-based splits, the splits are specified as <span class="math notranslate nohighlight">\(value \in categories\)</span>, where
+<code class="docutils literal notranslate"><span class="pre">categories</span></code> is the set of categories in one feature.  If onehot encoding (the default) is used
+instead, then the split is defined as <span class="math notranslate nohighlight">\(value == category\)</span>. More advanced categorical
+split strategy is planned for future releases and this tutorial details how to inform
+XGBoost about the data type.</p>
+<section id="training-with-scikit-learn-interface">
+<h2>Training with scikit-learn Interface<a class="headerlink" href="categorical.html#training-with-scikit-learn-interface" title="Link to this heading"></a></h2>
+<p>The easiest way to pass categorical data into XGBoost is using dataframe and the
+<code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> interface like <a class="reference internal" href="../python/python_api.html#xgboost.XGBClassifier" title="xgboost.XGBClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">XGBClassifier</span></code></a>.  For
+preparing the data, users need to specify the data type of input predictor as
+<code class="docutils literal notranslate"><span class="pre">category</span></code>.  For <code class="docutils literal notranslate"><span class="pre">pandas/cudf</span> <span class="pre">Dataframe</span></code>, this can be achieved by</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="p">[</span><span class="s2">"cat_feature"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"category"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>for all columns that represent categorical features.  After which, users can tell XGBoost
+to enable training with categorical data.  Assuming that you are using the
+<a class="reference internal" href="../python/python_api.html#xgboost.XGBClassifier" title="xgboost.XGBClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">XGBClassifier</span></code></a> for classification problem, specify the
+parameter <code class="docutils literal notranslate"><span class="pre">enable_categorical</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Supported tree methods are `approx` and `hist`.</span>
+<span class="n">clf</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBClassifier</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">enable_categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
+<span class="c1"># X is the dataframe we created in previous snippet</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="c1"># Must use JSON/UBJSON for serialization, otherwise the information is lost.</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s2">"categorical-model.json"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Once training is finished, most of other features can utilize the model.  For instance one
+can plot the model and calculate the global feature importance:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get a graph</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">to_graphviz</span><span class="p">(</span><span class="n">clf</span><span class="p">,</span> <span class="n">num_trees</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Or get a matplotlib axis</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">plot_tree</span><span class="p">(</span><span class="n">clf</span><span class="p">,</span> <span class="n">num_trees</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Get feature importances</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">feature_importances_</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> interface from dask is similar to single node version.  The basic
+idea is create dataframe with category feature type, and tell XGBoost to use it by setting
+the <code class="docutils literal notranslate"><span class="pre">enable_categorical</span></code> parameter.  See <a class="reference internal" href="../python/examples/categorical.html#sphx-glr-python-examples-categorical-py"><span class="std std-ref">Getting started with categorical data</span></a>
+for a worked example of using categorical data with <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> interface with
+one-hot encoding.  A comparison between using one-hot encoded data and XGBoost’s
+categorical data support can be found <a class="reference internal" href="../python/examples/cat_in_the_dat.html#sphx-glr-python-examples-cat-in-the-dat-py"><span class="std std-ref">Train XGBoost with cat_in_the_dat dataset</span></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.0: </span>Support for the R package using <code class="docutils literal notranslate"><span class="pre">factor</span></code>.</p>
+</div>
+</section>
+<section id="optimal-partitioning">
+<h2>Optimal Partitioning<a class="headerlink" href="categorical.html#optimal-partitioning" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.6.</span></p>
+</div>
+<p>Optimal partitioning is a technique for partitioning the categorical predictors for each
+node split, the proof of optimality for numerical output was first introduced by <a class="reference external" href="categorical.html#references">[1]</a>. The algorithm is used in decision trees <a class="reference external" href="categorical.html#references">[2]</a>, later
+LightGBM <a class="reference external" href="categorical.html#references">[3]</a> brought it to the context of gradient boosting trees and
+now is also adopted in XGBoost as an optional feature for handling categorical
+splits. More specifically, the proof by Fisher <a class="reference external" href="categorical.html#references">[1]</a> states that, when
+trying to partition a set of discrete values into groups based on the distances between a
+measure of these values, one only needs to look at sorted partitions instead of
+enumerating all possible permutations. In the context of decision trees, the discrete
+values are categories, and the measure is the output leaf value.  Intuitively, we want to
+group the categories that output similar leaf values. During split finding, we first sort
+the gradient histogram to prepare the contiguous partitions then enumerate the splits
+according to these sorted values. One of the related parameters for XGBoost is
+<code class="docutils literal notranslate"><span class="pre">max_cat_to_onehot</span></code>, which controls whether one-hot encoding or partitioning should be
+used for each feature. Set <code class="docutils literal notranslate"><span class="pre">max_cat_to_onehot=1</span></code> to use partitioning for all categorical
+features. See <a class="reference internal" href="../parameter.html#cat-param"><span class="std std-ref">Parameters for Categorical Feature</span></a> for details.</p>
+<section id="vector-leaf">
+<h3>Vector Leaf<a class="headerlink" href="categorical.html#vector-leaf" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.0.</span></p>
+</div>
+<p>For scalar leaves, the optimal partitioning method described above avoids enumerating all
+<span class="math notranslate nohighlight">\(2^{k-1} - 1\)</span> binary partitions of <span class="math notranslate nohighlight">\(k\)</span> categories.</p>
+<p>For vector leaves, each category has a weight vector and there is no canonical ordering of
+vectors. XGBoost induces an ordering by projecting each category weight onto the parent’s
+Newton update direction:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}u_p &amp;= \frac{w_p}{\lVert w_p \rVert_2} \\
+s_c &amp;= u_p^T w_c\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(w_p\)</span> is the parent leaf weight and <span class="math notranslate nohighlight">\(w_c\)</span> is the category-level leaf
+weight. The score measures how strongly category <span class="math notranslate nohighlight">\(c\)</span> follows the parent update
+direction.</p>
+<p>The projection has some nice consistency properties. For one output, it agrees with the
+standard scalar ordering up to reversal. For parent-aligned vector effects,</p>
+<div class="math notranslate nohighlight">
+\[w_c = \alpha_c w_p\]</div>
+<p>we have <span class="math notranslate nohighlight">\(s_c = \alpha_c \lVert w_p \rVert_2\)</span>, so ordering the projected scores is
+equivalent to ordering the scalar coefficients <span class="math notranslate nohighlight">\(\alpha_c\)</span>. In general, however, it
+is an approximation: category contrasts orthogonal to the parent update can be missed,
+and a weak parent update provides little ordering signal.</p>
+</section>
+</section>
+<section id="using-native-interface">
+<h2>Using native interface<a class="headerlink" href="categorical.html#using-native-interface" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> interface is user friendly, but lacks some features that are only
+available in native interface.  For instance users cannot compute SHAP value directly.
+Also native interface supports more data types. To use the native interface with
+categorical data, we need to pass the similar parameter to <a class="reference internal" href="../python/python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code></a> or
+<a class="reference internal" href="../python/python_api.html#xgboost.QuantileDMatrix" title="xgboost.QuantileDMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code></a> and the <a class="reference internal" href="../python/python_api.html#xgboost.train" title="xgboost.train"><code class="xref py py-func docutils literal notranslate"><span class="pre">train</span></code></a> function.  For
+dataframe input:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># X is a dataframe we created in previous snippet</span>
+<span class="n">Xy</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">enable_categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">booster</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">({</span><span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">},</span> <span class="n">Xy</span><span class="p">)</span>
+<span class="c1"># Must use JSON for serialization, otherwise the information is lost</span>
+<span class="n">booster</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s2">"categorical-model.json"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>SHAP value computation:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SHAP</span> <span class="o">=</span> <span class="n">booster</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xy</span><span class="p">,</span> <span class="n">pred_interactions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># categorical features are listed as "c"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">booster</span><span class="o">.</span><span class="n">feature_types</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For other types of input, like <code class="docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">array</span></code>, we can tell XGBoost about the feature
+types by using the <code class="docutils literal notranslate"><span class="pre">feature_types</span></code> parameter in <a class="reference internal" href="../python/python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DMatrix</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># "q" is numerical feature, while "c" is categorical feature</span>
+<span class="n">ft</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"q"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]</span>
+<span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">load_my_data</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span>
+<span class="n">Xy</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">feature_types</span><span class="o">=</span><span class="n">ft</span><span class="p">,</span> <span class="n">enable_categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For numerical data, the feature type can be <code class="docutils literal notranslate"><span class="pre">&quot;q&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;float&quot;</span></code>, while for categorical
+feature it’s specified as <code class="docutils literal notranslate"><span class="pre">&quot;c&quot;</span></code>.  The Dask module in XGBoost has the same interface so
+<code class="xref py py-class docutils literal notranslate"><span class="pre">dask.Array</span></code> can also be used for categorical data. Lastly, the
+sklearn interface <a class="reference internal" href="../python/python_api.html#xgboost.XGBRegressor" title="xgboost.XGBRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">XGBRegressor</span></code></a> has the same parameter.</p>
+</section>
+<section id="auto-recoding-data-consistency">
+<span id="cat-recode"></span><h2>Auto-recoding (Data Consistency)<a class="headerlink" href="categorical.html#auto-recoding-data-consistency" title="Link to this heading"></a></h2>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.1: </span>Starting with XGBoost 3.1, the <strong>Python</strong> interface can perform automatic re-coding for
+new inputs.</p>
+</div>
+<p>XGBoost accepts parameters to indicate which feature is considered categorical, either
+through the <code class="docutils literal notranslate"><span class="pre">dtypes</span></code> of a dataframe or through the <code class="docutils literal notranslate"><span class="pre">feature_types</span></code> parameter. However,
+except for the Python interface, XGBoost doesn’t store the information about how
+categories are encoded in the first place. For instance, given an encoding schema that
+maps music genres to integer codes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">"acoustic"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"indie"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"blues"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"country"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Aside from the Python interface (R/Java/C, etc), XGBoost doesn’t know this mapping from
+the input and hence cannot store it in the model. The mapping usually happens in the
+users’ data engineering pipeline. To ensure the correct result from XGBoost, users need to
+keep the pipeline for transforming data consistent across training and testing data.</p>
+<p>Starting with 3.1, the <strong>Python</strong> interface can remember the encoding and perform recoding
+during inference and training continuation when the input is a dataframe (<cite>pandas</cite>,
+<cite>cuDF</cite>, <cite>polars</cite>, <cite>pyarrow</cite>, <cite>modin</cite>). The feature support focuses on basic usage. It has
+some restrictions on the types of inputs that can be accepted. First, category names must
+have one of the following types:</p>
+<ul class="simple">
+<li><p>string</p></li>
+<li><p>integer, from 8-bit to 64-bit, both signed and unsigned are supported.</p></li>
+</ul>
+<p>Other category types are not supported. Second, the input types must be strictly
+consistent. For example, XGBoost will raise an error if the categorical columns in the
+training set are unsigned integers whereas the test dataset has signed integer columns. If
+you have categories that are not one of the supported types, you need to perform the
+re-coding using a pre-processing data transformer like the
+<a class="reference external" href="../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.preprocessing.OrdinalEncoder.html#sklearn.preprocessing.OrdinalEncoder" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.preprocessing.OrdinalEncoder</span></code></a>. See
+<a class="reference internal" href="../python/examples/cat_pipeline.html#sphx-glr-python-examples-cat-pipeline-py"><span class="std std-ref">Feature engineering pipeline for categorical data</span></a> for a worked example using an ordinal
+encoder. To clarify, the type here refers to the type of the name of categories (called
+<code class="docutils literal notranslate"><span class="pre">Index</span></code> in pandas):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># string type</span>
+<span class="p">{</span><span class="s2">"acoustic"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"indie"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"blues"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"country"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+<span class="c1"># integer type</span>
+<span class="p">{</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+<span class="c1"># depending on the dataframe implementation, it can be signed or unsigned.</span>
+<span class="p">{</span><span class="mi">5</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Internally, XGBoost attempts to extract the categories from the dataframe inputs. For
+inference (predict), the re-coding happens on the fly and there’s no data copy (baring
+some internal transformations performed by the dataframe itself). For training
+continuation however, re-coding requires some extra steps if you are using the native
+interface. The sklearn interface and the Dask interface can handle training continuation
+automatically. Last, please note that using the re-coder with the native interface is
+still experimental. It’s ready for testing, but we want to observe the feature usage for a
+period of time and might make some breaking changes if needed. The following is a snippet
+of using the native interface:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+<span class="n">Xy</span> <span class="o">=</span> <span class="n">xgboost</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">enable_categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">booster</span> <span class="o">=</span> <span class="n">xgboost</span><span class="o">.</span><span class="n">train</span><span class="p">({},</span> <span class="n">Xy</span><span class="p">)</span>
+
+<span class="c1"># XGBoost can handle re-coding for inference without user intervention</span>
+<span class="n">X_new</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+<span class="n">booster</span><span class="o">.</span><span class="n">inplace_predict</span><span class="p">(</span><span class="n">X_new</span><span class="p">)</span>
+
+<span class="c1"># Get categories saved in the model for training continuation</span>
+<span class="n">categories</span> <span class="o">=</span> <span class="n">booster</span><span class="o">.</span><span class="n">get_categories</span><span class="p">()</span>
+<span class="c1"># Use saved categories as a reference for re-coding.</span>
+<span class="c1"># Training continuation requires a re-coded DMatrix, pass the categories as feature_types</span>
+<span class="n">Xy_new</span> <span class="o">=</span> <span class="n">xgboost</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span>
+  <span class="n">X_new</span><span class="p">,</span> <span class="n">y_new</span><span class="p">,</span> <span class="n">feature_types</span><span class="o">=</span><span class="n">categories</span><span class="p">,</span> <span class="n">enable_categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="n">Xy</span>
+<span class="p">)</span>
+<span class="n">booster_1</span> <span class="o">=</span> <span class="n">xgboost</span><span class="o">.</span><span class="n">train</span><span class="p">({},</span> <span class="n">Xy_new</span><span class="p">,</span> <span class="n">xgb_model</span><span class="o">=</span><span class="n">booster</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>No extra step is required for using the scikit-learn interface as long as the inputs are
+dataframes. During training continuation, XGBoost will either extract the categories from
+the previous model or use the categories from the new training dataset if the input model
+doesn’t have the information. As a side note, users can inspect the content of the
+categories by exporting it to arrow arrays. This interface is still experimental:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">categories</span> <span class="o">=</span> <span class="n">booster</span><span class="o">.</span><span class="n">get_categories</span><span class="p">(</span><span class="n">export_to_arrow</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">categories</span><span class="o">.</span><span class="n">to_arrow</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>In addition to the notes above, there’s a <a class="reference external">blog post</a>
+about using XGBoost with Polars for categorical features with various examples.</p>
+<p>The re-coder handles missing categories at inference time. However, if there’s a new
+category during inference that’s unseen during training (missing during training), a
+re-coder doesn’t help as it doesn’t know what would be a valid code. There are various
+heuristics for handling unseen categories during inference. The best and simplest approach
+is to re-train the model since a new category represents a new type of data. The type of a
+categorical feature is defined by the set of discrete values. If the set is changed, then
+the type is considered to be different. In addition, one might add an “unknown” category
+during training and synthesize some samples with this category as missing values. Lastly,
+you might consider the new category similar to an existing one based on your domain
+knowledge, and map to that category during ETL.</p>
+<p>For <strong>R</strong>, the auto-recoding is not yet supported as of 3.1. To provide an example:</p>
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span><span class="w"> </span><span class="n">f0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">))</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">f0</span><span class="p">)</span>
+<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="n">f0</span>
+<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span>
+<span class="n">Levels</span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span>
+</pre></div>
+</div>
+<p>In the above snippet, we have the mapping: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">-&gt;</span> <span class="pre">1,</span> <span class="pre">b</span> <span class="pre">-&gt;</span> <span class="pre">2,</span> <span class="pre">c</span> <span class="pre">-&gt;</span> <span class="pre">3</span></code>. Assuming the above
+is the training data, and the next snippet is the test data:</p>
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span><span class="w"> </span><span class="n">f1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">))</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">f1</span><span class="p">)</span>
+<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="n">f1</span>
+<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">c</span>
+<span class="n">Levels</span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">c</span>
+</pre></div>
+</div>
+<p>Now, we have <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">-&gt;</span> <span class="pre">1,</span> <span class="pre">c</span> <span class="pre">-&gt;</span> <span class="pre">2</span></code> because <code class="docutils literal notranslate"><span class="pre">b</span></code> is missing, and the R factor encodes the data
+differently, resulting in invalid test-time encoding. XGBoost cannot remember the original
+encoding for the R package. You will have to encode the data explicitly during inference:</p>
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span><span class="w"> </span><span class="n">f1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">),</span><span class="w"> </span><span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">))</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="n">f1</span>
+<span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">c</span>
+<span class="n">Levels</span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">f1</span><span class="p">)</span>
+<span class="w">  </span><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">3</span>
+</pre></div>
+</div>
+</section>
+<section id="miscellaneous">
+<h2>Miscellaneous<a class="headerlink" href="categorical.html#miscellaneous" title="Link to this heading"></a></h2>
+<p>By default, XGBoost assumes input category codes are integers starting from 0 till the
+number of categories <span class="math notranslate nohighlight">\([0, n\_categories)\)</span>. However, user might provide inputs with
+invalid values due to mistakes or missing values in training dataset. It can be negative
+value, integer values that can not be accurately represented by 32-bit floating point, or
+values that are larger than actual number of unique categories.  During training this is
+validated but for prediction it’s treated as the same as not-chosen category for
+performance reasons.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="categorical.html#references" title="Link to this heading"></a></h2>
+<p>[1] Walter D. Fisher. “<a class="reference external">On Grouping for Maximum Homogeneity</a>”. Journal of the American Statistical Association. Vol. 53, No. 284 (Dec., 1958), pp. 789-798.</p>
+<p>[2] Trevor Hastie, Robert Tibshirani, Jerome Friedman. “<a class="reference external">The Elements of Statistical Learning</a>”. Springer Series in Statistics Springer New York Inc. (2001).</p>
+<p>[3] Guolin Ke, Qi Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye, Tie-Yan Liu. “<a class="reference external">LightGBM: A Highly Efficient Gradient Boosting Decision Tree</a>.” Advances in Neural Information Processing Systems 30 (NIPS 2017), pp. 3149-3157.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="aft_survival_analysis.html" class="btn btn-neutral float-left" title="Survival Analysis with Accelerated Failure Time" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="multioutput.html" class="btn btn-neutral float-right" title="Multiple Outputs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

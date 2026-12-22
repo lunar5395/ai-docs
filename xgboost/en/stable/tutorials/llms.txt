@@ -1,0 +1,35 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [XGBoost Tutorials](index.html.md): This section contains official tutorials inside XGBoost package.
+- [Introduction to Boosted Trees](model.html.md): XGBoost stands for “Extreme Gradient Boosting”, where the term “Gradient Boosting” originates from t...
+- [Introduction to Model IO](saving_model.html.md): &gt; &#42; A note on backward compatibility of models and memory snapshots
+- [Slicing Models](slicing_model.html.md): When booster is set to gbtree or dart, XGBoost builds a tree model, which is a
+- [Learning to Rank](learning_to_rank.html.md): &gt; &#42; Overview
+- [DART](dart.html.md): XGBoost mostly combines a huge number of regression trees with a small learning rate.
+- [Monotonic Constraints](monotonic.html.md): It is often the case in a modeling problem or project that the functional form of an acceptable mode...
+- [Feature Interaction Constraints](feature_interaction_constraint.html.md): The decision tree is a powerful tool to discover interaction among independent
+- [Survival Analysis with Accelerated Failure Time](aft_survival_analysis.html.md): &gt; &#42; What is survival analysis?
+- [Categorical Data](categorical.html.md): &gt; &#42; Training with scikit-learn Interface
+- [Multiple Outputs](multioutput.html.md): &gt; &#42; Training with One-Model-Per-Target
+- [Random Forests(TM) in XGBoost](rf.html.md): XGBoost is normally used to train gradient-boosted decision trees and other gradient
+- [Distributed XGBoost on Kubernetes](kubernetes.html.md): Distributed XGBoost training on Kubernetes is supported
+- [Distributed XGBoost with Dask](dask.html.md): Dask is a parallel computing library built on Python. Dask allows
+- [Distributed XGBoost with PySpark](spark_estimator.html.md): Starting from version 1.7.0, xgboost supports pyspark estimator APIs.
+- [Using XGBoost External Memory Version](external_memory.html.md): &gt; &#42; Overview
+- [C API Tutorial](c_api_tutorial.html.md): In this tutorial, we are going to install XGBoost library &amp; configure the CMakeLists.txt file of our...
+- [Text Input Format of DMatrix](input_format.html.md): Here we will briefly describe the text input formats for XGBoost. However, for users with access to ...
+- [Notes on Parameter Tuning](param_tuning.html.md): Parameter tuning is a dark art in machine learning, the optimal parameters
+- [Custom Objective and Evaluation Metric](custom_metric_obj.html.md): &gt; &#42; Overview
+- [Advanced Usage of Custom Objectives](advanced_custom_obj.html.md): &gt; &#42; Overview
+- [Intercept](intercept.html.md): Added in version 2.0.0.
+- [Privacy Preserving Inference with Concrete ML](privacy_preserving.html.md): Concrete ML is a specialized library developed by Zama that allows the execution of machine learning...
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

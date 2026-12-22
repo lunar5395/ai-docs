@@ -1,0 +1,286 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="feature_interaction_constraint.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feature Interaction Constraints &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="feature_interaction_constraint.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script defer="defer" src="../../../../_hub/mathjax/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Survival Analysis with Accelerated Failure Time" href="aft_survival_analysis.html" />
+    <link rel="prev" title="Monotonic Constraints" href="monotonic.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/feature_interaction_constraint.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="feature_interaction_constraint.html#">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Feature Interaction Constraints</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="feature-interaction-constraints">
+<h1>Feature Interaction Constraints<a class="headerlink" href="feature_interaction_constraint.html#feature-interaction-constraints" title="Link to this heading"></a></h1>
+<p>The decision tree is a powerful tool to discover interaction among independent
+variables (features). Variables that appear together in a traversal path
+are interacting with one another, since the condition of a child node is
+predicated on the condition of the parent node. For example, the highlighted
+red path in the diagram below contains three variables: <span class="math notranslate nohighlight">\(x_1\)</span>, <span class="math notranslate nohighlight">\(x_7\)</span>,
+and <span class="math notranslate nohighlight">\(x_{10}\)</span>, so the highlighted prediction (at the highlighted leaf node)
+is the product of interaction between <span class="math notranslate nohighlight">\(x_1\)</span>, <span class="math notranslate nohighlight">\(x_7\)</span>, and
+<span class="math notranslate nohighlight">\(x_{10}\)</span>.</p>
+<figure class="align-center" style="width: 80%">
+<img alt="../_images/feature_interaction_illustration1.svg" src="../_images/feature_interaction_illustration1.svg" />
+</figure>
+<p>When the tree depth is larger than one, many variables interact on
+the sole basis of minimizing training loss, and the resulting decision tree may
+capture a spurious relationship (noise) rather than a legitimate relationship
+that generalizes across different datasets. <strong>Feature interaction constraints</strong>
+allow users to decide which variables are allowed to interact and which are not.</p>
+<p>Potential benefits include:</p>
+<ul class="simple">
+<li><p>Better predictive performance from focusing on interactions that work –
+whether through domain specific knowledge or algorithms that rank interactions</p></li>
+<li><p>Less noise in predictions; better generalization</p></li>
+<li><p>More control to the user on what the model can fit. For example, the user may
+want to exclude some interactions even if they perform well due to regulatory
+constraints.</p></li>
+</ul>
+<section id="a-simple-example">
+<h2>A Simple Example<a class="headerlink" href="feature_interaction_constraint.html#a-simple-example" title="Link to this heading"></a></h2>
+<p>Feature interaction constraints are expressed in terms of groups of variables
+that are allowed to interact. For example, the constraint
+<code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> indicates that variables <span class="math notranslate nohighlight">\(x_0\)</span> and <span class="math notranslate nohighlight">\(x_1\)</span> are allowed to
+interact with each other but with no other variable. Similarly, <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">3,</span> <span class="pre">4]</span></code>
+indicates that <span class="math notranslate nohighlight">\(x_2\)</span>, <span class="math notranslate nohighlight">\(x_3\)</span>, and <span class="math notranslate nohighlight">\(x_4\)</span> are allowed to
+interact with one another but with no other variable. A set of feature
+interaction constraints is expressed as a nested list, e.g.
+<code class="docutils literal notranslate"><span class="pre">[[0,</span> <span class="pre">1],</span> <span class="pre">[2,</span> <span class="pre">3,</span> <span class="pre">4]]</span></code>, where each inner list is a group of indices of features
+that are allowed to interact with each other.</p>
+<p>In the following diagram, the left decision tree is in violation of the first
+constraint (<code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>), whereas the right decision tree complies with both the
+first and second constraints (<code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>, <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">3,</span> <span class="pre">4]</span></code>).</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><img alt="fig1" class="align-middle" src="../_images/feature_interaction_illustration2.svg" /></p></td>
+<td><p><img alt="fig2" class="align-middle" src="../_images/feature_interaction_illustration3.svg" /></p></td>
+</tr>
+<tr class="row-even"><td><p>forbidden</p></td>
+<td><p>allowed</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="enforcing-feature-interaction-constraints-in-xgboost">
+<h2>Enforcing Feature Interaction Constraints in XGBoost<a class="headerlink" href="feature_interaction_constraint.html#enforcing-feature-interaction-constraints-in-xgboost" title="Link to this heading"></a></h2>
+<p>It is very simple to enforce feature interaction constraints in XGBoost.  Here we will
+give an example using Python, but the same general idea generalizes to other
+platforms.</p>
+<p>Suppose the following code fits your model without feature interaction constraints:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model_no_constraints</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span>
+                                 <span class="n">num_boost_round</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">evals</span> <span class="o">=</span> <span class="n">evallist</span><span class="p">,</span>
+                                 <span class="n">early_stopping_rounds</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Then fitting with feature interaction constraints only requires adding a single
+parameter:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">params_constrained</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="c1"># Use nested list to define feature interaction constraints</span>
+<span class="n">params_constrained</span><span class="p">[</span><span class="s1">'interaction_constraints'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'[[0, 2], [1, 3, 4], [5, 6]]'</span>
+<span class="c1"># Features 0 and 2 are allowed to interact with each other but with no other feature</span>
+<span class="c1"># Features 1, 3, 4 are allowed to interact with one another but with no other feature</span>
+<span class="c1"># Features 5 and 6 are allowed to interact with each other but with no other feature</span>
+
+<span class="n">model_with_constraints</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">params_constrained</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span>
+                                   <span class="n">num_boost_round</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">evals</span> <span class="o">=</span> <span class="n">evallist</span><span class="p">,</span>
+                                   <span class="n">early_stopping_rounds</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="using-feature-name-instead">
+<h2>Using feature name instead<a class="headerlink" href="feature_interaction_constraint.html#using-feature-name-instead" title="Link to this heading"></a></h2>
+<p>XGBoost’s Python and R packages support using feature names instead of feature index for
+specifying the constraints. Given a data frame with columns <code class="docutils literal notranslate"><span class="pre">[&quot;f0&quot;,</span> <span class="pre">&quot;f1&quot;,</span> <span class="pre">&quot;f2&quot;]</span></code>, the
+feature interaction constraint can be specified as <code class="docutils literal notranslate"><span class="pre">[[&quot;f0&quot;,</span> <span class="pre">&quot;f2&quot;]]</span></code> (Python) or
+<code class="docutils literal notranslate"><span class="pre">list(c(&quot;f0&quot;,</span> <span class="pre">&quot;f2&quot;))</span></code> (R, when passing them to function <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code>).</p>
+</section>
+<section id="advanced-topic">
+<h2>Advanced topic<a class="headerlink" href="feature_interaction_constraint.html#advanced-topic" title="Link to this heading"></a></h2>
+<p>A feature can split at the root regardless of its group membership. For a branch to use
+multiple distinct features, at least one interaction group must contain all of them.
+A feature omitted from every group can therefore split repeatedly on the same branch.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">[[1,</span> <span class="pre">2],</span> <span class="pre">[2,</span> <span class="pre">3,</span> <span class="pre">4]]</span></code>, a root split on feature <code class="docutils literal notranslate"><span class="pre">2</span></code> leaves both groups available.
+Either child can split on any feature in their union, <code class="docutils literal notranslate"><span class="pre">{1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4}</span></code>. If one child then
+splits on feature <code class="docutils literal notranslate"><span class="pre">1</span></code>, only <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2]</span></code> contains both features used on that path.</p>
+<figure class="align-center" id="id1" style="width: 80%">
+<img alt="../_images/feature_interaction_illustration4.png" src="../_images/feature_interaction_illustration4.png" />
+<figcaption>
+<p><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">{1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4}</span></code> represents the sets of legitimate split features.</span><a class="headerlink" href="feature_interaction_constraint.html#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>This has lead to some interesting implications of feature interaction constraints.  Take
+<code class="docutils literal notranslate"><span class="pre">[[0,</span> <span class="pre">1],</span> <span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">2],</span> <span class="pre">[1,</span> <span class="pre">2]]</span></code> as another example.  Assuming we have only 3 available
+features in our training datasets for presentation purpose, careful readers might have
+found out that the above constraint is the same as simply <code class="docutils literal notranslate"><span class="pre">[[0,</span> <span class="pre">1,</span> <span class="pre">2]]</span></code>.  Since no matter which
+feature is chosen for split in the root node, all its descendants are allowed to include every
+feature as legitimate split candidates without violating interaction constraints.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">[[0,</span> <span class="pre">1],</span> <span class="pre">[1,</span> <span class="pre">3,</span> <span class="pre">4]]</span></code>, a root split on feature <code class="docutils literal notranslate"><span class="pre">0</span></code> leaves only group
+<code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> available. After a split on feature <code class="docutils literal notranslate"><span class="pre">1</span></code>, that same group is the only
+one containing the full path. The candidates for the next split are still <code class="docutils literal notranslate"><span class="pre">{0,</span> <span class="pre">1}</span></code>.</p>
+<figure class="align-center" id="id2" style="width: 80%">
+<img alt="../_images/feature_interaction_illustration6.png" src="../_images/feature_interaction_illustration6.png" />
+<figcaption>
+<p><span class="caption-text">Either child can split on feature <code class="docutils literal notranslate"><span class="pre">0</span></code> or feature <code class="docutils literal notranslate"><span class="pre">1</span></code>.</span><a class="headerlink" href="feature_interaction_constraint.html#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="monotonic.html" class="btn btn-neutral float-left" title="Monotonic Constraints" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="aft_survival_analysis.html" class="btn btn-neutral float-right" title="Survival Analysis with Accelerated Failure Time" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

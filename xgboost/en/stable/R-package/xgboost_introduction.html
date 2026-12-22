@@ -1,0 +1,498 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="xgboost_introduction.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XGBoost for R introduction &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="xgboost_introduction.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="XGBoost from JSON" href="xgboostfromJSON.html" />
+    <link rel="prev" title="XGBoost R Package" href="index.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/R-package/xgboost_introduction.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">R Package</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="xgboost_introduction.html#">XGBoost for R introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboostfromJSON.html">XGBoost from JSON</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration_guide.html">Migrating code from previous XGBoost versions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_base.html">Handling of indexable elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding_parameters.html">Developer guide: parameters from core library</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost R Package</a></li>
+      <li class="breadcrumb-item active">XGBoost for R introduction</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xgboost-for-r-introduction">
+<h1>XGBoost for R introduction<a class="headerlink" href="xgboost_introduction.html#xgboost-for-r-introduction" title="Link to this heading"></a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="xgboost_introduction.html#introduction" title="Link to this heading"></a></h2>
+<p><strong>XGBoost</strong> is an optimized distributed gradient boosting library designed to be highly <strong>efficient</strong>, <strong>flexible</strong> and <strong>portable</strong>. It implements machine learning algorithms under the <code class="docutils literal notranslate"><span class="pre">gradient</span> <span class="pre">boosting</span></code> framework. XGBoost provides a parallel tree boosting (also known as GBDT, GBM) that solve many data science problems in a fast and accurate way. The same code runs on major distributed environment (Hadoop, SGE, MPI) and can solve problems beyond billions of examples.</p>
+<p>For an introduction to the concept of gradient boosting, see the tutorial <a class="reference external" href="../tutorials/model.html">Introduction to Boosted Trees</a> in XGBoost’s online docs.</p>
+<p>For more details about XGBoost’s features and usage, see the <a class="reference external" href="../index.html">online documentation</a> which contains more tutorials, examples, and details.</p>
+<p>This short vignette outlines the basic usage of the R interface for XGBoost, assuming the reader has some familiarity with the underlying concepts behind statistical modeling with gradient-boosted decision trees.</p>
+</section>
+<section id="building-a-predictive-model">
+<h2>Building a predictive model<a class="headerlink" href="xgboost_introduction.html#building-a-predictive-model" title="Link to this heading"></a></h2>
+<p>At its core, XGBoost consists of a C++ library which offers bindings for different programming languages, including R. The R package for XGBoost provides an idiomatic interface similar to those of other statistical modeling packages using and x/y design, as well as a lower-level interface that interacts more directly with the underlying core library and which is similar to those of other language bindings like Python, plus various helpers to interact with its model objects such as by plotting their feature importances or converting them to other formats.</p>
+<p>The main function of interest is <code class="docutils literal notranslate"><span class="pre">xgboost(x,</span> <span class="pre">y,</span> <span class="pre">...)</span></code>, which calls the XGBoost model building procedure on observed data of covariates/features/predictors “x”, and a response variable “y” - it should feel familiar to users of packages like <code class="docutils literal notranslate"><span class="pre">glmnet</span></code> or <code class="docutils literal notranslate"><span class="pre">ncvreg</span></code>:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">xgboost</span><span class="p">)</span>
+<span class="nf">data</span><span class="p">(</span><span class="n">ToothGrowth</span><span class="p">)</span>
+
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">ToothGrowth</span><span class="o">$</span><span class="n">supp</span><span class="w"> </span><span class="c1"># the response which we want to model/predict</span>
+<span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">ToothGrowth</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"len"</span><span class="p">,</span><span class="w"> </span><span class="s">"dose"</span><span class="p">)]</span><span class="w"> </span><span class="c1"># the features from which we want to predict it</span>
+<span class="n">model</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgboost</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">nthreads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="n">model</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">## XGBoost model object</span>
+<span class="c1">## Call:</span>
+<span class="c1">##   xgboost(x = x, y = y, nrounds = 2, nthreads = 1)</span>
+<span class="c1">## Objective: binary:logistic</span>
+<span class="c1">## Number of iterations: 2</span>
+<span class="c1">## Number of features: 2</span>
+<span class="c1">## Classes: OJ, VC</span>
+</pre></div>
+</div>
+<p>In this case, the “y” response variable that was supplied is a “factor” type with two classes (“OJ” and “VC”) - hence, XGBoost builds a binary classification model for it based on the features “x”, by finding a maximum likelihood estimate (similar to the <code class="docutils literal notranslate"><span class="pre">family=&quot;binomial&quot;</span></code> model from R’s <code class="docutils literal notranslate"><span class="pre">glm</span></code> function) through rule buckets obtained from the sum of two decision trees (from <code class="docutils literal notranslate"><span class="pre">nrounds=2</span></code>), from which we can then predict probabilities, log-odds, class with highest likelihood, among others:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">predict</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"response"</span><span class="p">)</span><span class="w"> </span><span class="c1"># probabilities for y's last level ("VC")</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##         1         2         3         4         5         6 </span>
+<span class="c1">## 0.6596265 0.5402158 0.6596265 0.6596265 0.6596265 0.4953500</span>
+</pre></div>
+</div>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">predict</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"raw"</span><span class="p">)</span><span class="w">      </span><span class="c1"># log-odds</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##           1           2           3           4           5           6 </span>
+<span class="c1">##  0.66163027  0.16121151  0.66163027  0.66163027  0.66163027 -0.01860031</span>
+</pre></div>
+</div>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">predict</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"class"</span><span class="p">)</span><span class="w">    </span><span class="c1"># class with highest probability</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">## [1] VC VC VC VC VC OJ</span>
+<span class="c1">## Levels: OJ VC</span>
+</pre></div>
+</div>
+<p>Compared to R’s <code class="docutils literal notranslate"><span class="pre">glm</span></code> function which follows the concepts of “families” and “links” from GLM theory to fit models for different kinds of response distributions, XGBoost follows the simpler concept of “objectives” which mix both of them into one, and which just like <code class="docutils literal notranslate"><span class="pre">glm</span></code>, allow modeling very different kinds of response distributions (e.g. discrete choices, real-valued numbers, counts, censored measurements, etc.) through a common framework.</p>
+<p>XGBoost will automatically determine a suitable objective for the response given its object class (can pass factors for classification, numeric vectors for regression, <code class="docutils literal notranslate"><span class="pre">Surv</span></code> objects from the <code class="docutils literal notranslate"><span class="pre">survival</span></code> package for survival, etc. - see <code class="docutils literal notranslate"><span class="pre">?xgboost</span></code> for more details), but this can be controlled manually through an <code class="docutils literal notranslate"><span class="pre">objective</span></code> parameter based the kind of model that is desired:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">data</span><span class="p">(</span><span class="n">mtcars</span><span class="p">)</span>
+
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">mtcars</span><span class="o">$</span><span class="n">mpg</span>
+<span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">mtcars</span><span class="p">[,</span><span class="w"> </span><span class="m">-1</span><span class="p">]</span>
+<span class="n">model_gaussian</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgboost</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">nthreads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="c1"># default is squared loss (Gaussian)</span>
+<span class="n">model_poisson</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgboost</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">objective</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"count:poisson"</span><span class="p">,</span><span class="w"> </span><span class="n">nthreads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="n">model_abserr</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgboost</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">objective</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"reg:absoluteerror"</span><span class="p">,</span><span class="w"> </span><span class="n">nthreads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><em>Note: the objective must match with the type of the “y” response variable - for example, classification objectives for discrete choices require “factor” types, while regression models for real-valued data require “numeric” types.</em></p>
+</section>
+<section id="model-parameters">
+<h2>Model parameters<a class="headerlink" href="xgboost_introduction.html#model-parameters" title="Link to this heading"></a></h2>
+<p>XGBoost models allow a large degree of control over how they are built. By their nature, gradient-boosted decision tree ensembles are able to capture very complex patterns between features in the data and a response variable, which also means they can suffer from overfitting if not controlled appropirately.</p>
+<p>For best results, one needs to find suitable parameters for the data being modeled. Note that XGBoost does not adjust its default hyperparameters based on the data, and different datasets will require vastly different hyperparameters for optimal predictive performance.</p>
+<p>For example, for a small dataset like “TootGrowth” which has only two features and 60 observations, the defaults from XGBoost are an overkill which lead to severe overfitting - for such data, one might want to have smaller trees (i.e. more convervative decision rules, capturing simpler patterns) and fewer of them, for example.</p>
+<p>Parameters can be controlled by passing additional arguments to <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code>. See <code class="docutils literal notranslate"><span class="pre">?xgb.params</span></code> for details about what parameters are available to control.</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">ToothGrowth</span><span class="o">$</span><span class="n">supp</span>
+<span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">ToothGrowth</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"len"</span><span class="p">,</span><span class="w"> </span><span class="s">"dose"</span><span class="p">)]</span>
+<span class="n">model_conservative</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgboost</span><span class="p">(</span>
+<span class="w">    </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">nthreads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">,</span>
+<span class="w">    </span><span class="n">max_depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">reg_lambda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span>
+<span class="w">    </span><span class="n">learning_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.15</span>
+<span class="p">)</span>
+<span class="n">pred_conservative</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
+<span class="w">    </span><span class="n">model_conservative</span><span class="p">,</span>
+<span class="w">    </span><span class="n">x</span>
+<span class="p">)</span>
+<span class="n">pred_conservative</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">6</span><span class="p">]</span><span class="w"> </span><span class="c1"># probabilities are all closer to 0.5 now</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##         1         2         3         4         5         6 </span>
+<span class="c1">## 0.6509258 0.4822042 0.6509258 0.6509258 0.6509258 0.4477925</span>
+</pre></div>
+</div>
+<p>XGBoost also allows the possibility of calculating evaluation metrics for model quality over boosting rounds, with a wide variety of built-in metrics available to use. It’s possible to automatically set aside a fraction of the data to use as evaluation set, from which one can then visually monitor progress and overfitting:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">xgboost</span><span class="p">(</span>
+<span class="w">    </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">nthreads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">eval_set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">monitor_training</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">eval_metric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"auc"</span><span class="p">,</span><span class="w"> </span><span class="s">"logloss"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">,</span>
+<span class="w">    </span><span class="n">max_depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">reg_lambda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span>
+<span class="w">    </span><span class="n">learning_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.15</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">## [1]	train-auc:0.789565	train-logloss:0.659262	eval-auc:0.600000	eval-logloss:0.689675 </span>
+<span class="c1">## [2]	train-auc:0.826087	train-logloss:0.632447	eval-auc:0.600000	eval-logloss:0.686162 </span>
+<span class="c1">## [3]	train-auc:0.815652	train-logloss:0.611245	eval-auc:0.600000	eval-logloss:0.678094 </span>
+<span class="c1">## [4]	train-auc:0.826957	train-logloss:0.596111	eval-auc:0.600000	eval-logloss:0.664264 </span>
+<span class="c1">## [5]	train-auc:0.823478	train-logloss:0.579297	eval-auc:0.571429	eval-logloss:0.668574</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">## XGBoost model object</span>
+<span class="c1">## Call:</span>
+<span class="c1">##   xgboost(x = x, y = y, nrounds = 5, max_depth = 2, learning_rate = 0.15, </span>
+<span class="c1">##     reg_lambda = 0.5, verbosity = 1, monitor_training = TRUE, </span>
+<span class="c1">##     eval_set = 0.2, eval_metric = c("auc", "logloss"), nthreads = 1)</span>
+<span class="c1">## Objective: binary:logistic</span>
+<span class="c1">## Number of iterations: 5</span>
+<span class="c1">## Number of features: 2</span>
+<span class="c1">## Classes: OJ, VC</span>
+</pre></div>
+</div>
+</section>
+<section id="examining-model-objects">
+<h2>Examining model objects<a class="headerlink" href="xgboost_introduction.html#examining-model-objects" title="Link to this heading"></a></h2>
+<p>XGBoost model objects for the most part consist of a pointer to a C++ object where most of the information is held and which is interfaced through the utility functions and methods in the package, but also contains some R attributes that can be retrieved (and new ones added) through <code class="docutils literal notranslate"><span class="pre">attributes()</span></code>:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attributes</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">## $call</span>
+<span class="c1">## xgboost(x = x, y = y, nrounds = 2, nthreads = 1)</span>
+<span class="c1">## </span>
+<span class="c1">## $params</span>
+<span class="c1">## $params$objective</span>
+<span class="c1">## [1] "binary:logistic"</span>
+<span class="c1">## </span>
+<span class="c1">## $params$nthread</span>
+<span class="c1">## [1] 1</span>
+<span class="c1">## </span>
+<span class="c1">## $params$verbosity</span>
+<span class="c1">## [1] 0</span>
+<span class="c1">## </span>
+<span class="c1">## $params$seed</span>
+<span class="c1">## [1] 0</span>
+<span class="c1">## </span>
+<span class="c1">## $params$validate_parameters</span>
+<span class="c1">## [1] TRUE</span>
+<span class="c1">## </span>
+<span class="c1">## </span>
+<span class="c1">## $names</span>
+<span class="c1">## [1] "ptr"</span>
+<span class="c1">## </span>
+<span class="c1">## $class</span>
+<span class="c1">## [1] "xgboost"     "xgb.Booster"</span>
+<span class="c1">## </span>
+<span class="c1">## $metadata</span>
+<span class="c1">## $metadata$y_levels</span>
+<span class="c1">## [1] "OJ" "VC"</span>
+<span class="c1">## </span>
+<span class="c1">## $metadata$n_targets</span>
+<span class="c1">## [1] 1</span>
+</pre></div>
+</div>
+<p>In addition to R attributes (which can be arbitrary R objects), it may also keep some standardized C-level attributes that one can access and modify (but which can only be JSON-format):</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">xgb.attributes</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">## list()</span>
+</pre></div>
+</div>
+<p>(they are empty for this model)</p>
+<p>… but usually, when it comes to getting something out of a model object, one would typically want to do this through the built-in utility functions. Some examples:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">xgb.importance</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##    Feature      Gain     Cover Frequency</span>
+<span class="c1">##     &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span>
+<span class="c1">## 1:     len 0.7444265 0.6830449 0.7333333</span>
+<span class="c1">## 2:    dose 0.2555735 0.3169551 0.2666667</span>
+</pre></div>
+</div>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">xgb.model.dt.tree</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##      Tree  Node     ID Feature Split    Yes     No Missing        Gain</span>
+<span class="c1">##     &lt;int&gt; &lt;int&gt; &lt;char&gt;  &lt;char&gt; &lt;num&gt; &lt;char&gt; &lt;char&gt;  &lt;char&gt;       &lt;num&gt;</span>
+<span class="c1">##  1:     0     0    0-0     len  19.7    0-1    0-2     0-2  5.88235283</span>
+<span class="c1">##  2:     0     1    0-1    dose   1.0    0-3    0-4     0-4  2.50230169</span>
+<span class="c1">##  3:     0     2    0-2    dose   2.0    0-5    0-6     0-6  2.50230169</span>
+<span class="c1">##  4:     0     3    0-3     len   8.2    0-7    0-8     0-8  5.02711010</span>
+<span class="c1">##  5:     0     4    0-4    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.36000001</span>
+<span class="c1">##  6:     0     5    0-5    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt; -0.36000001</span>
+<span class="c1">##  7:     0     6    0-6     len  29.5    0-9   0-10    0-10  0.93020594</span>
+<span class="c1">##  8:     0     7    0-7    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.36000001</span>
+<span class="c1">##  9:     0     8    0-8     len  10.0   0-11   0-12    0-12  0.60633487</span>
+<span class="c1">## 10:     0     9    0-9     len  24.5   0-13   0-14    0-14  0.78028405</span>
+<span class="c1">## 11:     0    10   0-10    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.15000001</span>
+<span class="c1">## 12:     0    11   0-11    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt; -0.30000001</span>
+<span class="c1">## 13:     0    12   0-12     len  13.6   0-15   0-16    0-16  2.92307687</span>
+<span class="c1">## 14:     0    13   0-13    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.06666667</span>
+<span class="c1">## 15:     0    14   0-14    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt; -0.17142859</span>
+<span class="c1">## 16:     0    15   0-15    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.20000002</span>
+<span class="c1">## 17:     0    16   0-16    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt; -0.30000001</span>
+<span class="c1">## 18:     1     0    1-0     len  19.7    1-1    1-2     1-2  3.51329851</span>
+<span class="c1">## 19:     1     1    1-1    dose   1.0    1-3    1-4     1-4  1.63309038</span>
+<span class="c1">## 20:     1     2    1-2    dose   2.0    1-5    1-6     1-6  1.65485430</span>
+<span class="c1">## 21:     1     3    1-3     len   8.2    1-7    1-8     1-8  3.56799245</span>
+<span class="c1">## 22:     1     4    1-4    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.28835031</span>
+<span class="c1">## 23:     1     5    1-5    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt; -0.28835031</span>
+<span class="c1">## 24:     1     6    1-6     len  26.7    1-9   1-10    1-10  0.22153123</span>
+<span class="c1">## 25:     1     7    1-7    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.30163023</span>
+<span class="c1">## 26:     1     8    1-8     len  11.2   1-11   1-12    1-12  0.25236952</span>
+<span class="c1">## 27:     1     9    1-9     len  24.5   1-13   1-14    1-14  0.44972166</span>
+<span class="c1">## 28:     1    10   1-10    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.05241550</span>
+<span class="c1">## 29:     1    11   1-11    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt; -0.21860033</span>
+<span class="c1">## 30:     1    12   1-12    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt; -0.03878851</span>
+<span class="c1">## 31:     1    13   1-13    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;  0.05559399</span>
+<span class="c1">## 32:     1    14   1-14    Leaf    NA   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt; -0.13160129</span>
+<span class="c1">##      Tree  Node     ID Feature Split    Yes     No Missing        Gain</span>
+<span class="c1">##     &lt;int&gt; &lt;int&gt; &lt;char&gt;  &lt;char&gt; &lt;num&gt; &lt;char&gt; &lt;char&gt;  &lt;char&gt;       &lt;num&gt;</span>
+<span class="c1">##         Cover</span>
+<span class="c1">##         &lt;num&gt;</span>
+<span class="c1">##  1: 15.000000</span>
+<span class="c1">##  2:  7.500000</span>
+<span class="c1">##  3:  7.500000</span>
+<span class="c1">##  4:  4.750000</span>
+<span class="c1">##  5:  2.750000</span>
+<span class="c1">##  6:  2.750000</span>
+<span class="c1">##  7:  4.750000</span>
+<span class="c1">##  8:  1.500000</span>
+<span class="c1">##  9:  3.250000</span>
+<span class="c1">## 10:  3.750000</span>
+<span class="c1">## 11:  1.000000</span>
+<span class="c1">## 12:  1.000000</span>
+<span class="c1">## 13:  2.250000</span>
+<span class="c1">## 14:  1.250000</span>
+<span class="c1">## 15:  2.500000</span>
+<span class="c1">## 16:  1.250000</span>
+<span class="c1">## 17:  1.000000</span>
+<span class="c1">## 18: 14.695991</span>
+<span class="c1">## 19:  7.308470</span>
+<span class="c1">## 20:  7.387520</span>
+<span class="c1">## 21:  4.645680</span>
+<span class="c1">## 22:  2.662790</span>
+<span class="c1">## 23:  2.662790</span>
+<span class="c1">## 24:  4.724730</span>
+<span class="c1">## 25:  1.452431</span>
+<span class="c1">## 26:  3.193249</span>
+<span class="c1">## 27:  2.985818</span>
+<span class="c1">## 28:  1.738913</span>
+<span class="c1">## 29:  1.472866</span>
+<span class="c1">## 30:  1.720383</span>
+<span class="c1">## 31:  1.248612</span>
+<span class="c1">## 32:  1.737206</span>
+<span class="c1">##         Cover</span>
+<span class="c1">##         &lt;num&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="other-features">
+<h2>Other features<a class="headerlink" href="xgboost_introduction.html#other-features" title="Link to this heading"></a></h2>
+<p>XGBoost supports many additional features on top of its traditional gradient-boosting framework, including, among others:</p>
+<ul class="simple">
+<li><p>Building decision tree models with characteristics such as per-feature monotonicity constraints or interaction constraints.</p></li>
+<li><p>Calculating feature contributions in individual predictions.</p></li>
+<li><p>Using custom objectives and custom evaluation metrics.</p></li>
+<li><p>Fitting linear models.</p></li>
+<li><p>Fitting models on GPUs and/or on data that doesn’t fit in RAM (“external memory”).</p></li>
+</ul>
+<p>See the <a class="reference external" href="../index.html">online documentation</a> - particularly the <a class="reference external" href="../tutorials/index.html">tutorials section</a> - for a glimpse over further functionalities that XGBoost offers.</p>
+</section>
+<section id="the-low-level-interface">
+<h2>The low-level interface<a class="headerlink" href="xgboost_introduction.html#the-low-level-interface" title="Link to this heading"></a></h2>
+<p>In addition to the <code class="docutils literal notranslate"><span class="pre">xgboost(x,</span> <span class="pre">y,</span> <span class="pre">...)</span></code> function, XGBoost also provides a lower-level interface for creating model objects through the function <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code>, which resembles the same <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code> functions in other language bindings of XGBoost.</p>
+<p>This <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> interface exposes additional functionalities (such as user-supplied callbacks or external-memory data support) and performs fewer data validations and castings compared to the <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> function interface.</p>
+<p>Some key differences between the two interfaces:</p>
+<ul class="simple">
+<li><p>Unlike <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> which takes R objects such as <code class="docutils literal notranslate"><span class="pre">matrix</span></code> or <code class="docutils literal notranslate"><span class="pre">data.frame</span></code> as inputs, the function <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> uses XGBoost’s own data container called “DMatrix”, which can be created from R objects through the function <code class="docutils literal notranslate"><span class="pre">xgb.DMatrix()</span></code>. Note that there are other “DMatrix” constructors too, such as “xgb.QuantileDMatrix()”, which might be more beneficial for some use-cases.</p></li>
+<li><p>A “DMatrix” object may contain a mixture of features/covariates, the response variable, observation weights, base margins, among others; and unlike <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code>, requires its inputs to have already been encoded into the representation that XGBoost uses behind the scenes - for example, while <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> may take a <code class="docutils literal notranslate"><span class="pre">factor</span></code> object as “y”, <code class="docutils literal notranslate"><span class="pre">xgb.DMatrix()</span></code> requires instead a binary response variable to be passed as a vector of zeros and ones.</p></li>
+<li><p>Hyperparameters are passed as function arguments in <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code>, while they are passed as a named list to <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> interface keeps less metadata about its inputs - for example, it will not add levels of factors as column names to estimated probabilities when calling <code class="docutils literal notranslate"><span class="pre">predict</span></code>.</p></li>
+</ul>
+<p>Example usage of <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code>:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">data</span><span class="p">(</span><span class="s">"agaricus.train"</span><span class="p">)</span>
+<span class="n">dmatrix</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.DMatrix</span><span class="p">(</span>
+<span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agaricus.train</span><span class="o">$</span><span class="n">data</span><span class="p">,</span><span class="w">  </span><span class="c1"># a sparse CSC matrix ('dgCMatrix')</span>
+<span class="w">    </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agaricus.train</span><span class="o">$</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="c1"># zeros and ones</span>
+<span class="w">    </span><span class="n">nthread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
+<span class="p">)</span>
+<span class="n">booster</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.train</span><span class="p">(</span>
+<span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dmatrix</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">xgb.params</span><span class="p">(</span>
+<span class="w">        </span><span class="n">objective</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"binary:logistic"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">nthread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nf">data</span><span class="p">(</span><span class="s">"agaricus.test"</span><span class="p">)</span>
+<span class="n">dmatrix_test</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.DMatrix</span><span class="p">(</span><span class="n">agaricus.test</span><span class="o">$</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">nthread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="n">pred_prob</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">dmatrix_test</span><span class="p">)</span>
+<span class="n">pred_raw</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">dmatrix_test</span><span class="p">,</span><span class="w"> </span><span class="n">outputmargin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Model objects produced by <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> have class <code class="docutils literal notranslate"><span class="pre">xgb.Booster</span></code>, while model objects produced by <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> have class <code class="docutils literal notranslate"><span class="pre">xgboost</span></code>, which is a subclass of <code class="docutils literal notranslate"><span class="pre">xgb.Booster</span></code>. Their <code class="docutils literal notranslate"><span class="pre">predict</span></code> methods also take different arguments - for example, <code class="docutils literal notranslate"><span class="pre">predict.xgboost</span></code> has a <code class="docutils literal notranslate"><span class="pre">type</span></code> parameter, while <code class="docutils literal notranslate"><span class="pre">predict.xgb.Booster</span></code> controls this through binary arguments - but as <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> is a subclass of <code class="docutils literal notranslate"><span class="pre">xgb.Booster</span></code>, methods for <code class="docutils literal notranslate"><span class="pre">xgb.Booster</span></code> can be called on <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> objects if needed.</p>
+<p>Utility functions in the XGBoost R package will work with both model classes - for example:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">xgb.importance</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##    Feature      Gain     Cover Frequency</span>
+<span class="c1">##     &lt;char&gt;     &lt;num&gt;     &lt;num&gt;     &lt;num&gt;</span>
+<span class="c1">## 1:     len 0.7444265 0.6830449 0.7333333</span>
+<span class="c1">## 2:    dose 0.2555735 0.3169551 0.2666667</span>
+</pre></div>
+</div>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">xgb.importance</span><span class="p">(</span><span class="n">booster</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##                            Feature         Gain        Cover  Frequency</span>
+<span class="c1">##                             &lt;char&gt;        &lt;num&gt;        &lt;num&gt;      &lt;num&gt;</span>
+<span class="c1">##  1:                      odor=none 0.6083687536 0.3459792871 0.16949153</span>
+<span class="c1">##  2:                stalk-root=club 0.0959684739 0.0695742744 0.03389831</span>
+<span class="c1">##  3:                     odor=anise 0.0645662784 0.0777761744 0.10169492</span>
+<span class="c1">##  4:                    odor=almond 0.0542574735 0.0865120182 0.10169492</span>
+<span class="c1">##  5:               bruises?=bruises 0.0532525692 0.0535293301 0.06779661</span>
+<span class="c1">##  6:              stalk-root=rooted 0.0471992548 0.0610565707 0.03389831</span>
+<span class="c1">##  7:        spore-print-color=green 0.0326096085 0.1418126308 0.16949153</span>
+<span class="c1">##  8:                      odor=foul 0.0153302963 0.0103517575 0.01694915</span>
+<span class="c1">##  9: stalk-surface-below-ring=scaly 0.0126893104 0.0914230316 0.08474576</span>
+<span class="c1">## 10:                gill-size=broad 0.0066973198 0.0345993858 0.10169492</span>
+<span class="c1">## 11:                   odor=pungent 0.0027091458 0.0032193586 0.01694915</span>
+<span class="c1">## 12:           population=clustered 0.0025750464 0.0015616374 0.03389831</span>
+<span class="c1">## 13:  stalk-color-below-ring=yellow 0.0016913589 0.0173903519 0.01694915</span>
+<span class="c1">## 14:        spore-print-color=white 0.0012798160 0.0008031107 0.01694915</span>
+<span class="c1">## 15:             gill-spacing=close 0.0008052945 0.0044110809 0.03389831</span>
+</pre></div>
+</div>
+<p>While <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> aims to provide a user-friendly interface, there are still many situations where one should prefer the <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> interface - for example:</p>
+<ul class="simple">
+<li><p>For latency-sensitive applications (e.g. when serving models in real time), <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> will have a speed advantage, as it performs fewer validations, conversions, and post-processings with metadata.</p></li>
+<li><p>If you are developing an R package that depends on XGBoost, <code class="docutils literal notranslate"><span class="pre">xgb.train()</span></code> will provide a more stable interface (less subject to changes) and will have lower time/memory overhead.</p></li>
+<li><p>If you need functionalities that are not exposed by the <code class="docutils literal notranslate"><span class="pre">xgboost()</span></code> interface - for example, if your dataset does not fit into the computer’s RAM, it’s still possible to construct a DMatrix from it if the data is loaded in batches through <code class="docutils literal notranslate"><span class="pre">xgb.ExtMemDMatrix()</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="XGBoost R Package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="xgboostfromJSON.html" class="btn btn-neutral float-right" title="XGBoost from JSON" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

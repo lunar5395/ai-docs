@@ -1,0 +1,474 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="saving_model.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Model IO &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      
+
+  
+    <link rel="canonical" href="saving_model.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Slicing Models" href="slicing_model.html" />
+    <link rel="prev" title="Introduction to Boosted Trees" href="model.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/saving_model.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="saving_model.html#">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Introduction to Model IO</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="introduction-to-model-io">
+<h1>Introduction to Model IO<a class="headerlink" href="saving_model.html#introduction-to-model-io" title="Link to this heading"></a></h1>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="saving_model.html#a-note-on-backward-compatibility-of-models-and-memory-snapshots" id="id4">A note on backward compatibility of models and memory snapshots</a></p></li>
+<li><p><a class="reference internal" href="saving_model.html#custom-objective-and-metric" id="id5">Custom objective and metric</a></p></li>
+<li><p><a class="reference internal" href="saving_model.html#loading-pickled-files-or-rds-files" id="id6">Loading pickled files or RDS files</a></p></li>
+<li><p><a class="reference internal" href="saving_model.html#saving-and-loading-the-internal-parameters-configuration" id="id7">Saving and Loading the internal parameters configuration</a></p></li>
+<li><p><a class="reference internal" href="saving_model.html#difference-between-saving-model-and-dumping-model" id="id8">Difference between saving model and dumping model</a></p></li>
+<li><p><a class="reference internal" href="saving_model.html#categories" id="id9">Categories</a></p></li>
+<li><p><a class="reference internal" href="saving_model.html#brief-history" id="id10">Brief History</a></p></li>
+</ul>
+</nav>
+<p>Since 2.1.0, the default model format for XGBoost is the UBJSON format, the option is
+enabled for serializing models to file, serializing models to buffer, and for memory
+snapshot (pickle and alike).</p>
+<p>JSON and UBJSON have the same document structure with different representations, and we
+will refer them collectively as the JSON format. This tutorial aims to share some basic
+insights into the JSON serialisation method used in XGBoost.  Without explicitly
+mentioned, the following sections assume you are using the one of the 2 outputs formats,
+which can be enabled by providing the file name with <code class="docutils literal notranslate"><span class="pre">.json</span></code> (or <code class="docutils literal notranslate"><span class="pre">.ubj</span></code> for binary
+JSON) as file extension when saving/loading model: <code class="docutils literal notranslate"><span class="pre">booster.save_model('model.json')</span></code>.
+More details below.</p>
+<p>Before we get started, XGBoost is a gradient boosting library with focus on tree models,
+which means inside XGBoost, there are 2 distinct parts:</p>
+<ol class="arabic simple">
+<li><p>The model consisting of trees and</p></li>
+<li><p>Hyperparameters and configurations used for building the model.</p></li>
+</ol>
+<p>If you come from the Deep Learning community, then it should be clear to you that there
+are differences between the neural network structures composed of weights with fixed
+tensor operations, and the optimizers (like RMSprop) used to train them.</p>
+<p>So when one calls <code class="docutils literal notranslate"><span class="pre">booster.save_model</span></code> (<code class="docutils literal notranslate"><span class="pre">xgb.save</span></code> in R), XGBoost saves the trees,
+some model parameters like number of input columns in trained trees, and the objective
+function, which combined to represent the concept of “model” in XGBoost.  As for why are
+we saving the objective as part of model, that’s because objective controls transformation
+of global bias (called <code class="docutils literal notranslate"><span class="pre">base_score</span></code> or the intercept in XGBoost) and task-specific
+information.  Users can share this model with others for inference, evaluation or continue
+the training with a different set of hyper-parameters etc.</p>
+<p>However, this is not the end of story.  There are cases where we need to save something
+more than just the model itself.  For example, in distributed training, XGBoost performs
+checkpointing operation.  Or for some reasons, your favorite distributed computing
+framework decide to copy the model from one worker to another and continue the training in
+there. In such cases, the serialisation output is required to contain enough information
+to continue previous training without user providing any parameters again.  We consider
+such scenario as <strong>memory snapshot</strong> (or memory based serialisation method) and
+distinguish it with normal model IO operation. Currently, memory snapshot is used in the
+following places:</p>
+<ul class="simple">
+<li><p>Python package: when the <code class="docutils literal notranslate"><span class="pre">Booster</span></code> object is pickled with the built-in <code class="docutils literal notranslate"><span class="pre">pickle</span></code> module.</p></li>
+<li><p>R package: when the <code class="docutils literal notranslate"><span class="pre">xgb.Booster</span></code> object is persisted with the built-in functions <code class="docutils literal notranslate"><span class="pre">saveRDS</span></code>
+or <code class="docutils literal notranslate"><span class="pre">save</span></code>.</p></li>
+<li><p>JVM packages: when the <code class="docutils literal notranslate"><span class="pre">Booster</span></code> object is serialized with the built-in functions <code class="docutils literal notranslate"><span class="pre">saveModel</span></code>.</p></li>
+</ul>
+<p>To enable JSON format support for model IO (saving only the trees and objective), provide
+a filename with <code class="docutils literal notranslate"><span class="pre">.json</span></code> or <code class="docutils literal notranslate"><span class="pre">.ubj</span></code> as file extension, the latter is the extension for
+<a class="reference external">Universal Binary JSON</a></p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Python</span><a class="headerlink" href="saving_model.html#id1" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bst</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s1">'model_file_name.json'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">R</span><a class="headerlink" href="saving_model.html#id2" title="Link to this code"></a></div>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">xgb.save</span><span class="p">(</span><span class="n">bst</span><span class="p">,</span><span class="w"> </span><span class="s">'model_file_name.json'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">Scala</span><a class="headerlink" href="saving_model.html#id3" title="Link to this code"></a></div>
+<div class="highlight-Scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"json"</span><span class="w">  </span><span class="c1">// or val format = "ubj"</span>
+<span class="n">model</span><span class="p">.</span><span class="n">write</span><span class="p">.</span><span class="n">option</span><span class="p">(</span><span class="s">"format"</span><span class="p">,</span><span class="w"> </span><span class="n">format</span><span class="p">).</span><span class="n">save</span><span class="p">(</span><span class="s">"model_directory_path"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only load models from JSON files that were produced by XGBoost. Attempting to load
+JSON files that were produced by an external source may lead to undefined behaviors
+and crashes.</p>
+</div>
+<p>When loading the model back, XGBoost recognizes the file extensions <code class="docutils literal notranslate"><span class="pre">.json</span></code> and
+<code class="docutils literal notranslate"><span class="pre">.ubj</span></code>, and can dispatch accordingly. If the extension is not specified, XGBoost tries
+to guess the right one.</p>
+<section id="a-note-on-backward-compatibility-of-models-and-memory-snapshots">
+<h2>A note on backward compatibility of models and memory snapshots<a class="headerlink" href="saving_model.html#a-note-on-backward-compatibility-of-models-and-memory-snapshots" title="Link to this heading"></a></h2>
+<p><strong>We guarantee backward compatibility for models but not for memory snapshots.</strong></p>
+<p>Models (trees and objective) use a stable representation, so that models produced in earlier
+versions of XGBoost are accessible in later versions of XGBoost. <strong>If you’d like to store or archive
+your model for long-term storage, use</strong> <code class="docutils literal notranslate"><span class="pre">save_model</span></code> (Python) and <code class="docutils literal notranslate"><span class="pre">xgb.save</span></code> (R).</p>
+<p>On the other hand, memory snapshot (serialisation) captures many stuff internal to XGBoost, and its
+format is not stable and is subject to frequent changes. Therefore, memory snapshot is suitable for
+checkpointing only, where you persist the complete snapshot of the training configurations so that
+you can recover robustly from possible failures and resume the training process. Loading memory
+snapshot generated by an earlier version of XGBoost may result in errors or undefined behaviors.
+<strong>If a model is persisted with</strong> <code class="docutils literal notranslate"><span class="pre">pickle.dump</span></code> (Python) or <code class="docutils literal notranslate"><span class="pre">saveRDS</span></code> (R), <strong>then the model may
+not be accessible in later versions of XGBoost.</strong></p>
+</section>
+<section id="custom-objective-and-metric">
+<span id="custom-obj-metric"></span><h2>Custom objective and metric<a class="headerlink" href="saving_model.html#custom-objective-and-metric" title="Link to this heading"></a></h2>
+<p>XGBoost accepts user provided objective, metric, and callback functions as extensions.
+These functions are not saved in model file as they are language dependent features. With
+Python, user can pickle the model to include these functions in saved binary. One drawback
+is that the output from pickle is not a stable serialization format and doesn’t work on
+different Python versions nor XGBoost versions, not to mention different language
+environments. Another way to workaround this limitation is to provide these functions
+again after the model is loaded by separating the serialization between the XGBoost
+built-in model and auxiliary methods. If the customized function is useful, please consider
+making a PR for implementing it inside XGBoost, this way we can have your functions
+working with different language bindings. See the next section for more about pickling.</p>
+</section>
+<section id="loading-pickled-files-or-rds-files">
+<h2>Loading pickled files or RDS files<a class="headerlink" href="saving_model.html#loading-pickled-files-or-rds-files" title="Link to this heading"></a></h2>
+<ul>
+<li><p>From a different XGBoost version</p>
+<p>As noted, pickled model is neither portable nor stable, but in some cases the pickled
+models are valuable.  One way to restore it in the future is to load it back with that
+specific version of Python and XGBoost, and then export the model by calling
+<a class="reference internal" href="../python/python_api.html#xgboost.Booster.save_model" title="xgboost.Booster.save_model"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.Booster.save_model()</span></code></a> or <code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBModel.save_model()</span></code>.</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pickle is not secure</p>
+<p>Only load pickled files from a trusted source. The <code class="docutils literal notranslate"><span class="pre">pickle</span></code> Python module is NOT
+secure. And by extension, <code class="docutils literal notranslate"><span class="pre">joblib</span></code>, <code class="docutils literal notranslate"><span class="pre">cloudpickle</span></code> are also not safe when loading
+files from unknown sources. See <a class="reference external" href="../../../../python/python-3.15-docs-html/library/pickle.html">https://docs.python.org/3/library/pickle.html</a> for more
+information.</p>
+</div>
+<p>A similar procedure may be used to recover the model persisted in an old RDS file. In R,
+you are able to install an older version of XGBoost using the <code class="docutils literal notranslate"><span class="pre">remotes</span></code> package:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">remotes</span><span class="p">)</span>
+<span class="n">remotes</span><span class="o">::</span><span class="nf">install_version</span><span class="p">(</span><span class="s">"xgboost"</span><span class="p">,</span><span class="w"> </span><span class="s">"0.90.0.1"</span><span class="p">)</span><span class="w">  </span><span class="c1"># Install version 0.90.0.1</span>
+</pre></div>
+</div>
+<p>Once the desired version is installed, you can load the RDS file with <code class="docutils literal notranslate"><span class="pre">readRDS</span></code> and
+recover the <code class="docutils literal notranslate"><span class="pre">xgb.Booster</span></code> object. Then call <code class="docutils literal notranslate"><span class="pre">xgb.save</span></code> to export the model using the
+stable representation.  Now you should be able to use the model in the latest version of
+XGBoost.</p>
+</section>
+<section id="saving-and-loading-the-internal-parameters-configuration">
+<h2>Saving and Loading the internal parameters configuration<a class="headerlink" href="saving_model.html#saving-and-loading-the-internal-parameters-configuration" title="Link to this heading"></a></h2>
+<p>The C and Python APIs return the booster’s internal configuration as a JSON string.
+The R function <code class="docutils literal notranslate"><span class="pre">xgb.config()</span></code> returns the parsed configuration as an R list.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-0-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+
+<span class="n">train</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">]],</span> <span class="n">label</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="n">bst</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">({</span><span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"reg:squarederror"</span><span class="p">},</span> <span class="n">train</span><span class="p">,</span> <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">bst</span><span class="o">.</span><span class="n">save_config</span><span class="p">()</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-0-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">xgboost</span><span class="p">)</span>
+
+<span class="n">train</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.DMatrix</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">)</span>
+<span class="n">bst</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.train</span><span class="p">(</span><span class="n">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">objective</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"reg:squarederror"</span><span class="p">),</span>
+<span class="w">                 </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">train</span><span class="p">,</span><span class="w"> </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="n">config</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgb.config</span><span class="p">(</span><span class="n">bst</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></div>
+<p>An abbreviated example of the JSON representation follows:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="s2">"Learner"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"generic_parameter"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"device"</span><span class="o">:</span><span class="w"> </span><span class="s2">"cuda:0"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"gpu_page_size"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"n_jobs"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"random_state"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"seed"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"seed_per_iteration"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"gradient_booster"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"gbtree_train_param"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"num_parallel_tree"</span><span class="o">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"process_type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"default"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"tree_method"</span><span class="o">:</span><span class="w"> </span><span class="s2">"hist"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"updater"</span><span class="o">:</span><span class="w"> </span><span class="s2">"grow_gpu_hist"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"updater_seq"</span><span class="o">:</span><span class="w"> </span><span class="s2">"grow_gpu_hist"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"gbtree"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"updater"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"grow_gpu_hist"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"gpu_hist_train_param"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"debug_synchronize"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="s2">"train_param"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"alpha"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"cache_opt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"colsample_bylevel"</span><span class="o">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"colsample_bynode"</span><span class="o">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"colsample_bytree"</span><span class="o">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"default_direction"</span><span class="o">:</span><span class="w"> </span><span class="s2">"learn"</span><span class="p">,</span>
+
+<span class="w">            </span><span class="p">...</span>
+
+<span class="w">            </span><span class="s2">"subsample"</span><span class="o">:</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"learner_train_param"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"booster"</span><span class="o">:</span><span class="w"> </span><span class="s2">"gbtree"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"disable_default_eval_metric"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"objective"</span><span class="o">:</span><span class="w"> </span><span class="s2">"reg:squarederror"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"metrics"</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="s2">"objective"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"reg:squarederror"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"reg_loss_param"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"scale_pos_weight"</span><span class="o">:</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="s2">"version"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>To restore the configuration, use a booster from the same version of XGBoost:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab code-tab group-tab" id="tab-1-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-1-Ug==" aria-selected="false" class="sphinx-tabs-tab code-tab group-tab" id="tab-1-Ug==" name="Ug==" role="tab" tabindex="-1">R</button></div><div aria-labelledby="tab-1-UHl0aG9u" class="sphinx-tabs-panel code-tab group-tab" id="panel-1-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bst</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-Ug==" class="sphinx-tabs-panel code-tab group-tab" hidden="true" id="panel-1-Ug==" name="Ug==" role="tabpanel" tabindex="0"><div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">xgb.config</span><span class="p">(</span><span class="n">bst</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">config</span>
+</pre></div>
+</div>
+</div></div>
+<p>This way users can study the internal representation more closely. Please note that some
+JSON generators make use of locale dependent floating point serialization methods, which
+is not supported by XGBoost.</p>
+</section>
+<section id="difference-between-saving-model-and-dumping-model">
+<h2>Difference between saving model and dumping model<a class="headerlink" href="saving_model.html#difference-between-saving-model-and-dumping-model" title="Link to this heading"></a></h2>
+<p>XGBoost has a function called <code class="docutils literal notranslate"><span class="pre">dump_model</span></code> in the Booster class, which lets you to
+export the model in a readable format like <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">json</span></code> or <code class="docutils literal notranslate"><span class="pre">dot</span></code> (graphviz).  The
+primary use case for it is for model interpretation and visualization, and is not supposed
+to be loaded back to XGBoost.</p>
+</section>
+<section id="categories">
+<h2>Categories<a class="headerlink" href="saving_model.html#categories" title="Link to this heading"></a></h2>
+<p>Since 3.1, the categories encoding from a training dataframe is stored in the booster to
+provide test-time re-coding support, see <a class="reference internal" href="categorical.html#cat-recode"><span class="std std-ref">Auto-recoding (Data Consistency)</span></a> for more info about how the
+re-coder works. We will briefly explain the JSON format for the serialized category index.</p>
+<p>The categories are saved in a JSON object named “cats” under the gbtree model. It contains
+three keys:</p>
+<ul class="simple">
+<li><p>feature_segments</p></li>
+</ul>
+<p>This is a CSR-like pointer that stores the number of categories for each feature. It
+starts with zero and ends with the total number of categories from all features. For
+example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">feature_segments</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">feature_segments</span></code> list represents a dataset with two categorical features and one
+numerical feature. The first feature contains three categories, the second feature is
+numerical and thus has no categories, and the last feature includes two categories.</p>
+<ul class="simple">
+<li><p>sorted_idx</p></li>
+</ul>
+<p>This array stores the sorted indices (<cite>argsort</cite>) of categories across all features,
+segmented by the <code class="docutils literal notranslate"><span class="pre">feature_segments</span></code>. Given a feature with categories: <code class="docutils literal notranslate"><span class="pre">[&quot;b&quot;,</span> <span class="pre">&quot;c&quot;,</span>
+<span class="pre">&quot;a&quot;]</span></code>, the sorted index is <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">0,</span> <span class="pre">1]</span></code>. In the current format, string categories
+are ordered lexicographically by unsigned UTF-8 bytes.</p>
+<ul class="simple">
+<li><p>enc</p></li>
+</ul>
+<p>This is an array with a length equal to the number of features, storing all the categories
+in the same order as the input dataframe. The storage schema depends on whether the
+categories are strings (XGBoost also supports numerical categories, such as integers). For
+string categories, we use a schema similar to the arrow format for a string array. The
+categories of each feature are represented by two arrays, namely <code class="docutils literal notranslate"><span class="pre">offsets</span></code> and
+<code class="docutils literal notranslate"><span class="pre">utf8_bytes</span></code>. The format is also similar to a CSR-matrix. The <code class="docutils literal notranslate"><span class="pre">utf8_bytes</span></code> field is a
+<code class="docutils literal notranslate"><span class="pre">uint8</span></code> array storing the UTF-8 bytes from all category names. Given a feature with three
+categories: <code class="docutils literal notranslate"><span class="pre">[&quot;bb&quot;,</span> <span class="pre">&quot;c&quot;,</span> <span class="pre">&quot;a&quot;]</span></code>, the <code class="docutils literal notranslate"><span class="pre">utf8_bytes</span></code> field is <code class="docutils literal notranslate"><span class="pre">[98,</span> <span class="pre">98,</span> <span class="pre">99,</span> <span class="pre">97]</span></code>. Then
+<code class="docutils literal notranslate"><span class="pre">offsets</span></code> segments the byte array similar to a CSR pointer: <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4]</span></code>. We chose to
+not store the bytes as a JSON string to avoid handling special characters and string
+encoding. The string names are stored exactly as given by the dataframe.</p>
+<p>As for numerical categories, the <code class="docutils literal notranslate"><span class="pre">enc</span></code> contains two keys: <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">values</span></code>. The
+<code class="docutils literal notranslate"><span class="pre">type</span></code> field is an integer ID that identifies the integer type of the categories, such
+as signed or unsigned 64-bit integers. Floating-point category index is not supported.
+The exact mapping between the type and the integer ID is internal but stable. The
+<code class="docutils literal notranslate"><span class="pre">values</span></code> field is an array storing all categories in a feature. Since UBJSON only
+supports unsigned 8-bit integers, wider unsigned values are bit-copied into same-width
+signed storage and recovered according to the <code class="docutils literal notranslate"><span class="pre">type</span></code> field. Unsigned 64-bit category
+index (name) must not exceed the signed 64-bit range.</p>
+</section>
+<section id="brief-history">
+<h2>Brief History<a class="headerlink" href="saving_model.html#brief-history" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The JSON format was introduced in 1.0, aiming to replace the now removed old binary
+internal format with an open format that can be easily reused</p></li>
+<li><p>Later in XGBoost 1.6.0, additional support for Universal Binary JSON was introduced as
+an optimization for more efficient model IO.</p></li>
+<li><p>UBJSON has been set to default in 2.1.</p></li>
+<li><p>The old binary format was removed in 3.1.</p></li>
+<li><p>The JSON schema file is no longer maintained and has been removed in 3.2. The underlying
+schema of the model is not changed.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="model.html" class="btn btn-neutral float-left" title="Introduction to Boosted Trees" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="slicing_model.html" class="btn btn-neutral float-right" title="Slicing Models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

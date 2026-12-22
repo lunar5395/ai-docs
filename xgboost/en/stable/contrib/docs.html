@@ -1,0 +1,300 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="docs.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation and Examples &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="docs.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="XGBoost Internal Feature Map" href="featuremap.html" />
+    <link rel="prev" title="Adding and running tests" href="unit_tests.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/contrib/docs.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contribute to XGBoost</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal">Community Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal">Donations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding_guide.html">Coding Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consistency.html">Consistency for Language Bindings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_packaging.html">Notes on packaging XGBoost’s Python package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unit_tests.html">Adding and running tests</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="docs.html#">Docs and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="featuremap.html">XGBoost Internal Feature Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git_guide.html">Git Workflow Howtos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release.html">XGBoost Release Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Automated testing in XGBoost project</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contribute to XGBoost</a></li>
+      <li class="breadcrumb-item active">Documentation and Examples</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="documentation-and-examples">
+<h1>Documentation and Examples<a class="headerlink" href="docs.html#documentation-and-examples" title="Link to this heading"></a></h1>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="docs.html#documentation" id="id1">Documentation</a></p>
+<ul>
+<li><p><a class="reference internal" href="docs.html#build-the-python-docs-using-pip-and-conda" id="id2">Build the Python Docs using pip and Conda</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="docs.html#read-the-docs" id="id3">Read The Docs</a></p></li>
+<li><p><a class="reference internal" href="docs.html#examples" id="id4">Examples</a></p></li>
+<li><p><a class="reference internal" href="docs.html#doc-tests" id="id5">Doc Tests</a></p></li>
+</ul>
+</nav>
+<section id="documentation">
+<h2>Documentation<a class="headerlink" href="docs.html#documentation" title="Link to this heading"></a></h2>
+<ul>
+<li><p>Python and C documentation is built using <a class="reference external">Sphinx</a>.</p></li>
+<li><p>Each document is written in <a class="reference external">reStructuredText</a>.</p></li>
+<li><p>The documentation is the <code class="docutils literal notranslate"><span class="pre">doc/</span></code> directory.</p></li>
+<li><p>You can build it locally using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code> command.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>html
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code> to learn about the other commands.</p>
+</li>
+</ul>
+<p>The online document is hosted by <a class="reference external">Read the Docs</a> where the imported project is managed by <a class="reference external">Hyunsu Cho</a> and <a class="reference external">Jiaming Yuan</a>.</p>
+<section id="build-the-python-docs-using-pip-and-conda">
+<h3>Build the Python Docs using pip and Conda<a class="headerlink" href="docs.html#build-the-python-docs-using-pip-and-conda" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Create a conda environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>xgboost-docs<span class="w"> </span>--yes<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Python is required to match XGBoost’s minimum supported Python version.</p>
+</div>
+</li>
+<li><p>Activate the environment</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>xgboost-docs
+</pre></div>
+</div>
+</li>
+<li><p>Install required packages (in the current environment) using <code class="docutils literal notranslate"><span class="pre">pip</span></code> command.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is currently not possible to install the required packages using <code class="docutils literal notranslate"><span class="pre">conda</span></code>
+due to <code class="docutils literal notranslate"><span class="pre">xgboost_ray</span></code> being unavailable in conda channels.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>--file<span class="w"> </span>requirements.txt<span class="w"> </span>--yes<span class="w"> </span>-c<span class="w"> </span>conda-forge
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>(optional) Install <a class="reference external">graphviz</a></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>graphviz<span class="w"> </span>--yes
+</pre></div>
+</div>
+</li>
+<li><p>Eventually, build the docs.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>html
+</pre></div>
+</div>
+</li>
+</ol>
+<blockquote>
+<div><p>You should see the following messages in the console:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>make<span class="w"> </span>html
+<span class="go">sphinx-build -b html -d _build/doctrees   . _build/html</span>
+<span class="go">Running Sphinx v6.2.1</span>
+<span class="go">...</span>
+<span class="go">The HTML pages are in _build/html.</span>
+
+<span class="go">Build finished. The HTML pages are in _build/html.</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="read-the-docs">
+<h2>Read The Docs<a class="headerlink" href="docs.html#read-the-docs" title="Link to this heading"></a></h2>
+<p><a class="reference external">Read the Docs</a> (RTD for short) is an online document hosting
+service and hosts the <a class="reference external" href="../index.html">XGBoost document site</a>. The document builder used by RTD is
+relatively lightweight. However some of the packages like the R binding require a compiled
+XGBoost along with all the optional dependencies to render the document. As a result, both
+jvm-based packages and the R package’s document is built with an independent CI pipeline
+and fetched during online document build.</p>
+<p>The sphinx configuration file <code class="docutils literal notranslate"><span class="pre">xgboost/doc/conf.py</span></code> acts as the fetcher. During build,
+the fetched artifacts are stored in <code class="docutils literal notranslate"><span class="pre">xgboost/doc/tmp/jvm_docs</span></code> and
+<code class="docutils literal notranslate"><span class="pre">xgboost/doc/tmp/r_docs</span></code> respectively. For the R package, there’s a dummy index file in
+<code class="docutils literal notranslate"><span class="pre">xgboost/doc/R-package/r_docs</span></code> . Jvm doc is similar. As for the C doc, it’s generated
+using doxygen and processed by breathe during build as it’s relatively cheap. The
+generated xml files are stored in <code class="docutils literal notranslate"><span class="pre">xgboost/doc/tmp/dev</span></code> .</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">xgboost/doc/tmp</span></code> is part of the <code class="docutils literal notranslate"><span class="pre">html_extra_path</span></code> sphinx configuration specified
+in the <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> file, which informs sphinx to copy the extracted html files to the
+build directory. Following is a list of environment variables used by the fetchers in
+<code class="docutils literal notranslate"><span class="pre">conf.py</span></code>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">READTHEDOCS</span></code>: Read the docs flag. Build the full documentation site including R, JVM and
+C doc when set to <code class="docutils literal notranslate"><span class="pre">True</span></code> (case sensitive).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">XGBOOST_R_DOCS</span></code>: Local path for pre-built R document, used for development. If it
+points to a file that doesn’t exist, the configuration script will download the
+packaged document to that path for future reuse.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">XGBOOST_JVM_DOCS</span></code>: Local path for pre-built JVM document, used for
+development. Similar to the R docs environment variable when it points to a non-existent
+file.</p></li>
+</ul>
+</div></blockquote>
+<p>As of writing, RTD doesn’t provide any facility to be embedded as a GitHub action but we
+need a way to specify the dependency between the CI pipelines and the document build in
+order to fetch the correct artifact. The workaround is to use an extra GA step to notify
+RTD using its <a class="reference external">REST API</a>.</p>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="docs.html#examples" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Use cases and examples are in <a class="reference external">demo</a> directory.</p></li>
+<li><p>We are super excited to hear about your story. If you have blog posts,
+tutorials, or code solutions using XGBoost, please tell us, and we will add
+a link in the example pages.</p></li>
+</ul>
+</section>
+<section id="doc-tests">
+<h2>Doc Tests<a class="headerlink" href="docs.html#doc-tests" title="Link to this heading"></a></h2>
+<p>We use Sphinx doctest to test selected snippets in the documentation. At the moment, this
+only covers Python and R snippets written with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">code-tab::</span> <span class="pre">python</span></code> or <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">code-tab::</span>
+<span class="pre">r</span></code>. Regular code blocks are rendered as examples but are not executed by the doctest job.</p>
+<p>The doctest job runs snippets from each <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file as an independent group. Snippets in
+the same document share state, while snippets from different documents do not. To skip a
+tabbed snippet, add the <code class="docutils literal notranslate"><span class="pre">no-doctest</span></code> class:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">code-tab</span><span class="p">::</span> python
+   <span class="nc">:class:</span> no-doctest
+
+   # This snippet is rendered but not tested.
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="unit_tests.html" class="btn btn-neutral float-left" title="Adding and running tests" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="featuremap.html" class="btn btn-neutral float-right" title="XGBoost Internal Feature Map" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

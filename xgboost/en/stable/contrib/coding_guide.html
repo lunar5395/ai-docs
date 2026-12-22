@@ -1,0 +1,393 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="coding_guide.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Guideline &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="coding_guide.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Consistency for Language Bindings" href="consistency.html" />
+    <link rel="prev" title="Donations" href="donate.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/contrib/coding_guide.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contribute to XGBoost</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal">Community Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal">Donations</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="coding_guide.html#">Coding Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consistency.html">Consistency for Language Bindings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_packaging.html">Notes on packaging XGBoost’s Python package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unit_tests.html">Adding and running tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs.html">Docs and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="featuremap.html">XGBoost Internal Feature Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git_guide.html">Git Workflow Howtos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release.html">XGBoost Release Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Automated testing in XGBoost project</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contribute to XGBoost</a></li>
+      <li class="breadcrumb-item active">Coding Guideline</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="coding-guideline">
+<h1>Coding Guideline<a class="headerlink" href="coding_guide.html#coding-guideline" title="Link to this heading"></a></h1>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="coding_guide.html#c-coding-guideline" id="id3">C++ Coding Guideline</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#python-coding-guideline" id="id4">Python Coding Guideline</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#r-coding-guideline" id="id5">R Coding Guideline</a></p>
+<ul>
+<li><p><a class="reference internal" href="coding_guide.html#code-style" id="id6">Code Style</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#rmarkdown-vignettes" id="id7">Rmarkdown Vignettes</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#r-package-versioning" id="id8">R package versioning</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#testing-r-package-with-different-compilers" id="id9">Testing R package with different compilers</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#registering-native-routines-in-r" id="id10">Registering native routines in R</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#generating-the-package-and-running-tests" id="id11">Generating the Package and Running Tests</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="coding_guide.html#running-formatting-checks-locally" id="id12">Running Formatting Checks Locally</a></p>
+<ul>
+<li><p><a class="reference internal" href="coding_guide.html#pre-commit" id="id13">Pre-commit</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#linter" id="id14">Linter</a></p></li>
+<li><p><a class="reference internal" href="coding_guide.html#clang-tidy" id="id15">Clang-tidy</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="coding_guide.html#guide-for-handling-user-input-data" id="id16">Guide for handling user input data</a></p></li>
+</ul>
+</nav>
+<section id="c-coding-guideline">
+<h2>C++ Coding Guideline<a class="headerlink" href="coding_guide.html#c-coding-guideline" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Follow <a class="reference external">Google style for C++</a>, with two exceptions:</p>
+<ul>
+<li><p>Each line of text may contain up to 100 characters.</p></li>
+<li><p>The use of C++ exceptions is allowed.</p></li>
+</ul>
+</li>
+<li><p>Use C++17 features such as smart pointers, braced initializers, lambda functions, and <code class="docutils literal notranslate"><span class="pre">std::thread</span></code>.</p></li>
+<li><p>Use Doxygen to document all the interface code.</p></li>
+<li><p>We have some comments around symbols imported by headers, some of those are hinted by <a class="reference external">include-what-you-use</a>. It’s not required.</p></li>
+<li><p>We use clang-tidy. Its configuration lives in the root directory of the XGBoost source tree.</p></li>
+<li><p>We have a series of automatic checks to ensure that all of our codebase complies with the Google style. Before submitting your pull request, you are encouraged to run the style checks on your machine. See <a class="reference internal" href="coding_guide.html#running-checks-locally"><span class="std std-ref">R Coding Guideline</span></a>.</p></li>
+</ul>
+</section>
+<section id="python-coding-guideline">
+<h2>Python Coding Guideline<a class="headerlink" href="coding_guide.html#python-coding-guideline" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Follow <a class="reference external">PEP 8: Style Guide for Python Code</a>. We use Pylint to automatically enforce PEP 8 style across our Python codebase. Before submitting your pull request, you are encouraged to run Pylint on your machine. See <a class="reference internal" href="coding_guide.html#running-checks-locally"><span class="std std-ref">R Coding Guideline</span></a>.</p></li>
+<li><p>Docstrings should be in <a class="reference external">NumPy docstring format</a>.</p></li>
+</ul>
+</section>
+<section id="r-coding-guideline">
+<span id="running-checks-locally"></span><h2>R Coding Guideline<a class="headerlink" href="coding_guide.html#r-coding-guideline" title="Link to this heading"></a></h2>
+<section id="code-style">
+<h3>Code Style<a class="headerlink" href="coding_guide.html#code-style" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>We follow Google’s C++ Style guide for C++ code.</p>
+<ul>
+<li><p>This is mainly to be consistent with the rest of the project.</p></li>
+<li><p>Another reason is we will be able to check style automatically with a linter.</p></li>
+</ul>
+</li>
+<li><p>When needed, you can disable the linter warning of certain line with <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">NOLINT(*)</span></code> comments.</p></li>
+<li><p>We use <a class="reference external">roxygen</a> for documenting the R package.</p></li>
+</ul>
+</section>
+<section id="rmarkdown-vignettes">
+<h3>Rmarkdown Vignettes<a class="headerlink" href="coding_guide.html#rmarkdown-vignettes" title="Link to this heading"></a></h3>
+<p>Rmarkdown vignettes are placed in <a class="reference external">R-package/vignettes</a>.
+These Rmarkdown files are not compiled. We host the compiled version on <a class="reference external">doc/R-package</a>.</p>
+<p>The following steps are followed to add a new Rmarkdown vignettes:</p>
+<ul>
+<li><p>Add the original rmarkdown to <code class="docutils literal notranslate"><span class="pre">R-package/vignettes</span></code>.</p></li>
+<li><p>Modify <code class="docutils literal notranslate"><span class="pre">doc/R-package/Makefile</span></code> to add the markdown files to be build.</p></li>
+<li><p>Clone the <a class="reference external">dmlc/web-data</a> repo to folder <code class="docutils literal notranslate"><span class="pre">doc</span></code>.</p></li>
+<li><p>Now type the following command on <code class="docutils literal notranslate"><span class="pre">doc/R-package</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>the-markdown-to-make.md
+</pre></div>
+</div>
+</li>
+<li><p>This will generate the markdown, as well as the figures in <code class="docutils literal notranslate"><span class="pre">doc/web-data/xgboost/knitr</span></code>.</p></li>
+<li><p>Modify the <code class="docutils literal notranslate"><span class="pre">doc/R-package/index.md</span></code> to point to the generated markdown.</p></li>
+<li><p>Add the generated figure to the <code class="docutils literal notranslate"><span class="pre">dmlc/web-data</span></code> repo.</p>
+<ul class="simple">
+<li><p>If you already cloned the repo to doc, this means <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code></p></li>
+</ul>
+</li>
+<li><p>Create PR for both the markdown and <code class="docutils literal notranslate"><span class="pre">dmlc/web-data</span></code>.</p></li>
+<li><p>You can also build the document locally by typing the following command at the <code class="docutils literal notranslate"><span class="pre">doc</span></code> directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>html
+</pre></div>
+</div>
+</li>
+</ul>
+<p>The reason we do this is to avoid exploded repo size due to generated images.</p>
+</section>
+<section id="r-package-versioning">
+<h3>R package versioning<a class="headerlink" href="coding_guide.html#r-package-versioning" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="release.html#release"><span class="std std-ref">XGBoost Release Policy</span></a>.</p>
+</section>
+<section id="testing-r-package-with-different-compilers">
+<h3>Testing R package with different compilers<a class="headerlink" href="coding_guide.html#testing-r-package-with-different-compilers" title="Link to this heading"></a></h3>
+<p>You can change the default compiler of R by changing the configuration file in home
+directory. For instance, if you want to test XGBoost built with clang++ instead of g++ on
+Linux, put the following in your <code class="docutils literal notranslate"><span class="pre">~/.R/Makevars</span></code> file:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nv">CC</span><span class="o">=</span>clang-15
+<span class="nv">CXX17</span><span class="o">=</span>clang++-15
+</pre></div>
+</div>
+<p>Be aware that the variable name should match with the name used by <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">CMD</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>R<span class="w"> </span>CMD<span class="w"> </span>config<span class="w"> </span>CXX17
+</pre></div>
+</div>
+</section>
+<section id="registering-native-routines-in-r">
+<h3>Registering native routines in R<a class="headerlink" href="coding_guide.html#registering-native-routines-in-r" title="Link to this heading"></a></h3>
+<p>According to <a class="reference external">R extension manual</a>,
+it is good practice to register native routines and to disable symbol search. When any changes or additions are made to the
+C++ interface of the R package, please make corresponding changes in <code class="docutils literal notranslate"><span class="pre">src/init.c</span></code> as well.</p>
+</section>
+<section id="generating-the-package-and-running-tests">
+<h3>Generating the Package and Running Tests<a class="headerlink" href="coding_guide.html#generating-the-package-and-running-tests" title="Link to this heading"></a></h3>
+<p>The source layout of XGBoost is a bit unusual to normal R packages as XGBoost is primarily written in C++ with multiple language bindings in mind. As a result, some special cares need to be taken to generate a standard R tarball. Most of the tests are being run on CI, and as a result, the best way to see how things work is by looking at the CI configuration files (GitHub action, at the time of writing). There are helper scripts in <code class="docutils literal notranslate"><span class="pre">ops/script</span></code> and <code class="docutils literal notranslate"><span class="pre">R-package/tests/helper_scripts</span></code> for running various checks including linter and making the standard tarball.</p>
+</section>
+</section>
+<section id="running-formatting-checks-locally">
+<h2>Running Formatting Checks Locally<a class="headerlink" href="coding_guide.html#running-formatting-checks-locally" title="Link to this heading"></a></h2>
+<p>Once you submit a pull request to <a class="reference external">dmlc/xgboost</a>, we perform
+two automatic checks to enforce coding style conventions. To expedite the code review process, you are encouraged to run the checks locally on your machine prior to submitting your pull request.</p>
+<section id="pre-commit">
+<h3>Pre-commit<a class="headerlink" href="coding_guide.html#pre-commit" title="Link to this heading"></a></h3>
+<p>We provide a <a class="reference external">pre-commit</a> configuration for basic formatting,
+linting, and file-sanity checks. By default, pre-commit runs on files that are staged for commit,
+and the hooks in this repository are configured accordingly. To run on modified or untracked files,
+you can use <code class="docutils literal notranslate"><span class="pre">pre-commit</span> <span class="pre">run</span> <span class="pre">--files</span> <span class="pre">&lt;path&gt;</span> <span class="pre">[...]</span></code> or <code class="docutils literal notranslate"><span class="pre">pre-commit</span> <span class="pre">run</span> <span class="pre">--all-files</span></code>.</p>
+<p>To enable it locally:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pre-commit
+pre-commit<span class="w"> </span>install
+</pre></div>
+</div>
+<p>To run it on the files you have staged for commit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pre-commit<span class="w"> </span>run
+</pre></div>
+</div>
+<p>To run it on a specific range of commits (e.g. in CI or for a local comparison):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pre-commit<span class="w"> </span>run<span class="w"> </span>--from-ref<span class="w"> </span>&lt;base&gt;<span class="w"> </span>--to-ref<span class="w"> </span>&lt;head&gt;
+</pre></div>
+</div>
+</section>
+<section id="linter">
+<h3>Linter<a class="headerlink" href="coding_guide.html#linter" title="Link to this heading"></a></h3>
+<p>We use a combination of linters to enforce style convention and find potential errors. Linting is especially useful for scripting languages like Python, as we can catch many errors that would have otherwise occurred at run-time.</p>
+<p>For Python scripts, <a class="reference external">pylint</a>, <a class="reference external">ruff</a> are used for providing guidance on coding style, and <a class="reference external">mypy</a> is required for type checking. The Python formatting and pylint checks are provided via the corresponding pre-commit hooks, which operate on changed files. For C++, <a class="reference external">cpplint</a> is used along with <code class="docutils literal notranslate"><span class="pre">clang-tidy</span></code>. For R, <code class="docutils literal notranslate"><span class="pre">lintr</span></code> is used.</p>
+<p>To run Python checks locally, install the checkers mentioned previously and run the pre-commit hooks for the files you changed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/xgboost/
+pre-commit<span class="w"> </span>run
+</pre></div>
+</div>
+<p>To run checks for R:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/xgboost/
+R<span class="w"> </span>CMD<span class="w"> </span>INSTALL<span class="w"> </span>R-package/
+Rscript<span class="w"> </span>ops/script/lint_r.R<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>
+</pre></div>
+</div>
+<p>To run checks for cpplint locally:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/xgboost/
+python<span class="w"> </span>./ops/script/lint_cpp.py
+</pre></div>
+</div>
+<p>Lastly, the linter for jvm-packages is integrated into the maven build process.</p>
+</section>
+<section id="clang-tidy">
+<h3>Clang-tidy<a class="headerlink" href="coding_guide.html#clang-tidy" title="Link to this heading"></a></h3>
+<p><a class="reference external">Clang-tidy</a> is an advance linter for C++ code, made by the LLVM team. We use it to conform our C++ codebase to modern C++ practices and conventions.</p>
+<p>To run this check locally, use the clang-CUDA helper from the top level source tree:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/xgboost/
+bash<span class="w"> </span>ops/pipeline/run-clang-tidy-clang-cuda.sh
+</pre></div>
+</div>
+<p>This helper configures a clang-generated CUDA compilation database and then runs
+<code class="docutils literal notranslate"><span class="pre">run-clang-tidy</span> <span class="pre">-p</span></code> against files under <code class="docutils literal notranslate"><span class="pre">src/</span></code> using the repository’s
+<code class="docutils literal notranslate"><span class="pre">.clang-tidy</span></code> configuration. The same path is used by CI.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--jobs</span></code> to override the number of parallel clang-tidy processes:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/xgboost/
+bash<span class="w"> </span>ops/pipeline/run-clang-tidy-clang-cuda.sh<span class="w"> </span>--jobs<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+<p>The helper expects a clang toolchain with <code class="docutils literal notranslate"><span class="pre">clang++</span></code>, <code class="docutils literal notranslate"><span class="pre">clang-linker-wrapper</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">run-clang-tidy</span></code> available either from the active conda base environment or from
+<code class="docutils literal notranslate"><span class="pre">XGBOOST_CLANG_PREFIX</span></code>. By default, it installs <code class="docutils literal notranslate"><span class="pre">clang</span></code>, <code class="docutils literal notranslate"><span class="pre">clangxx</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">clang-tools</span></code> from the <code class="docutils literal notranslate"><span class="pre">conda-forge</span></code> channel.</p>
+</section>
+</section>
+<section id="guide-for-handling-user-input-data">
+<h2>Guide for handling user input data<a class="headerlink" href="coding_guide.html#guide-for-handling-user-input-data" title="Link to this heading"></a></h2>
+<p>This is an in-comprehensive guide for handling user input data.  XGBoost has wide verity
+of native supported data structures, mostly come from higher level language bindings. The
+inputs ranges from basic contiguous 1 dimension memory buffer to more sophisticated data
+structures like columnar data with validity mask.  Raw input data can be used in 2 places,
+firstly it’s the construction of various <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code>, secondly it’s the in-place
+prediction.  For plain memory buffer, there’s not much to discuss since it’s just a
+pointer with a size. But for general n-dimension array and columnar data, there are many
+subtleties.  XGBoost has 3 different data structures for handling optionally masked arrays
+(tensors), for consuming user inputs <code class="docutils literal notranslate"><span class="pre">ArrayInterface</span></code> should be chosen.  There are many
+existing functions that accept only plain pointer due to legacy reasons (XGBoost started
+as a much simpler library and didn’t care about memory usage that much back then).  The
+<code class="docutils literal notranslate"><span class="pre">ArrayInterface</span></code> is a in memory representation of <code class="docutils literal notranslate"><span class="pre">__array_interface__</span></code> protocol
+defined by numpy or the <code class="docutils literal notranslate"><span class="pre">__cuda_array_interface__</span></code> defined by numba.  Following is a
+check list of things to have in mind when accepting related user inputs:</p>
+<ul class="simple">
+<li><p>[ ] Is it strided? (identified by the <code class="docutils literal notranslate"><span class="pre">strides</span></code> field)</p></li>
+<li><p>[ ] If it’s a vector, is it row vector or column vector? (Identified by both <code class="docutils literal notranslate"><span class="pre">shape</span></code>
+and <code class="docutils literal notranslate"><span class="pre">strides</span></code>).</p></li>
+<li><p>[ ] Is the data type supported? Half type and 128 integer types should be converted
+before going into XGBoost.</p></li>
+<li><p>[ ] Does it have higher than 1 dimension? (identified by <code class="docutils literal notranslate"><span class="pre">shape</span></code> field)</p></li>
+<li><p>[ ] Are some of dimensions trivial? (shape[dim] &lt;= 1)</p></li>
+<li><p>[ ] Does it have mask? (identified by <code class="docutils literal notranslate"><span class="pre">mask</span></code> field)</p></li>
+<li><p>[ ] Can the mask be broadcasted? (unsupported at the moment)</p></li>
+<li><p>[ ] Is it on CUDA memory? (identified by <code class="docutils literal notranslate"><span class="pre">data</span></code> field, and optionally <code class="docutils literal notranslate"><span class="pre">stream</span></code>)</p></li>
+</ul>
+<p>Most of the checks are handled by the <code class="docutils literal notranslate"><span class="pre">ArrayInterface</span></code> during construction, except for
+the data type issue since it doesn’t know how to cast such pointers with C builtin types.
+But for safety reason one should still try to write related tests for the all items. The
+data type issue should be taken care of in language binding for each of the specific data
+input.  For single-chunk columnar format, it’s just a masked array for each column so it
+should be treated uniformly as normal array. For input predictor <code class="docutils literal notranslate"><span class="pre">X</span></code>, we have adapters
+for each type of input. Some are composition of the others. For instance, CSR matrix has 3
+potentially strided arrays for <code class="docutils literal notranslate"><span class="pre">indptr</span></code>, <code class="docutils literal notranslate"><span class="pre">indices</span></code> and <code class="docutils literal notranslate"><span class="pre">values</span></code>. No assumption
+should be made to these components (all the check boxes should be considered). Slicing row
+of CSR matrix should calculate the offset of each field based on respective strides.</p>
+<p>For meta info like labels, which is growing both in size and complexity, we accept only
+masked array at the moment (no specialized adapter).  One should be careful about the
+input data shape. For base margin it can be 2 dim or higher if we have multiple targets in
+the future.  The getters in <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code> returns only 1 dimension flatten vectors at the
+moment, which can be improved in the future when it’s needed.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a class="btn btn-neutral float-left" title="Donations" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="consistency.html" class="btn btn-neutral float-right" title="Consistency for Language Bindings" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

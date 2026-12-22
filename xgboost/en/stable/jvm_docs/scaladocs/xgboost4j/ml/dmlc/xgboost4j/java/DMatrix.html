@@ -1,0 +1,1368 @@
+<!DOCTYPE html >
+<html>
+        <head>
+          <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+          <title>xgboost4j 3.5.0 API  - ml.dmlc.xgboost4j.java.DMatrix</title>
+          <meta name="description" content="xgboost4j 3.5.0 API - ml.dmlc.xgboost4j.java.DMatrix" />
+          <meta name="keywords" content="xgboost4j 3.5.0 API ml.dmlc.xgboost4j.java.DMatrix" />
+          <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+          
+      
+      <link href="../../../../lib/index.css" media="screen" type="text/css" rel="stylesheet" />
+      <link href="../../../../lib/template.css" media="screen" type="text/css" rel="stylesheet" />
+      <link href="../../../../lib/diagrams.css" media="screen" type="text/css" rel="stylesheet" id="diagrams-css" />
+      <script type="text/javascript" src="../../../../lib/jquery.min.js"></script>
+      <script type="text/javascript" src="../../../../lib/jquery.panzoom.min.js"></script>
+      <script type="text/javascript" src="../../../../lib/jquery.mousewheel.min.js"></script>
+      <script type="text/javascript" src="../../../../lib/index.js"></script>
+      <script type="text/javascript" src="../../../../index.js"></script>
+      <script type="text/javascript" src="../../../../lib/scheduler.js"></script>
+      <script type="text/javascript" src="../../../../lib/template.js"></script>
+      
+      <script type="text/javascript">
+        /* this variable can be used by the JS to determine the path to the root document */
+        var toRoot = '../../../../';
+      </script>
+    
+        <meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/jvm_docs/scaladocs/xgboost4j/ml/dmlc/xgboost4j/java/DMatrix.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../../../../../../_offline/clean.css"></head>
+        <body>
+      <div id="search">
+        <span id="doc-title">xgboost4j 3.5.0 API<span id="doc-version"></span></span>
+        <span class="close-results"><span class="left">&lt;</span> Back</span>
+        <div id="textfilter">
+          <span class="input">
+            <input autocapitalize="none" placeholder="Search" id="index-input" type="text" accesskey="/" />
+            <i class="clear material-icons"></i>
+            <i id="search-icon" class="material-icons"></i>
+          </span>
+        </div>
+    </div>
+      <div id="search-results">
+        <div id="search-progress">
+          <div id="progress-fill"></div>
+        </div>
+        <div id="results-content">
+          <div id="entity-results"></div>
+          <div id="member-results"></div>
+        </div>
+      </div>
+      <div id="content-scroll-container" style="-webkit-overflow-scrolling: touch;">
+        <div id="content-container" style="-webkit-overflow-scrolling: touch;">
+          <div id="subpackage-spacer">
+            <div id="packages">
+              <h1>Packages</h1>
+              <ul>
+                <li name="_root_.root" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="_root_"></a><a id="root:_root_"></a>
+      <span class="permalink">
+      <a href="../../../../index.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">package</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="../../../../index.html"><span class="name">root</span></a>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="../../../../index.html" class="extype" name="_root_">root</a></dd></dl></div>
+    </li><li name="_root_.ml" visbl="pub" class="indented1 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="ml"></a><a id="ml:ml"></a>
+      <span class="permalink">
+      <a href="../../../index.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">package</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="../../../index.html"><span class="name">ml</span></a>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="../../../../index.html" class="extype" name="_root_">root</a></dd></dl></div>
+    </li><li name="ml.dmlc" visbl="pub" class="indented2 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="dmlc"></a><a id="dmlc:dmlc"></a>
+      <span class="permalink">
+      <a href="../../index.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">package</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="../../index.html"><span class="name">dmlc</span></a>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="../../../index.html" class="extype" name="ml">ml</a></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j" visbl="pub" class="indented3 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="xgboost4j"></a><a id="xgboost4j:xgboost4j"></a>
+      <span class="permalink">
+      <a href="../index.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">package</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="../index.html"><span class="name">xgboost4j</span></a>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="../../index.html" class="extype" name="ml.dmlc">dmlc</a></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java" visbl="pub" class="indented4 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="java"></a><a id="java:java"></a>
+      <span class="permalink">
+      <a href="index.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">package</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="index.html"><span class="name">java</span></a>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="../index.html" class="extype" name="ml.dmlc.xgboost4j">xgboost4j</a></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.util" visbl="pub" class="indented5 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="util"></a><a id="util:util"></a>
+      <span class="permalink">
+      <a href="util/index.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">package</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="util/index.html"><span class="name">util</span></a>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="index.html" class="extype" name="ml.dmlc.xgboost4j.java">java</a></dd></dl></div>
+    </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="Booster.html" title="Booster for xgboost, this is a model API that support interactive build of an XGBoost Model"></a>
+                        <a href="Booster.html" title="Booster for xgboost, this is a model API that support interactive build of an XGBoost Model">Booster</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="Column.html" title="This Column abstraction provides an array interface JSON string, which is used to reconstruct columnar data within the XGBoost library."></a>
+                        <a href="Column.html" title="This Column abstraction provides an array interface JSON string, which is used to reconstruct columnar data within the XGBoost library.">Column</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="ColumnBatch.html" title="This class wraps multiple Column and provides the array interface json for all columns."></a>
+                        <a href="ColumnBatch.html" title="This class wraps multiple Column and provides the array interface json for all columns.">ColumnBatch</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="Communicator.html" title="Collective communicator global class for synchronization."></a>
+                        <a href="Communicator.html" title="Collective communicator global class for synchronization.">Communicator</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="ConfigContext.html" title="Global configuration context for XGBoost."></a>
+                        <a href="ConfigContext.html" title="Global configuration context for XGBoost.">ConfigContext</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="DMatrix.html" title="DMatrix for xgboost."></a>
+                        <a href="DMatrix.html" title="DMatrix for xgboost.">DMatrix</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="ExternalCheckpointManager.html" title="This class contains the methods that are required for managing the state of the training process."></a>
+                        <a href="ExternalCheckpointManager.html" title="This class contains the methods that are required for managing the state of the training process.">ExternalCheckpointManager</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="trait" href="IEvaluation.html" title="interface for customized evaluation"></a>
+                        <a href="IEvaluation.html" title="interface for customized evaluation">IEvaluation</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="trait" href="IObjective.html" title="interface for customize Object function"></a>
+                        <a href="IObjective.html" title="interface for customize Object function">IObjective</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="trait" href="ITracker.html" title="Interface for a tracker implementations with three public methods:"></a>
+                        <a href="ITracker.html" title="Interface for a tracker implementations with three public methods:">ITracker</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="RabitTracker.html" title="Java implementation of the Rabit tracker to coordinate distributed workers."></a>
+                        <a href="RabitTracker.html" title="Java implementation of the Rabit tracker to coordinate distributed workers.">RabitTracker</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="XGBoost.html" title="trainer for xgboost"></a>
+                        <a href="XGBoost.html" title="trainer for xgboost">XGBoost</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="XGBoostError.html" title="custom error class for xgboost"></a>
+                        <a href="XGBoostError.html" title="custom error class for xgboost">XGBoostError</a>
+                      </li><li class="current-entities indented4">
+                        <span class="separator"></span>
+                        <a class="class" href="XGBoostJNI.html" title="xgboost JNI functions change 2015-7-6: *use a long[] (length=1) as container of handle to get the output DMatrix or Booster"></a>
+                        <a href="XGBoostJNI.html" title="xgboost JNI functions change 2015-7-6: *use a long[] (length=1) as container of handle to get the output DMatrix or Booster">XGBoostJNI</a>
+                      </li>
+              </ul>
+            </div>
+          </div>
+          <div id="content">
+            <body class="class type">
+      <div id="definition">
+        <div class="big-circle class">c</div>
+        <p id="owner"><a href="../../../index.html" class="extype" name="ml">ml</a>.<a href="../../index.html" class="extype" name="ml.dmlc">dmlc</a>.<a href="../index.html" class="extype" name="ml.dmlc.xgboost4j">xgboost4j</a>.<a href="index.html" class="extype" name="ml.dmlc.xgboost4j.java">java</a></p>
+        <h1>DMatrix<span class="permalink">
+      <a href="DMatrix.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span></h1>
+        <h3><span class="morelinks"></span></h3>
+      </div>
+
+      <h4 id="signature" class="signature">
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">class</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="result"> extends <span class="extype" name="scala.AnyRef">AnyRef</span></span>
+      </span>
+      </h4>
+
+      
+          <div id="comment" class="fullcommenttop"><div class="comment cmt"><p>DMatrix for xgboost.
+</p></div><div class="toggleContainer block">
+          <span class="toggle">
+            Linear Supertypes
+          </span>
+          <div class="superTypes hiddenContent"><span class="extype" name="scala.AnyRef">AnyRef</span>, <span class="extype" name="scala.Any">Any</span></div>
+        </div></div>
+        
+
+      <div id="mbrsel">
+        <div class="toggle"></div>
+        <div id="memberfilter">
+          <i class="material-icons arrow"></i>
+          <span class="input">
+            <input id="mbrsel-input" placeholder="Filter all members" type="text" accesskey="/" />
+          </span>
+          <i class="clear material-icons"></i>
+        </div>
+        <div id="filterby">
+          <div id="order">
+            <span class="filtertype">Ordering</span>
+            <ol>
+              
+              <li class="alpha in"><span>Alphabetic</span></li>
+              <li class="inherit out"><span>By Inheritance</span></li>
+            </ol>
+          </div>
+          <div class="ancestors">
+                  <span class="filtertype">Inherited<br />
+                  </span>
+                  <ol id="linearization">
+                    <li class="in" name="ml.dmlc.xgboost4j.java.DMatrix"><span>DMatrix</span></li><li class="in" name="scala.AnyRef"><span>AnyRef</span></li><li class="in" name="scala.Any"><span>Any</span></li>
+                  </ol>
+                </div><div class="ancestors">
+              <span class="filtertype"></span>
+              <ol>
+                <li class="hideall out"><span>Hide All</span></li>
+                <li class="showall in"><span>Show All</span></li>
+              </ol>
+            </div>
+          <div id="visbl">
+              <span class="filtertype">Visibility</span>
+              <ol><li class="public in"><span>Public</span></li><li class="all out"><span>All</span></li></ol>
+            </div>
+        </div>
+      </div>
+
+      <div id="template">
+        <div id="allMembers">
+        <div id="constructors" class="members">
+              <h3>Instance Constructors</h3>
+              <ol><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(columnBatch:ml.dmlc.xgboost4j.java.ColumnBatch,missing:Float,nthread:Int):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(columnBatch:ml.dmlc.xgboost4j.java.ColumnBatch,missing:Float,nthread:Int):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="columnBatch">columnBatch: <a href="ColumnBatch.html" class="extype" name="ml.dmlc.xgboost4j.java.ColumnBatch">ColumnBatch</a></span>, <span name="missing">missing: <span class="extype" name="scala.Float">Float</span></span>, <span name="nthread">nthread: <span class="extype" name="scala.Int">Int</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">Create the normal DMatrix from column array interface
+</p><div class="fullcomment"><div class="comment cmt"><p>Create the normal DMatrix from column array interface
+</p></div><dl class="paramcmts block"><dt class="param">columnBatch</dt><dd class="cmt"><p>the XGBoost ColumnBatch to provide the array interface
+                   of feature columns</p></dd><dt class="param">missing</dt><dd class="cmt"><p>missing value</p></dd><dt class="param">nthread</dt><dd class="cmt"><p>threads number</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="prt" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(handle:Long):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(handle:Long):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="handle">handle: <span class="extype" name="scala.Long">Long</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">used for DMatrix slice
+</p><div class="fullcomment"><div class="comment cmt"><p>used for DMatrix slice
+</p></div><dl class="attributes block"> <dt>Attributes</dt><dd>protected[<a href="index.html" class="extype" name="ml.dmlc.xgboost4j.java">java</a>] </dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(matrix:ml.dmlc.xgboost4j.java.util.BigDenseMatrix,missing:Float):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(matrix:ml.dmlc.xgboost4j.java.util.BigDenseMatrix,missing:Float):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="matrix">matrix: <a href="util/BigDenseMatrix.html" class="extype" name="ml.dmlc.xgboost4j.java.util.BigDenseMatrix">BigDenseMatrix</a></span>, <span name="missing">missing: <span class="extype" name="scala.Float">Float</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">create DMatrix from dense matrix
+</p><div class="fullcomment"><div class="comment cmt"><p>create DMatrix from dense matrix
+</p></div><dl class="paramcmts block"><dt class="param">matrix</dt><dd class="cmt"><p>instance of BigDenseMatrix</p></dd><dt class="param">missing</dt><dd class="cmt"><p>the specified value to represent the missing value</p></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(data:Array[Float],nrow:Int,ncol:Int,missing:Float):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(data:Array[Float],nrow:Int,ncol:Int,missing:Float):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="data">data: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>, <span name="nrow">nrow: <span class="extype" name="scala.Int">Int</span></span>, <span name="ncol">ncol: <span class="extype" name="scala.Int">Int</span></span>, <span name="missing">missing: <span class="extype" name="scala.Float">Float</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">create DMatrix from dense matrix
+</p><div class="fullcomment"><div class="comment cmt"><p>create DMatrix from dense matrix
+</p></div><dl class="paramcmts block"><dt class="param">data</dt><dd class="cmt"><p>data values</p></dd><dt class="param">nrow</dt><dd class="cmt"><p>number of rows</p></dd><dt class="param">ncol</dt><dd class="cmt"><p>number of columns</p></dd><dt class="param">missing</dt><dd class="cmt"><p>the specified value to represent the missing value</p></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(matrix:ml.dmlc.xgboost4j.java.util.BigDenseMatrix):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(matrix:ml.dmlc.xgboost4j.java.util.BigDenseMatrix):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="matrix">matrix: <a href="util/BigDenseMatrix.html" class="extype" name="ml.dmlc.xgboost4j.java.util.BigDenseMatrix">BigDenseMatrix</a></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">create DMatrix from a BigDenseMatrix
+</p><div class="fullcomment"><div class="comment cmt"><p>create DMatrix from a BigDenseMatrix
+</p></div><dl class="paramcmts block"><dt class="param">matrix</dt><dd class="cmt"><p>instance of BigDenseMatrix</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="&lt;init&gt;(headers:Array[Long],indices:Array[Int],data:Array[Float],st:ml.dmlc.xgboost4j.java.DMatrix.SparseType,shapeParam:Int,missing:Float,nthread:Int):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(headers:Array[Long],indices:Array[Int],data:Array[Float],st:ml.dmlc.xgboost4j.java.DMatrix.SparseType,shapeParam:Int,missing:Float,nthread:Int):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="headers">headers: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Long">Long</span>]</span>, <span name="indices">indices: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Int">Int</span>]</span>, <span name="data">data: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>, <span name="st">st: <span class="extype" name="ml.dmlc.xgboost4j.java.DMatrix.SparseType">SparseType</span></span>, <span name="shapeParam">shapeParam: <span class="extype" name="scala.Int">Int</span></span>, <span name="missing">missing: <span class="extype" name="scala.Float">Float</span></span>, <span name="nthread">nthread: <span class="extype" name="scala.Int">Int</span></span>)</span>
+      </span>
+      
+      
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(headers:Array[Long],indices:Array[Int],data:Array[Float],st:ml.dmlc.xgboost4j.java.DMatrix.SparseType,shapeParam:Int):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(headers:Array[Long],indices:Array[Int],data:Array[Float],st:ml.dmlc.xgboost4j.java.DMatrix.SparseType,shapeParam:Int):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="headers">headers: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Long">Long</span>]</span>, <span name="indices">indices: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Int">Int</span>]</span>, <span name="data">data: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>, <span name="st">st: <span class="extype" name="ml.dmlc.xgboost4j.java.DMatrix.SparseType">SparseType</span></span>, <span name="shapeParam">shapeParam: <span class="extype" name="scala.Int">Int</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">Create DMatrix from Sparse matrix in CSR/CSC format.</p><div class="fullcomment"><div class="comment cmt"><p>Create DMatrix from Sparse matrix in CSR/CSC format.
+</p></div><dl class="paramcmts block"><dt class="param">headers</dt><dd class="cmt"><p>The row index of the matrix.</p></dd><dt class="param">indices</dt><dd class="cmt"><p>The indices of presenting entries.</p></dd><dt class="param">data</dt><dd class="cmt"><p>The data content.</p></dd><dt class="param">st</dt><dd class="cmt"><p>Type of sparsity.</p></dd><dt class="param">shapeParam</dt><dd class="cmt"><p>when st is CSR, it specifies the column number, otherwise it is taken as
+                  row number</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(dataPath:String):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(dataPath:String):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="dataPath">dataPath: <span class="extype" name="java.lang.String">String</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">Create DMatrix by loading libsvm file from dataPath
+</p><div class="fullcomment"><div class="comment cmt"><p>Create DMatrix by loading libsvm file from dataPath
+</p></div><dl class="paramcmts block"><dt class="param">dataPath</dt><dd class="cmt"><p>The path to the data.</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(iter:java.util.Iterator[ml.dmlc.xgboost4j.LabeledPoint],cacheInfo:String,missing:Float):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(iter:java.util.Iterator[ml.dmlc.xgboost4j.LabeledPoint],cacheInfo:String,missing:Float):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="iter">iter: <span class="extype" name="java.util.Iterator">Iterator</span>[<a href="../LabeledPoint.html" class="extype" name="ml.dmlc.xgboost4j.LabeledPoint">LabeledPoint</a>]</span>, <span name="cacheInfo">cacheInfo: <span class="extype" name="java.lang.String">String</span></span>, <span name="missing">missing: <span class="extype" name="scala.Float">Float</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">Create DMatrix from iterator.</p><div class="fullcomment"><div class="comment cmt"><p>Create DMatrix from iterator.
+</p></div><dl class="paramcmts block"><dt class="param">iter</dt><dd class="cmt"><p>The data iterator of mini batch to provide the data.</p></dd><dt class="param">cacheInfo</dt><dd class="cmt"><p>Cache path information, used for external memory setting, can be null.</p></dd><dt class="param">missing</dt><dd class="cmt"><p>the missing value</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="&lt;init&gt;(iter:java.util.Iterator[ml.dmlc.xgboost4j.LabeledPoint],cacheInfo:String):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(iter:java.util.Iterator[ml.dmlc.xgboost4j.LabeledPoint],cacheInfo:String):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name">DMatrix</span><span class="params">(<span name="iter">iter: <span class="extype" name="java.util.Iterator">Iterator</span>[<a href="../LabeledPoint.html" class="extype" name="ml.dmlc.xgboost4j.LabeledPoint">LabeledPoint</a>]</span>, <span name="cacheInfo">cacheInfo: <span class="extype" name="java.lang.String">String</span></span>)</span>
+      </span>
+      
+      
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(data:Array[Float],nrow:Int,ncol:Int):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(data:Array[Float],nrow:Int,ncol:Int):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name deprecated" title="Deprecated: ">DMatrix</span><span class="params">(<span name="data">data: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>, <span name="nrow">nrow: <span class="extype" name="scala.Int">Int</span></span>, <span name="ncol">ncol: <span class="extype" name="scala.Int">Int</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">create DMatrix from dense matrix
+</p><div class="fullcomment"><div class="comment cmt"><p>create DMatrix from dense matrix
+</p></div><dl class="paramcmts block"><dt class="param">data</dt><dd class="cmt"><p>data values</p></dd><dt class="param">nrow</dt><dd class="cmt"><p>number of rows</p></dd><dt class="param">ncol</dt><dd class="cmt"><p>number of columns</p></dd></dl><dl class="attributes block"> <dt>Annotations</dt><dd>
+                <span class="name">@Deprecated</span>
+              
+        </dd><dt>Deprecated</dt><dd class="cmt"></dd><dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#&lt;init&gt;" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="&lt;init&gt;(headers:Array[Long],indices:Array[Int],data:Array[Float],st:ml.dmlc.xgboost4j.java.DMatrix.SparseType):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="&lt;init&gt;:DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#&lt;init&gt;(headers:Array[Long],indices:Array[Int],data:Array[Float],st:ml.dmlc.xgboost4j.java.DMatrix.SparseType):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">new</span>
+      </span>
+      <span class="symbol">
+        <span class="name deprecated" title="Deprecated: ">DMatrix</span><span class="params">(<span name="headers">headers: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Long">Long</span>]</span>, <span name="indices">indices: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Int">Int</span>]</span>, <span name="data">data: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>, <span name="st">st: <span class="extype" name="ml.dmlc.xgboost4j.java.DMatrix.SparseType">SparseType</span></span>)</span>
+      </span>
+      
+      <p class="shortcomment cmt">Create DMatrix from Sparse matrix in CSR/CSC format.</p><div class="fullcomment"><div class="comment cmt"><p>Create DMatrix from Sparse matrix in CSR/CSC format.
+</p></div><dl class="paramcmts block"><dt class="param">headers</dt><dd class="cmt"><p>The row index of the matrix.</p></dd><dt class="param">indices</dt><dd class="cmt"><p>The indices of presenting entries.</p></dd><dt class="param">data</dt><dd class="cmt"><p>The data content.</p></dd><dt class="param">st</dt><dd class="cmt"><p>Type of sparsity.</p></dd></dl><dl class="attributes block"> <dt>Annotations</dt><dd>
+                <span class="name">@Deprecated</span>
+              
+        </dd><dt>Deprecated</dt><dd class="cmt"></dd><dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li></ol>
+            </div>
+
+        <div id="types" class="types members">
+              <h3>Type Members</h3>
+              <ol><li name="ml.dmlc.xgboost4j.java.DMatrix.QuantileCut" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="QuantileCutextendsObject"></a><a id="QuantileCut:QuantileCut"></a>
+      <span class="permalink">
+      <a href="DMatrix$QuantileCut.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">class</span>
+      </span>
+      <span class="symbol">
+        <a title="A class to hold the quantile information" href="DMatrix$QuantileCut.html"><span class="name">QuantileCut</span></a><span class="result"> extends <span class="extype" name="scala.AnyRef">AnyRef</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">A class to hold the quantile information
+</p>
+    </li></ol>
+            </div>
+
+        
+
+        <div class="values members">
+              <h3>Value Members</h3>
+              <ol>
+                <li name="scala.AnyRef#!=" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="!=(x$1:Any):Boolean"></a><a id="!=(Any):Boolean"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#!=(x$1:Any):Boolean" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span title="gt4s: $bang$eq" class="name">!=</span><span class="params">(<span name="arg0">arg0: <span class="extype" name="scala.Any">Any</span></span>)</span><span class="result">: <span class="extype" name="scala.Boolean">Boolean</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef → Any</dd></dl></div>
+    </li><li name="scala.AnyRef###" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="##():Int"></a>
+      <span class="permalink">
+      <a href="DMatrix.html###():Int" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span title="gt4s: $hash$hash" class="name">##</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Int">Int</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef → Any</dd></dl></div>
+    </li><li name="scala.AnyRef#==" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="==(x$1:Any):Boolean"></a><a id="==(Any):Boolean"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#==(x$1:Any):Boolean" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span title="gt4s: $eq$eq" class="name">==</span><span class="params">(<span name="arg0">arg0: <span class="extype" name="scala.Any">Any</span></span>)</span><span class="result">: <span class="extype" name="scala.Boolean">Boolean</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef → Any</dd></dl></div>
+    </li><li name="scala.Any#asInstanceOf" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="asInstanceOf[T0]:T0"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#asInstanceOf[T0]:T0" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">asInstanceOf</span><span class="tparams">[<span name="T0">T0</span>]</span><span class="result">: <span class="extype" name="scala.Any.asInstanceOf.T0">T0</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>Any</dd></dl></div>
+    </li><li name="scala.AnyRef#clone" visbl="prt" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="clone():Object"></a><a id="clone():AnyRef"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#clone():Object" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">clone</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.AnyRef">AnyRef</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Attributes</dt><dd>protected[<span class="extype" name="java.lang">lang</span>] </dd><dt>Definition Classes</dt><dd>AnyRef</dd><dt>Annotations</dt><dd>
+                <span class="name">@throws</span><span class="args">(<span>
+      
+      <span class="defval" name="classOf[java.lang.CloneNotSupportedException]">...</span>
+    </span>)</span>
+              
+                <span class="name">@native</span><span class="args">()</span>
+              
+                <span class="name">@IntrinsicCandidate</span><span class="args">()</span>
+              
+        </dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#dispose" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="dispose():Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#dispose():Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">dispose</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      
+    </li><li name="scala.AnyRef#eq" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="eq(x$1:AnyRef):Boolean"></a><a id="eq(AnyRef):Boolean"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#eq(x$1:AnyRef):Boolean" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">eq</span><span class="params">(<span name="arg0">arg0: <span class="extype" name="scala.AnyRef">AnyRef</span></span>)</span><span class="result">: <span class="extype" name="scala.Boolean">Boolean</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef</dd></dl></div>
+    </li><li name="scala.AnyRef#equals" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="equals(x$1:Any):Boolean"></a><a id="equals(Any):Boolean"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#equals(x$1:Any):Boolean" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">equals</span><span class="params">(<span name="arg0">arg0: <span class="extype" name="scala.Any">Any</span></span>)</span><span class="result">: <span class="extype" name="scala.Boolean">Boolean</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef → Any</dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#finalize" visbl="prt" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="finalize():Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#finalize():Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">finalize</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Attributes</dt><dd>protected[<a href="index.html" class="extype" name="ml.dmlc.xgboost4j.java">java</a>] </dd><dt>Definition Classes</dt><dd><a href="DMatrix.html" class="extype" name="ml.dmlc.xgboost4j.java.DMatrix">DMatrix</a> → AnyRef</dd><dt>Annotations</dt><dd>
+                <span class="name">@Override</span><span class="args">()</span>
+              
+        </dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#getBaseMargin" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="getBaseMargin():Array[Float]"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getBaseMargin():Array[Float]" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getBaseMargin</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>
+      </span>
+      
+      <p class="shortcomment cmt">Get base margin of the DMatrix.</p>
+    </li><li name="scala.AnyRef#getClass" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="getClass():Class[_]"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getClass():Class[_]" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getClass</span><span class="params">()</span><span class="result">: <span class="extype" name="java.lang.Class">Class</span>[_]</span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef → Any</dd><dt>Annotations</dt><dd>
+                <span class="name">@native</span><span class="args">()</span>
+              
+                <span class="name">@IntrinsicCandidate</span><span class="args">()</span>
+              
+        </dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#getFeatureNames" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="getFeatureNames():Array[String]"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getFeatureNames():Array[String]" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getFeatureNames</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="java.lang.String">String</span>]</span>
+      </span>
+      
+      <p class="shortcomment cmt">Get feature names
+</p><div class="fullcomment"><div class="comment cmt"><p>Get feature names
+</p></div><dl class="paramcmts block"><dt>returns</dt><dd class="cmt"><p>an array of feature names to be returned</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#getFeatureTypes" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="getFeatureTypes():Array[String]"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getFeatureTypes():Array[String]" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getFeatureTypes</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="java.lang.String">String</span>]</span>
+      </span>
+      
+      <p class="shortcomment cmt">Get feature types
+</p><div class="fullcomment"><div class="comment cmt"><p>Get feature types
+</p></div><dl class="paramcmts block"><dt>returns</dt><dd class="cmt"><p>an array of feature types to be returned</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#getGroup" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="getGroup():Array[Int]"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getGroup():Array[Int]" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getGroup</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Int">Int</span>]</span>
+      </span>
+      
+      <p class="shortcomment cmt">Get group sizes of DMatrix
+</p><div class="fullcomment"><div class="comment cmt"><p>Get group sizes of DMatrix
+</p></div><dl class="paramcmts block"><dt>returns</dt><dd class="cmt"><p>group size as array</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#getHandle" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="getHandle():Long"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getHandle():Long" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getHandle</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Long">Long</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Get the handle
+</p>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#getLabel" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="getLabel():Array[Float]"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getLabel():Array[Float]" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getLabel</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>
+      </span>
+      
+      <p class="shortcomment cmt">get label values
+</p><div class="fullcomment"><div class="comment cmt"><p>get label values
+</p></div><dl class="paramcmts block"><dt>returns</dt><dd class="cmt"><p>label</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#getQuantileCut" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="getQuantileCut():DMatrix.this.QuantileCut"></a><a id="getQuantileCut():QuantileCut"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getQuantileCut():DMatrix.this.QuantileCut" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getQuantileCut</span><span class="params">()</span><span class="result">: <a href="DMatrix$QuantileCut.html" class="extype" name="ml.dmlc.xgboost4j.java.DMatrix.QuantileCut">QuantileCut</a></span>
+      </span>
+      
+      <p class="shortcomment cmt">Get the Quantile Cut.</p><div class="fullcomment"><div class="comment cmt"><p>Get the Quantile Cut.</p></div><dl class="paramcmts block"><dt>returns</dt><dd class="cmt"><p>QuantileCut</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#getWeight" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="getWeight():Array[Float]"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#getWeight():Array[Float]" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getWeight</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>
+      </span>
+      
+      <p class="shortcomment cmt">get weight of the DMatrix
+</p><div class="fullcomment"><div class="comment cmt"><p>get weight of the DMatrix
+</p></div><dl class="paramcmts block"><dt>returns</dt><dd class="cmt"><p>weights</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="scala.AnyRef#hashCode" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="hashCode():Int"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#hashCode():Int" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">hashCode</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Int">Int</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef → Any</dd><dt>Annotations</dt><dd>
+                <span class="name">@native</span><span class="args">()</span>
+              
+                <span class="name">@IntrinsicCandidate</span><span class="args">()</span>
+              
+        </dd></dl></div>
+    </li><li name="scala.Any#isInstanceOf" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="isInstanceOf[T0]:Boolean"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#isInstanceOf[T0]:Boolean" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">isInstanceOf</span><span class="tparams">[<span name="T0">T0</span>]</span><span class="result">: <span class="extype" name="scala.Boolean">Boolean</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>Any</dd></dl></div>
+    </li><li name="scala.AnyRef#ne" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="ne(x$1:AnyRef):Boolean"></a><a id="ne(AnyRef):Boolean"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#ne(x$1:AnyRef):Boolean" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">ne</span><span class="params">(<span name="arg0">arg0: <span class="extype" name="scala.AnyRef">AnyRef</span></span>)</span><span class="result">: <span class="extype" name="scala.Boolean">Boolean</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef</dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#nonMissingNum" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="nonMissingNum():Long"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#nonMissingNum():Long" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">nonMissingNum</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Long">Long</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Get the number of non-missing values of DMatrix.</p><div class="fullcomment"><div class="comment cmt"><p>Get the number of non-missing values of DMatrix.
+</p></div><dl class="paramcmts block"><dt>returns</dt><dd class="cmt"><p>The number of non-missing values</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="scala.AnyRef#notify" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="notify():Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#notify():Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">notify</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef</dd><dt>Annotations</dt><dd>
+                <span class="name">@native</span><span class="args">()</span>
+              
+                <span class="name">@IntrinsicCandidate</span><span class="args">()</span>
+              
+        </dd></dl></div>
+    </li><li name="scala.AnyRef#notifyAll" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="notifyAll():Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#notifyAll():Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">notifyAll</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef</dd><dt>Annotations</dt><dd>
+                <span class="name">@native</span><span class="args">()</span>
+              
+                <span class="name">@IntrinsicCandidate</span><span class="args">()</span>
+              
+        </dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#rowNum" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="rowNum():Long"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#rowNum():Long" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">rowNum</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Long">Long</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">get the row number of DMatrix
+</p><div class="fullcomment"><div class="comment cmt"><p>get the row number of DMatrix
+</p></div><dl class="paramcmts block"><dt>returns</dt><dd class="cmt"><p>number of rows</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#saveBinary" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="saveBinary(filePath:String):Unit"></a><a id="saveBinary(String):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#saveBinary(filePath:String):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">saveBinary</span><span class="params">(<span name="filePath">filePath: <span class="extype" name="java.lang.String">String</span></span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">save DMatrix to filePath
+</p>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setBaseMargin" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="setBaseMargin(baseMargin:Array[Array[Float]]):Unit"></a><a id="setBaseMargin(Array[Array[Float]]):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setBaseMargin(baseMargin:Array[Array[Float]]):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setBaseMargin</span><span class="params">(<span name="baseMargin">baseMargin: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]]</span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set base margin (initial prediction).</p>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setBaseMargin" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setBaseMargin(baseMargin:Array[Float]):Unit"></a><a id="setBaseMargin(Array[Float]):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setBaseMargin(baseMargin:Array[Float]):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setBaseMargin</span><span class="params">(<span name="baseMargin">baseMargin: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set base margin (initial prediction).</p><div class="fullcomment"><div class="comment cmt"><p>Set base margin (initial prediction).</p><p>The margin must have the same number of elements as the number of
+rows in this matrix.
+</p></div></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setBaseMargin" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setBaseMargin(column:ml.dmlc.xgboost4j.java.Column):Unit"></a><a id="setBaseMargin(Column):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setBaseMargin(column:ml.dmlc.xgboost4j.java.Column):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setBaseMargin</span><span class="params">(<span name="column">column: <a href="Column.html" class="extype" name="ml.dmlc.xgboost4j.java.Column">Column</a></span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set base margin of DMatrix from array interface
+</p><div class="fullcomment"><div class="comment cmt"><p>Set base margin of DMatrix from array interface
+</p></div><dl class="paramcmts block"><dt class="param">column</dt><dd class="cmt"><p>the XGBoost Column to provide the array interface
+              of base margin column</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setFeatureNames" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setFeatureNames(values:Array[String]):Unit"></a><a id="setFeatureNames(Array[String]):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setFeatureNames(values:Array[String]):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setFeatureNames</span><span class="params">(<span name="values">values: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="java.lang.String">String</span>]</span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set feature names
+</p><div class="fullcomment"><div class="comment cmt"><p>Set feature names
+</p></div><dl class="paramcmts block"><dt class="param">values</dt><dd class="cmt"><p>feature names to be set</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setFeatureTypes" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setFeatureTypes(values:Array[String]):Unit"></a><a id="setFeatureTypes(Array[String]):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setFeatureTypes(values:Array[String]):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setFeatureTypes</span><span class="params">(<span name="values">values: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="java.lang.String">String</span>]</span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set feature types
+</p><div class="fullcomment"><div class="comment cmt"><p>Set feature types
+</p></div><dl class="paramcmts block"><dt class="param">values</dt><dd class="cmt"><p>feature types to be set</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setGroup" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setGroup(group:Array[Int]):Unit"></a><a id="setGroup(Array[Int]):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setGroup(group:Array[Int]):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setGroup</span><span class="params">(<span name="group">group: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Int">Int</span>]</span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set group sizes of DMatrix (used for ranking)
+</p><div class="fullcomment"><div class="comment cmt"><p>Set group sizes of DMatrix (used for ranking)
+</p></div><dl class="paramcmts block"><dt class="param">group</dt><dd class="cmt"><p>group size as array</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setLabel" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setLabel(labels:Array[Float]):Unit"></a><a id="setLabel(Array[Float]):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setLabel(labels:Array[Float]):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setLabel</span><span class="params">(<span name="labels">labels: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">set label of dmatrix
+</p><div class="fullcomment"><div class="comment cmt"><p>set label of dmatrix
+</p></div><dl class="paramcmts block"><dt class="param">labels</dt><dd class="cmt"><p>labels</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setLabel" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setLabel(column:ml.dmlc.xgboost4j.java.Column):Unit"></a><a id="setLabel(Column):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setLabel(column:ml.dmlc.xgboost4j.java.Column):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setLabel</span><span class="params">(<span name="column">column: <a href="Column.html" class="extype" name="ml.dmlc.xgboost4j.java.Column">Column</a></span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set label of DMatrix from array interface
+</p><div class="fullcomment"><div class="comment cmt"><p>Set label of DMatrix from array interface
+</p></div><dl class="paramcmts block"><dt class="param">column</dt><dd class="cmt"><p>the XGBoost Column to provide the array interface
+              of label column</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setQueryId" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setQueryId(qid:Array[Int]):Unit"></a><a id="setQueryId(Array[Int]):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setQueryId(qid:Array[Int]):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setQueryId</span><span class="params">(<span name="qid">qid: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Int">Int</span>]</span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set query ids (used for ranking)
+</p><div class="fullcomment"><div class="comment cmt"><p>Set query ids (used for ranking)
+</p></div><dl class="paramcmts block"><dt class="param">qid</dt><dd class="cmt"><p>the query ids</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setQueryId" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setQueryId(column:ml.dmlc.xgboost4j.java.Column):Unit"></a><a id="setQueryId(Column):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setQueryId(column:ml.dmlc.xgboost4j.java.Column):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setQueryId</span><span class="params">(<span name="column">column: <a href="Column.html" class="extype" name="ml.dmlc.xgboost4j.java.Column">Column</a></span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set query id of DMatrix from array interface
+</p><div class="fullcomment"><div class="comment cmt"><p>Set query id of DMatrix from array interface
+</p></div><dl class="paramcmts block"><dt class="param">column</dt><dd class="cmt"><p>the XGBoost Column to provide the array interface
+              of query id column</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setWeight" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setWeight(weights:Array[Float]):Unit"></a><a id="setWeight(Array[Float]):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setWeight(weights:Array[Float]):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setWeight</span><span class="params">(<span name="weights">weights: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Float">Float</span>]</span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">set weight of each instance
+</p><div class="fullcomment"><div class="comment cmt"><p>set weight of each instance
+</p></div><dl class="paramcmts block"><dt class="param">weights</dt><dd class="cmt"><p>weights</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#setWeight" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="setWeight(column:ml.dmlc.xgboost4j.java.Column):Unit"></a><a id="setWeight(Column):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#setWeight(column:ml.dmlc.xgboost4j.java.Column):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setWeight</span><span class="params">(<span name="column">column: <a href="Column.html" class="extype" name="ml.dmlc.xgboost4j.java.Column">Column</a></span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Set weight of DMatrix from array interface
+</p><div class="fullcomment"><div class="comment cmt"><p>Set weight of DMatrix from array interface
+</p></div><dl class="paramcmts block"><dt class="param">column</dt><dd class="cmt"><p>the XGBoost Column to provide the array interface
+              of weight column</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="ml.dmlc.xgboost4j.java.DMatrix#slice" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="slice(rowIndex:Array[Int]):ml.dmlc.xgboost4j.java.DMatrix"></a><a id="slice(Array[Int]):DMatrix"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#slice(rowIndex:Array[Int]):ml.dmlc.xgboost4j.java.DMatrix" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">slice</span><span class="params">(<span name="rowIndex">rowIndex: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Int">Int</span>]</span>)</span><span class="result">: <a href="DMatrix.html" class="extype" name="ml.dmlc.xgboost4j.java.DMatrix">DMatrix</a></span>
+      </span>
+      
+      <p class="shortcomment cmt">Slice the DMatrix and return a new DMatrix that only contains <code>rowIndex</code>.</p><div class="fullcomment"><div class="comment cmt"><p>Slice the DMatrix and return a new DMatrix that only contains <code>rowIndex</code>.
+</p></div><dl class="paramcmts block"><dt class="param">rowIndex</dt><dd class="cmt"><p>row index</p></dd><dt>returns</dt><dd class="cmt"><p>sliced new DMatrix</p></dd></dl><dl class="attributes block"> <dt>Exceptions thrown</dt><dd><span class="cmt"><p><a href="XGBoostError.html" class="extype" name="ml.dmlc.xgboost4j.java.XGBoostError"><code>XGBoostError</code></a> native error</p></span></dd></dl></div>
+    </li><li name="scala.AnyRef#synchronized" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="synchronized[T0](x$1:=&gt;T0):T0"></a><a id="synchronized[T0](⇒T0):T0"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#synchronized[T0](x$1:=&gt;T0):T0" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">synchronized</span><span class="tparams">[<span name="T0">T0</span>]</span><span class="params">(<span name="arg0">arg0: ⇒ <span class="extype" name="java.lang.AnyRef.synchronized.T0">T0</span></span>)</span><span class="result">: <span class="extype" name="java.lang.AnyRef.synchronized.T0">T0</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef</dd></dl></div>
+    </li><li name="scala.AnyRef#toString" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="toString():String"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#toString():String" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">toString</span><span class="params">()</span><span class="result">: <span class="extype" name="java.lang.String">String</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef → Any</dd></dl></div>
+    </li><li name="scala.AnyRef#wait" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="wait(x$1:Long,x$2:Int):Unit"></a><a id="wait(Long,Int):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#wait(x$1:Long,x$2:Int):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">wait</span><span class="params">(<span name="arg0">arg0: <span class="extype" name="scala.Long">Long</span></span>, <span name="arg1">arg1: <span class="extype" name="scala.Int">Int</span></span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef</dd><dt>Annotations</dt><dd>
+                <span class="name">@throws</span><span class="args">(<span>
+      
+      <span class="defval" name="classOf[java.lang.InterruptedException]">...</span>
+    </span>)</span>
+              
+        </dd></dl></div>
+    </li><li name="scala.AnyRef#wait" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="wait(x$1:Long):Unit"></a><a id="wait(Long):Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#wait(x$1:Long):Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">wait</span><span class="params">(<span name="arg0">arg0: <span class="extype" name="scala.Long">Long</span></span>)</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef</dd><dt>Annotations</dt><dd>
+                <span class="name">@throws</span><span class="args">(<span>
+      
+      <span class="defval" name="classOf[java.lang.InterruptedException]">...</span>
+    </span>)</span>
+              
+                <span class="name">@native</span><span class="args">()</span>
+              
+        </dd></dl></div>
+    </li><li name="scala.AnyRef#wait" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="wait():Unit"></a>
+      <span class="permalink">
+      <a href="DMatrix.html#wait():Unit" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier">final </span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">wait</span><span class="params">()</span><span class="result">: <span class="extype" name="scala.Unit">Unit</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef</dd><dt>Annotations</dt><dd>
+                <span class="name">@throws</span><span class="args">(<span>
+      
+      <span class="defval" name="classOf[java.lang.InterruptedException]">...</span>
+    </span>)</span>
+              
+        </dd></dl></div>
+    </li>
+              </ol>
+            </div>
+
+        
+
+        
+        </div>
+
+        <div id="inheritedMembers">
+        <div class="parent" name="scala.AnyRef">
+              <h3>Inherited from <span class="extype" name="scala.AnyRef">AnyRef</span></h3>
+            </div><div class="parent" name="scala.Any">
+              <h3>Inherited from <span class="extype" name="scala.Any">Any</span></h3>
+            </div>
+        
+        </div>
+
+        <div id="groupedMembers">
+        <div class="group" name="Ungrouped">
+              <h3>Ungrouped</h3>
+              
+            </div>
+        </div>
+
+      </div>
+
+      <div id="tooltip"></div>
+
+      <div id="footer">  </div>
+    </body>
+          </div>
+        </div>
+      </div>
+    </body>
+      </html>

@@ -1,0 +1,240 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="index.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using XGBoost with RAPIDS Memory Manager (RMM) plugin &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="index.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Using rmm on a single node device" href="rmm_singlegpu.html" />
+    <link rel="prev" title="Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model." href="../survival-examples/aft_survival_viz_demo.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/rmm-examples/index.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="index.html#">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rmm_singlegpu.html">Using rmm on a single node device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rmm_mgpu_with_dask.html">Using rmm with Dask</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XGBoost Python Package</a></li>
+      <li class="breadcrumb-item active">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="using-xgboost-with-rapids-memory-manager-rmm-plugin">
+<h1>Using XGBoost with RAPIDS Memory Manager (RMM) plugin<a class="headerlink" href="index.html#using-xgboost-with-rapids-memory-manager-rmm-plugin" title="Link to this heading"></a></h1>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.5.0: </span>The RMM plugin has been deprecated, use the CUDA async pool instead.</p>
+</div>
+<p><a class="reference external">RAPIDS Memory Manager (RMM)</a> library provides a
+collection of efficient memory allocators for NVIDIA GPUs. It is now possible to use
+XGBoost with memory allocators provided by RMM, by enabling the RMM integration plugin.</p>
+<p>The demos in this directory highlights one RMM allocator in particular: <strong>the pool
+sub-allocator</strong>.  This allocator addresses the slow speed of <code class="docutils literal notranslate"><span class="pre">cudaMalloc()</span></code> by
+allocating a large chunk of memory upfront. Subsequent allocations will draw from the pool
+of already allocated memory and thus avoid the overhead of calling <code class="docutils literal notranslate"><span class="pre">cudaMalloc()</span></code>
+directly. See <a class="reference external">this GTC talk slides</a> for
+more details.</p>
+<p>Before running the demos, ensure that XGBoost is compiled with the RMM plugin enabled. To do this,
+run CMake with option <code class="docutils literal notranslate"><span class="pre">-DPLUGIN_RMM=ON</span></code> (<code class="docutils literal notranslate"><span class="pre">-DUSE_CUDA=ON</span></code> also required):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON<span class="w"> </span>-DUSE_NCCL<span class="o">=</span>ON<span class="w"> </span>-DPLUGIN_RMM<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span>
+</pre></div>
+</div>
+<p>CMake will attempt to locate the RMM library in your build environment. You may choose to build
+RMM from the source, or install it using the Conda package manager. If CMake cannot find RMM, you
+should specify the location of RMM with the CMake prefix:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># If using Conda:</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON<span class="w"> </span>-DUSE_NCCL<span class="o">=</span>ON<span class="w"> </span>-DPLUGIN_RMM<span class="o">=</span>ON<span class="w"> </span>-DCMAKE_PREFIX_PATH<span class="o">=</span><span class="nv">$CONDA_PREFIX</span>
+<span class="c1"># If using RMM installed with a custom location</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON<span class="w"> </span>-DUSE_NCCL<span class="o">=</span>ON<span class="w"> </span>-DPLUGIN_RMM<span class="o">=</span>ON<span class="w"> </span>-DCMAKE_PREFIX_PATH<span class="o">=</span>/path/to/rmm
+</pre></div>
+</div>
+<section id="informing-xgboost-about-rmm-pool">
+<h2>Informing XGBoost about RMM pool<a class="headerlink" href="index.html#informing-xgboost-about-rmm-pool" title="Link to this heading"></a></h2>
+<p>When XGBoost is compiled with RMM, most of the large size allocation will go through RMM
+allocators, but some small allocations in performance critical areas are using a different
+caching allocator so that we can have better control over memory allocation behavior.
+Users can override this behavior and force the use of rmm for all allocations by setting
+the global configuration <code class="docutils literal notranslate"><span class="pre">use_rmm</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">xgb</span><span class="o">.</span><span class="n">config_context</span><span class="p">(</span><span class="n">use_rmm</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+  <span class="n">clf</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBClassifier</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Depending on the choice of memory pool size and the type of the allocator, this can add
+more consistency to memory usage but with slightly degraded performance impact.</p>
+</section>
+<section id="no-device-ordinal-for-multi-gpu">
+<h2>No Device Ordinal for Multi-GPU<a class="headerlink" href="index.html#no-device-ordinal-for-multi-gpu" title="Link to this heading"></a></h2>
+<p>Since with RMM the memory pool is pre-allocated on a specific device, changing the CUDA
+device ordinal in XGBoost can result in memory error <code class="docutils literal notranslate"><span class="pre">cudaErrorIllegalAddress</span></code>. Use the
+<code class="docutils literal notranslate"><span class="pre">CUDA_VISIBLE_DEVICES</span></code> environment variable instead of the <code class="docutils literal notranslate"><span class="pre">device=&quot;cuda:1&quot;</span></code> parameter
+for selecting device. For distributed training, the distributed computing frameworks like
+<code class="docutils literal notranslate"><span class="pre">dask-cuda</span></code> are responsible for device management. For Scala-Spark, see
+<a class="reference internal" href="../../jvm/xgboost4j_spark_gpu_tutorial.html"><span class="doc">XGBoost4J-Spark-GPU Tutorial</span></a> for more info.</p>
+</section>
+<section id="memory-over-subscription">
+<h2>Memory Over-Subscription<a class="headerlink" href="index.html#memory-over-subscription" title="Link to this heading"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This feature is still experimental and is under active development.</p>
+</div>
+<p>The newer NVIDIA platforms like <a class="reference external">Grace-Hopper</a> use <a class="reference external">NVLink-C2C</a>, which allows the CPU and GPU to
+have a coherent memory model. Users can use the <cite>SamHeadroomMemoryResource</cite> in the latest
+RMM to utilize system memory for storing data. This can help XGBoost utilize memory from
+the host for GPU computation, but it may reduce performance due to slower CPU memory speed
+and page migration overhead.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Using rmm on a single node device"><img alt="" src="../../_images/sphx_glr_rmm_singlegpu_thumb.png" />
+<p><a class="reference internal" href="rmm_singlegpu.html"><span class="doc">Using rmm on a single node device</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Using rmm on a single node device</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Using rmm with Dask"><img alt="" src="../../_images/sphx_glr_rmm_mgpu_with_dask_thumb.png" />
+<p><a class="reference internal" href="rmm_mgpu_with_dask.html"><span class="doc">Using rmm with Dask</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Using rmm with Dask</div>
+</div></div><div class="toctree-wrapper compound">
+</div>
+<div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">all</span> <span class="pre">examples</span> <span class="pre">in</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">rmm-examples_python.zip</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">all</span> <span class="pre">examples</span> <span class="pre">in</span> <span class="pre">Jupyter</span> <span class="pre">notebooks:</span> <span class="pre">rmm-examples_jupyter.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../survival-examples/aft_survival_viz_demo.html" class="btn btn-neutral float-left" title="Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model." accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rmm_singlegpu.html" class="btn btn-neutral float-right" title="Using rmm on a single node device" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,508 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="v2.1.0.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.1.4 Patch Release (Feb 6, 2025) &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="v2.1.0.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="3.0.3 Patch Release (Jul 30, 2025)" href="v3.0.0.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/changes/v2.1.0.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Release Notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="v3.5.0.html">3.5.0 (Dec 18, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.4.0.html">3.4.1 Patch Release (Aug 14, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.4.0.html#aug-4-2026">3.4.0 (Aug 4, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.3.0.html">3.3.0 (Jun 17, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.2.0.html">3.2.0 (Feb 9, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html">3.1.3 Patch Release (Jan 8, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#patch-release-nov-20-2025">3.1.2 Patch Release (Nov 20, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#patch-release-oct-22-2025">3.1.1 Patch Release (Oct 22, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#sep-22-2025">3.1.0 (Sep 22, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html">3.0.3 Patch Release (Jul 30, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#patch-release-may-25-2025">3.0.2 Patch Release (May 25, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#patch-release-may-13-2025">3.0.1 Patch Release (May 13, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#feb-27-2025">3.0.0 (Feb 27, 2025)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="v2.1.0.html#">2.1.4 Patch Release (Feb 6, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-nov-26-2024">2.1.3 Patch Release (Nov 26, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-oct-23-2024">2.1.2 Patch Release (Oct 23, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-jul-31-2024">2.1.1 Patch Release (Jul 31, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#jun-20-2024">2.1.0 (Jun 20, 2024)</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Release Notes</a></li>
+      <li class="breadcrumb-item active">2.1.4 Patch Release (Feb 6, 2025)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="patch-release-feb-6-2025">
+<h1>2.1.4 Patch Release (Feb 6, 2025)<a class="headerlink" href="v2.1.0.html#patch-release-feb-6-2025" title="Link to this heading"></a></h1>
+<p>The 2.1.4 patch release incorporates the following fixes on top of the 2.1.3 release:</p>
+<ul class="simple">
+<li><p>XGBoost is now compatible with scikit-learn 1.6 (#11021, #11162)</p></li>
+<li><p>Build wheels with CUDA 12.8 and enable Blackwell support (#11187, #11202)</p></li>
+<li><p>Adapt to RMM 25.02 logger changes (#11153)</p></li>
+</ul>
+</section>
+<section id="patch-release-nov-26-2024">
+<h1>2.1.3 Patch Release (Nov 26, 2024)<a class="headerlink" href="v2.1.0.html#patch-release-nov-26-2024" title="Link to this heading"></a></h1>
+<p>The 2.1.3 patch release makes the following bug fixes:</p>
+<ul class="simple">
+<li><p>[pyspark]  Support large model size (#10984).</p></li>
+<li><p>Fix rng for the column sampler (#10998).</p></li>
+<li><p>Handle <cite>cudf.pandas</cite> proxy objects properly (#11014).</p></li>
+</ul>
+</section>
+<section id="patch-release-oct-23-2024">
+<h1>2.1.2 Patch Release (Oct 23, 2024)<a class="headerlink" href="v2.1.0.html#patch-release-oct-23-2024" title="Link to this heading"></a></h1>
+<p>The 2.1.2 patch release makes the following bug fixes:</p>
+<ul class="simple">
+<li><p>Clean up and modernize release-artifacts.py (#10818)</p></li>
+<li><p>Fix ellpack categorical feature with missing values. (#10906)</p></li>
+<li><p>Fix unbiased ltr with training continuation. (#10908)</p></li>
+<li><p>Fix potential race in feature constraint. (#10719)</p></li>
+<li><p>Fix boolean array for arrow-backed DF. (#10527)</p></li>
+<li><p>Ensure that pip check does not fail due to a bad platform tag (#10755)</p></li>
+<li><p>Check cub errors (#10721)</p></li>
+<li><p>Limit the maximum number of threads. (#10872)</p></li>
+<li><p>Fixes for large size clusters. (#10880)</p></li>
+<li><p>POSIX compliant poll.h and mmap (#10767)</p></li>
+</ul>
+</section>
+<section id="patch-release-jul-31-2024">
+<h1>2.1.1 Patch Release (Jul 31, 2024)<a class="headerlink" href="v2.1.0.html#patch-release-jul-31-2024" title="Link to this heading"></a></h1>
+<p>The 2.1.1 patch release makes the following bug fixes:</p>
+<ul class="simple">
+<li><p>[Dask] Disable broadcast in the scatter call so that predict function won’t hang (#10632)</p></li>
+<li><p>[Dask] Handle empty partitions correctly (#10559)</p></li>
+<li><p>Fix federated learning for the encrypted GRPC backend (#10503)</p></li>
+<li><p>Fix a race condition in column splitter (#10572)</p></li>
+<li><p>Gracefully handle cases where system files like /sys/fs/cgroup/cpu.max are not readable by the user (#10623)</p></li>
+<li><p>Fix build and C++ tests for FreeBSD (#10480)</p></li>
+<li><p>Clarify the requirement Pandas 1.2+ (#10476)</p></li>
+<li><p>More robust endianness detection in R package build (#10642)</p></li>
+</ul>
+<p>In addition, it contains several enhancements:</p>
+<ul class="simple">
+<li><p>Publish JVM packages targeting Linux ARM64 (#10487)</p></li>
+<li><p>Publish a CPU-only wheel under name xgboost-cpu (#10603)</p></li>
+<li><p>Support building with CUDA Toolkit 12.5 and latest CCCL (#10624, #10633, #10574)</p></li>
+</ul>
+</section>
+<section id="jun-20-2024">
+<h1>2.1.0 (Jun 20, 2024)<a class="headerlink" href="v2.1.0.html#jun-20-2024" title="Link to this heading"></a></h1>
+<p>We are thrilled to announce the XGBoost 2.1 release. This note will start by summarizing some general changes and then highlighting specific package updates. As we are working on a <a class="reference external">new R interface</a>, this release will not include the R package. We’ll update the R package as soon as it’s ready. Stay tuned!</p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="v2.1.0.html#networking-improvements" id="id5">Networking Improvements</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#nccl-is-now-fetched-from-pypi" id="id6">NCCL is now fetched from PyPI</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#parts-of-the-python-package-now-require-glibc-2-28" id="id7">Parts of the Python package now require glibc 2.28+</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#multi-output" id="id8">Multi-output</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#federated-learning" id="id9">Federated Learning</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#ongoing-work-for-sycl-support" id="id10">Ongoing work for SYCL support</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#optimizations" id="id11">Optimizations</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#deprecation-and-breaking-changes" id="id12">Deprecation and breaking changes</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#features" id="id13">Features</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#bug-fixes" id="id14">Bug fixes</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#document" id="id15">Document</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#python-package" id="id16">Python package</a></p>
+<ul>
+<li><p><a class="reference internal" href="v2.1.0.html#dask" id="id17">Dask</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#pyspark" id="id18">PySpark</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#breaking-changes" id="id19">Breaking changes</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#id1" id="id20">Features</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#fixes" id="id21">Fixes</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#id2" id="id22">Document</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#maintenance" id="id23">Maintenance</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="v2.1.0.html#jvm-packages" id="id24">JVM packages</a></p>
+<ul>
+<li><p><a class="reference internal" href="v2.1.0.html#features-and-related-documents" id="id25">Features and related documents</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#id3" id="id26">Bug Fixes</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="v2.1.0.html#id4" id="id27">Maintenance</a></p></li>
+<li><p><a class="reference internal" href="v2.1.0.html#ci" id="id28">CI</a></p></li>
+</ul>
+</nav>
+<section id="networking-improvements">
+<h2>Networking Improvements<a class="headerlink" href="v2.1.0.html#networking-improvements" title="Link to this heading"></a></h2>
+<p>An important ongoing work for XGBoost, which we’ve been collaborating on, is to support resilience for improved scaling and federated learning on various platforms. The existing networking library in XGBoost, adopted from the RABIT project, can no longer meet the feature demand. We’ve revamped the RABIT module in this release to pave the way for future development. The choice of using an in-house version instead of an existing library is due to the active development status with frequent new feature requests like loading extra plugins for federated learning. The new implementation features:</p>
+<ul class="simple">
+<li><p>Both CPU and GPU communication (based on NCCL).</p></li>
+<li><p>A reusable tracker for both the Python package and JVM packages. With the new release, the JVM packages no longer require Python as a runtime dependency.</p></li>
+<li><p>Supports federated communication patterns for both CPU and GPU.</p></li>
+<li><p>Supports timeout. The high-level interface parameter is currently hard-coded to 30 minutes, which we plan to improve.</p></li>
+<li><p>Supports significantly more data types.</p></li>
+<li><p>Supports thread-based workers.</p></li>
+<li><p>Improved handling for worker errors, including better error messages when one of the peers dies during training.</p></li>
+<li><p>Work with IPv6. Currently, this is only supported by the dask interface.</p></li>
+<li><p>Built-in support for various operations like broadcast, allgatherV, allreduce, etc.</p></li>
+</ul>
+<p>Related PRs (#9597, #9576, #9523, #9524, #9593, #9596, #9661, #10319, #10152, #10125, #10332, #10306, #10208, #10203, #10199, #9784, #9777, #9773, #9772, #9759, #9745, #9695, #9738, #9732, #9726, #9688, #9681, #9679, #9659, #9650, #9644, #9649, #9917, #9990, #10313, #10315, #10112, #9531, #10075, #9805, #10198, #10414).</p>
+<p>The existing option of using <code class="docutils literal notranslate"><span class="pre">MPI</span></code> in RABIT is removed in the release. (#9525)</p>
+</section>
+<section id="nccl-is-now-fetched-from-pypi">
+<h2>NCCL is now fetched from PyPI<a class="headerlink" href="v2.1.0.html#nccl-is-now-fetched-from-pypi" title="Link to this heading"></a></h2>
+<p>In the previous version, XGBoost statically linked NCCL, which significantly increased the binary size and led to hitting the PyPI repository limit. With the new release, we have made a significant improvement. The new release can now dynamically load NCCL from an external source, reducing the binary size. For the PyPI package, the <code class="docutils literal notranslate"><span class="pre">nvidia-nccl-cu12</span></code> package will be fetched during installation. With more downstream packages reusing NCCL, we expect the user environments to be slimmer in the future as well. (#9796, #9804, #10447)</p>
+</section>
+<section id="parts-of-the-python-package-now-require-glibc-2-28">
+<h2>Parts of the Python package now require glibc 2.28+<a class="headerlink" href="v2.1.0.html#parts-of-the-python-package-now-require-glibc-2-28" title="Link to this heading"></a></h2>
+<p>Starting from 2.1.0, XGBoost Python package will be distributed in two variants:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">manylinux_2_28</span></code>: for recent Linux distros with glibc 2.28 or newer. This variant comes with all features enabled.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">manylinux2014</span></code>: for old Linux distros with glibc older than 2.28. This variant does not support GPU algorithms or federated learning.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">pip</span></code> package manager will automatically choose the correct variant depending on your system.</p>
+<p>Starting from <strong>May 31, 2025</strong>, we will stop distributing the <code class="docutils literal notranslate"><span class="pre">manylinux2014</span></code> variant and exclusively
+distribute the <code class="docutils literal notranslate"><span class="pre">manylinux_2_28</span></code> variant. We made this decision so that our CI/CD pipeline won’t have
+depend on software components that reached end-of-life (such as CentOS 7). We strongly encourage
+everyone to migrate to recent Linux distros in order to use future versions of XGBoost.</p>
+<p>Note. If you want to use GPU algorithms or federated learning on an older Linux distro, you have
+two alternatives:</p>
+<ol class="arabic simple">
+<li><p>Upgrade to a recent Linux distro with glibc 2.28+.  OR</p></li>
+<li><p>Build XGBoost from the source.</p></li>
+</ol>
+</section>
+<section id="multi-output">
+<h2>Multi-output<a class="headerlink" href="v2.1.0.html#multi-output" title="Link to this heading"></a></h2>
+<p>We continue the work on multi-target and vector leaf in this release:</p>
+<ul class="simple">
+<li><p>Revise the support for custom objectives with a new API, <code class="docutils literal notranslate"><span class="pre">XGBoosterTrainOneIter</span></code>. This new function supports strided matrices and CUDA inputs. In addition, custom objectives now return the correct shape for prediction. (#9508)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">hinge</span></code> objective now supports multi-target regression (#9850)</p></li>
+<li><p>Fix the gain calculation with vector leaf (#9978)</p></li>
+<li><p>Support graphviz plot for multi-target tree. (#10093)</p></li>
+<li><p>Fix multi-output with alternating strategies. (#9933)</p></li>
+</ul>
+<p>Please note that the feature is still in progress and not suitable for production use.</p>
+</section>
+<section id="federated-learning">
+<h2>Federated Learning<a class="headerlink" href="v2.1.0.html#federated-learning" title="Link to this heading"></a></h2>
+<p>Progress has been made on federated learning with improved support for column-split, including the following updates:</p>
+<ul class="simple">
+<li><p>Column split work for both CPU and GPU. In addition, categorical data is now compatible with column split. (#9562, #9609, #9611, #9628, #9539, #9578, #9685, #9623, #9613, #9511, #9384, #9595)</p></li>
+<li><p>The use of UBJson to serialize split entries for column split has been implemented, aiding vector-leaf with column-based data split. (#10059, #10055, #9702)</p></li>
+<li><p>Documentation and small fixes. (#9610, #9552, #9614, #9867)</p></li>
+</ul>
+</section>
+<section id="ongoing-work-for-sycl-support">
+<h2>Ongoing work for SYCL support<a class="headerlink" href="v2.1.0.html#ongoing-work-for-sycl-support" title="Link to this heading"></a></h2>
+<p>XGBoost is developing a SYCL plugin for SYCL devices, starting with the <code class="docutils literal notranslate"><span class="pre">hist</span></code> tree method. (#10216, #9800, #10311, #9691, #10269, #10251, #10222, #10174, #10080, #10057, #10011, #10138, #10119, #10045, #9876, #9846, #9682) XGBoost now supports launchable inference on SYCL devices, and that work on adding SYCL support for training is ongoing.</p>
+<p>Looking ahead, we plan to complete the training in coming releases and then focus on improving test coverage for SYCL, particularly for Python tests.</p>
+</section>
+<section id="optimizations">
+<h2>Optimizations<a class="headerlink" href="v2.1.0.html#optimizations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Implement column sampler in CUDA for GPU-based tree methods. This helps us get faster training time when column sampling is employed (#9785)</p></li>
+<li><p>CMake LTO and CUDA arch (#9677)</p></li>
+<li><p>Small optimization to external memory with a thread pool. This reduces the number of threads launched during iteration. (#9605, #10288, #10374)</p></li>
+</ul>
+</section>
+<section id="deprecation-and-breaking-changes">
+<h2>Deprecation and breaking changes<a class="headerlink" href="v2.1.0.html#deprecation-and-breaking-changes" title="Link to this heading"></a></h2>
+<p>Package-specific breaking changes are outlined in respective sections. Here we list general breaking changes in this release:</p>
+<ul class="simple">
+<li><p>The command line interface is deprecated due to the increasing complexity of the machine learning ecosystem. Building a machine learning model using a command shell is no longer feasible and could mislead newcomers. (#9485)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Universal</span> <span class="pre">binary</span> <span class="pre">JSON</span></code> is now the default format for saving models (#9947, #9958, #9954, #9955). See <a class="reference external">https://github.com/dmlc/xgboost/issues/7547</a> for more info.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">XGBoosterGetModelRaw</span></code> is now removed after deprecation in 1.6. (#9617)</p></li>
+<li><p>Drop support for loading remote files. This feature lacks any test. Users are encouraged to use dedicated libraries to fetch remote content. (#9504)</p></li>
+<li><p>Remove the dense libsvm parser plugin. This plugin is never tested or documented (#9799)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">XGDMatrixSetDenseInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">XGDMatrixSetUIntInfo</span></code> are now deprecated. Use the array interface based alternatives instead.</p></li>
+</ul>
+</section>
+<section id="features">
+<h2>Features<a class="headerlink" href="v2.1.0.html#features" title="Link to this heading"></a></h2>
+<p>This section lists some new features that are general to all language bindings. For package-specific changes, please visit respective sections.</p>
+<ul class="simple">
+<li><p>Adopt a new XGBoost logo (#10270)</p></li>
+<li><p>Now supports dataframe data format in native XGBoost. This improvement enhances performance and reduces memory usage when working with dataframe-based structures such as pandas, arrow, and R dataframe. (#9828, #9616, #9905)</p></li>
+<li><p>Change default metric for gamma regression to <code class="docutils literal notranslate"><span class="pre">deviance</span></code>. (#9757)</p></li>
+<li><p>Normalization for learning to rank is now optional with the introduction of the new <code class="docutils literal notranslate"><span class="pre">lambdarank_normalization</span></code> parameter. (#10094)</p></li>
+<li><p>Contribution prediction with <code class="docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code> on CPU. (#10043)</p></li>
+<li><p>XGBoost on macos no longer bundles OpenMP runtime. Users can install the latest runtime from their dependency manager of choice. (#10440). Along with which, JVM packages on MacoOS are now built with OpenMP support (#10449).</p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h2>Bug fixes<a class="headerlink" href="v2.1.0.html#bug-fixes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Fix training with categorical data from external memory. (#10433)</p></li>
+<li><p>Fix compilation with CTK-12. (#10123)</p></li>
+<li><p>Fix inconsistent runtime library on Windows. (#10404)</p></li>
+<li><p>Fix default metric configuration. (#9575)</p></li>
+<li><p>Fix feature names with special characters. (#9923)</p></li>
+<li><p>Fix global configuration for external memory training. (#10173)</p></li>
+<li><p>Disable column sample by node for the exact tree method. (#10083)</p></li>
+<li><p>Fix the <code class="docutils literal notranslate"><span class="pre">FieldEntry</span></code> constructor specialization syntax error (#9980)</p></li>
+<li><p>Fix pairwise objective with NDCG metric along with custom gain. (#10100)</p></li>
+<li><p>Fix the default value for <code class="docutils literal notranslate"><span class="pre">lambdarank_pair_method</span></code>. (#10098)</p></li>
+<li><p>Fix UBJSON with boolean values. No existing code is affected by this fix. (#10054)</p></li>
+<li><p>Be more lenient on floating point errors for AUC. This prevents the AUC &gt; 1.0 error. (#10264)</p></li>
+<li><p>Check support status for categorical features. This prevents <code class="docutils literal notranslate"><span class="pre">gblinear</span></code> from treating categorical features as numerical. (#9946)</p></li>
+</ul>
+</section>
+<section id="document">
+<h2>Document<a class="headerlink" href="v2.1.0.html#document" title="Link to this heading"></a></h2>
+<p>Here is a list of documentation changes not specific to any XGBoost package.</p>
+<ul class="simple">
+<li><p>A new coarse map for XGBoost features to assist development. (#10310)</p></li>
+<li><p>New language binding consistency guideline. (#9755, #9866)</p></li>
+<li><p>Fixes, cleanups, small updates (#9501, #9988, #10023, #10013, #10143, #9904, #10179, #9781, #10340, #9658, #10182, #9822)</p></li>
+<li><p>Update document for parameters (#9900)</p></li>
+<li><p>Brief introduction to <code class="docutils literal notranslate"><span class="pre">base_score</span></code>. (#9882)</p></li>
+<li><p>Mention data consistency for categorical features. (#9678)</p></li>
+</ul>
+</section>
+<section id="python-package">
+<h2>Python package<a class="headerlink" href="v2.1.0.html#python-package" title="Link to this heading"></a></h2>
+<section id="dask">
+<h3>Dask<a class="headerlink" href="v2.1.0.html#dask" title="Link to this heading"></a></h3>
+<p>Other than the changes in networking, we have some optimizations and document updates in dask:</p>
+<ul class="simple">
+<li><p>Filter models on workers instead of clients; this prevents an OOM error on the client machine. (#9518)</p></li>
+<li><p>Users are now encouraged to use <cite>from xgboost import dask</cite>  instead of <cite>import xgboost.dask</cite> to avoid drawing in unnecessary dependencies for non-dask users. (#9742)</p></li>
+<li><p>Add seed to demos. (#10009)</p></li>
+<li><p>New document for using dask XGBoost with k8s. (#10271)</p></li>
+<li><p>Workaround potentially unaligned pointer from an empty partition. (#10418)</p></li>
+<li><p>Workaround a race condition in the latest dask. (#10419)</p></li>
+<li><p>[doc] Add typing to dask demos. (#10207)</p></li>
+</ul>
+</section>
+<section id="pyspark">
+<h3>PySpark<a class="headerlink" href="v2.1.0.html#pyspark" title="Link to this heading"></a></h3>
+<p>PySpark has several new features along with some small fixes:</p>
+<ul class="simple">
+<li><p>Support stage-level scheduling for training on various platforms, including yarn/k8s. (#9519, #10209, #9786, #9727)</p></li>
+<li><p>Support GPU-based transform methods (#9542)</p></li>
+<li><p>Avoid expensive repartition when appropriate. (#10408)</p></li>
+<li><p>Refactor the logging and the GPU code path (#10077, 9724)</p></li>
+<li><p>Sort workers by task ID. This helps the PySpark interface obtain deterministic results. (#10220)</p></li>
+<li><p>Fix PySpark with <code class="docutils literal notranslate"><span class="pre">verbosity=3</span></code>. (#10172)</p></li>
+<li><p>Fix spark estimator doc. (#10066)</p></li>
+<li><p>Rework transform for improved code reusing. (#9292)</p></li>
+</ul>
+</section>
+<section id="breaking-changes">
+<h3>Breaking changes<a class="headerlink" href="v2.1.0.html#breaking-changes" title="Link to this heading"></a></h3>
+<p>For the Python package, <code class="docutils literal notranslate"><span class="pre">eval_metric</span></code>, <code class="docutils literal notranslate"><span class="pre">early_stopping_rounds</span></code>, and <code class="docutils literal notranslate"><span class="pre">callbacks</span></code> from now removed from the <code class="docutils literal notranslate"><span class="pre">fit</span></code> method in the sklearn interface. They were deprecated in 1.6. Use the parameters with the same name in constructors instead. (#9986)</p>
+</section>
+<section id="id1">
+<h3>Features<a class="headerlink" href="v2.1.0.html#id1" title="Link to this heading"></a></h3>
+<p>Following is a list of new features in the Python package:</p>
+<ul class="simple">
+<li><p>Support sample weight in sklearn custom objective. (#10050)</p></li>
+<li><p>New supported data types, including <code class="docutils literal notranslate"><span class="pre">cudf.pandas</span></code> (#9602), <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code> (#9971), and more scipy types (#9881).</p></li>
+<li><p>Support pandas 2.2 and numpy 2.0. (#10266, #9557, #10252, #10175)</p></li>
+<li><p>Support the latest rapids including rmm. (#10435)</p></li>
+<li><p>Improved data cache option in data iterator. (#10286)</p></li>
+<li><p>Accept numpy generators as <code class="docutils literal notranslate"><span class="pre">random_state</span></code> (#9743)</p></li>
+<li><p>Support returning base score as intercept in the sklearn interface. (#9486)</p></li>
+<li><p>Support arrow through pandas ext types. This is built on top of the new DataFrame API in XGBoost. See general features for more info. (#9612)</p></li>
+<li><p>Handle np integer in model slice and prediction. (#10007)</p></li>
+<li><p>Improved sklearn tags support. (#10230)</p></li>
+<li><p>The base image for building Linux binary wheels is updated to rockylinux8. (#10399)</p></li>
+<li><p>Improved handling for float128. (#10322)</p></li>
+</ul>
+</section>
+<section id="fixes">
+<h3>Fixes<a class="headerlink" href="v2.1.0.html#fixes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code> with <code class="docutils literal notranslate"><span class="pre">None</span></code> input. (#10052)</p></li>
+<li><p>Fix native library discovery logic. (#9712, #9860)</p></li>
+<li><p>Fix using categorical data with the score function for the ranker. (#9753)</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>Document<a class="headerlink" href="v2.1.0.html#id2" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Clarify the effect of <code class="docutils literal notranslate"><span class="pre">enable_categorical</span></code> (#9877, #9884)</p></li>
+<li><p>Update the Python introduction. (#10033)</p></li>
+<li><p>Fixes. (#10058, #9991, #9573)</p></li>
+</ul>
+</section>
+<section id="maintenance">
+<h3>Maintenance<a class="headerlink" href="v2.1.0.html#maintenance" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Use array interface in Python prediction return. (#9855)</p></li>
+<li><p>Synthesize the AMES housing dataset for tests. (#9963)</p></li>
+<li><p>linter, formatting, etc. (#10296, #10014)</p></li>
+<li><p>Tests. (#9962, #10285, #9997, #9943, #9934)</p></li>
+</ul>
+</section>
+</section>
+<section id="jvm-packages">
+<h2>JVM packages<a class="headerlink" href="v2.1.0.html#jvm-packages" title="Link to this heading"></a></h2>
+<p>Here is a list of JVM-specific changes. Like the PySpark package, the JVM package also gains stage-level scheduling.</p>
+<section id="features-and-related-documents">
+<h3>Features and related documents<a class="headerlink" href="v2.1.0.html#features-and-related-documents" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Support stage-level scheduling (#9775)</p></li>
+<li><p>Allow JVM-Package to access inplace predict method (#9167)</p></li>
+<li><p>Support JDK 17 for test (#9959)</p></li>
+<li><p>Various dependency updates.(#10211, #10210, #10217, #10156, #10070, #9809, #9517, #10235, #10276, #9331, #10335, #10309, #10240, #10244, #10260, #9489, #9326, #10294, #10197, #10196, #10193, #10202, #10191, #10188, #9328, #9311, #9951, #10151, #9827, #9820, #10253)</p></li>
+<li><p>Update and fixes for document. (#9752, #10385)</p></li>
+<li><p>Remove rabit checkpoint. (#9599)</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>Bug Fixes<a class="headerlink" href="v2.1.0.html#id3" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Fixes memory leak in error handling. (#10307)</p></li>
+<li><p>Fixes group col for GPU packages (#10254)</p></li>
+</ul>
+</section>
+</section>
+<section id="id4">
+<h2>Maintenance<a class="headerlink" href="v2.1.0.html#id4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Add formatting and linting requirements to the CMake script. (#9653, #9641, #9637, #9728, #9674)</p></li>
+<li><p>Refactors and cleanups (#10085, #10120, #10074, #9645, #9992, #9568, #9731, #9527).</p></li>
+<li><p>Update nvtx. (#10227)</p></li>
+<li><p>Tests. (#9499, #9553, #9737)</p></li>
+<li><p>Throw error for 32-bit architectures (#10005)</p></li>
+<li><p>Helpers. (#9505, #9572, #9750, #9541, #9983, #9714)</p></li>
+<li><p>Fix mingw hanging on regex in context (#9729)</p></li>
+<li><p>Linters. (#10010, #9634)</p></li>
+</ul>
+</section>
+<section id="ci">
+<h2>CI<a class="headerlink" href="v2.1.0.html#ci" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Meta info about the Python package is uploaded for easier parsing (#10295)</p></li>
+<li><p>Various dependency updates (#10274, #10280, #10278, #10275, #10320, #10305, #10267, #9544, #10228, #10133, #10187, #9857, #10042, #10268, #9654, #9835)</p></li>
+<li><p>GitHub Action fixes (#10067, #10134, #10064)</p></li>
+<li><p>Improved support for Apple devices. (#10225, #9886, #9699, #9748, #9704, #9749)</p></li>
+<li><p>Stop Windows pipeline upon a failing pytest (#10003)</p></li>
+<li><p>Cancel GH Action job if a newer commit is published (#10088)</p></li>
+<li><p>CI images. (#9666, #10201, #9932)</p></li>
+<li><p>Test R package with CMake (#10087)</p></li>
+<li><p>Test building for the 32-bit arch (#10021)</p></li>
+<li><p>Test federated plugin using GitHub action. (#10336)</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="v3.0.0.html" class="btn btn-neutral float-left" title="3.0.3 Patch Release (Jul 30, 2025)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

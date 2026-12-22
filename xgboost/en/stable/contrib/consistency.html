@@ -1,0 +1,207 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="consistency.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consistency for Language Bindings &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="consistency.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Notes on packaging XGBoost’s Python package" href="python_packaging.html" />
+    <link rel="prev" title="Coding Guideline" href="coding_guide.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/contrib/consistency.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contribute to XGBoost</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal">Community Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal">Donations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding_guide.html">Coding Guideline</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="consistency.html#">Consistency for Language Bindings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_packaging.html">Notes on packaging XGBoost’s Python package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unit_tests.html">Adding and running tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs.html">Docs and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="featuremap.html">XGBoost Internal Feature Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git_guide.html">Git Workflow Howtos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release.html">XGBoost Release Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Automated testing in XGBoost project</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contribute to XGBoost</a></li>
+      <li class="breadcrumb-item active">Consistency for Language Bindings</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="consistency-for-language-bindings">
+<h1>Consistency for Language Bindings<a class="headerlink" href="consistency.html#consistency-for-language-bindings" title="Link to this heading"></a></h1>
+<p>XGBoost has many different language bindings developed over the years, some are in the main repository while others live independently. Many features and interfaces are inconsistent with each others, this document aims to provide some guidelines and actionable items for language binding designers.</p>
+<section id="model-serialization">
+<h2>Model Serialization<a class="headerlink" href="consistency.html#model-serialization" title="Link to this heading"></a></h2>
+<p>XGBoost C API exposes a couple functions for serializing a model for persistence storage. These saved files are backward compatible, meaning one can load an older XGBoost model with a newer XGBoost version. If there’s change in the model format, we have deprecation notice inside the C++ implementation and public issue for tracking the status. See <a class="reference internal" href="../tutorials/saving_model.html"><span class="doc">Introduction to Model IO</span></a> for details.</p>
+<p>As a result, these are considered to be stable and should work across language bindings. For instance, a model trained in R should be fully functioning in C or Python. Please don’t pad anything to the output file or buffer.</p>
+<p>If there are extra fields that must be saved:</p>
+<ul class="simple">
+<li><p>First review whether the attribute can be retrieved from known properties of the model. For instance, there’s a <a class="reference internal" href="../python/python_api.html#xgboost.XGBClassifier.classes_" title="xgboost.XGBClassifier.classes_"><code class="xref py py-attr docutils literal notranslate"><span class="pre">classes_</span></code></a> attribute in the scikit-learn interface <a class="reference internal" href="../python/python_api.html#xgboost.XGBClassifier" title="xgboost.XGBClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">XGBClassifier</span></code></a>, which can be obtained through <cite>numpy.arange(n_classes)</cite> and doesn’t need to be saved into the model. Preserving version compatibility is not a trivial task and we are still spending a significant amount of time to maintain it. Please don’t make complication if it’s not necessary.</p></li>
+<li><p>Then please consider whether it’s universal. For instance, we have added <cite>feature_types</cite> to the model serialization for categorical features (which is a new feature after 1.6), the attribute is useful or will be useful in the future regardless of the language binding.</p></li>
+<li><p>If the field is small, we can save it as model attribute (which is a key-value structure). These attributes are ignored by all other language bindings and mostly an ad-hoc storage.</p></li>
+<li><p>Lastly, we should use the UBJSON as the default output format when given a chance (not to be burdened by the old binary format).</p></li>
+</ul>
+</section>
+<section id="training-continuation">
+<h2>Training Continuation<a class="headerlink" href="consistency.html#training-continuation" title="Link to this heading"></a></h2>
+<p>There are cases where we want to train a model based on the previous model, for boosting trees, it’s either adding new trees or modifying the existing trees. This can be normal model update, error recovery, or other special cases we don’t know of yet. When it happens, the training iteration should start from 0, not from the last boosted rounds of the model. 0 is a special iteration number, we perform some extra checks like whether the label is valid during that iteration. These checks can be expensive but necessary for eliminating silent errors. Keeping the iteration starts from zero allows us to perform these checks only once for each input data.</p>
+</section>
+<section id="inference">
+<h2>Inference<a class="headerlink" href="consistency.html#inference" title="Link to this heading"></a></h2>
+<p>The inference function is quite inconsistent among language bindings at the time of writing due to historical reasons, but this makes more important for us to have consistency in mind in the future development.</p>
+<ul class="simple">
+<li><p>Firstly, it’s the output shape. There’s a relatively new parameter called <code class="docutils literal notranslate"><span class="pre">strict_shape</span></code> in XGBoost and is rarely used. We want to make it as the default behavior but couldn’t due to compatibility concerns. See <a class="reference internal" href="../prediction.html"><span class="doc">Prediction</span></a> for details. In short, if specified, XGBoost C++ implementation can output prediction with the correct shape, instead of letting the language binding to handle it.</p></li>
+<li><p>Policy around early stopping is at the moment inconsistent between various interfaces. Some considers the <code class="docutils literal notranslate"><span class="pre">best_iteration</span></code> attribute while others don’t. We should formalize that all interfaces in the future should use the <code class="docutils literal notranslate"><span class="pre">best_iteration</span></code> during inference unless user has explicitly specified the <code class="docutils literal notranslate"><span class="pre">iteration_range</span></code> parameter.</p></li>
+</ul>
+</section>
+<section id="parameter-naming">
+<h2>Parameter naming<a class="headerlink" href="consistency.html#parameter-naming" title="Link to this heading"></a></h2>
+<p>There are many parameter naming conventions out there, Some XGBoost interfaces try to align with the larger communities. For example, the R package might support parameters naming like <code class="docutils literal notranslate"><span class="pre">max.depth=3</span></code>, while the Spark package might support <code class="docutils literal notranslate"><span class="pre">MaxDepth=3</span></code>. These are fine, it’s better for the users to keep their pipeline consistent. However, while supporting naming variants, the normal, XGBoost way of naming should also be supported, meaning <code class="docutils literal notranslate"><span class="pre">max_depth=3</span></code> should be a valid parameter no-matter what language one is using. If someone were to write duplicated parameter <code class="docutils literal notranslate"><span class="pre">max.depth=3,</span> <span class="pre">max_depth=3</span></code>, a clear error should be preferred instead of prioritizing one over the other.</p>
+</section>
+<section id="default-parameters">
+<h2>Default Parameters<a class="headerlink" href="consistency.html#default-parameters" title="Link to this heading"></a></h2>
+<p>Like many other machine learning libraries, all parameters from XGBoost can either be inferred from the data or have default values. Bindings should not make copies of these default values and let the XGBoost core decide. When the parameter key is not passed into the C++ core, XGBoost will pick the default accordingly. These defaults are not necessarily optimal, but they are there for consistency. If there’s a new choice of default parameter, we can change it inside the core and it will be automatically propagated to all bindings. Given the same set of parameters and data, various bindings should strive to produce the same model. One exception is the <cite>num_boost_rounds</cite>, which exists only in high-level bindings and has various alias like <code class="docutils literal notranslate"><span class="pre">n_estimators</span></code>. Its default value is close to arbitrary at the moment, we haven’t been able to get a good default yet.</p>
+</section>
+<section id="logging">
+<h2>Logging<a class="headerlink" href="consistency.html#logging" title="Link to this heading"></a></h2>
+<p>XGBoost has a default logger builtin that can be a wrapper over binding-specific logging facility. For instance, the Python binding registers a callback to use Python <a class="reference external" href="../../../../python/python-3.15-docs-html/library/warnings.html#module-warnings" title="(in Python v3.12)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">warnings</span></code></a> and <a class="reference external" href="../../../../python/python-3.15-docs-html/library/functions.html#print" title="(in Python v3.12)"><code class="xref py py-func docutils literal notranslate"><span class="pre">print()</span></code></a> function to output logging. We want to keep logging native to the larger communities instead of using the <code class="docutils literal notranslate"><span class="pre">std::cerr</span></code> from C++.</p>
+</section>
+<section id="minimum-amount-of-data-manipulation">
+<h2>Minimum Amount of Data Manipulation<a class="headerlink" href="consistency.html#minimum-amount-of-data-manipulation" title="Link to this heading"></a></h2>
+<p>XGBoost is mostly a machine learning library providing boosting algorithm implementation. Some other implementations might perform some sort of data manipulation implicitly like deciding the coding of the data, and transforming the data according to some heuristic before training. We prefer to keep these operations based on necessities instead of convenience to keep the scope of the project well-defined. Whenever possible, we should leave these features to 3-party libraries and consider how a user can compose their pipeline. For instance, XGBoost itself should not perform ordinal encoding for categorical data, users will pick an encoder that fits their use cases (like out-of-core implementation, distributed implementation, known mapping, etc). If some transformations are decided to be part of the algorithm, we can have it inside the core instead of the language binding. Examples would be target-encoding or sketching the response variables. If we were to support them, we could have it inside the core implementation as part of the ML algorithm. This aligns with the same principles of default parameters, various bindings should provide similar (if not the same) results given the same set of parameters and data.</p>
+</section>
+<section id="feature-info">
+<h2>Feature Info<a class="headerlink" href="consistency.html#feature-info" title="Link to this heading"></a></h2>
+<p>XGBoost accepts data structures that contain meta info about predictors, including the names and types of features. Example inputs are <a class="reference external" href="../../../../pandas/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>, R <cite>data.frame</cite>. We have the following heuristics:
+- When the input data structure contains such information, we set the <cite>feature_names</cite> and <cite>feature_types</cite> for <cite>DMatrix</cite> accordingly.
+- When a user provides this information as explicit parameters, the user-provided version should override the one provided by the data structure.
+- When both sources are missing, the <cite>DMatrix</cite> class contain empty info.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="coding_guide.html" class="btn btn-neutral float-left" title="Coding Guideline" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python_packaging.html" class="btn btn-neutral float-right" title="Notes on packaging XGBoost’s Python package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+---
+metadata:
+  - name: generator
+    content: Diplodoc Platform v5.73.3
+alternate:
+  - https://catboost.ai/docs/en/concepts/python-reference_catboostregressor_get_params.md
+  - href: https://catboost.ai/docs/en/concepts/python-reference_catboostregressor_get_params.md
+    type: text/markdown
+    title: Markdown version
+  - href: https://catboost.ai/docs/en/llms.txt?revision=r22692017
+    rel: describedby
+---
+> **Documentation capabilities:** Search, read sources, and browse this documentation: [agent guide](https://catboost.ai/docs/docs-api/agent/overview?project=catboost&lang=en).
+
+> **Documentation Index:** Fetch the complete configuration index at https://catboost.ai/docs/en/llms.txt?revision=r22692017
+
+# get_params
+
+<!-- source: en/_includes/work_src/reusage/get_params--purpose.md -->
+Return the values of training parameters that are explicitly specified by the user. If all parameters are used with their default values, this function returns an empty dict.
+<!-- endsource: en/_includes/work_src/reusage/get_params--purpose.md -->
+
+
+<!-- source: en/_includes/work_src/reusage-python/python__get_all_params__catboostregressor.md -->
+Use the [get_all_params](https://catboost.ai/docs/en/concepts/python-reference_catboostregressor_get_all_params.md) method to obtain the values of all training parameters (default, user-defined and dynamically calculated).
+<!-- endsource: en/_includes/work_src/reusage-python/python__get_all_params__catboostregressor.md -->
+
+
+## Method call format {#call-format}
+
+```no-highlight
+get_params()
+```
+
+## Type of return value {#output-format}
+
+<!-- source: en/_includes/work_src/reusage/get_params--output-format__div.md -->
+dict
+
+A dictionary with the list of all model parameters and the corresponding values.
+
+Format:
+```
+{param_key: value}
+```
+
+<!-- source: en/_includes/work_src/reusage/see-training-params.md -->
+See [Python package training parameters](https://catboost.ai/docs/en/references/training-parameters/index.md) for the full list of parameters.
+<!-- endsource: en/_includes/work_src/reusage/see-training-params.md -->
+<!-- endsource: en/_includes/work_src/reusage/get_params--output-format__div.md -->
+
+

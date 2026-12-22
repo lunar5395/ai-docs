@@ -1,0 +1,313 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="aft_survival_viz_demo.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model. &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="aft_survival_viz_demo.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Using XGBoost with RAPIDS Memory Manager (RMM) plugin" href="../rmm-examples/index.html" />
+    <link rel="prev" title="Demo for survival analysis (regression) with Optuna." href="aft_survival_demo_with_optuna.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/survival-examples/aft_survival_viz_demo.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Survival Analysis Walkthrough</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="aft_survival_demo.html">Demo for survival analysis (regression).</a></li>
+<li class="toctree-l3"><a class="reference internal" href="aft_survival_demo_with_optuna.html">Demo for survival analysis (regression) with Optuna.</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="aft_survival_viz_demo.html#">Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model.</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XGBoost Python Package</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Survival Analysis Walkthrough</a></li>
+      <li class="breadcrumb-item active">Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model.</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="aft_survival_viz_demo.html#sphx-glr-download-python-survival-examples-aft-survival-viz-demo-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="visual-demo-for-survival-analysis-regression-with-accelerated-failure-time-aft-model">
+<span id="sphx-glr-python-survival-examples-aft-survival-viz-demo-py"></span><h1>Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model.<a class="headerlink" href="aft_survival_viz_demo.html#visual-demo-for-survival-analysis-regression-with-accelerated-failure-time-aft-model" title="Link to this heading"></a></h1>
+<p>This demo uses 1D toy data and visualizes how XGBoost fits a tree ensemble. The ensemble
+model starts out as a flat line and evolves into a step function in order to account for
+all ranged labels.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span><span class="w">
+</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">font.size</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">13</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># pylint: disable=redefined-outer-name</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">plot_censored_labels</span><span class="p">(</span><span class="w">
+</span>    <span class="n">X</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">,</span> <span class="n">y_lower</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">,</span> <span class="n">y_upper</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="w">
+</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to visualize censored labels&quot;&quot;&quot;</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">replace_inf</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">,</span> <span class="n">target_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">:</span><span class="w">
+</span>        <span class="n">x</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="../../../../../numpy/reference/generated/numpy.isinf.html#numpy.isinf" title="numpy.isinf"><span class="n">np</span><span class="o">.</span><span class="n">isinf</span></a><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="p">]</span> <span class="o">=</span> <span class="n">target_value</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">x</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y_lower</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y_lower</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">blue</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y_upper</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y_upper</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">fuchsia</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="w">
+</span>        <span class="n">X</span><span class="p">,</span><span class="w">
+</span>        <span class="n">ymin</span><span class="o">=</span><span class="n">replace_inf</span><span class="p">(</span><span class="n">y_lower</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">ymax</span><span class="o">=</span><span class="n">replace_inf</span><span class="p">(</span><span class="n">y_upper</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Range for y</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">gray</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Toy data</span><span class="w">
+</span><span class="n">X</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">INF</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="../../../../../numpy/reference/constants.html#numpy.inf" title="numpy.inf"><span class="n">np</span><span class="o">.</span><span class="n">inf</span></a><span class="w">
+</span><span class="n">y_lower</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="o">-</span><span class="n">INF</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">y_upper</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="n">INF</span><span class="p">,</span> <span class="n">INF</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">INF</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Visualize toy data</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plot_censored_labels</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y_lower</span><span class="p">,</span> <span class="n">y_upper</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lower right</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Toy data</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Input feature</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Label</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">yscale</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">log</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">block</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Will be used to visualize XGBoost model</span><span class="w">
+</span><span class="n">grid_pts</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.linspace.html#numpy.linspace" title="numpy.linspace"><span class="n">np</span><span class="o">.</span><span class="n">linspace</span></a><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Train AFT model using XGBoost</span><span class="w">
+</span><span class="n">dmat</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span></a><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w">
+</span><span class="n">dmat</span><span class="o">.</span><span class="n">set_float_info</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">label_lower_bound</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">y_lower</span><span class="p">)</span><span class="w">
+</span><span class="n">dmat</span><span class="o">.</span><span class="n">set_float_info</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">label_upper_bound</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">y_upper</span><span class="p">)</span><span class="w">
+</span><span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">max_depth</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">objective</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">survival:aft</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">min_child_weight</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">accuracy_history</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">np</span><span class="o">.</span><span class="n">float64</span></a><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">class</span><span class="w"> </span><span class="nc">PlotIntermediateModel</span><span class="p">(</span><a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.TrainingCallback" title="xgboost.callback.TrainingCallback"><span class="n">xgb</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">TrainingCallback</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Custom callback to plot intermediate models.&quot;&quot;&quot;</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">after_iteration</span><span class="p">(</span><span class="w">
+</span>        <span class="bp">self</span><span class="p">,</span><span class="w">
+</span>        <span class="n">model</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.Booster" title="xgboost.Booster"><span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span></a><span class="p">,</span><span class="w">
+</span>        <span class="n">epoch</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals_log</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.TrainingCallback" title="xgboost.callback.TrainingCallback"><span class="n">xgb</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">TrainingCallback</span></a><span class="o">.</span><span class="n">EvalsLog</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="nb">bool</span><span class="p">:</span><span class="w">
+</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;Run after training is finished.&quot;&quot;&quot;</span><span class="w">
+</span>        <span class="c1"># Compute y_pred = prediction using the intermediate model, at current boosting</span><span class="w">
+</span>        <span class="c1"># iteration</span><span class="w">
+</span>        <span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dmat</span><span class="p">)</span><span class="w">
+</span>        <span class="c1"># &quot;Accuracy&quot; = the number of data points whose ranged label (y_lower, y_upper)</span><span class="w">
+</span>        <span class="c1">#              includes the corresponding predicted label (y_pred)</span><span class="w">
+</span>        <span class="n">acc</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.sum.html#numpy.sum" title="numpy.sum"><span class="n">np</span><span class="o">.</span><span class="n">sum</span></a><span class="p">(</span><span class="w">
+</span>            <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="../../../../../numpy/reference/generated/numpy.logical_and.html#numpy.logical_and" title="numpy.logical_and"><span class="n">np</span><span class="o">.</span><span class="n">logical_and</span></a><span class="p">(</span><span class="n">y_pred</span> <span class="o">&gt;</span><span class="o">=</span> <span class="n">y_lower</span><span class="p">,</span> <span class="n">y_pred</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">y_upper</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">accuracy_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">acc</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="c1"># Plot ranged labels as well as predictions by the model</span><span class="w">
+</span>        <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">epoch</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span>        <span class="n">plot_censored_labels</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y_lower</span><span class="p">,</span> <span class="n">y_upper</span><span class="p">)</span><span class="w">
+</span>        <span class="n">y_pred_grid_pts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span></a><span class="p">(</span><span class="n">grid_pts</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="w">
+</span>            <span class="n">grid_pts</span><span class="p">,</span> <span class="n">y_pred_grid_pts</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">r-</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">XGBoost AFT model</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">4</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Iteration </span><span class="si">{</span><span class="n">epoch</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span><span class="w">
+</span>        <span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.min.html#numpy.min" title="numpy.min"><span class="n">np</span><span class="o">.</span><span class="n">min</span></a><span class="p">(</span><span class="n">y_pred</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">6</span> <span class="k">else</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">plt</span><span class="o">.</span><span class="n">yscale</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">log</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="k">return</span> <span class="kc">False</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">res</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.TrainingCallback" title="xgboost.callback.TrainingCallback"><span class="n">xgb</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">TrainingCallback</span></a><span class="o">.</span><span class="n">EvalsLog</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">bst</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-function reference internal" href="../python_api.html#xgboost.train" title="xgboost.train"><span class="n">xgb</span><span class="o">.</span><span class="n">train</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">params</span><span class="p">,</span><span class="w">
+</span>    <span class="n">dmat</span><span class="p">,</span><span class="w">
+</span>    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span><span class="w">
+</span>    <span class="n">evals</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">dmat</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">evals_result</span><span class="o">=</span><span class="n">res</span><span class="p">,</span><span class="w">
+</span>    <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">PlotIntermediateModel</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="w">
+</span>    <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lower center</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ncol</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span>    <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">bbox_transform</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">gcf</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">transFigure</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Plot negative log likelihood over boosting iterations</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">aft-nloglik</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">b-o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">aft-nloglik</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2"># Boosting Iterations</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">best</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Plot &quot;accuracy&quot; over boosting iterations</span><span class="w">
+</span><span class="c1"># &quot;Accuracy&quot; = the number of data points whose ranged label (y_lower, y_upper) includes</span><span class="w">
+</span><span class="c1">#              the corresponding predicted label (y_pred)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">accuracy_history</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">r-o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Accuracy (</span><span class="s2">%</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2"># Boosting Iterations</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">best</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-python-survival-examples-aft-survival-viz-demo-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">aft_survival_viz_demo.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">aft_survival_viz_demo.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">aft_survival_viz_demo.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="aft_survival_demo_with_optuna.html" class="btn btn-neutral float-left" title="Demo for survival analysis (regression) with Optuna." accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../rmm-examples/index.html" class="btn btn-neutral float-right" title="Using XGBoost with RAPIDS Memory Manager (RMM) plugin" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

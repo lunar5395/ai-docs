@@ -1,0 +1,451 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="custom_metric_obj.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Objective and Evaluation Metric &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="custom_metric_obj.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script defer="defer" src="../../../../_hub/mathjax/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Advanced Usage of Custom Objectives" href="advanced_custom_obj.html" />
+    <link rel="prev" title="Notes on Parameter Tuning" href="param_tuning.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/custom_metric_obj.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="custom_metric_obj.html#">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Custom Objective and Evaluation Metric</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="custom-objective-and-evaluation-metric">
+<h1>Custom Objective and Evaluation Metric<a class="headerlink" href="custom_metric_obj.html#custom-objective-and-evaluation-metric" title="Link to this heading"></a></h1>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="custom_metric_obj.html#overview" id="id1">Overview</a></p></li>
+<li><p><a class="reference internal" href="custom_metric_obj.html#customized-objective-function" id="id2">Customized Objective Function</a></p></li>
+<li><p><a class="reference internal" href="custom_metric_obj.html#customized-metric-function" id="id3">Customized Metric Function</a></p></li>
+<li><p><a class="reference internal" href="custom_metric_obj.html#reverse-link-function" id="id4">Reverse Link Function</a></p></li>
+<li><p><a class="reference internal" href="custom_metric_obj.html#scikit-learn-interface" id="id5">Scikit-Learn Interface</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="custom_metric_obj.html#overview" title="Link to this heading"></a></h2>
+<p>XGBoost is designed to be an extensible library.  One way to extend it is by providing our
+own objective function for training and corresponding metric for performance monitoring.
+This document introduces implementing a customized elementwise evaluation metric and
+objective for XGBoost. Although the introduction uses Python for demonstration, the
+concepts should be readily applicable to other language bindings.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The ranking task does not support customized functions.</p></li>
+<li><p>Breaking change was made in XGBoost 1.6.</p></li>
+</ul>
+</div>
+<p>See also the advanced usage example for more information about limitations and
+workarounds for more complex objectives: <a class="reference internal" href="advanced_custom_obj.html"><span class="doc">Advanced Usage of Custom Objectives</span></a></p>
+<p>In the following two sections, we will provide a step by step walk through of implementing
+the <code class="docutils literal notranslate"><span class="pre">Squared</span> <span class="pre">Log</span> <span class="pre">Error</span> <span class="pre">(SLE)</span></code> objective function:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{2}[\log(pred + 1) - \log(label + 1)]^2\]</div>
+<p>and its default metric <code class="docutils literal notranslate"><span class="pre">Root</span> <span class="pre">Mean</span> <span class="pre">Squared</span> <span class="pre">Log</span> <span class="pre">Error(RMSLE)</span></code>:</p>
+<div class="math notranslate nohighlight">
+\[\sqrt{\frac{1}{N}[\log(pred + 1) - \log(label + 1)]^2}\]</div>
+<p>Although XGBoost has native support for said functions, using it for demonstration
+provides us the opportunity of comparing the result from our own implementation and the
+one from XGBoost internal for learning purposes.  After finishing this tutorial, we should
+be able to provide our own functions for rapid experiments.  And at the end, we will
+provide some notes on non-identity link function along with examples of using custom metric
+and objective with the <cite>scikit-learn</cite> interface.</p>
+<p>If we compute the gradient of said objective function:</p>
+<div class="math notranslate nohighlight">
+\[g = \frac{\partial{objective}}{\partial{pred}} = \frac{\log(pred + 1) - \log(label + 1)}{pred + 1}\]</div>
+<p>As well as the hessian (the second derivative of the objective):</p>
+<div class="math notranslate nohighlight">
+\[h = \frac{\partial^2{objective}}{\partial{pred}^2} = \frac{ - \log(pred + 1) + \log(label + 1) + 1}{(pred + 1)^2}\]</div>
+</section>
+<section id="customized-objective-function">
+<h2>Customized Objective Function<a class="headerlink" href="custom_metric_obj.html#customized-objective-function" title="Link to this heading"></a></h2>
+<p>During model training, the objective function plays an important role: provide gradient
+information, both first and second order gradient, based on model predictions and observed
+data labels (or targets).  Therefore, a valid objective function should accept two inputs,
+namely prediction and labels.  For implementing <code class="docutils literal notranslate"><span class="pre">SLE</span></code>, we define:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gradient</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''Compute the gradient squared log error.'''</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">get_label</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">predt</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">predt</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hessian</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''Compute the hessian for squared log error.'''</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">get_label</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">((</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">predt</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">predt</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">squared_log</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">'''Squared Log Error objective. A simplified version for RMSLE used as</span>
+<span class="sd">    objective function.</span>
+<span class="sd">    '''</span>
+    <span class="n">predt</span><span class="p">[</span><span class="n">predt</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1e-6</span>
+    <span class="n">grad</span> <span class="o">=</span> <span class="n">gradient</span><span class="p">(</span><span class="n">predt</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">)</span>
+    <span class="n">hess</span> <span class="o">=</span> <span class="n">hessian</span><span class="p">(</span><span class="n">predt</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">grad</span><span class="p">,</span> <span class="n">hess</span>
+</pre></div>
+</div>
+<p>In the above code snippet, <code class="docutils literal notranslate"><span class="pre">squared_log</span></code> is the objective function we want.  It accepts a
+numpy array <code class="docutils literal notranslate"><span class="pre">predt</span></code> as model prediction, and the training DMatrix for obtaining required
+information, including labels and weights (not used here).  This objective is then used as
+a callback function for XGBoost during training by passing it as an argument to
+<code class="docutils literal notranslate"><span class="pre">xgb.train</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">({</span><span class="s1">'tree_method'</span><span class="p">:</span> <span class="s1">'hist'</span><span class="p">,</span> <span class="s1">'seed'</span><span class="p">:</span> <span class="mi">1994</span><span class="p">},</span>  <span class="c1"># any other tree method is fine.</span>
+           <span class="n">dtrain</span><span class="o">=</span><span class="n">dtrain</span><span class="p">,</span>
+           <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+           <span class="n">obj</span><span class="o">=</span><span class="n">squared_log</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Notice that in our definition of the objective, whether we subtract the labels from the
+prediction or the other way around is important.  If you find the training error goes up
+instead of down, this might be the reason.</p>
+</section>
+<section id="customized-metric-function">
+<h2>Customized Metric Function<a class="headerlink" href="custom_metric_obj.html#customized-metric-function" title="Link to this heading"></a></h2>
+<p>So after having a customized objective, we might also need a corresponding metric to
+monitor our model’s performance.  As mentioned above, the default metric for <code class="docutils literal notranslate"><span class="pre">SLE</span></code> is
+<code class="docutils literal notranslate"><span class="pre">RMSLE</span></code>.  Similarly we define another callback like function as the new metric:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rmsle</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">''' Root mean squared log error metric.'''</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">get_label</span><span class="p">()</span>
+    <span class="n">predt</span><span class="p">[</span><span class="n">predt</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1e-6</span>
+    <span class="n">elements</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">predt</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s1">'PyRMSLE'</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">elements</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Since we are demonstrating in Python, the metric or objective need not be a function, any
+callable object should suffice.  Similar to the objective function, our metric also
+accepts <code class="docutils literal notranslate"><span class="pre">predt</span></code> and <code class="docutils literal notranslate"><span class="pre">dtrain</span></code> as inputs, but returns the name of the metric itself and
+a floating point value as the result.  After passing it into XGBoost as argument of
+<code class="docutils literal notranslate"><span class="pre">custom_metric</span></code> parameter:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">({</span><span class="s1">'tree_method'</span><span class="p">:</span> <span class="s1">'hist'</span><span class="p">,</span> <span class="s1">'seed'</span><span class="p">:</span> <span class="mi">1994</span><span class="p">,</span>
+           <span class="s1">'disable_default_eval_metric'</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+          <span class="n">dtrain</span><span class="o">=</span><span class="n">dtrain</span><span class="p">,</span>
+          <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+          <span class="n">obj</span><span class="o">=</span><span class="n">squared_log</span><span class="p">,</span>
+          <span class="n">custom_metric</span><span class="o">=</span><span class="n">rmsle</span><span class="p">,</span>
+          <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dtrain</span><span class="p">,</span> <span class="s1">'dtrain'</span><span class="p">),</span> <span class="p">(</span><span class="n">dtest</span><span class="p">,</span> <span class="s1">'dtest'</span><span class="p">)],</span>
+          <span class="n">evals_result</span><span class="o">=</span><span class="n">results</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>We will be able to see XGBoost printing something like:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[0] dtrain-PyRMSLE:1.37153  dtest-PyRMSLE:1.31487
+[1] dtrain-PyRMSLE:1.26619  dtest-PyRMSLE:1.20899
+[2] dtrain-PyRMSLE:1.17508  dtest-PyRMSLE:1.11629
+[3] dtrain-PyRMSLE:1.09836  dtest-PyRMSLE:1.03871
+[4] dtrain-PyRMSLE:1.03557  dtest-PyRMSLE:0.977186
+[5] dtrain-PyRMSLE:0.985783 dtest-PyRMSLE:0.93057
+...
+</pre></div>
+</div>
+<p>Notice that the parameter <code class="docutils literal notranslate"><span class="pre">disable_default_eval_metric</span></code> is used to suppress the default metric
+in XGBoost.</p>
+<p>For fully reproducible source code and comparison plots, see
+<a class="reference internal" href="../python/examples/custom_rmsle.html#sphx-glr-python-examples-custom-rmsle-py"><span class="std std-ref">Demo for defining a custom regression objective and metric</span></a>.</p>
+</section>
+<section id="reverse-link-function">
+<h2>Reverse Link Function<a class="headerlink" href="custom_metric_obj.html#reverse-link-function" title="Link to this heading"></a></h2>
+<p>When using builtin objective, the raw prediction is transformed according to the objective
+function.  When a custom objective is provided XGBoost doesn’t know its link function so the
+user is responsible for making the transformation for both objective and custom evaluation
+metric.  For objective with identity link like <code class="docutils literal notranslate"><span class="pre">squared</span> <span class="pre">error</span></code> this is trivial, but for
+other link functions like log link or inverse link the difference is significant.</p>
+<p>For the Python package, the behaviour of prediction can be controlled by the
+<code class="docutils literal notranslate"><span class="pre">output_margin</span></code> parameter in <code class="docutils literal notranslate"><span class="pre">predict</span></code> function.  When using the <code class="docutils literal notranslate"><span class="pre">custom_metric</span></code>
+parameter without a custom objective, the metric function will receive transformed
+prediction since the objective is defined by XGBoost. However, when the custom objective is
+also provided along with that metric, then both the objective and custom metric will
+receive raw prediction.  The following example provides a comparison between two different
+behavior with a multi-class classification model. Firstly we define 2 different Python
+metric functions implementing the same underlying metric for comparison,
+<cite>merror_with_transform</cite> is used when custom objective is also used, otherwise the simpler
+<cite>merror</cite> is preferred since XGBoost can perform the transformation itself.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">merror_with_transform</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Used when custom objective is supplied."""</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">get_label</span><span class="p">()</span>
+    <span class="n">n_classes</span> <span class="o">=</span> <span class="n">predt</span><span class="o">.</span><span class="n">size</span> <span class="o">//</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># Like custom objective, the predt is untransformed leaf weight when custom objective</span>
+    <span class="c1"># is provided.</span>
+
+    <span class="c1"># With the use of `custom_metric` parameter in train function, custom metric receives</span>
+    <span class="c1"># raw input only when custom objective is also being used.  Otherwise custom metric</span>
+    <span class="c1"># will receive transformed prediction.</span>
+    <span class="k">assert</span> <span class="n">predt</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">d_train</span><span class="o">.</span><span class="n">num_row</span><span class="p">(),</span> <span class="n">n_classes</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">dtrain</span><span class="o">.</span><span class="n">num_row</span><span class="p">())</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">predt</span><span class="p">[</span><span class="n">r</span><span class="p">])</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+
+    <span class="k">assert</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">out</span><span class="o">.</span><span class="n">shape</span>
+
+    <span class="n">errors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">dtrain</span><span class="o">.</span><span class="n">num_row</span><span class="p">())</span>
+    <span class="n">errors</span><span class="p">[</span><span class="n">y</span> <span class="o">!=</span> <span class="n">out</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="s1">'PyMError'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">/</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">num_row</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The above function is only needed when we want to use custom objective and XGBoost doesn’t
+know how to transform the prediction.  The normal implementation for multi-class error
+function is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">merror</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Used when there's no custom objective."""</span>
+    <span class="c1"># No need to do transform, XGBoost handles it internally.</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">dtrain</span><span class="o">.</span><span class="n">num_row</span><span class="p">())</span>
+    <span class="n">errors</span><span class="p">[</span><span class="n">y</span> <span class="o">!=</span> <span class="n">out</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="s1">'PyMError'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">/</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">num_row</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Next we need the custom softprob objective:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">softprob_obj</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Loss function.  Computing the gradient and approximated hessian (diagonal).</span>
+<span class="sd">    Reimplements the `multi:softprob` inside XGBoost.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># Full implementation is available in the Python demo script linked below</span>
+    <span class="o">...</span>
+
+    <span class="k">return</span> <span class="n">grad</span><span class="p">,</span> <span class="n">hess</span>
+</pre></div>
+</div>
+<p>Lastly we can train the model using <code class="docutils literal notranslate"><span class="pre">obj</span></code> and <code class="docutils literal notranslate"><span class="pre">custom_metric</span></code> parameters:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Xy</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">booster</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"num_class"</span><span class="p">:</span> <span class="n">kClasses</span><span class="p">,</span> <span class="s2">"disable_default_eval_metric"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="n">kRounds</span><span class="p">,</span>
+    <span class="n">obj</span><span class="o">=</span><span class="n">softprob_obj</span><span class="p">,</span>
+    <span class="n">custom_metric</span><span class="o">=</span><span class="n">merror_with_transform</span><span class="p">,</span>
+    <span class="n">evals_result</span><span class="o">=</span><span class="n">custom_results</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"train"</span><span class="p">)],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Or if you don’t need the custom objective and just want to supply a metric that’s not
+available in XGBoost:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">booster</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"num_class"</span><span class="p">:</span> <span class="n">kClasses</span><span class="p">,</span>
+        <span class="s2">"disable_default_eval_metric"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"multi:softmax"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="n">kRounds</span><span class="p">,</span>
+    <span class="c1"># Use a simpler metric implementation.</span>
+    <span class="n">custom_metric</span><span class="o">=</span><span class="n">merror</span><span class="p">,</span>
+    <span class="n">evals_result</span><span class="o">=</span><span class="n">custom_results</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"train"</span><span class="p">)],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>We use <code class="docutils literal notranslate"><span class="pre">multi:softmax</span></code> to illustrate the differences of transformed prediction.  With
+<code class="docutils literal notranslate"><span class="pre">softprob</span></code> the output prediction array has shape <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_classes)</span></code> while for
+<code class="docutils literal notranslate"><span class="pre">softmax</span></code> it’s <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">)</span></code>. A demo for multi-class objective function is also
+available at <a class="reference internal" href="../python/examples/custom_softmax.html#sphx-glr-python-examples-custom-softmax-py"><span class="std std-ref">Demo for creating customized multi-class objective function</span></a>. Also, see
+<a class="reference internal" href="intercept.html"><span class="doc">Intercept</span></a> for some more explanation.</p>
+</section>
+<section id="scikit-learn-interface">
+<h2>Scikit-Learn Interface<a class="headerlink" href="custom_metric_obj.html#scikit-learn-interface" title="Link to this heading"></a></h2>
+<p>The scikit-learn interface of XGBoost has some utilities to improve the integration with
+standard scikit-learn functions.  For instance, after XGBoost 1.6.0 users can use the cost
+function (not scoring functions) from scikit-learn out of the box:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_diabetes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_absolute_error</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_diabetes</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">reg</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBRegressor</span><span class="p">(</span>
+    <span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span>
+    <span class="n">eval_metric</span><span class="o">=</span><span class="n">mean_absolute_error</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">reg</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>Also, for custom objective function, users can define the objective without having to
+access <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">softprob_obj</span><span class="p">(</span><span class="n">labels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">predt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">labels</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">classes</span> <span class="o">=</span> <span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">grad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">rows</span><span class="p">,</span> <span class="n">classes</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">hess</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">rows</span><span class="p">,</span> <span class="n">classes</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="mf">1e-6</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="n">r</span><span class="p">]</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">predt</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="p">:])</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="n">target</span> <span class="k">else</span> <span class="n">p</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">eps</span><span class="p">)</span>  <span class="c1"># absolute-residual pseudo-Hessian</span>
+            <span class="n">grad</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">g</span>
+            <span class="n">hess</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span>
+
+    <span class="n">grad</span> <span class="o">=</span> <span class="n">grad</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">rows</span> <span class="o">*</span> <span class="n">classes</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">hess</span> <span class="o">=</span> <span class="n">hess</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">rows</span> <span class="o">*</span> <span class="n">classes</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">grad</span><span class="p">,</span> <span class="n">hess</span>
+
+<span class="n">clf</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBClassifier</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">softprob_obj</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_tuning.html" class="btn btn-neutral float-left" title="Notes on Parameter Tuning" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="advanced_custom_obj.html" class="btn btn-neutral float-right" title="Advanced Usage of Custom Objectives" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

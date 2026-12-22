@@ -1,0 +1,19 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [XGBoost R Package](index.html.md): You have found the XGBoost R Package!
+- [XGBoost for R introduction](xgboost_introduction.html.md): XGBoost is an optimized distributed gradient boosting library designed to be highly efficient, flexi...
+- [XGBoost from JSON](xgboostfromJSON.html.md): The purpose of this Vignette is to show you how to correctly load and work with an XGBoost model tha...
+- [Migrating code from previous XGBoost versions](migration_guide.html.md): XGBoost’s R language bindings had large breaking changes between versions 1.x and 2.x. R code that w...
+- [Handling of indexable elements](index_base.html.md): There are many functionalities in XGBoost which refer to indexable elements in a countable set, such...
+- [Developer guide: parameters from core library](adding_parameters.html.md): The XGBoost core library accepts a long list of input parameters (e.g. max_depth for decision trees,...
+- [XGBoost R API](r_docs/index.html.md): Main documentation page
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

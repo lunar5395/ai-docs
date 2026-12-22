@@ -1,0 +1,70 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [XGBoost Python Package](index.html.md): This page contains links to all the python related documents on python package.
+- [Python Package Introduction](python_intro.html.md): This document gives a basic walkthrough of the xgboost package for Python. The Python
+- [Using the Scikit-Learn Estimator Interface](sklearn_estimator.html.md): &gt; &#42; Overview
+- [Python API Reference](python_api.html.md): This page gives the Python API reference of xgboost, please also refer to Python Package Introductio...
+- [Supported Python data structures](data_input.html.md): This page is a support matrix for various input types.
+- [Callback Functions](callbacks.html.md): This document gives a basic walkthrough of callback API used in
+- [XGBoost Python Feature Walkthrough](examples/index.html.md): This is a collection of examples for using the XGBoost Python package.
+- [Demo for obtaining leaf index](examples/predict_leaf_indices.html.md): Page content
+- [Demo for using xgboost with sklearn](examples/sklearn_parallel.html.md): Page content
+- [Using xgboost on GPU devices](examples/cover_type.html.md): Shows how to train a model on the forest cover type dataset using GPU
+- [This script demonstrate how to access the eval metrics](examples/evals_result.html.md): Page content
+- [Demo for gamma regression](examples/gamma_regression.html.md): Page content
+- [Demo for boosting from prediction](examples/boost_from_prediction.html.md): Page content
+- [Demo for accessing the xgboost eval metrics by using sklearn interface](examples/sklearn_evals_result.html.md): Page content
+- [Demo for using feature weight to change column sampling](examples/feature_weights.html.md): &gt; #### Versionadded
+- [Demo for GLM](examples/generalized_linear_model.html.md): Page content
+- [Use GPU to speedup SHAP value computation](examples/gpu_tree_shap.html.md): Demonstrates using GPU acceleration to compute SHAP values for feature importance.
+- [Demo for prediction using number of trees](examples/predict_first_ntree.html.md): Page content
+- [Getting started with XGBoost](examples/basic_walkthrough.html.md): This is a simple example of using the native XGBoost interface, there are other
+- [Getting started with categorical data](examples/categorical.html.md): Experimental support for categorical data.
+- [Collection of examples for using sklearn interface](examples/sklearn_examples.html.md): For an introduction to XGBoost’s scikit-learn estimator interface, see
+- [Demo for using cross validation](examples/cross_validation.html.md): Page content
+- [Demo for using process_type with prune and refresh](examples/update_process.html.md): Modifying existing trees is not a well established use for XGBoost, so feel free to
+- [Demo for prediction using individual trees and model slices](examples/individual_trees.html.md): Page content
+- [Demo for using data iterator with Quantile DMatrix](examples/quantile_data_iterator.html.md): &gt; #### Versionadded
+- [Collection of examples for using xgboost.spark estimator interface](examples/spark_estimator_examples.html.md): @author: Weichen Xu
+- [Train XGBoost with cat_in_the_dat dataset](examples/cat_in_the_dat.html.md): A simple demo for categorical data support using dataset from Kaggle categorical data
+- [Demo for training continuation](examples/continuation.html.md): Page content
+- [A demo for multi-output regression](examples/multioutput_regression.html.md): The demo is adopted from scikit-learn:
+- [Feature engineering pipeline for categorical data](examples/cat_pipeline.html.md): The script showcases how to keep the categorical data encoding consistent across
+- [Demo for using and defining callback functions](examples/callbacks.html.md): &gt; #### Versionadded
+- [Getting started with learning to rank](examples/learning_to_rank.html.md): &gt; #### Versionadded
+- [Demo for defining a custom regression objective and metric](examples/custom_rmsle.html.md): Demo for defining customized metric and objective. Notice that for simplicity reason
+- [Experimental support for external memory](examples/external_memory.html.md): This is similar to the one in quantile_data_iterator.py, but for external memory
+- [Demo for creating customized multi-class objective function](examples/custom_softmax.html.md): This demo is only applicable after (excluding) XGBoost 1.0.0, as before this version
+- [Prediction Intervals with Quantile and Expectile Regression](examples/prediction_intervals.html.md): &gt; #### Versionadded
+- [Experimental support for distributed training with external memory](examples/distributed_extmem_basic.html.md): &gt; #### Versionadded
+- [Demonstration for parsing JSON/UBJSON tree model files](examples/model_parser.html.md): See Introduction to Model IO for details about the model serialization.
+- [XGBoost Dask Feature Walkthrough](dask-examples/index.html.md): This directory contains some demonstrations for using dask with XGBoost. For an
+- [Use scikit-learn regressor interface with CPU histogram tree method](dask-examples/sklearn_cpu_training.html.md): Page content
+- [Use scikit-learn regressor interface with GPU histogram tree method](dask-examples/sklearn_gpu_training.html.md): Page content
+- [Example of training with Dask on CPU](dask-examples/cpu_training.html.md): Page content
+- [Example of training survival model with Dask on CPU](dask-examples/cpu_survival.html.md): Page content
+- [Example of using callbacks with Dask](dask-examples/dask_callbacks.html.md): Page content
+- [Example of training with Dask on GPU](dask-examples/gpu_training.html.md): Page content
+- [Example of forwarding evaluation logs to the client](dask-examples/forward_logging.html.md): The example runs on GPU. Two classes are defined to show how to use Dask builtins to
+- [Learning to rank with the Dask Interface](dask-examples/dask_learning_to_rank.html.md): &gt; #### Versionadded
+- [Survival Analysis Walkthrough](survival-examples/index.html.md): This is a collection of examples for using the XGBoost Python package for training
+- [Demo for survival analysis (regression).](survival-examples/aft_survival_demo.html.md): Demo for survival analysis (regression). using Accelerated Failure Time (AFT) model.
+- [Demo for survival analysis (regression) with Optuna.](survival-examples/aft_survival_demo_with_optuna.html.md): Demo for survival analysis (regression) using Accelerated Failure Time (AFT) model,
+- [Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model.](survival-examples/aft_survival_viz_demo.html.md): This demo uses 1D toy data and visualizes how XGBoost fits a tree ensemble. The ensemble
+- [Using XGBoost with RAPIDS Memory Manager (RMM) plugin](rmm-examples/index.html.md): Deprecated since version 3.5.0: The RMM plugin has been deprecated, use the CUDA async pool instead.
+- [Using rmm on a single node device](rmm-examples/rmm_singlegpu.html.md): Page content
+- [Using rmm with Dask](rmm-examples/rmm_mgpu_with_dask.html.md): Page content
+- [Computation times](dask-examples/sg_execution_times.html.md): 00:00.000 total execution time for 8 files from python/dask-examples:
+- [Computation times](examples/sg_execution_times.html.md): 00:00.000 total execution time for 31 files from python/examples:
+- [Computation times](rmm-examples/sg_execution_times.html.md): 00:00.000 total execution time for 2 files from python/rmm-examples:
+- [Computation times](survival-examples/sg_execution_times.html.md): 00:00.000 total execution time for 3 files from python/survival-examples:
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

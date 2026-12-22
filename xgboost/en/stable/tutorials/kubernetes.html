@@ -1,0 +1,1063 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="kubernetes.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed XGBoost on Kubernetes &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="kubernetes.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Distributed XGBoost with Dask" href="dask.html" />
+    <link rel="prev" title="Random Forests(TM) in XGBoost" href="rf.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/kubernetes.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="kubernetes.html#">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Distributed XGBoost on Kubernetes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="distributed-xgboost-on-kubernetes">
+<h1>Distributed XGBoost on Kubernetes<a class="headerlink" href="kubernetes.html#distributed-xgboost-on-kubernetes" title="Link to this heading"></a></h1>
+<p>Distributed XGBoost training on <a class="reference external">Kubernetes</a> is supported
+via <a class="reference external">Kubeflow Trainer</a>. Kubeflow Trainer provides
+a built-in XGBoost runtime that manages the scheduling, distributed coordination, and
+lifecycle of XGBoost training jobs on Kubernetes clusters.</p>
+<p>This tutorial covers the end-to-end workflow: from setting up prerequisites, through
+writing distributed training code, to launching and monitoring multi-node XGBoost jobs.</p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="kubernetes.html#overview" id="id1">Overview</a></p>
+<ul>
+<li><p><a class="reference internal" href="kubernetes.html#architecture" id="id2">Architecture</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#environment-variables" id="id3">Environment Variables</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#worker-count-calculation" id="id4">Worker Count Calculation</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="kubernetes.html#prerequisites" id="id5">Prerequisites</a></p>
+<ul>
+<li><p><a class="reference internal" href="kubernetes.html#verify-the-installation" id="id6">Verify the Installation</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="kubernetes.html#xgboost-clustertrainingruntime" id="id7">XGBoost ClusterTrainingRuntime</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#example-distributed-xgboost-training" id="id8">Example: Distributed XGBoost Training</a></p>
+<ul>
+<li><p><a class="reference internal" href="kubernetes.html#using-the-python-sdk" id="id9">Using the Python SDK</a></p>
+<ul>
+<li><p><a class="reference internal" href="kubernetes.html#step-1-define-the-training-function" id="id10">Step 1: Define the Training Function</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#step-2-submit-the-training-job" id="id11">Step 2: Submit the Training Job</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#step-3-monitor-the-training-job" id="id12">Step 3: Monitor the Training Job</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#step-4-clean-up" id="id13">Step 4: Clean Up</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="kubernetes.html#using-kubectl-with-yaml" id="id14">Using kubectl with YAML</a></p>
+<ul>
+<li><p><a class="reference internal" href="kubernetes.html#cpu-training-example" id="id15">CPU Training Example</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#gpu-training-example" id="id16">GPU Training Example</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#monitoring-with-kubectl" id="id17">Monitoring with kubectl</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="kubernetes.html#how-it-works" id="id18">How It Works</a></p>
+<ul>
+<li><p><a class="reference internal" href="kubernetes.html#xgboost-runtime-plugin" id="id19">XGBoost Runtime Plugin</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#tracker-discovery" id="id20">Tracker Discovery</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="kubernetes.html#best-practices" id="id21">Best Practices</a></p>
+<ul>
+<li><p><a class="reference internal" href="kubernetes.html#use-quantiledmatrix-for-memory-efficiency" id="id22">Use QuantileDMatrix for Memory Efficiency</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#early-stopping" id="id23">Early Stopping</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#logging-in-distributed-mode" id="id24">Logging in Distributed Mode</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#setting-verbose-eval-for-production" id="id25">Setting verbose_eval for Production</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#checkpointing" id="id26">Checkpointing</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#data-partitioning" id="id27">Data Partitioning</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#rank-specific-logic" id="id28">Rank-Specific Logic</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="kubernetes.html#common-issues-and-edge-cases" id="id29">Common Issues and Edge Cases</a></p>
+<ul>
+<li><p><a class="reference internal" href="kubernetes.html#reserved-environment-variables" id="id30">Reserved Environment Variables</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#no-environment-injection-when-trainer-is-nil" id="id31">No Environment Injection When Trainer Is Nil</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#resource-precedence-trainjob-overrides-runtime" id="id32">Resource Precedence: TrainJob Overrides Runtime</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#gpu-device-ordinal-in-distributed-mode" id="id33">GPU Device Ordinal in Distributed Mode</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#data-matrices-must-be-inside-communicatorcontext" id="id34">Data Matrices Must Be Inside CommunicatorContext</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#single-node-defaults" id="id35">Single-Node Defaults</a></p></li>
+<li><p><a class="reference internal" href="kubernetes.html#cpu-over-subscription" id="id36">CPU Over-Subscription</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="kubernetes.html#support" id="id37">Support</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="kubernetes.html#overview" title="Link to this heading"></a></h2>
+<p>XGBoost supports distributed training through the <strong>Collective</strong> communication
+protocol (historically known as Rabit). In a distributed setting, multiple worker
+processes each operate on a shard of the data and synchronize histogram bin
+statistics via AllReduce to agree on the best tree splits. Kubeflow Trainer’s
+XGBoost runtime automates the orchestration of this process on Kubernetes by:</p>
+<ul class="simple">
+<li><p>Deploying worker pods as a <a class="reference external">JobSet</a></p></li>
+<li><p>Automatically injecting the <code class="docutils literal notranslate"><span class="pre">DMLC_*</span></code> environment variables required by XGBoost’s
+Collective communication layer</p></li>
+<li><p>Providing the rank-0 pod with the tracker address so user code can start a
+<code class="docutils literal notranslate"><span class="pre">RabitTracker</span></code> for worker coordination</p></li>
+<li><p>Supporting both CPU and GPU training workloads</p></li>
+</ul>
+<section id="architecture">
+<h3>Architecture<a class="headerlink" href="kubernetes.html#architecture" title="Link to this heading"></a></h3>
+<p>The distributed XGBoost training architecture on Kubernetes consists of the following
+components:</p>
+<ol class="arabic simple">
+<li><p><strong>TrainJob</strong>: A Kubernetes custom resource that declares the training job configuration
+(number of nodes, resources per node, training code).</p></li>
+<li><p><strong>ClusterTrainingRuntime</strong>: A cluster-scoped resource that defines the XGBoost runtime
+template (container image, ML policy, default settings). The built-in runtime is named
+<code class="docutils literal notranslate"><span class="pre">xgboost-distributed</span></code>.</p></li>
+<li><p><strong>Trainer Controller</strong>: Resolves the <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> against the referenced runtime,
+enforces the XGBoost ML policy (injects environment variables), and creates the
+underlying <code class="docutils literal notranslate"><span class="pre">JobSet</span></code>.</p></li>
+<li><p><strong>Worker Pods</strong>: Each pod runs the same training script. The user’s training code
+on the rank-0 pod is responsible for starting a <code class="docutils literal notranslate"><span class="pre">RabitTracker</span></code> for coordination.</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────────────────────────────────┐
+│  User submits TrainJob (SDK or kubectl)                         │
+└──────────────────────────┬──────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  Trainer Controller                                             │
+│  • Resolves ClusterTrainingRuntime (xgboost-distributed)        │
+│  • Enforces XGBoost MLPolicy (injects DMLC_* env vars)          │
+│  • Creates JobSet with worker pods                              │
+└──────────────────────────┬──────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  Kubernetes Cluster (Headless Service)                          │
+│                                                                 │
+│  ┌────────────────┐  ┌──────────┐  ┌──────────┐                 │
+│  │ Pod: node-0-0  │  │ node-0-1 │  │ node-0-2 │  ...            │
+│  │ TASK_ID=0      │  │ TASK_ID=1│  │ TASK_ID=2│                 │
+│  │ (Tracker)      │  │ (Worker) │  │ (Worker) │                 │
+│  └───────┬────────┘  └────┬─────┘  └────┬─────┘                 │
+│          │                │              │                      │
+│          └──── Collective Protocol ───────┘                     │
+└─────────────────────────────────────────────────────────────────┘
+</pre></div>
+</div>
+</section>
+<section id="environment-variables">
+<h3>Environment Variables<a class="headerlink" href="kubernetes.html#environment-variables" title="Link to this heading"></a></h3>
+<p>The XGBoost runtime plugin automatically injects the following environment variables
+into each worker pod. These are native to XGBoost’s Collective protocol:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DMLC_TRACKER_URI</span></code></p></td>
+<td><p>DNS address of the rank-0 pod running the tracker</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">myjob-node-0-0.myjob</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DMLC_TRACKER_PORT</span></code></p></td>
+<td><p>Port for tracker communication</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">29500</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DMLC_TASK_ID</span></code></p></td>
+<td><p>Worker rank (derived from pod completion index)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, …</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DMLC_NUM_WORKER</span></code></p></td>
+<td><p>Total number of workers across all nodes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>These environment variables are <strong>reserved</strong> and cannot be manually set by the user in the
+<code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> spec. The runtime plugin validates this and rejects any <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> that
+attempts to override them.</p>
+</section>
+<section id="worker-count-calculation">
+<h3>Worker Count Calculation<a class="headerlink" href="kubernetes.html#worker-count-calculation" title="Link to this heading"></a></h3>
+<p>The total number of workers (<code class="docutils literal notranslate"><span class="pre">DMLC_NUM_WORKER</span></code>) is calculated as:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DMLC_NUM_WORKER = numNodes × workersPerNode
+</pre></div>
+</div>
+<p>Where <code class="docutils literal notranslate"><span class="pre">workersPerNode</span></code> is determined by:</p>
+<ul>
+<li><p><strong>CPU training</strong>: 1 worker per node. XGBoost does <strong>not</strong> spawn multiple worker
+processes for CPU training. Instead, a single worker process uses OpenMP to
+parallelize tree building across all available CPU cores on the node. This means
+if a pod has 8 CPU cores, 1 XGBoost worker will use all 8 cores for intra-process
+parallelism (histogram construction, split evaluation, etc.).</p>
+<p>The number of threads can be controlled with the <code class="docutils literal notranslate"><span class="pre">nthread</span></code> Booster parameter:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># By default, XGBoost uses all available CPU cores.</span>
+<span class="c1"># Set nthread to limit the number of OpenMP threads per worker.</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"binary:logistic"</span><span class="p">,</span>
+    <span class="s2">"nthread"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>          <span class="c1"># Use only 4 of the available cores</span>
+    <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">nthread</span></code> parameter in the DMatrix constructor controls parallelism during
+data loading, while <code class="docutils literal notranslate"><span class="pre">nthread</span></code> in the Booster parameters controls parallelism
+during training. If not set, both default to the maximum number of threads
+available on the machine.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When setting <code class="docutils literal notranslate"><span class="pre">resourcesPerNode</span></code> CPU requests in your <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code>, align the
+<code class="docutils literal notranslate"><span class="pre">nthread</span></code> parameter with the CPU requests to avoid over-subscription. For
+example, if you request <code class="docutils literal notranslate"><span class="pre">cpu:</span> <span class="pre">&quot;4&quot;</span></code>, set <code class="docutils literal notranslate"><span class="pre">&quot;nthread&quot;:</span> <span class="pre">4</span></code> in your training
+parameters.</p>
+</div>
+</li>
+<li><p><strong>GPU training</strong>: 1 worker per GPU. The GPU count is derived from the
+<code class="docutils literal notranslate"><span class="pre">resourcesPerNode</span></code> limits in the <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> or runtime template.  In
+distributed environments, use <code class="docutils literal notranslate"><span class="pre">device=&quot;cuda&quot;</span></code> (not <code class="docutils literal notranslate"><span class="pre">&quot;cuda:&lt;ordinal&gt;&quot;</span></code>);
+GPU ordinal selection is handled by the distributed framework, and specifying
+an ordinal will result in an error.</p></li>
+</ul>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.3%" />
+<col style="width: 17.6%" />
+<col style="width: 23.5%" />
+<col style="width: 23.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration</p></th>
+<th class="head"><p>numNodes</p></th>
+<th class="head"><p>workersPerNode</p></th>
+<th class="head"><p>DMLC_NUM_WORKER</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>4 nodes, CPU-only</p></td>
+<td><p>4</p></td>
+<td><p>1</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>2 nodes, 4 GPUs each</p></td>
+<td><p>2</p></td>
+<td><p>4</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>1 node, 8 GPUs</p></td>
+<td><p>1</p></td>
+<td><p>8</p></td>
+<td><p>8</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="kubernetes.html#prerequisites" title="Link to this heading"></a></h2>
+<p>Before running distributed XGBoost jobs on Kubernetes, ensure the following:</p>
+<ol class="arabic">
+<li><p><strong>Kubernetes Cluster</strong>: A running Kubernetes cluster (v1.27+). You can use
+<a class="reference external">kind</a>, <a class="reference external">minikube</a>,
+or a managed Kubernetes service (GKE, EKS, AKS).</p></li>
+<li><p><strong>kubectl</strong>: The Kubernetes CLI tool, configured to communicate with your cluster.
+See the <a class="reference external">kubectl installation guide</a>.</p></li>
+<li><p><strong>Kubeflow Trainer</strong>: Install Kubeflow Trainer and its dependencies (JobSet) on
+your cluster. Follow the
+<a class="reference external">Kubeflow Trainer installation guide</a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install the Kubeflow Trainer control plane (includes JobSet).</span>
+kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-k<span class="w"> </span><span class="s2">"github.com/kubeflow/trainer/manifests/overlays/standalone"</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Kubeflow Python SDK</strong> (optional, for programmatic job submission):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>kubeflow
+</pre></div>
+</div>
+</li>
+<li><p><strong>GPU Support</strong> (optional, for GPU training): Ensure the
+<a class="reference external">NVIDIA GPU Operator</a>
+or equivalent device plugin is installed on your cluster.</p></li>
+</ol>
+<section id="verify-the-installation">
+<h3>Verify the Installation<a class="headerlink" href="kubernetes.html#verify-the-installation" title="Link to this heading"></a></h3>
+<p>After installing Kubeflow Trainer, verify that the XGBoost runtime is available:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>clustertrainingruntime
+</pre></div>
+</div>
+<p>You should see the <code class="docutils literal notranslate"><span class="pre">xgboost-distributed</span></code> runtime listed:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>NAME                   AGE
+xgboost-distributed    1m
+</pre></div>
+</div>
+</section>
+</section>
+<section id="xgboost-clustertrainingruntime">
+<h2>XGBoost ClusterTrainingRuntime<a class="headerlink" href="kubernetes.html#xgboost-clustertrainingruntime" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">xgboost-distributed</span></code> <code class="docutils literal notranslate"><span class="pre">ClusterTrainingRuntime</span></code> is deployed as part of the
+Kubeflow Trainer installation. It defines the default XGBoost runtime template:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trainer.kubeflow.org/v1alpha1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterTrainingRuntime</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xgboost-distributed</span>
+<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">trainer.kubeflow.org/framework</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xgboost</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">mlPolicy</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">numNodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">    </span><span class="nt">xgboost</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">replicatedJobs</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node</span>
+<span class="w">          </span><span class="nt">template</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">metadata</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">trainer.kubeflow.org/trainjob-ancestor-step</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trainer</span>
+<span class="w">            </span><span class="nt">spec</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">template</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">spec</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">containers</span><span class="p">:</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node</span>
+<span class="w">                      </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/kubeflow/trainer/xgboost-runtime:latest</span>
+</pre></div>
+</div>
+<p>Key points:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mlPolicy.xgboost:</span> <span class="pre">{}</span></code> activates the XGBoost runtime plugin, which handles
+injection of <code class="docutils literal notranslate"><span class="pre">DMLC_*</span></code> environment variables.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numNodes</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code> and can be overridden per <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code>.</p></li>
+<li><p>The container image <code class="docutils literal notranslate"><span class="pre">ghcr.io/kubeflow/trainer/xgboost-runtime:latest</span></code> is based on
+<code class="docutils literal notranslate"><span class="pre">nvidia/cuda:12.4.0-runtime-ubuntu22.04</span></code> and includes XGBoost 3.0.2 with CUDA 12
+support, NumPy, and scikit-learn.</p></li>
+</ul>
+</section>
+<section id="example-distributed-xgboost-training">
+<h2>Example: Distributed XGBoost Training<a class="headerlink" href="kubernetes.html#example-distributed-xgboost-training" title="Link to this heading"></a></h2>
+<p>This section demonstrates two approaches for running distributed XGBoost training:
+using the Python SDK (recommended for interactive use) and using <code class="docutils literal notranslate"><span class="pre">kubectl</span></code> with YAML
+manifests.</p>
+<section id="using-the-python-sdk">
+<h3>Using the Python SDK<a class="headerlink" href="kubernetes.html#using-the-python-sdk" title="Link to this heading"></a></h3>
+<p>The Kubeflow Python SDK provides a <code class="docutils literal notranslate"><span class="pre">TrainerClient</span></code> that simplifies submitting and
+managing training jobs programmatically.</p>
+<section id="step-1-define-the-training-function">
+<h4>Step 1: Define the Training Function<a class="headerlink" href="kubernetes.html#step-1-define-the-training-function" title="Link to this heading"></a></h4>
+<p>Write the training function that will be serialized and executed on each worker node.
+The <code class="docutils literal notranslate"><span class="pre">DMLC_*</span></code> environment variables are automatically injected by the runtime.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">xgboost_train_classification</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Distributed XGBoost training function using the Collective API.</span>
+
+<span class="sd">    DMLC_* env vars are injected by the Kubeflow Trainer XGBoost plugin:</span>
+<span class="sd">      - DMLC_TRACKER_URI:  DNS name of the rank-0 pod running the tracker</span>
+<span class="sd">      - DMLC_TRACKER_PORT: Port for tracker communication (default: 29500)</span>
+<span class="sd">      - DMLC_TASK_ID:      Worker rank (0, 1, 2, ...)</span>
+<span class="sd">      - DMLC_NUM_WORKER:   Total number of workers</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">collective</span> <span class="k">as</span> <span class="n">coll</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">xgboost.tracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">RabitTracker</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_classification</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span>
+
+    <span class="c1"># Read injected environment variables.</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"DMLC_TASK_ID"</span><span class="p">])</span>
+    <span class="n">world_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"DMLC_NUM_WORKER"</span><span class="p">])</span>
+    <span class="n">tracker_uri</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"DMLC_TRACKER_URI"</span><span class="p">]</span>
+    <span class="n">tracker_port</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"DMLC_TRACKER_PORT"</span><span class="p">])</span>
+
+    <span class="c1"># Rank 0 starts the Rabit tracker (required for coordination).</span>
+    <span class="n">tracker</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">tracker</span> <span class="o">=</span> <span class="n">RabitTracker</span><span class="p">(</span>
+            <span class="n">host_ip</span><span class="o">=</span><span class="s2">"0.0.0.0"</span><span class="p">,</span> <span class="n">n_workers</span><span class="o">=</span><span class="n">world_size</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">tracker_port</span>
+        <span class="p">)</span>
+        <span class="n">tracker</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+
+    <span class="c1"># All workers connect to the tracker via the Collective communicator.</span>
+    <span class="k">with</span> <span class="n">coll</span><span class="o">.</span><span class="n">CommunicatorContext</span><span class="p">(</span>
+        <span class="n">dmlc_tracker_uri</span><span class="o">=</span><span class="n">tracker_uri</span><span class="p">,</span>
+        <span class="n">dmlc_tracker_port</span><span class="o">=</span><span class="n">tracker_port</span><span class="p">,</span>
+        <span class="n">dmlc_task_id</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">rank</span><span class="p">),</span>
+    <span class="p">):</span>
+        <span class="c1"># Generate synthetic classification data.</span>
+        <span class="c1"># In practice, each worker would load its own data shard.</span>
+        <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_classification</span><span class="p">(</span>
+            <span class="n">n_samples</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">n_informative</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+            <span class="n">n_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span> <span class="o">+</span> <span class="n">rank</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">X_train</span><span class="p">,</span> <span class="n">X_valid</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_valid</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+            <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># NOTE: DMatrix construction MUST be inside the communicator context</span>
+        <span class="c1"># because it involves cross-worker synchronization for quantization.</span>
+        <span class="c1">#</span>
+        <span class="c1"># Use QuantileDMatrix instead of DMatrix for the hist tree method</span>
+        <span class="c1"># (the default). QuantileDMatrix quantizes data on-the-fly, avoiding</span>
+        <span class="c1"># an intermediate dense copy and significantly reducing memory usage.</span>
+        <span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_train</span><span class="p">)</span>
+        <span class="c1"># Validation QuantileDMatrix must reference the training matrix</span>
+        <span class="c1"># so that the same quantile bins are reused.</span>
+        <span class="n">dvalid</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X_valid</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_valid</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="n">dtrain</span><span class="p">)</span>
+
+        <span class="c1"># Training parameters.</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"binary:logistic"</span><span class="p">,</span>
+            <span class="s2">"max_depth"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+            <span class="s2">"eta"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="s2">"eval_metric"</span><span class="p">:</span> <span class="s2">"logloss"</span><span class="p">,</span>
+        <span class="p">}</span>
+
+        <span class="c1"># Distributed training - workers synchronize histogram stats via collective ops.</span>
+        <span class="c1"># early_stopping_rounds activates early stopping based on the validation metric.</span>
+        <span class="c1"># verbose_eval=10 prints evaluation results every 10 rounds (rank 0 only).</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+            <span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span>
+            <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+            <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dvalid</span><span class="p">,</span> <span class="s2">"validation"</span><span class="p">)],</span>
+            <span class="n">early_stopping_rounds</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+            <span class="n">verbose_eval</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Note: early_stopping_rounds returns the *last* model, not the best.</span>
+        <span class="c1"># Use bst.best_iteration to slice the model to the best round.</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"best_iteration"</span><span class="p">):</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="p">[:</span> <span class="n">model</span><span class="o">.</span><span class="n">best_iteration</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+
+        <span class="c1"># Evaluate on validation set.</span>
+        <span class="n">preds</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dvalid</span><span class="p">)</span>
+        <span class="n">predictions</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">preds</span><span class="p">]</span>
+        <span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_valid</span><span class="p">,</span> <span class="n">predictions</span><span class="p">)</span>
+
+        <span class="c1"># Only perform logging and model saving from rank 0</span>
+        <span class="c1"># to avoid duplicate output and file write conflicts.</span>
+        <span class="k">if</span> <span class="n">coll</span><span class="o">.</span><span class="n">get_rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Validation Accuracy: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s2">"/workspace/xgboost_model.json"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Model saved to /workspace/xgboost_model.json"</span><span class="p">)</span>
+
+    <span class="c1"># Wait for tracker to finish (rank 0 only).</span>
+    <span class="k">if</span> <span class="n">tracker</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">tracker</span><span class="o">.</span><span class="n">wait_for</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="step-2-submit-the-training-job">
+<h4>Step 2: Submit the Training Job<a class="headerlink" href="kubernetes.html#step-2-submit-the-training-job" title="Link to this heading"></a></h4>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">TrainerClient</span></code> to submit the training function as a distributed job:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">kubeflow.trainer</span><span class="w"> </span><span class="kn">import</span> <span class="n">CustomTrainer</span><span class="p">,</span> <span class="n">TrainerClient</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">TrainerClient</span><span class="p">()</span>
+
+<span class="c1"># Submit a distributed XGBoost training job on 3 nodes.</span>
+<span class="n">job_name</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">trainer</span><span class="o">=</span><span class="n">CustomTrainer</span><span class="p">(</span>
+        <span class="n">func</span><span class="o">=</span><span class="n">xgboost_train_classification</span><span class="p">,</span>
+        <span class="n">num_nodes</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">resources_per_node</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="mi">3</span><span class="p">},</span>
+    <span class="p">),</span>
+    <span class="n">runtime</span><span class="o">=</span><span class="s2">"xgboost-distributed"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"TrainJob '</span><span class="si">{</span><span class="n">job_name</span><span class="si">}</span><span class="s2">' submitted"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For GPU training, include GPU resources:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">job_name</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">trainer</span><span class="o">=</span><span class="n">CustomTrainer</span><span class="p">(</span>
+        <span class="n">func</span><span class="o">=</span><span class="n">xgboost_train_classification</span><span class="p">,</span>
+        <span class="n">num_nodes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">resources_per_node</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"cpu"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+            <span class="s2">"gpu"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>  <span class="c1"># 4 GPUs per node → 8 total workers</span>
+        <span class="p">},</span>
+    <span class="p">),</span>
+    <span class="n">runtime</span><span class="o">=</span><span class="s2">"xgboost-distributed"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For GPU training, add <code class="docutils literal notranslate"><span class="pre">&quot;device&quot;:</span> <span class="pre">&quot;cuda&quot;</span></code> to the XGBoost <code class="docutils literal notranslate"><span class="pre">params</span></code> dictionary
+in your training function.</p>
+</div>
+</section>
+<section id="step-3-monitor-the-training-job">
+<h4>Step 3: Monitor the Training Job<a class="headerlink" href="kubernetes.html#step-3-monitor-the-training-job" title="Link to this heading"></a></h4>
+<p>Check the job status and view logs:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Wait for the job to start running.</span>
+<span class="n">client</span><span class="o">.</span><span class="n">wait_for_job_status</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">job_name</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="p">{</span><span class="s2">"Running"</span><span class="p">})</span>
+
+<span class="c1"># Check the steps (one per worker node).</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">get_job</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">job_name</span><span class="p">)</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Step: </span><span class="si">{</span><span class="n">step</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, Status: </span><span class="si">{</span><span class="n">step</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Stream logs from each worker node.</span>
+<span class="n">num_nodes</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_nodes</span><span class="p">):</span>
+    <span class="n">logs</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_job_logs</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">job_name</span><span class="p">,</span> <span class="n">follow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="sa">f</span><span class="s2">"node-</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Node </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> ==="</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">logs</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-clean-up">
+<h4>Step 4: Clean Up<a class="headerlink" href="kubernetes.html#step-4-clean-up" title="Link to this heading"></a></h4>
+<p>Delete the training job when it is finished:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">client</span><span class="o">.</span><span class="n">delete_job</span><span class="p">(</span><span class="n">job_name</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="using-kubectl-with-yaml">
+<h3>Using kubectl with YAML<a class="headerlink" href="kubernetes.html#using-kubectl-with-yaml" title="Link to this heading"></a></h3>
+<p>You can also create <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> resources directly using <code class="docutils literal notranslate"><span class="pre">kubectl</span></code>.</p>
+<section id="cpu-training-example">
+<h4>CPU Training Example<a class="headerlink" href="kubernetes.html#cpu-training-example" title="Link to this heading"></a></h4>
+<p>The following YAML creates a distributed XGBoost training job with 4 worker nodes:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trainer.kubeflow.org/v1alpha1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TrainJob</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xgboost-cpu-example</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">runtimeRef</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xgboost-distributed</span>
+<span class="w">  </span><span class="nt">trainer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/kubeflow/trainer/xgboost-runtime:latest</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">train.py</span>
+<span class="w">    </span><span class="nt">numNodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">    </span><span class="nt">resourcesPerNode</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">requests</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
+<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="s">"8Gi"</span>
+</pre></div>
+</div>
+<p>Apply the manifest:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>xgboost-cpu-trainjob.yaml
+</pre></div>
+</div>
+</section>
+<section id="gpu-training-example">
+<h4>GPU Training Example<a class="headerlink" href="kubernetes.html#gpu-training-example" title="Link to this heading"></a></h4>
+<p>For multi-node GPU training, specify GPU resources via <code class="docutils literal notranslate"><span class="pre">resourcesPerNode</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trainer.kubeflow.org/v1alpha1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TrainJob</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xgboost-gpu-example</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">runtimeRef</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xgboost-distributed</span>
+<span class="w">  </span><span class="nt">trainer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/kubeflow/trainer/xgboost-runtime:latest</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">train.py</span>
+<span class="w">    </span><span class="nt">numNodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">    </span><span class="nt">resourcesPerNode</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">limits</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">nvidia.com/gpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
+<span class="w">      </span><span class="nt">requests</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
+<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="s">"16Gi"</span>
+</pre></div>
+</div>
+<p>With this configuration, the runtime calculates <code class="docutils literal notranslate"><span class="pre">DMLC_NUM_WORKER</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">nodes</span> <span class="pre">×</span> <span class="pre">4</span> <span class="pre">GPUs</span> <span class="pre">=</span> <span class="pre">8</span></code>.
+Each GPU runs one XGBoost worker process.</p>
+</section>
+<section id="monitoring-with-kubectl">
+<h4>Monitoring with kubectl<a class="headerlink" href="kubernetes.html#monitoring-with-kubectl" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check TrainJob status.</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>trainjob<span class="w"> </span>xgboost-cpu-example
+
+<span class="c1"># View logs from a specific worker pod.</span>
+kubectl<span class="w"> </span>logs<span class="w"> </span>xgboost-cpu-example-node-0-0
+
+<span class="c1"># Delete the TrainJob.</span>
+kubectl<span class="w"> </span>delete<span class="w"> </span>trainjob<span class="w"> </span>xgboost-cpu-example
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="how-it-works">
+<h2>How It Works<a class="headerlink" href="kubernetes.html#how-it-works" title="Link to this heading"></a></h2>
+<p>This section provides additional implementation details for users who want to
+understand the runtime plugin internals.</p>
+<section id="xgboost-runtime-plugin">
+<h3>XGBoost Runtime Plugin<a class="headerlink" href="kubernetes.html#xgboost-runtime-plugin" title="Link to this heading"></a></h3>
+<p>The XGBoost runtime is implemented as a Go plugin in the Kubeflow Trainer controller
+(see <code class="docutils literal notranslate"><span class="pre">pkg/runtime/framework/plugins/xgboost/</span></code> in the Trainer repository). It
+implements two interfaces:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">EnforceMLPolicyPlugin</span></code>: Injects the <code class="docutils literal notranslate"><span class="pre">DMLC_*</span></code> environment variables (described
+in <a class="reference internal" href="kubernetes.html#environment-variables">Environment Variables</a>) and exposes container port <code class="docutils literal notranslate"><span class="pre">29500</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CustomValidationPlugin</span></code>: Rejects any <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> that manually sets reserved
+<code class="docutils literal notranslate"><span class="pre">DMLC_*</span></code> environment variables.</p></li>
+</ul>
+</section>
+<section id="tracker-discovery">
+<h3>Tracker Discovery<a class="headerlink" href="kubernetes.html#tracker-discovery" title="Link to this heading"></a></h3>
+<p>Workers discover the <code class="docutils literal notranslate"><span class="pre">RabitTracker</span></code> on rank-0 via a Kubernetes headless service.
+The <code class="docutils literal notranslate"><span class="pre">DMLC_TRACKER_URI</span></code> is constructed as:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;trainjob-name&gt;-node-0-0.&lt;trainjob-name&gt;
+</pre></div>
+</div>
+<p>For example, a <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> named <code class="docutils literal notranslate"><span class="pre">myjob</span></code> with 4 nodes creates pods:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>myjob-node-0-0   DMLC_TASK_ID=0   (Tracker + Worker)
+myjob-node-0-1   DMLC_TASK_ID=1   (Worker)
+myjob-node-0-2   DMLC_TASK_ID=2   (Worker)
+myjob-node-0-3   DMLC_TASK_ID=3   (Worker)
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Starting the tracker is the <strong>user’s responsibility</strong>. The runtime injects the
+environment variables, but the training code on rank-0 must call
+<code class="docutils literal notranslate"><span class="pre">RabitTracker(...).start()</span></code> before other workers can connect.</p>
+</div>
+</section>
+</section>
+<section id="best-practices">
+<h2>Best Practices<a class="headerlink" href="kubernetes.html#best-practices" title="Link to this heading"></a></h2>
+<p>This section covers practical tips for getting the most out of distributed XGBoost
+on Kubernetes.</p>
+<section id="use-quantiledmatrix-for-memory-efficiency">
+<h3>Use QuantileDMatrix for Memory Efficiency<a class="headerlink" href="kubernetes.html#use-quantiledmatrix-for-memory-efficiency" title="Link to this heading"></a></h3>
+<p>The default tree method is <code class="docutils literal notranslate"><span class="pre">hist</span></code> (<code class="docutils literal notranslate"><span class="pre">tree_method=&quot;auto&quot;</span></code> resolves to <code class="docutils literal notranslate"><span class="pre">hist</span></code>).
+When using <code class="docutils literal notranslate"><span class="pre">hist</span></code>, prefer <a class="reference internal" href="../python/python_api.html#xgboost.QuantileDMatrix" title="xgboost.QuantileDMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.QuantileDMatrix</span></code></a> over
+<a class="reference internal" href="../python/python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.DMatrix</span></code></a>. <code class="docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code> generates quantilized data directly
+from input, skipping the intermediate dense representation and significantly
+reducing memory consumption:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Standard DMatrix — loads data then quantizes (higher peak memory)</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_train</span><span class="p">)</span>
+
+<span class="c1"># QuantileDMatrix — quantizes on-the-fly (lower peak memory)</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_train</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When constructing a validation <code class="docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code>, always pass the training matrix
+as <code class="docutils literal notranslate"><span class="pre">ref</span></code> so XGBoost reuses the same quantile bins. Omitting <code class="docutils literal notranslate"><span class="pre">ref</span></code> for validation
+data may lead to inconsistent quantization and degraded model quality:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_train</span><span class="p">)</span>
+<span class="n">dvalid</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X_valid</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_valid</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="n">dtrain</span><span class="p">)</span>  <span class="c1"># correct</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code> was added in XGBoost 1.7.0. No explicit <code class="docutils literal notranslate"><span class="pre">tree_method</span></code>
+parameter is needed — the default <code class="docutils literal notranslate"><span class="pre">auto</span></code> already uses <code class="docutils literal notranslate"><span class="pre">hist</span></code>.</p>
+</div>
+</section>
+<section id="early-stopping">
+<h3>Early Stopping<a class="headerlink" href="kubernetes.html#early-stopping" title="Link to this heading"></a></h3>
+<p>Early stopping is activated by passing <code class="docutils literal notranslate"><span class="pre">early_stopping_rounds</span></code> to
+<a class="reference internal" href="../python/python_api.html#xgboost.train" title="xgboost.train"><code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.train()</span></code></a>. It requires at least one validation set in <code class="docutils literal notranslate"><span class="pre">evals</span></code>.
+Training stops if the validation metric does not improve for the specified number
+of consecutive rounds:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dvalid</span><span class="p">,</span> <span class="s2">"validation"</span><span class="p">)],</span>
+    <span class="n">early_stopping_rounds</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Early stopping works correctly in distributed mode — evaluation metrics are already
+synchronized across workers via the collective protocol.</p>
+<p><strong>Important</strong>: <code class="docutils literal notranslate"><span class="pre">xgb.train</span></code> with <code class="docutils literal notranslate"><span class="pre">early_stopping_rounds</span></code> returns the <strong>last</strong>
+model, not the best one. To get the best model, use model slicing:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># After training, slice to keep only rounds up to the best iteration.</span>
+<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"best_iteration"</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="p">[:</span> <span class="n">model</span><span class="o">.</span><span class="n">best_iteration</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Alternatively, use the <a class="reference internal" href="../python/python_api.html#xgboost.callback.EarlyStopping" title="xgboost.callback.EarlyStopping"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.callback.EarlyStopping</span></code></a> callback directly
+with <code class="docutils literal notranslate"><span class="pre">save_best=True</span></code> to automatically keep only the best model:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost.callback</span><span class="w"> </span><span class="kn">import</span> <span class="n">EarlyStopping</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dvalid</span><span class="p">,</span> <span class="s2">"validation"</span><span class="p">)],</span>
+    <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">EarlyStopping</span><span class="p">(</span><span class="n">rounds</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">save_best</span><span class="o">=</span><span class="kc">True</span><span class="p">)],</span>
+<span class="p">)</span>
+<span class="c1"># model now contains only the rounds up to the best iteration</span>
+</pre></div>
+</div>
+<p>When multiple evaluation datasets are provided in <code class="docutils literal notranslate"><span class="pre">evals</span></code>, the <strong>last</strong> entry
+is used for early stopping. When multiple <code class="docutils literal notranslate"><span class="pre">eval_metric</span></code> values are specified,
+the <strong>last</strong> metric is used.</p>
+</section>
+<section id="logging-in-distributed-mode">
+<h3>Logging in Distributed Mode<a class="headerlink" href="kubernetes.html#logging-in-distributed-mode" title="Link to this heading"></a></h3>
+<p>In distributed training, <code class="docutils literal notranslate"><span class="pre">print()</span></code> executes on every worker, producing duplicate
+log lines. To log from a single worker, guard with a rank check:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">collective</span> <span class="k">as</span> <span class="n">coll</span>
+
+<span class="k">with</span> <span class="n">coll</span><span class="o">.</span><span class="n">CommunicatorContext</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+    <span class="c1"># Print only from rank 0.</span>
+    <span class="k">if</span> <span class="n">coll</span><span class="o">.</span><span class="n">get_rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Training complete, best score: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">best_score</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.collective.communicator_print()</span></code> is an alternative that routes
+messages through the tracker rather than stdout. Note that it does <strong>not</strong> filter
+by rank — any worker that calls it will have its message printed by the tracker.
+It is primarily used internally (e.g., by <code class="docutils literal notranslate"><span class="pre">verbose_eval</span></code>, which adds its own
+rank-0 guard via <a class="reference internal" href="../python/python_api.html#xgboost.callback.EvaluationMonitor" title="xgboost.callback.EvaluationMonitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.callback.EvaluationMonitor</span></code></a>).</p>
+</section>
+<section id="setting-verbose-eval-for-production">
+<h3>Setting verbose_eval for Production<a class="headerlink" href="kubernetes.html#setting-verbose-eval-for-production" title="Link to this heading"></a></h3>
+<p>In distributed Kubernetes jobs, set <code class="docutils literal notranslate"><span class="pre">verbose_eval</span></code> to an integer rather than
+<code class="docutils literal notranslate"><span class="pre">True</span></code> to reduce log volume:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dvalid</span><span class="p">,</span> <span class="s2">"validation"</span><span class="p">)],</span>
+    <span class="n">verbose_eval</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>  <span class="c1"># print every 50 rounds instead of every round</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="checkpointing">
+<h3>Checkpointing<a class="headerlink" href="kubernetes.html#checkpointing" title="Link to this heading"></a></h3>
+<p>XGBoost provides a <a class="reference internal" href="../python/python_api.html#xgboost.callback.TrainingCheckPoint" title="xgboost.callback.TrainingCheckPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.callback.TrainingCheckPoint</span></code></a> callback that
+periodically saves model snapshots during training. The callback automatically
+saves only from rank 0 to avoid multiple workers writing to the same path:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost.callback</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrainingCheckPoint</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dvalid</span><span class="p">,</span> <span class="s2">"validation"</span><span class="p">)],</span>
+    <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">TrainingCheckPoint</span><span class="p">(</span>
+            <span class="n">directory</span><span class="o">=</span><span class="s2">"/workspace/checkpoints"</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"xgb_model"</span><span class="p">,</span>
+            <span class="n">interval</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>  <span class="c1"># save every 50 rounds</span>
+        <span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>XGBoost does not handle distributed file systems. The <code class="docutils literal notranslate"><span class="pre">directory</span></code> path must be
+writable from the rank-0 pod — for example, a Kubernetes
+<a class="reference external">PersistentVolumeClaim</a>
+mounted into the pod.</p>
+</div>
+<p>To resume training from a checkpoint, pass the saved model file via <code class="docutils literal notranslate"><span class="pre">xgb_model</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span>
+    <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">xgb_model</span><span class="o">=</span><span class="s2">"/workspace/checkpoints/xgb_model_200.ubj"</span><span class="p">,</span>  <span class="c1"># resume from round 200</span>
+    <span class="n">evals</span><span class="o">=</span><span class="p">[(</span><span class="n">dvalid</span><span class="p">,</span> <span class="s2">"validation"</span><span class="p">)],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="data-partitioning">
+<h3>Data Partitioning<a class="headerlink" href="kubernetes.html#data-partitioning" title="Link to this heading"></a></h3>
+<p>By default, each worker in a distributed XGBoost job holds a different subset of
+<strong>rows</strong> (horizontal partitioning). Only row-wise data split is supported. In this mode, each worker loads its
+own shard of the data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">coll</span><span class="o">.</span><span class="n">CommunicatorContext</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+    <span class="c1"># Each worker loads a different data shard based on its rank.</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="n">coll</span><span class="o">.</span><span class="n">get_rank</span><span class="p">()</span>
+    <span class="n">X_shard</span><span class="p">,</span> <span class="n">y_shard</span> <span class="o">=</span> <span class="n">load_data_shard</span><span class="p">(</span><span class="n">rank</span><span class="p">)</span>
+    <span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X_shard</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_shard</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Column-wise splitting has been removed; distributed training uses row-wise partitioning.</p>
+</section>
+<section id="rank-specific-logic">
+<h3>Rank-Specific Logic<a class="headerlink" href="kubernetes.html#rank-specific-logic" title="Link to this heading"></a></h3>
+<p>Use <a class="reference internal" href="../python/python_api.html#xgboost.collective.get_rank" title="xgboost.collective.get_rank"><code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.collective.get_rank()</span></code></a> and
+<a class="reference internal" href="../python/python_api.html#xgboost.collective.get_world_size" title="xgboost.collective.get_world_size"><code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.collective.get_world_size()</span></code></a> for rank-specific operations inside
+the communicator context:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">coll</span><span class="o">.</span><span class="n">CommunicatorContext</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">coll</span><span class="o">.</span><span class="n">get_rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s2">"/workspace/model.json"</span><span class="p">)</span>
+        <span class="c1"># Broadcast results to all workers if needed</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">coll</span><span class="o">.</span><span class="n">broadcast</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.collective.broadcast()</span></code> can broadcast any picklable Python object
+from one worker to all others. This is useful for sharing preprocessed metadata
+(e.g., label encoders, feature name lists) computed on rank 0.</p>
+</section>
+</section>
+<section id="common-issues-and-edge-cases">
+<h2>Common Issues and Edge Cases<a class="headerlink" href="kubernetes.html#common-issues-and-edge-cases" title="Link to this heading"></a></h2>
+<section id="reserved-environment-variables">
+<h3>Reserved Environment Variables<a class="headerlink" href="kubernetes.html#reserved-environment-variables" title="Link to this heading"></a></h3>
+<p>The runtime plugin rejects any <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> that manually sets the reserved <code class="docutils literal notranslate"><span class="pre">DMLC_*</span></code>
+environment variables (<code class="docutils literal notranslate"><span class="pre">DMLC_TRACKER_URI</span></code>, <code class="docutils literal notranslate"><span class="pre">DMLC_TRACKER_PORT</span></code>, <code class="docutils literal notranslate"><span class="pre">DMLC_TASK_ID</span></code>,
+<code class="docutils literal notranslate"><span class="pre">DMLC_NUM_WORKER</span></code>). If you set any of these in <code class="docutils literal notranslate"><span class="pre">spec.trainer.env</span></code>, the webhook
+will return a <code class="docutils literal notranslate"><span class="pre">Forbidden</span></code> error:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>spec.trainer.env[0]: Forbidden: DMLC_TRACKER_URI is reserved for the XGBoost runtime
+</pre></div>
+</div>
+<p>Remove the reserved variables from your <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> spec and let the runtime inject
+them automatically.</p>
+</section>
+<section id="no-environment-injection-when-trainer-is-nil">
+<h3>No Environment Injection When Trainer Is Nil<a class="headerlink" href="kubernetes.html#no-environment-injection-when-trainer-is-nil" title="Link to this heading"></a></h3>
+<p>If the <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> does not include a <code class="docutils literal notranslate"><span class="pre">spec.trainer</span></code> section, the XGBoost plugin
+skips environment variable injection entirely. The <code class="docutils literal notranslate"><span class="pre">DMLC_*</span></code> variables are only
+injected when <code class="docutils literal notranslate"><span class="pre">spec.trainer</span></code> is present and the runtime can locate the <code class="docutils literal notranslate"><span class="pre">node</span></code>
+container in the pod template. Ensure your <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code> includes the <code class="docutils literal notranslate"><span class="pre">trainer</span></code>
+field.</p>
+</section>
+<section id="resource-precedence-trainjob-overrides-runtime">
+<h3>Resource Precedence: TrainJob Overrides Runtime<a class="headerlink" href="kubernetes.html#resource-precedence-trainjob-overrides-runtime" title="Link to this heading"></a></h3>
+<p>When GPU resources are specified in both the <code class="docutils literal notranslate"><span class="pre">ClusterTrainingRuntime</span></code> template and
+the <code class="docutils literal notranslate"><span class="pre">TrainJob.spec.trainer.resourcesPerNode</span></code>, the <strong>TrainJob value takes precedence</strong>.
+This affects the <code class="docutils literal notranslate"><span class="pre">workersPerNode</span></code> calculation:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Runtime template: nvidia.com/gpu: 1  →  workersPerNode = 1
+TrainJob override: nvidia.com/gpu: 3  →  workersPerNode = 3  (this wins)
+</pre></div>
+</div>
+<p>If neither specifies GPU resources, <code class="docutils literal notranslate"><span class="pre">workersPerNode</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code> (CPU mode).</p>
+</section>
+<section id="gpu-device-ordinal-in-distributed-mode">
+<h3>GPU Device Ordinal in Distributed Mode<a class="headerlink" href="kubernetes.html#gpu-device-ordinal-in-distributed-mode" title="Link to this heading"></a></h3>
+<p>In distributed training, do <strong>not</strong> use <code class="docutils literal notranslate"><span class="pre">device=&quot;cuda:0&quot;</span></code> or any specific GPU ordinal
+in your XGBoost parameters. GPU device assignment is handled by the Kubernetes device
+plugin and the distributed framework. Use <code class="docutils literal notranslate"><span class="pre">device=&quot;cuda&quot;</span></code> instead:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Correct</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"device"</span><span class="p">:</span> <span class="s2">"cuda"</span><span class="p">,</span> <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">}</span>
+
+<span class="c1"># Wrong — will raise an error in distributed mode</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"device"</span><span class="p">:</span> <span class="s2">"cuda:0"</span><span class="p">,</span> <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"hist"</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="data-matrices-must-be-inside-communicatorcontext">
+<h3>Data Matrices Must Be Inside CommunicatorContext<a class="headerlink" href="kubernetes.html#data-matrices-must-be-inside-communicatorcontext" title="Link to this heading"></a></h3>
+<p>Constructing <code class="docutils literal notranslate"><span class="pre">xgb.DMatrix</span></code> or <code class="docutils literal notranslate"><span class="pre">xgb.QuantileDMatrix</span></code> outside the
+<code class="docutils literal notranslate"><span class="pre">CommunicatorContext</span></code> may appear to work with dense data, but the behavior is
+undefined. The constructor performs cross-worker synchronization for data shape
+validation and quantile sketching (needed by <code class="docutils literal notranslate"><span class="pre">tree_method=&quot;hist&quot;</span></code>). Always
+construct data matrices inside the context:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Wrong — data matrix outside context</span>
+<span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_train</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">coll</span><span class="o">.</span><span class="n">CommunicatorContext</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>  <span class="c1"># Undefined behavior</span>
+
+<span class="c1"># Correct — data matrix inside context</span>
+<span class="k">with</span> <span class="n">coll</span><span class="o">.</span><span class="n">CommunicatorContext</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+    <span class="n">dtrain</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">QuantileDMatrix</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_train</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">dtrain</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="single-node-defaults">
+<h3>Single-Node Defaults<a class="headerlink" href="kubernetes.html#single-node-defaults" title="Link to this heading"></a></h3>
+<p>If <code class="docutils literal notranslate"><span class="pre">numNodes</span></code> is not specified in the <code class="docutils literal notranslate"><span class="pre">TrainJob</span></code>, the runtime uses the default
+from the <code class="docutils literal notranslate"><span class="pre">ClusterTrainingRuntime</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code> for the <code class="docutils literal notranslate"><span class="pre">xgboost-distributed</span></code> runtime).
+A single-node job still goes through the full runtime pipeline — the <code class="docutils literal notranslate"><span class="pre">RabitTracker</span></code>
+is started on rank-0 (which is the only pod), and <code class="docutils literal notranslate"><span class="pre">DMLC_NUM_WORKER</span></code> is set to <code class="docutils literal notranslate"><span class="pre">1</span></code>.
+This is useful for testing your training function locally before scaling up.</p>
+</section>
+<section id="cpu-over-subscription">
+<h3>CPU Over-Subscription<a class="headerlink" href="kubernetes.html#cpu-over-subscription" title="Link to this heading"></a></h3>
+<p>By default, XGBoost uses all available CPU cores via OpenMP. In a Kubernetes pod,
+“available cores” is determined by cgroup limits set by the container runtime.
+If your pod specifies only CPU <strong>requests</strong> (no <strong>limits</strong>), the cgroup may not
+cap CPU usage, and XGBoost may attempt to use all cores on the node, causing
+contention with other pods.</p>
+<p>To avoid this, either:</p>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">nthread</span></code> in your XGBoost parameters to match your CPU request</p></li>
+<li><p>Set CPU <code class="docutils literal notranslate"><span class="pre">limits</span></code> (not just <code class="docutils literal notranslate"><span class="pre">requests</span></code>) in <code class="docutils literal notranslate"><span class="pre">resourcesPerNode</span></code> so the container
+runtime enforces a cgroup ceiling</p></li>
+</ul>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setting both requests and limits ensures XGBoost sees the correct core count</span>
+<span class="nt">resourcesPerNode</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">requests</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
+<span class="w">  </span><span class="nt">limits</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="support">
+<h2>Support<a class="headerlink" href="kubernetes.html#support" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>For issues related to the Kubeflow Trainer XGBoost runtime, open an issue on the
+<a class="reference external">Kubeflow Trainer repository</a>.</p></li>
+<li><p>For XGBoost-specific questions, see the
+<a class="reference external">XGBoost documentation</a>.</p></li>
+<li><p>The complete example notebook is available in the
+<a class="reference external">Kubeflow Trainer examples</a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rf.html" class="btn btn-neutral float-left" title="Random Forests(TM) in XGBoost" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dask.html" class="btn btn-neutral float-right" title="Distributed XGBoost with Dask" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

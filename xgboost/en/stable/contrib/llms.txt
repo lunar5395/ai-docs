@@ -1,0 +1,24 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [Contribute to XGBoost](index.html.md): XGBoost has been developed by community members. Everyone is welcome to contribute. We value all for...
+- [XGBoost Community Guideline](community.html.md): XGBoost adopts the Apache style model and governs by merit. We believe that it is important to creat...
+- [Donations](donate.html.md): DMLC/XGBoost has grown from a research project incubated in academia to one of the most widely used ...
+- [Coding Guideline](coding_guide.html.md): &gt; &#42; C++ Coding Guideline
+- [Consistency for Language Bindings](consistency.html.md): XGBoost has many different language bindings developed over the years, some are in the main reposito...
+- [Notes on packaging XGBoost’s Python package](python_packaging.html.md): &gt; ##### Contents
+- [Adding and running tests](unit_tests.html.md): A high-quality suite of tests is crucial in ensuring correctness and robustness of the codebase. Her...
+- [Documentation and Examples](docs.html.md): &gt; &#42; Documentation
+- [XGBoost Internal Feature Map](featuremap.html.md): The following is a reference to the features supported by XGBoost. It is not a beginner’s guide, but...
+- [Git Workflow Howtos](git_guide.html.md): &gt; &#42; How to resolve conflict with master
+- [XGBoost Release Policy](release.html.md): Starting from XGBoost 1.0.0, each XGBoost release will be versioned as &#91;MAJOR&#93;.&#91;FEATURE&#93;.&#91;MAINTENANC...
+- [Automated testing in XGBoost project](ci.html.md): This document collects tips for using the Continuous Integration (CI) service of the XGBoost
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

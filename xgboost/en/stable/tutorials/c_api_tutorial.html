@@ -1,0 +1,480 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="c_api_tutorial.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C API Tutorial &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="c_api_tutorial.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Text Input Format of DMatrix" href="input_format.html" />
+    <link rel="prev" title="Using XGBoost External Memory Version" href="external_memory.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/c_api_tutorial.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="c_api_tutorial.html#">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">C API Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="c-api-tutorial">
+<h1>C API Tutorial<a class="headerlink" href="c_api_tutorial.html#c-api-tutorial" title="Link to this heading"></a></h1>
+<p>In this tutorial, we are going to install XGBoost library &amp; configure the CMakeLists.txt file of our C/C++ application to link XGBoost library with our application. Later on, we will see some useful tips for using C API and code snippets as examples to use various functions available in C API to perform basic task like loading, training model &amp; predicting on test dataset. For API reference, please visit <a class="reference internal" href="../c.html"><span class="doc">XGBoost C Package</span></a></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="c_api_tutorial.html#requirements" id="id1">Requirements</a></p></li>
+<li><p><a class="reference internal" href="c_api_tutorial.html#install-xgboost-on-conda-environment" id="id2">Install XGBoost on conda environment</a></p></li>
+<li><p><a class="reference internal" href="c_api_tutorial.html#configure-cmakelist-txt-file-of-your-application-to-link-with-xgboost" id="id3">Configure CMakeList.txt file of your application to link with XGBoost</a></p></li>
+<li><p><a class="reference internal" href="c_api_tutorial.html#useful-tips-to-remember" id="id4">Useful Tips To Remember</a></p></li>
+<li><p><a class="reference internal" href="c_api_tutorial.html#sample-examples-along-with-code-snippet-to-use-c-api-functions" id="id5">Sample examples along with Code snippet to use C API functions</a></p></li>
+</ul>
+</nav>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="c_api_tutorial.html#requirements" title="Link to this heading"></a></h2>
+<p>Install CMake - Follow the <a class="reference external">cmake installation documentation</a> for instructions.
+Install Conda - Follow the <a class="reference external">conda installation  documentation</a> for instructions</p>
+</section>
+<section id="install-xgboost-on-conda-environment">
+<h2>Install XGBoost on conda environment<a class="headerlink" href="c_api_tutorial.html#install-xgboost-on-conda-environment" title="Link to this heading"></a></h2>
+<p>Run the following commands on your terminal. The below commands will install the XGBoost in your XGBoost folder of the repository cloned</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># clone the XGBoost repository &amp; its submodules</span>
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/dmlc/xgboost
+<span class="nb">cd</span><span class="w"> </span>xgboost
+<span class="c1"># Activate the Conda environment, into which we'll install XGBoost</span>
+conda<span class="w"> </span>activate<span class="w"> </span><span class="o">[</span>env_name<span class="o">]</span>
+<span class="c1"># Build the compiled version of XGBoost inside the build folder</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DCMAKE_INSTALL_PREFIX<span class="o">=</span><span class="nv">$CONDA_PREFIX</span>
+<span class="c1"># install XGBoost in your conda environment (usually under [your home directory]/miniconda3)</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>install
+</pre></div>
+</div>
+</section>
+<section id="configure-cmakelist-txt-file-of-your-application-to-link-with-xgboost">
+<h2>Configure CMakeList.txt file of your application to link with XGBoost<a class="headerlink" href="c_api_tutorial.html#configure-cmakelist-txt-file-of-your-application-to-link-with-xgboost" title="Link to this heading"></a></h2>
+<p>Here, we assume that your C++ application is using CMake for builds.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">find_package()</span></code> and <code class="docutils literal notranslate"><span class="pre">target_link_libraries()</span></code> in your application’s CMakeList.txt to link with the XGBoost library:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.18</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">your_project_name</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">C</span><span class="w"> </span><span class="s">CXX</span><span class="w"> </span><span class="s">VERSION</span><span class="w"> </span><span class="s">your_project_version</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">xgboost</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">add_executable</span><span class="p">(</span><span class="s">your_project_name</span><span class="w"> </span><span class="s">/path/to/project_file.c</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">your_project_name</span><span class="w"> </span><span class="s">xgboost::xgboost</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To ensure that CMake can locate the XGBoost library, supply <code class="docutils literal notranslate"><span class="pre">-DCMAKE_PREFIX_PATH=$CONDA_PREFIX</span></code> argument when invoking CMake. This option instructs CMake to locate the XGBoost library in <code class="docutils literal notranslate"><span class="pre">$CONDA_PREFIX</span></code>, which is where your Conda environment is located.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Activate the Conda environment where we previously installed XGBoost</span>
+conda<span class="w"> </span>activate<span class="w"> </span><span class="o">[</span>env_name<span class="o">]</span>
+<span class="c1"># Invoke CMake with CMAKE_PREFIX_PATH</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DCMAKE_PREFIX_PATH<span class="o">=</span><span class="nv">$CONDA_PREFIX</span>
+<span class="c1"># Build your application</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build
+</pre></div>
+</div>
+</section>
+<section id="useful-tips-to-remember">
+<h2>Useful Tips To Remember<a class="headerlink" href="c_api_tutorial.html#useful-tips-to-remember" title="Link to this heading"></a></h2>
+<p>Below are some useful tips while using C API:</p>
+<ol class="arabic simple">
+<li><p>Error handling: Always check the return value of the C API functions.</p></li>
+</ol>
+<ol class="loweralpha simple">
+<li><p>In a C application: Use the following macro to guard all calls to XGBoost’s C API functions. The macro prints all the error/ exception occurred:</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="cp">#define safe_xgboost(call) {  \</span>
+<span class="linenos">2</span><span class="cp">  int err = (call); \</span>
+<span class="linenos">3</span><span class="cp">  if (err != 0) { \</span>
+<span class="linenos">4</span><span class="cp">    fprintf(stderr, "%s:%d: error in %s: %s\n", __FILE__, __LINE__, #call, XGBGetLastError());  \</span>
+<span class="linenos">5</span><span class="cp">    exit(1); \</span>
+<span class="linenos">6</span><span class="cp">  } \</span>
+<span class="linenos">7</span><span class="cp">}</span>
+</pre></div>
+</div>
+<p>In your application, wrap all C API function calls with the macro as follows:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">DMatrixHandle</span><span class="w"> </span><span class="n">train</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="s">"{</span><span class="se">\"</span><span class="s">uri</span><span class="se">\"</span><span class="s">: </span><span class="se">\"</span><span class="s">/path/to/training/dataset?format=libsvm</span><span class="se">\"</span><span class="s">, </span><span class="se">\"</span><span class="s">silent</span><span class="se">\"</span><span class="s">: 0}"</span><span class="p">;</span>
+<span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGDMatrixCreateFromURI</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">train</span><span class="p">));</span>
+</pre></div>
+</div>
+<ol class="loweralpha simple" start="2">
+<li><p>In a C++ application: modify the macro <code class="docutils literal notranslate"><span class="pre">safe_xgboost</span></code> to throw an exception upon an error.</p></li>
+</ol>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="cp">#define safe_xgboost(call) {  \</span>
+<span class="linenos">2</span><span class="cp">  int err = (call); \</span>
+<span class="linenos">3</span><span class="cp">  if (err != 0) { \</span>
+<span class="linenos">4</span><span class="cp">    throw std::runtime_error(std::string(__FILE__) + ":" + std::to_string(__LINE__) + \</span>
+<span class="linenos">5</span><span class="cp">                        ": error in " + #call + ":" + XGBGetLastError());  \</span>
+<span class="linenos">6</span><span class="cp">  } \</span>
+<span class="linenos">7</span><span class="cp">}</span>
+</pre></div>
+</div>
+<ol class="loweralpha simple" start="3">
+<li><p>Assertion technique: It works both in C/ C++. If expression evaluates to 0 (false), then the expression, source code filename, and line number are sent to the standard error, and then abort() function is called. It can be used to test assumptions made by you in the code.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">DMatrixHandle</span><span class="w"> </span><span class="n">dmat</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="s">"{</span><span class="se">\"</span><span class="s">uri</span><span class="se">\"</span><span class="s">: </span><span class="se">\"</span><span class="s">training_data.libsvm?format=libsvm</span><span class="se">\"</span><span class="s">, </span><span class="se">\"</span><span class="s">silent</span><span class="se">\"</span><span class="s">: 0}"</span><span class="p">;</span>
+<span class="n">assert</span><span class="p">(</span><span class="n">XGDMatrixCreateFromURI</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dmat</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Always remember to free the allocated space by BoosterHandle &amp; DMatrixHandle appropriately:</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;assert.h&gt;</span>
+<span class="linenos"> 2</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="linenos"> 3</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<span class="linenos"> 4</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xgboost/c_api.h&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 7</span><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">silent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="n">BoosterHandle</span><span class="w"> </span><span class="n">booster</span><span class="p">;</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="w">  </span><span class="c1">// do something with booster</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="w">  </span><span class="c1">//free the memory</span>
+<span class="linenos">14</span><span class="w">  </span><span class="n">XGBoosterFree</span><span class="p">(</span><span class="n">booster</span><span class="p">);</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="w">  </span><span class="n">DMatrixHandle</span><span class="w"> </span><span class="n">DMatrixHandle_param</span><span class="p">;</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="w">  </span><span class="c1">// do something with DMatrixHandle_param</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="w">  </span><span class="c1">// free the memory</span>
+<span class="linenos">21</span><span class="w">  </span><span class="n">XGDMatrixFree</span><span class="p">(</span><span class="n">DMatrixHandle_param</span><span class="p">);</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">24</span><span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>For tree models, it is important to use consistent data formats during training and scoring/ predicting otherwise it will result in wrong outputs.
+Example if we our training data is in <code class="docutils literal notranslate"><span class="pre">dense</span> <span class="pre">matrix</span></code> format then your prediction dataset should also be a <code class="docutils literal notranslate"><span class="pre">dense</span> <span class="pre">matrix</span></code> or if training in <code class="docutils literal notranslate"><span class="pre">libsvm</span></code> format then dataset for prediction should also be in <code class="docutils literal notranslate"><span class="pre">libsvm</span></code> format.</p></li>
+<li><p>Always use strings for setting values to the parameters in booster handle object. The parameter value can be of any data type (e.g. int, char, float, double, etc), but they should always be encoded as strings.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">BoosterHandle</span><span class="w"> </span><span class="n">booster</span><span class="p">;</span>
+<span class="n">XGBoosterSetParam</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="s">"parameter_name"</span><span class="p">,</span><span class="w"> </span><span class="s">"0.1"</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="sample-examples-along-with-code-snippet-to-use-c-api-functions">
+<h2>Sample examples along with Code snippet to use C API functions<a class="headerlink" href="c_api_tutorial.html#sample-examples-along-with-code-snippet-to-use-c-api-functions" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>If the dataset is available in a file, it can be loaded into a <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code> object using
+<a class="reference internal" href="../c.html#_CPPv422XGDMatrixCreateFromURIPKcP13DMatrixHandle" title="XGDMatrixCreateFromURI"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGDMatrixCreateFromURI()</span></code></a>.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">DMatrixHandle</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w"> </span><span class="c1">// handle to DMatrix</span>
+<span class="linenos">2</span><span class="c1">// Load the data from file &amp; store it in data variable of DMatrixHandle datatype</span>
+<span class="linenos">3</span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="w"> </span><span class="o">=</span>
+<span class="linenos">4</span><span class="w">    </span><span class="s">"{</span><span class="se">\"</span><span class="s">uri</span><span class="se">\"</span><span class="s">: </span><span class="se">\"</span><span class="s">/path/to/file/filename?format=libsvm</span><span class="se">\"</span><span class="s">, </span><span class="se">\"</span><span class="s">silent</span><span class="se">\"</span><span class="s">: 0}"</span><span class="p">;</span>
+<span class="linenos">5</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGDMatrixCreateFromURI</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">data</span><span class="p">));</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>You can also create a <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code> object from a 2D Matrix using the <a class="reference internal" href="../c.html#_CPPv422XGDMatrixCreateFromMatPKf9bst_ulong9bst_ulongfP13DMatrixHandle" title="XGDMatrixCreateFromMat"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGDMatrixCreateFromMat()</span></code></a></p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// 1D matrix</span>
+<span class="linenos"> 2</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">data1</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="c1">// 2D matrix</span>
+<span class="linenos"> 5</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ROWS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">COLS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="linenos"> 6</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">data2</span><span class="p">[</span><span class="n">ROWS</span><span class="p">][</span><span class="n">COLS</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="linenos"> 7</span><span class="n">DMatrixHandle</span><span class="w"> </span><span class="n">dmatrix1</span><span class="p">,</span><span class="w"> </span><span class="n">dmatrix2</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="c1">// Pass the matrix, no of rows &amp; columns contained in the matrix variable</span>
+<span class="linenos"> 9</span><span class="c1">// here '0' represents the missing value in the matrix dataset</span>
+<span class="linenos">10</span><span class="c1">// dmatrix variable will contain the created DMatrix using it</span>
+<span class="linenos">11</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGDMatrixCreateFromMat</span><span class="p">(</span><span class="n">data1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dmatrix</span><span class="p">));</span>
+<span class="linenos">12</span><span class="c1">// here -1 represents the missing value in the matrix dataset</span>
+<span class="linenos">13</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGDMatrixCreateFromMat</span><span class="p">(</span><span class="n">data2</span><span class="p">,</span><span class="w"> </span><span class="n">ROWS</span><span class="p">,</span><span class="w"> </span><span class="n">COLS</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dmatrix2</span><span class="p">));</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Create a Booster object for training &amp; testing on dataset using <a class="reference internal" href="../c.html#_CPPv415XGBoosterCreateA_K13DMatrixHandle9bst_ulongP13BoosterHandle" title="XGBoosterCreate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterCreate()</span></code></a></p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">BoosterHandle</span><span class="w"> </span><span class="n">booster</span><span class="p">;</span>
+<span class="linenos">2</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">eval_dmats_size</span><span class="p">;</span>
+<span class="linenos">3</span><span class="c1">// We assume that training and test data have been loaded into 'train' and 'test'</span>
+<span class="linenos">4</span><span class="n">DMatrixHandle</span><span class="w"> </span><span class="n">eval_dmats</span><span class="p">[</span><span class="n">eval_dmats_size</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">train</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="p">};</span>
+<span class="linenos">5</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterCreate</span><span class="p">(</span><span class="n">eval_dmats</span><span class="p">,</span><span class="w"> </span><span class="n">eval_dmats_size</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">booster</span><span class="p">));</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>For each <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code> object, set the labels using <a class="reference internal" href="../c.html#_CPPv421XGDMatrixSetFloatInfo13DMatrixHandlePKcPKf9bst_ulong" title="XGDMatrixSetFloatInfo"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGDMatrixSetFloatInfo()</span></code></a>. Later you can access the label using <a class="reference internal" href="../c.html#_CPPv421XGDMatrixGetFloatInfoK13DMatrixHandlePKcP9bst_ulongPPKf" title="XGDMatrixGetFloatInfo"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGDMatrixGetFloatInfo()</span></code></a>.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ROWS</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">COLS</span><span class="o">=</span><span class="mi">3</span><span class="p">;</span>
+<span class="linenos"> 2</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">ROWS</span><span class="p">][</span><span class="n">COLS</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="linenos"> 3</span><span class="n">DMatrixHandle</span><span class="w"> </span><span class="n">dmatrix</span><span class="p">;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGDMatrixCreateFromMat</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">ROWS</span><span class="p">,</span><span class="w"> </span><span class="n">COLS</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dmatrix</span><span class="p">));</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="c1">// variable to store labels for the dataset created from above matrix</span>
+<span class="linenos"> 8</span><span class="kt">float</span><span class="w"> </span><span class="n">labels</span><span class="p">[</span><span class="n">ROWS</span><span class="p">];</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">ROWS</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">11</span><span class="w">  </span><span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="linenos">12</span><span class="p">}</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="c1">// Loading the labels</span>
+<span class="linenos">15</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGDMatrixSetFloatInfo</span><span class="p">(</span><span class="n">dmatrix</span><span class="p">,</span><span class="w"> </span><span class="s">"label"</span><span class="p">,</span><span class="w"> </span><span class="n">labels</span><span class="p">,</span><span class="w"> </span><span class="n">ROWS</span><span class="p">));</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="c1">// reading the labels and store the length of the result</span>
+<span class="linenos">18</span><span class="n">bst_ulong</span><span class="w"> </span><span class="n">result_len</span><span class="p">;</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="c1">// labels result</span>
+<span class="linenos">21</span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="p">;</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGDMatrixGetFloatInfo</span><span class="p">(</span><span class="n">dmatrix</span><span class="p">,</span><span class="w"> </span><span class="s">"label"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result_len</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">));</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span><span class="k">for</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">result_len</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">26</span><span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"label[%i] = %f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="linenos">27</span><span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>Set the parameters for the <code class="docutils literal notranslate"><span class="pre">Booster</span></code> object according to the requirement using <a class="reference internal" href="../c.html#_CPPv417XGBoosterSetParam13BoosterHandlePKcPKc" title="XGBoosterSetParam"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterSetParam()</span></code></a> . Check out the full list of parameters available <a class="reference internal" href="../parameter.html"><span class="doc">here</span></a> .</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">BoosterHandle</span><span class="w"> </span><span class="n">booster</span><span class="p">;</span>
+<span class="linenos">2</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterSetParam</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="s">"booster"</span><span class="p">,</span><span class="w"> </span><span class="s">"gblinear"</span><span class="p">));</span>
+<span class="linenos">3</span><span class="c1">// default max_depth =6</span>
+<span class="linenos">4</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterSetParam</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="s">"max_depth"</span><span class="p">,</span><span class="w"> </span><span class="s">"3"</span><span class="p">));</span>
+<span class="linenos">5</span><span class="c1">// default eta  = 0.3</span>
+<span class="linenos">6</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterSetParam</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="s">"eta"</span><span class="p">,</span><span class="w"> </span><span class="s">"0.1"</span><span class="p">));</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="6">
+<li><p>Train &amp; evaluate the model using <a class="reference internal" href="../c.html#_CPPv422XGBoosterUpdateOneIter13BoosterHandlei13DMatrixHandle" title="XGBoosterUpdateOneIter"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterUpdateOneIter()</span></code></a> and <a class="reference internal" href="../c.html#_CPPv420XGBoosterEvalOneIter13BoosterHandleiA_13DMatrixHandleA_PKc9bst_ulongPPKc" title="XGBoosterEvalOneIter"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterEvalOneIter()</span></code></a> respectively.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_iterations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="linenos"> 2</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">eval_names</span><span class="p">[</span><span class="n">eval_dmats_size</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"train"</span><span class="p">,</span><span class="w"> </span><span class="s">"test"</span><span class="p">};</span>
+<span class="linenos"> 3</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">eval_result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">num_of_iterations</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 6</span><span class="w">  </span><span class="c1">// Update the model performance for each iteration</span>
+<span class="linenos"> 7</span><span class="w">  </span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterUpdateOneIter</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">train</span><span class="p">));</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="c1">// Give the statistics for the learner for training &amp; testing dataset in terms of error after each iteration</span>
+<span class="linenos">10</span><span class="w">  </span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterEvalOneIter</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">eval_dmats</span><span class="p">,</span><span class="w"> </span><span class="n">eval_names</span><span class="p">,</span><span class="w"> </span><span class="n">eval_dmats_size</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">eval_result</span><span class="p">));</span>
+<span class="linenos">11</span><span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">eval_result</span><span class="p">);</span>
+<span class="linenos">12</span><span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For customized loss function, use <a class="reference internal" href="../c.html#_CPPv421XGBoosterBoostOneIter13BoosterHandle13DMatrixHandlePfPf9bst_ulong" title="XGBoosterBoostOneIter"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterBoostOneIter()</span></code></a> instead and manually specify the gradient and 2nd order gradient.</p>
+</div>
+<ol class="arabic simple" start="7">
+<li><p>Predict the result on a test set using <a class="reference internal" href="../c.html#_CPPv427XGBoosterPredictFromDMatrix13BoosterHandle13DMatrixHandlePKcPPK9bst_ulongP9bst_ulongPPKf" title="XGBoosterPredictFromDMatrix"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterPredictFromDMatrix()</span></code></a></p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">config</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="s">"{</span><span class="se">\"</span><span class="s">training</span><span class="se">\"</span><span class="s">: false, </span><span class="se">\"</span><span class="s">type</span><span class="se">\"</span><span class="s">: 0, "</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="s">"</span><span class="se">\"</span><span class="s">iteration_begin</span><span class="se">\"</span><span class="s">: 0, </span><span class="se">\"</span><span class="s">iteration_end</span><span class="se">\"</span><span class="s">: 0, </span><span class="se">\"</span><span class="s">strict_shape</span><span class="se">\"</span><span class="s">: false}"</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="cm">/* Shape of output prediction */</span>
+<span class="linenos"> 5</span><span class="kt">uint64_t</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">out_shape</span><span class="p">;</span>
+<span class="linenos"> 6</span><span class="cm">/* Dimension of output prediction */</span>
+<span class="linenos"> 7</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">out_dim</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="cm">/* Pointer to a thread local contiguous array, assigned in prediction function. */</span>
+<span class="linenos"> 9</span><span class="kt">float</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">out_result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="linenos">10</span><span class="n">safe_xgboost</span><span class="p">(</span>
+<span class="linenos">11</span><span class="w">    </span><span class="n">XGBoosterPredictFromDMatrix</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">dmatrix</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_shape</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_dim</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_result</span><span class="p">));</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">output_length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="linenos">14</span><span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"prediction[%i] = %f </span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">output_result</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="linenos">15</span><span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="8">
+<li><p>Get the number of features in your dataset using <a class="reference internal" href="../c.html#_CPPv422XGBoosterGetNumFeature13BoosterHandleP9bst_ulong" title="XGBoosterGetNumFeature"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterGetNumFeature()</span></code></a>.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">bst_ulong</span><span class="w"> </span><span class="n">num_of_features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="c1">// Assuming booster variable of type BoosterHandle is already declared</span>
+<span class="linenos">4</span><span class="c1">// and dataset is loaded and trained on booster</span>
+<span class="linenos">5</span><span class="c1">// storing the results in num_of_features variable</span>
+<span class="linenos">6</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterGetNumFeature</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">num_of_features</span><span class="p">));</span>
+<span class="linenos">7</span>
+<span class="linenos">8</span><span class="c1">// Printing number of features by type conversion of num_of_features variable from bst_ulong to unsigned long</span>
+<span class="linenos">9</span><span class="n">printf</span><span class="p">(</span><span class="s">"num_feature: %lu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)(</span><span class="n">num_of_features</span><span class="p">));</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="9">
+<li><p>Save the model using <a class="reference internal" href="../c.html#_CPPv418XGBoosterSaveModel13BoosterHandlePKc" title="XGBoosterSaveModel"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterSaveModel()</span></code></a></p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">BoosterHandle</span><span class="w"> </span><span class="n">booster</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">model_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/path/of/model.json"</span><span class="p">;</span>
+<span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterSaveModel</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">model_path</span><span class="p">));</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="10">
+<li><p>Load the model using <a class="reference internal" href="../c.html#_CPPv418XGBoosterLoadModel13BoosterHandlePKc" title="XGBoosterLoadModel"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterLoadModel()</span></code></a></p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">BoosterHandle</span><span class="w"> </span><span class="n">booster</span><span class="p">;</span>
+<span class="linenos"> 2</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">model_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/path/of/model.json"</span><span class="p">;</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="c1">// create booster handle first</span>
+<span class="linenos"> 5</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterCreate</span><span class="p">(</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">booster</span><span class="p">));</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="c1">// set the model parameters here</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="c1">// load model</span>
+<span class="linenos">10</span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterLoadModel</span><span class="p">(</span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">model_path</span><span class="p">));</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="c1">// predict the model here</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="11">
+<li><p>Free all the internal structure used in your code using <a class="reference internal" href="../c.html#_CPPv413XGDMatrixFree13DMatrixHandle" title="XGDMatrixFree"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGDMatrixFree()</span></code></a> and <a class="reference internal" href="../c.html#_CPPv413XGBoosterFree13BoosterHandle" title="XGBoosterFree"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">XGBoosterFree()</span></code></a>. This step is important to prevent memory leak.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGDMatrixFree</span><span class="p">(</span><span class="n">dmatrix</span><span class="p">));</span>
+<span class="n">safe_xgboost</span><span class="p">(</span><span class="n">XGBoosterFree</span><span class="p">(</span><span class="n">booster</span><span class="p">));</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="external_memory.html" class="btn btn-neutral float-left" title="Using XGBoost External Memory Version" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="input_format.html" class="btn btn-neutral float-right" title="Text Input Format of DMatrix" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

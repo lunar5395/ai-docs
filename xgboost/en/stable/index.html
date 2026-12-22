@@ -1,0 +1,259 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="index.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XGBoost Documentation &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="index.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c1362a89"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation Guide" href="install.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html#">
+            
+              <img src="../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html#">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">XGBoost Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xgboost-documentation">
+<h1>XGBoost Documentation<a class="headerlink" href="index.html#xgboost-documentation" title="Link to this heading"></a></h1>
+<p><strong>XGBoost</strong> is an optimized distributed gradient boosting library designed to be highly <strong>efficient</strong>, <strong>flexible</strong> and <strong>portable</strong>.
+It implements machine learning algorithms under the <a class="reference external">Gradient Boosting</a> framework.
+XGBoost provides a parallel tree boosting (also known as GBDT, GBM) that solve many data science problems in a fast and accurate way.
+The same code runs on major distributed environment (Hadoop, SGE, MPI) and can solve problems beyond billions of examples.</p>
+<section id="contents">
+<h2>Contents<a class="headerlink" href="index.html#contents" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">XGBoost Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python/index.html">Python Package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="python/python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python/sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python/python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python/data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python/callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python/examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python/dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python/survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python/rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="R-package/index.html">R Package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="R-package/xgboost_introduction.html">XGBoost for R introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="R-package/xgboostfromJSON.html">XGBoost from JSON</a></li>
+<li class="toctree-l2"><a class="reference internal" href="R-package/migration_guide.html">Migrating code from previous XGBoost versions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="R-package/index_base.html">Handling of indexable elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="R-package/adding_parameters.html">Developer guide: parameters from core library</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jvm/index.html">JVM Package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jvm/java_intro.html">Getting Started with XGBoost4J</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jvm/xgboost4j_spark_tutorial.html">XGBoost4J-Spark Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jvm/xgboost4j_spark_gpu_tutorial.html">XGBoost4J-Spark-GPU Tutorial</a></li>
+<li class="toctree-l2"><a class="reference external">Code Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jvm/api.html">API docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jvm/xgboost_spark_migration.html">How to migrate to XGBoost-Spark jvm 3.x</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib/index.html">Contribute to XGBoost</a><ul>
+<li class="toctree-l2"><a class="reference internal">Community Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal">Donations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/coding_guide.html">Coding Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/consistency.html">Consistency for Language Bindings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/python_packaging.html">Notes on packaging XGBoost’s Python package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/unit_tests.html">Adding and running tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/docs.html">Docs and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/featuremap.html">XGBoost Internal Feature Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/git_guide.html">Git Workflow Howtos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/release.html">XGBoost Release Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contrib/ci.html">Automated testing in XGBoost project</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changes/index.html">Release Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.5.0.html">3.5.0 (Dec 18, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.4.0.html">3.4.1 Patch Release (Aug 14, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.4.0.html#aug-4-2026">3.4.0 (Aug 4, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.3.0.html">3.3.0 (Jun 17, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.2.0.html">3.2.0 (Feb 9, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.1.0.html">3.1.3 Patch Release (Jan 8, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.1.0.html#patch-release-nov-20-2025">3.1.2 Patch Release (Nov 20, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.1.0.html#patch-release-oct-22-2025">3.1.1 Patch Release (Oct 22, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.1.0.html#sep-22-2025">3.1.0 (Sep 22, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.0.0.html">3.0.3 Patch Release (Jul 30, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.0.0.html#patch-release-may-25-2025">3.0.2 Patch Release (May 25, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.0.0.html#patch-release-may-13-2025">3.0.1 Patch Release (May 13, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v3.0.0.html#feb-27-2025">3.0.0 (Feb 27, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v2.1.0.html">2.1.4 Patch Release (Feb 6, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v2.1.0.html#patch-release-nov-26-2024">2.1.3 Patch Release (Nov 26, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v2.1.0.html#patch-release-oct-23-2024">2.1.2 Patch Release (Oct 23, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v2.1.0.html#patch-release-jul-31-2024">2.1.1 Patch Release (Jul 31, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changes/v2.1.0.html#jun-20-2024">2.1.0 (Jun 20, 2024)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-right" title="Installation Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['xgb_5fdll_2076',['XGB_DLL',['../c__api_8h.html#a870e7e5793a32cdbe253c0849e125cbb',1,'c_api.h']]],
+  ['xgb_5fextern_5fc_2077',['XGB_EXTERN_C',['../c__api_8h.html#a248de8cfec7adffba2cd10131c7b60db',1,'c_api.h']]],
+  ['xgboost_5falignas_2078',['XGBOOST_ALIGNAS',['../base_8h.html#a455230ce10c8848604d32ac8f0d0394f',1,'base.h']]],
+  ['xgboost_5fcheck_5fsys_5fcall_2079',['xgboost_CHECK_SYS_CALL',['../socket_8h.html#a81c2e0c21a0368edcc2fcf0e7a13d926',1,'socket.h']]],
+  ['xgboost_5fdev_5finline_2080',['XGBOOST_DEV_INLINE',['../base_8h.html#ada5a2a11e251a35fb590ac7552e639f4',1,'base.h']]],
+  ['xgboost_5fdevice_2081',['XGBOOST_DEVICE',['../base_8h.html#aa33073da721ea3d200c808d1bf4b6099',1,'base.h']]],
+  ['xgboost_5fexpect_2082',['XGBOOST_EXPECT',['../base_8h.html#a004492d19530e3041e1284518a46e29b',1,'base.h']]],
+  ['xgboost_5fhost_5fdev_5finline_2083',['XGBOOST_HOST_DEV_INLINE',['../base_8h.html#ae04eb5c50327b4daefed85a75982bb4c',1,'base.h']]],
+  ['xgboost_5flog_5fwith_5ftime_2084',['XGBOOST_LOG_WITH_TIME',['../base_8h.html#a67f23a1f12343c36c685671aaec729d9',1,'base.h']]],
+  ['xgboost_5fregister_5fgbm_2085',['XGBOOST_REGISTER_GBM',['../gbm_8h.html#a9db692c93b2359817a1e0a787476a7c3',1,'gbm.h']]],
+  ['xgboost_5fregister_5flinear_5fupdater_2086',['XGBOOST_REGISTER_LINEAR_UPDATER',['../linear__updater_8h.html#aabcddb06b5aade2ebbc594e2ea3c1e73',1,'linear_updater.h']]],
+  ['xgboost_5fregister_5fmetric_2087',['XGBOOST_REGISTER_METRIC',['../metric_8h.html#a8b4d51cda0a3c27fc0fb65de36eaace3',1,'metric.h']]],
+  ['xgboost_5fregister_5fobjective_2088',['XGBOOST_REGISTER_OBJECTIVE',['../objective_8h.html#a285f7f37a54f2ccd8539e4abc2b0da30',1,'objective.h']]],
+  ['xgboost_5fregister_5ftree_5fupdater_2089',['XGBOOST_REGISTER_TREE_UPDATER',['../tree__updater_8h.html#a88be05f0acfc0dcd0b73ccf01117fc6a',1,'tree_updater.h']]],
+  ['xgboost_5frestrict_2090',['XGBOOST_RESTRICT',['../base_8h.html#aa81462e498efbdd79837707e6813478b',1,'base.h']]],
+  ['xgboost_5fstrict_5fr_5fmode_2091',['XGBOOST_STRICT_R_MODE',['../base_8h.html#ae71e501c433e43c3015ab31a6bbc1942',1,'base.h']]],
+  ['xgboost_5fver_5fmajor_2092',['XGBOOST_VER_MAJOR',['../version__config_8h.html#ad30b76177ea49933f81306fbdb80752f',1,'version_config.h']]],
+  ['xgboost_5fver_5fminor_2093',['XGBOOST_VER_MINOR',['../version__config_8h.html#abd2ff6f54f4e5a32dd017274773acc49',1,'version_config.h']]],
+  ['xgboost_5fver_5fpatch_2094',['XGBOOST_VER_PATCH',['../version__config_8h.html#aa3b8942defdadfd266206697d463fa6a',1,'version_config.h']]]
+];

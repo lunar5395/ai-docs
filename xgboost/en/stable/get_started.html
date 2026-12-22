@@ -1,0 +1,231 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="get_started.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Started with XGBoost &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="get_started.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c1362a89"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="XGBoost Tutorials" href="tutorials/index.html" />
+    <link rel="prev" title="Building From Source" href="build.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/get_started.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build.html">Building From Source</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="get_started.html#">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Get Started with XGBoost</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="get-started-with-xgboost">
+<h1>Get Started with XGBoost<a class="headerlink" href="get_started.html#get-started-with-xgboost" title="Link to this heading"></a></h1>
+<p>This is a quick start tutorial showing snippets for you to quickly try out XGBoost
+on the demo dataset on a binary classification task.</p>
+<section id="links-to-other-helpful-resources">
+<h2>Links to Other Helpful Resources<a class="headerlink" href="get_started.html#links-to-other-helpful-resources" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>See <a class="reference internal" href="install.html"><span class="doc">Installation Guide</span></a> on how to install XGBoost.</p></li>
+<li><p>See <a class="reference internal" href="tutorials/input_format.html"><span class="doc">Text Input Format</span></a> on using text format for specifying training/testing data.</p></li>
+<li><p>See <a class="reference internal" href="tutorials/index.html"><span class="doc">Tutorials</span></a> for tips and tutorials.</p></li>
+<li><p>See <a class="reference external">Learning to use XGBoost by Examples</a> for more code examples.</p></li>
+</ul>
+</section>
+<section id="python">
+<h2>Python<a class="headerlink" href="get_started.html#python" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">XGBClassifier</span>
+<span class="c1"># read data</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_iris</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">load_iris</span><span class="p">()</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'data'</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s1">'target'</span><span class="p">],</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">.2</span><span class="p">)</span>
+<span class="c1"># create model instance</span>
+<span class="n">bst</span> <span class="o">=</span> <span class="n">XGBClassifier</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="s1">'binary:logistic'</span><span class="p">)</span>
+<span class="c1"># fit model</span>
+<span class="n">bst</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="c1"># make predictions</span>
+<span class="n">preds</span> <span class="o">=</span> <span class="n">bst</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="r">
+<h2>R<a class="headerlink" href="get_started.html#r" title="Link to this heading"></a></h2>
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="c1"># load data</span>
+<span class="nf">data</span><span class="p">(</span><span class="n">agaricus.train</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="o">=</span><span class="s">'xgboost'</span><span class="p">)</span>
+<span class="nf">data</span><span class="p">(</span><span class="n">agaricus.test</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="o">=</span><span class="s">'xgboost'</span><span class="p">)</span>
+<span class="n">train</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">agaricus.train</span>
+<span class="n">test</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">agaricus.test</span>
+<span class="c1"># fit model</span>
+<span class="n">bst</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xgboost</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">train</span><span class="o">$</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="n">train</span><span class="o">$</span><span class="n">label</span><span class="p">),</span>
+<span class="w">               </span><span class="n">max.depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">eta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">nrounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">               </span><span class="n">nthread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">objective</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"binary:logistic"</span><span class="p">)</span>
+<span class="c1"># predict</span>
+<span class="n">pred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">bst</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="o">$</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="julia">
+<h2>Julia<a class="headerlink" href="get_started.html#julia" title="Link to this heading"></a></h2>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">XGBoost</span>
+<span class="c"># read data</span>
+<span class="n">train_X</span><span class="p">,</span><span class="w"> </span><span class="n">train_Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readlibsvm</span><span class="p">(</span><span class="s">"demo/data/agaricus.txt.train"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="mi">6513</span><span class="p">,</span><span class="w"> </span><span class="mi">126</span><span class="p">))</span>
+<span class="n">test_X</span><span class="p">,</span><span class="w"> </span><span class="n">test_Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readlibsvm</span><span class="p">(</span><span class="s">"demo/data/agaricus.txt.test"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="mi">1611</span><span class="p">,</span><span class="w"> </span><span class="mi">126</span><span class="p">))</span>
+<span class="c"># fit model</span>
+<span class="n">num_round</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="n">bst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgboost</span><span class="p">(</span><span class="n">train_X</span><span class="p">,</span><span class="w"> </span><span class="n">num_round</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="o">=</span><span class="n">train_Y</span><span class="p">,</span><span class="w"> </span><span class="n">eta</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="c"># predict</span>
+<span class="n">pred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="n">bst</span><span class="p">,</span><span class="w"> </span><span class="n">test_X</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="scala">
+<h2>Scala<a class="headerlink" href="get_started.html#scala" title="Link to this heading"></a></h2>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">ml</span><span class="p">.</span><span class="nn">dmlc</span><span class="p">.</span><span class="nn">xgboost4j</span><span class="p">.</span><span class="nn">scala</span><span class="p">.</span><span class="nc">DMatrix</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">ml</span><span class="p">.</span><span class="nn">dmlc</span><span class="p">.</span><span class="nn">xgboost4j</span><span class="p">.</span><span class="nn">scala</span><span class="p">.</span><span class="nc">XGBoost</span>
+
+<span class="k">object</span><span class="w"> </span><span class="nc">XGBoostScalaExample</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="nc">Array</span><span class="p">[</span><span class="nc">String</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// read trainining data, available at xgboost/demo/data</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="n">trainData</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="k">new</span><span class="w"> </span><span class="nc">DMatrix</span><span class="p">(</span><span class="s">"/path/to/agaricus.txt.train"</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">// define parameters</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="n">paramMap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">List</span><span class="p">(</span>
+<span class="w">      </span><span class="s">"eta"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"max_depth"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"objective"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"binary:logistic"</span><span class="p">).</span><span class="n">toMap</span>
+<span class="w">    </span><span class="c1">// number of iterations</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="n">round</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">    </span><span class="c1">// train the model</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">XGBoost</span><span class="p">.</span><span class="n">train</span><span class="p">(</span><span class="n">trainData</span><span class="p">,</span><span class="w"> </span><span class="n">paramMap</span><span class="p">,</span><span class="w"> </span><span class="n">round</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">// run prediction</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="n">predTrain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">predict</span><span class="p">(</span><span class="n">trainData</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">// save model to the file.</span>
+<span class="w">    </span><span class="n">model</span><span class="p">.</span><span class="n">saveModel</span><span class="p">(</span><span class="s">"/local/path/to/model"</span><span class="p">)</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="build.html" class="btn btn-neutral float-left" title="Building From Source" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorials/index.html" class="btn btn-neutral float-right" title="XGBoost Tutorials" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

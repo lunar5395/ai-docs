@@ -1,0 +1,417 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="custom_softmax.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo for creating customized multi-class objective function &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="custom_softmax.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Prediction Intervals with Quantile and Expectile Regression" href="prediction_intervals.html" />
+    <link rel="prev" title="Experimental support for external memory" href="external_memory.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/examples/custom_softmax.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">XGBoost Python Feature Walkthrough</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="predict_leaf_indices.html">Demo for obtaining leaf index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_parallel.html">Demo for using xgboost with sklearn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cover_type.html">Using xgboost on GPU devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="evals_result.html">This script demonstrate how to access the eval metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gamma_regression.html">Demo for gamma regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boost_from_prediction.html">Demo for boosting from prediction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_evals_result.html">Demo for accessing the xgboost eval metrics by using sklearn interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="feature_weights.html">Demo for using feature weight to change column sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generalized_linear_model.html">Demo for GLM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpu_tree_shap.html">Use GPU to speedup SHAP value computation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predict_first_ntree.html">Demo for prediction using number of trees</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_walkthrough.html">Getting started with XGBoost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="categorical.html">Getting started with categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_examples.html">Collection of examples for using sklearn interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cross_validation.html">Demo for using cross validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="update_process.html">Demo for using <cite>process_type</cite> with <cite>prune</cite> and <cite>refresh</cite></a></li>
+<li class="toctree-l3"><a class="reference internal" href="individual_trees.html">Demo for prediction using individual trees and model slices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quantile_data_iterator.html">Demo for using data iterator with Quantile DMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spark_estimator_examples.html">Collection of examples for using xgboost.spark estimator interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cat_in_the_dat.html">Train XGBoost with cat_in_the_dat dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="continuation.html">Demo for training continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="multioutput_regression.html">A demo for multi-output regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cat_pipeline.html">Feature engineering pipeline for categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="callbacks.html">Demo for using and defining callback functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="learning_to_rank.html">Getting started with learning to rank</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_rmsle.html">Demo for defining a custom regression objective and metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="external_memory.html">Experimental support for external memory</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="custom_softmax.html#">Demo for creating customized multi-class objective function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prediction_intervals.html">Prediction Intervals with Quantile and Expectile Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed_extmem_basic.html">Experimental support for distributed training with external memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model_parser.html">Demonstration for parsing JSON/UBJSON tree model files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XGBoost Python Package</a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Python Feature Walkthrough</a></li>
+      <li class="breadcrumb-item active">Demo for creating customized multi-class objective function</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="custom_softmax.html#sphx-glr-download-python-examples-custom-softmax-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="demo-for-creating-customized-multi-class-objective-function">
+<span id="sphx-glr-python-examples-custom-softmax-py"></span><h1>Demo for creating customized multi-class objective function<a class="headerlink" href="custom_softmax.html#demo-for-creating-customized-multi-class-objective-function" title="Link to this heading"></a></h1>
+<p>This demo is only applicable after (excluding) XGBoost 1.0.0, as before this version
+XGBoost returns transformed prediction for multi-class objective function.  More details
+in comments.</p>
+<p>See <a class="reference internal" href="../../tutorials/custom_metric_obj.html"><span class="doc">Custom Objective and Evaluation Metric</span></a> and <a class="reference internal" href="../../tutorials/advanced_custom_obj.html"><span class="doc">Advanced Usage of Custom Objectives</span></a> for
+detailed tutorial and notes.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># pylint: disable=missing-function-docstring,redefined-outer-name,unused-variable</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Tuple" title="typing.Tuple"><span class="n">Tuple</span></a><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/random/generated/numpy.random.seed.html#numpy.random.seed" title="numpy.random.seed"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span></a><span class="p">(</span><span class="mi">1994</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">kRows</span> <span class="o">=</span> <span class="mi">100</span><span class="w">
+</span><span class="n">kCols</span> <span class="o">=</span> <span class="mi">10</span><span class="w">
+</span><span class="n">kClasses</span> <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># number of classes</span><span class="w">
+</span><span class="w">
+</span><span class="n">kRounds</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># number of boosting rounds.</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Generate some random data for demo.</span><span class="w">
+</span><span class="n">X</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/random/generated/numpy.random.randn.html#numpy.random.randn" title="numpy.random.randn"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span></a><span class="p">(</span><span class="n">kRows</span><span class="p">,</span> <span class="n">kCols</span><span class="p">)</span><span class="w">
+</span><span class="n">y</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/random/generated/numpy.random.randint.html#numpy.random.randint" title="numpy.random.randint"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">kRows</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">m</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span></a><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">softmax</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Softmax function with x as input vector.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">e</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="../../../../../numpy/reference/generated/numpy.exp.html#numpy.exp" title="numpy.exp"><span class="n">np</span><span class="o">.</span><span class="n">exp</span></a><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">e</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.sum.html#numpy.sum" title="numpy.sum"><span class="n">np</span><span class="o">.</span><span class="n">sum</span></a><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">softprob_obj</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Tuple" title="typing.Tuple"><span class="n">Tuple</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">]</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Loss function. Computing the gradient and a diagonal pseudo-Hessian
+    for XGBoost (note that this is neither the true Hessian nor an upper
+    bound on it; it is the absolute residual |p - y|, which keeps every leaf
+    value bounded).
+    Reimplements the `multi:softprob` inside XGBoost.
+
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">labels</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_label</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get_weight</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="c1"># Use 1 as weight if we don't have custom weight.</span><span class="w">
+</span>        <span class="n">weights</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.ones.html#numpy.ones" title="numpy.ones"><span class="n">np</span><span class="o">.</span><span class="n">ones</span></a><span class="p">(</span><span class="n">kRows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="w">
+</span>    <span class="k">else</span><span class="p">:</span><span class="w">
+</span>        <span class="n">weights</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_weight</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># The prediction is of shape (rows, classes), each element in a row</span><span class="w">
+</span>    <span class="c1"># represents a raw prediction (leaf weight, hasn't gone through softmax</span><span class="w">
+</span>    <span class="c1"># yet).  In XGBoost 1.0.0, the prediction is transformed by a softmax</span><span class="w">
+</span>    <span class="c1"># function, fixed in later versions.</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">predt</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">kRows</span><span class="p">,</span> <span class="n">kClasses</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">grad</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="p">(</span><span class="n">kRows</span><span class="p">,</span> <span class="n">kClasses</span><span class="p">)</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="w">
+</span>    <span class="n">hess</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="p">(</span><span class="n">kRows</span><span class="p">,</span> <span class="n">kClasses</span><span class="p">)</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">eps</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># compute the gradient and pseudo-Hessian, slow iterations in Python, only</span><span class="w">
+</span>    <span class="c1"># suitable for demo.  Also the one in native XGBoost core is more robust to</span><span class="w">
+</span>    <span class="c1"># numeric overflow as we don't do anything to mitigate the `exp` in</span><span class="w">
+</span>    <span class="c1"># `softmax` here.</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">target</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">r</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">weight</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">weights</span><span class="p">[</span><span class="n">r</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">p</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">predt</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">target</span> <span class="o">&lt;</span> <span class="n">kClasses</span><span class="w">
+</span>            <span class="n">pc</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>            <span class="n">g</span> <span class="o">=</span> <span class="n">pc</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="n">target</span> <span class="k">else</span> <span class="n">pc</span><span class="w">
+</span>            <span class="c1"># Absolute-residual pseudo-Hessian, matching the native objective.</span><span class="w">
+</span>            <span class="n">h</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">*</span> <span class="n">weight</span><span class="p">,</span> <span class="n">eps</span><span class="p">)</span><span class="w">
+</span>            <span class="n">g</span> <span class="o">=</span> <span class="n">g</span> <span class="o">*</span> <span class="n">weight</span><span class="w">
+</span>            <span class="n">grad</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">g</span><span class="w">
+</span>            <span class="n">hess</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># After 2.1.0, pass the gradient as it is.</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">grad</span><span class="p">,</span> <span class="n">hess</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">booster</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.Booster" title="xgboost.Booster"><span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span></a><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A customized prediction function that converts raw prediction to
+    target class.
+
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="c1"># Output margin means we want to obtain the raw prediction obtained from</span><span class="w">
+</span>    <span class="c1"># tree leaf weight.</span><span class="w">
+</span>    <span class="n">predt</span> <span class="o">=</span> <span class="n">booster</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">output_margin</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">out</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="n">kRows</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="c1"># the class with maximum prob (not strictly prob as it haven't gone</span><span class="w">
+</span>        <span class="c1"># through softmax yet so it doesn't sum to 1, but result is the same</span><span class="w">
+</span>        <span class="c1"># for argmax).</span><span class="w">
+</span>        <span class="n">i</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.argmax.html#numpy.argmax" title="numpy.argmax"><span class="n">np</span><span class="o">.</span><span class="n">argmax</span></a><span class="p">(</span><span class="n">predt</span><span class="p">[</span><span class="n">r</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">out</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">out</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">merror</span><span class="p">(</span><span class="n">predt</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">,</span> <span class="n">dtrain</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Tuple" title="typing.Tuple"><span class="n">Tuple</span></a><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">np</span><span class="o">.</span><span class="n">float64</span></a><span class="p">]</span><span class="p">:</span><span class="w">
+</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">dtrain</span><span class="o">.</span><span class="n">get_label</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># Like custom objective, the predt is untransformed leaf weight when custom</span><span class="w">
+</span>    <span class="c1"># objective is provided.</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># With the use of `custom_metric` parameter in train function, custom metric</span><span class="w">
+</span>    <span class="c1"># receives raw input only when custom objective is also being used.  Otherwise</span><span class="w">
+</span>    <span class="c1"># custom metric will receive transformed prediction.</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">predt</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">kRows</span><span class="p">,</span> <span class="n">kClasses</span><span class="p">)</span><span class="w">
+</span>    <span class="n">out</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="n">kRows</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">predt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">i</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.argmax.html#numpy.argmax" title="numpy.argmax"><span class="n">np</span><span class="o">.</span><span class="n">argmax</span></a><span class="p">(</span><span class="n">predt</span><span class="p">[</span><span class="n">r</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">out</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">out</span><span class="o">.</span><span class="n">shape</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">errors</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.zeros.html#numpy.zeros" title="numpy.zeros"><span class="n">np</span><span class="o">.</span><span class="n">zeros</span></a><span class="p">(</span><span class="n">kRows</span><span class="p">)</span><span class="w">
+</span>    <span class="n">errors</span><span class="p">[</span><span class="n">y</span> <span class="o">!=</span> <span class="n">out</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span><span class="w">
+</span>    <span class="k">return</span> <span class="s2">&quot;</span><span class="s2">PyMError</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.sum.html#numpy.sum" title="numpy.sum"><span class="n">np</span><span class="o">.</span><span class="n">sum</span></a><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">/</span> <span class="n">kRows</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">plot_history</span><span class="p">(</span><span class="w">
+</span>    <span class="n">custom_results</span><span class="p">:</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">]</span><span class="p">,</span> <span class="n">native_results</span><span class="p">:</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">]</span><span class="w">
+</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>    <span class="n">axs</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="w">
+</span>    <span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># type: ignore</span><span class="w">
+</span>    <span class="n">ax0</span> <span class="o">=</span> <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>    <span class="n">ax1</span> <span class="o">=</span> <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">pymerror</span> <span class="o">=</span> <span class="n">custom_results</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">PyMError</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span>    <span class="n">merror</span> <span class="o">=</span> <span class="n">native_results</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">merror</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">x</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">kRounds</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">pymerror</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Custom objective</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax0</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">merror</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">multi:softmax</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="p">:</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.Namespace" title="argparse.Namespace"><span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>    <span class="c1"># Since 3.1, XGBoost can estimate the base_score automatically for built-in</span><span class="w">
+</span>    <span class="c1"># multi-class objectives.</span><span class="w">
+</span>    <span class="c1">#</span><span class="w">
+</span>    <span class="c1"># We explicitly specify it here to disable the automatic estimation to have a proper</span><span class="w">
+</span>    <span class="c1"># comparison between the custom implementation and the built-in implementation.</span><span class="w">
+</span>    <span class="n">intercept</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.full.html#numpy.full" title="numpy.full"><span class="n">np</span><span class="o">.</span><span class="n">full</span></a><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">kClasses</span><span class="p">,</span><span class="p">)</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="n">kClasses</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">custom_results</span><span class="p">:</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span>    <span class="c1"># Use our custom objective function</span><span class="w">
+</span>    <span class="n">booster_custom</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-function reference internal" href="../python_api.html#xgboost.train" title="xgboost.train"><span class="n">xgb</span><span class="o">.</span><span class="n">train</span></a><span class="p">(</span><span class="w">
+</span>        <span class="p">{</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">num_class</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">kClasses</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">base_score</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">intercept</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">disable_default_eval_metric</span><span class="s2">&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span><span class="w">
+</span>        <span class="p">}</span><span class="p">,</span><span class="w">
+</span>        <span class="n">m</span><span class="p">,</span><span class="w">
+</span>        <span class="n">num_boost_round</span><span class="o">=</span><span class="n">kRounds</span><span class="p">,</span><span class="w">
+</span>        <span class="n">obj</span><span class="o">=</span><span class="n">softprob_obj</span><span class="p">,</span><span class="w">
+</span>        <span class="n">custom_metric</span><span class="o">=</span><span class="n">merror</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals_result</span><span class="o">=</span><span class="n">custom_results</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">predt_custom</span> <span class="o">=</span> <span class="n">predict</span><span class="p">(</span><span class="n">booster_custom</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">native_results</span><span class="p">:</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Dict" title="typing.Dict"><span class="n">Dict</span></a><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span>    <span class="c1"># Use the same objective function defined in XGBoost.</span><span class="w">
+</span>    <span class="n">booster_native</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-function reference internal" href="../python_api.html#xgboost.train" title="xgboost.train"><span class="n">xgb</span><span class="o">.</span><span class="n">train</span></a><span class="p">(</span><span class="w">
+</span>        <span class="p">{</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">num_class</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">kClasses</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">base_score</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">intercept</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">objective</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">multi:softmax</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">eval_metric</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">merror</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="p">}</span><span class="p">,</span><span class="w">
+</span>        <span class="n">m</span><span class="p">,</span><span class="w">
+</span>        <span class="n">num_boost_round</span><span class="o">=</span><span class="n">kRounds</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals_result</span><span class="o">=</span><span class="n">native_results</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">predt_native</span> <span class="o">=</span> <span class="n">booster_native</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># We are reimplementing the loss function in XGBoost, so it should</span><span class="w">
+</span>    <span class="c1"># be the same for normal cases.</span><span class="w">
+</span>    <span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.all.html#numpy.all" title="numpy.all"><span class="n">np</span><span class="o">.</span><span class="n">all</span></a><span class="p">(</span><span class="n">predt_custom</span> <span class="o">==</span> <span class="n">predt_native</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">custom_results</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">PyMError</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">native_results</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">merror</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">plot</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="n">plot_history</span><span class="p">(</span><span class="n">custom_results</span><span class="p">,</span> <span class="n">native_results</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/stdtypes.html#str" title="str"><span class="vm">__name__</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>    <span class="n">parser</span> <span class="o">=</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.ArgumentParser" title="argparse.ArgumentParser"><span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Arguments for custom softmax objective function demo.</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">--plot</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span><span class="w">
+</span>        <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Set to 0 to disable plotting the evaluation history.</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">main</span><span class="p">(</span><span class="n">args</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-python-examples-custom-softmax-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">custom_softmax.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">custom_softmax.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">custom_softmax.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="external_memory.html" class="btn btn-neutral float-left" title="Experimental support for external memory" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="prediction_intervals.html" class="btn btn-neutral float-right" title="Prediction Intervals with Quantile and Expectile Regression" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

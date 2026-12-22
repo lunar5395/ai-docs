@@ -1,0 +1,302 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="forward_logging.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Example of forwarding evaluation logs to the client &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="forward_logging.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Learning to rank with the Dask Interface" href="dask_learning_to_rank.html" />
+    <link rel="prev" title="Example of training with Dask on GPU" href="gpu_training.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/dask-examples/forward_logging.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">XGBoost Dask Feature Walkthrough</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sklearn_cpu_training.html">Use scikit-learn regressor interface with CPU histogram tree method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_gpu_training.html">Use scikit-learn regressor interface with GPU histogram tree method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpu_training.html">Example of training with Dask on CPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpu_survival.html">Example of training survival model with Dask on CPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dask_callbacks.html">Example of using callbacks with Dask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpu_training.html">Example of training with Dask on GPU</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="forward_logging.html#">Example of forwarding evaluation logs to the client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dask_learning_to_rank.html">Learning to rank with the Dask Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XGBoost Python Package</a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Dask Feature Walkthrough</a></li>
+      <li class="breadcrumb-item active">Example of forwarding evaluation logs to the client</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="forward_logging.html#sphx-glr-download-python-dask-examples-forward-logging-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="example-of-forwarding-evaluation-logs-to-the-client">
+<span id="sphx-glr-python-dask-examples-forward-logging-py"></span><h1>Example of forwarding evaluation logs to the client<a class="headerlink" href="forward_logging.html#example-of-forwarding-evaluation-logs-to-the-client" title="Link to this heading"></a></h1>
+<p>The example runs on GPU. Two classes are defined to show how to use Dask builtins to
+forward the logs to the client process.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">dask</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">distributed</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">dask</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span> <span class="k">as</span> <span class="n">da</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">dask_cuda</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalCUDACluster</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">distributed</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="nn">.</span><span class="nn">callback</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.EvaluationMonitor" title="xgboost.callback.EvaluationMonitor"><span class="n">EvaluationMonitor</span></a><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">_get_logger</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-logging sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/logging.html#logging.Logger" title="logging.Logger"><span class="n">logging</span><span class="o">.</span><span class="n">Logger</span></a><span class="p">:</span><span class="w">
+</span>    <span class="n">logger</span> <span class="o">=</span> <a class="sphx-glr-backref-module-logging sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/logging.html#logging.getLogger" title="logging.getLogger"><span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">[xgboost.dask]</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><a class="sphx-glr-backref-module-logging sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/logging.html#logging.INFO" title="logging.INFO"><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span></a><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">logger</span><span class="o">.</span><span class="n">hasHandlers</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">handler</span> <span class="o">=</span> <a class="sphx-glr-backref-module-logging sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/logging.handlers.html#logging.StreamHandler" title="logging.StreamHandler"><span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span>        <span class="n">logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">logger</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">class</span><span class="w"> </span><span class="nc">ForwardLoggingMonitor</span><span class="p">(</span><a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.EvaluationMonitor" title="xgboost.callback.EvaluationMonitor"><span class="n">EvaluationMonitor</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="w">
+</span>        <span class="bp">self</span><span class="p">,</span><span class="w">
+</span>        <span class="n">client</span><span class="p">:</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">,</span><span class="w">
+</span>        <span class="n">rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span><span class="w">
+</span>        <span class="n">period</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;Print the evaluation result at each iteration. The default monitor in the
+        native interface logs the result to the Dask scheduler process. This class can
+        be used to forward the logging to the client process. Important: see the
+        `client` parameter for more info.
+
+        Parameters
+        ----------
+        client :
+            Distributed client. This must be the top-level client. The class uses
+            :py:meth:`distributed.Client.forward_logging` in conjunction with the Python
+            :py:mod:`logging` module to forward the evaluation results to the client
+            process. It has undefined behaviour if called in a nested task. As a result,
+            client-side logging is not enabled by default.
+
+        &quot;&quot;&quot;</span><span class="w">
+</span>        <span class="n">client</span><span class="o">.</span><span class="n">forward_logging</span><span class="p">(</span><span class="n">_get_logger</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="nb">super</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="w">
+</span>            <span class="n">rank</span><span class="o">=</span><span class="n">rank</span><span class="p">,</span><span class="w">
+</span>            <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">,</span><span class="w">
+</span>            <span class="n">logger</span><span class="o">=</span><span class="k">lambda</span> <span class="n">msg</span><span class="p">:</span> <span class="n">_get_logger</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">class</span><span class="w"> </span><span class="nc">WorkerEventMonitor</span><span class="p">(</span><a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.EvaluationMonitor" title="xgboost.callback.EvaluationMonitor"><span class="n">EvaluationMonitor</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Use :py:meth:`distributed.print` to forward the log. A downside is that not only
+    all clients connected to the cluster can see the log, the logs are also printed on
+    the worker. If you use a local cluster, the log is duplicated.
+
+    &quot;&quot;&quot;</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">period</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>        <span class="nb">super</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="w">
+</span>            <span class="n">rank</span><span class="o">=</span><span class="n">rank</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="k">lambda</span> <span class="n">msg</span><span class="p">:</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-function reference external" title="distributed.print"><span class="n">distributed</span><span class="o">.</span><span class="n">print</span></a><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">hist_train</span><span class="p">(</span><span class="w">
+</span>    <span class="n">client</span><span class="p">:</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <a class="sphx-glr-backref-module-dask-array sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.array.Array"><span class="n">da</span><span class="o">.</span><span class="n">Array</span></a><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <a class="sphx-glr-backref-module-dask-array sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.array.Array"><span class="n">da</span><span class="o">.</span><span class="n">Array</span></a><span class="p">,</span> <span class="n">monitor</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.EvaluationMonitor" title="xgboost.callback.EvaluationMonitor"><span class="n">EvaluationMonitor</span></a><span class="w">
+</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-dask-array sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.array.Array"><span class="n">da</span><span class="o">.</span><span class="n">Array</span></a><span class="p">:</span><span class="w">
+</span>    <span class="c1"># `DaskQuantileDMatrix` is used instead of `DaskDMatrix`, be careful that it can not</span><span class="w">
+</span>    <span class="c1"># be used for anything else other than as a training DMatrix, unless a reference is</span><span class="w">
+</span>    <span class="c1"># specified. See the `ref` argument of `DaskQuantileDMatrix`.</span><span class="w">
+</span>    <span class="n">dtrain</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskQuantileDMatrix</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="w">
+</span>    <span class="n">output</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="w">
+</span>        <span class="n">client</span><span class="p">,</span><span class="w">
+</span>        <span class="c1"># Make sure the device is set to CUDA.</span><span class="w">
+</span>        <span class="p">{</span><span class="s2">&quot;</span><span class="s2">tree_method</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">hist</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">device</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">cuda</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>        <span class="n">dtrain</span><span class="p">,</span><span class="w">
+</span>        <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">dtrain</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="c1"># Use the monitor to forward the log.</span><span class="w">
+</span>        <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">monitor</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="c1"># Disable the internal logging and prefer the client-side `EvaluationMonitor`.</span><span class="w">
+</span>        <span class="n">verbose_eval</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">bst</span> <span class="o">=</span> <span class="n">output</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">booster</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span>    <span class="n">history</span> <span class="o">=</span> <span class="n">output</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">history</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">prediction</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">bst</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Evaluation history:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">history</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">prediction</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/stdtypes.html#str" title="str"><span class="vm">__name__</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>    <span class="c1"># `LocalCUDACluster` is used for assigning GPU to XGBoost processes.  Here</span><span class="w">
+</span>    <span class="c1"># `n_workers` represents the number of GPUs since we use one GPU per worker process.</span><span class="w">
+</span>    <span class="k">with</span> <span class="n">LocalCUDACluster</span><span class="p">(</span><span class="n">n_workers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">threads_per_worker</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span> <span class="k">as</span> <span class="n">cluster</span><span class="p">:</span><span class="w">
+</span>        <span class="c1"># Create client from cluster, set the backend to GPU array (cupy).</span><span class="w">
+</span>        <span class="k">with</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">(</span><span class="n">cluster</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">,</span> <a class="sphx-glr-backref-module-dask-config sphx-glr-backref-type-py-function reference external" title="dask.config.set"><span class="n">dask</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">set</span></a><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">array.backend</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">cupy</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="c1"># Generate some random data for demonstration</span><span class="w">
+</span>            <span class="n">rng</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-array-random sphx-glr-backref-type-py-function reference external" title="dask.array.random.default_rng"><span class="n">da</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span></a><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>            <span class="n">m</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="o">*</span><span class="mi">18</span><span class="w">
+</span>            <span class="n">n</span> <span class="o">=</span> <span class="mi">100</span><span class="w">
+</span>            <span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="p">,</span> <span class="n">chunks</span><span class="o">=</span><span class="p">(</span><span class="mi">128</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>            <span class="n">y</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>            <span class="c1"># Use forwarding, the client must be the top client.</span><span class="w">
+</span>            <span class="n">monitor</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.EvaluationMonitor" title="xgboost.callback.EvaluationMonitor"><span class="n">EvaluationMonitor</span></a> <span class="o">=</span> <span class="n">ForwardLoggingMonitor</span><span class="p">(</span><span class="n">client</span><span class="p">)</span><span class="w">
+</span>            <span class="n">hist_train</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">monitor</span><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>            <span class="c1"># Use distributed.print, the logs in this demo are duplicated as the same</span><span class="w">
+</span>            <span class="c1"># log is printed in all workers along with the client.</span><span class="w">
+</span>            <span class="n">monitor</span> <span class="o">=</span> <span class="n">WorkerEventMonitor</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>            <span class="n">hist_train</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">monitor</span><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-python-dask-examples-forward-logging-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">forward_logging.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">forward_logging.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">forward_logging.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gpu_training.html" class="btn btn-neutral float-left" title="Example of training with Dask on GPU" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dask_learning_to_rank.html" class="btn btn-neutral float-right" title="Learning to rank with the Dask Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

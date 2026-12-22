@@ -1,0 +1,285 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="input_format.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Input Format of DMatrix &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="input_format.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Notes on Parameter Tuning" href="param_tuning.html" />
+    <link rel="prev" title="C API Tutorial" href="c_api_tutorial.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/input_format.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learning_to_rank.html">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="input_format.html#">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Text Input Format of DMatrix</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="text-input-format-of-dmatrix">
+<h1>Text Input Format of DMatrix<a class="headerlink" href="input_format.html#text-input-format-of-dmatrix" title="Link to this heading"></a></h1>
+<p id="basic-input-format">Here we will briefly describe the text input formats for XGBoost. However, for users with access to a supported language environment like Python or R, it’s recommended to use data parsers from that ecosystem instead. For instance, <a class="reference external" href="../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="(in scikit-learn v1.10)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.datasets.load_svmlight_file()</span></code></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>As stated above, users are encouraged to use third-party data parsers. The text parsers
+in XGBoost have been deprecated.</p>
+</div>
+<section id="id1">
+<h2>Basic Input Format<a class="headerlink" href="input_format.html#id1" title="Link to this heading"></a></h2>
+<p>XGBoost currently supports two text formats for ingesting data: LIBSVM and CSV. The rest of this document will describe the LIBSVM format. (See <a class="reference external">this Wikipedia article</a> for a description of the CSV format.).  Please be careful that, XGBoost does <strong>not</strong> understand file extensions, nor try to guess the file format, as there is no universal agreement upon file extension of LIBSVM or CSV.  Instead it employs <a class="reference external">URI</a> format for specifying the precise input file type.  For example if you provide a <cite>csv</cite> file <code class="docutils literal notranslate"><span class="pre">./data.train.csv</span></code> as input, XGBoost will blindly use the default LIBSVM parser to digest it and generate a parser error.  Instead, users need to provide an URI in the form of <code class="docutils literal notranslate"><span class="pre">train.csv?format=csv</span></code> or <code class="docutils literal notranslate"><span class="pre">train.csv?format=libsvm</span></code>.  For external memory input, the URI should of a form similar to <code class="docutils literal notranslate"><span class="pre">train.csv?format=csv#dtrain.cache</span></code>.  See <a class="reference internal" href="../python/python_intro.html#python-data-interface"><span class="std std-ref">Data Interface</span></a> and <a class="reference internal" href="external_memory.html"><span class="doc">Using XGBoost External Memory Version</span></a> also.</p>
+<p>For training or predicting, XGBoost takes an instance file with the format as below:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">train.txt</span></code></span><a class="headerlink" href="input_format.html#id2" title="Link to this code"></a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1 101:1.2 102:0.03
+0 1:2.1 10001:300 10002:400
+0 0:1.3 1:0.3
+1 0:0.01 1:0.3
+0 0:0.2 1:0.3
+</pre></div>
+</div>
+</div>
+<p>Each line represent a single instance, and in the first line ‘1’ is the instance label, ‘101’ and ‘102’ are feature indices, ‘1.2’ and ‘0.03’ are feature values. In the binary classification case, ‘1’ is used to indicate positive samples, and ‘0’ is used to indicate negative samples. We also support probability values in [0,1] as label, to indicate the probability of the instance being positive.</p>
+</section>
+<section id="auxiliary-files-for-additional-information">
+<h2>Auxiliary Files for Additional Information<a class="headerlink" href="input_format.html#auxiliary-files-for-additional-information" title="Link to this heading"></a></h2>
+<p><strong>Note: all information below is applicable only to single-node version of the package.</strong> If you’d like to perform distributed training with multiple nodes, skip to the section <a class="reference internal" href="input_format.html#embedding-additional-information-inside-libsvm-file">Embedding additional information inside LIBSVM file</a>.</p>
+<section id="group-input-format">
+<h3>Group Input Format<a class="headerlink" href="input_format.html#group-input-format" title="Link to this heading"></a></h3>
+<p>For ranking task, XGBoost supports the group input format. In ranking task, instances are categorized into <em>query groups</em> in real world scenarios. For example, in the learning to rank web pages scenario, the web page instances are grouped by their queries. XGBoost requires an file that indicates the group information. For example, if the instance file is the <code class="docutils literal notranslate"><span class="pre">train.txt</span></code> shown above,  the group file should be named <code class="docutils literal notranslate"><span class="pre">train.txt.group</span></code> and be of the following format:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">train.txt.group</span></code></span><a class="headerlink" href="input_format.html#id3" title="Link to this code"></a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>2
+3
+</pre></div>
+</div>
+</div>
+<p>This means that, the data set contains 5 instances, and the first two instances are in a group and the other three are in another group. The numbers in the group file are actually indicating the number of instances in each group in the instance file in order.
+At the time of configuration, you do not have to indicate the path of the group file. If the instance file name is <code class="docutils literal notranslate"><span class="pre">xxx</span></code>, XGBoost will check whether there is a file named <code class="docutils literal notranslate"><span class="pre">xxx.group</span></code> in the same directory.</p>
+</section>
+<section id="instance-weight-file">
+<h3>Instance Weight File<a class="headerlink" href="input_format.html#instance-weight-file" title="Link to this heading"></a></h3>
+<p>Instances in the training data may be assigned weights to differentiate relative importance among them. For example, if we provide an instance weight file for the <code class="docutils literal notranslate"><span class="pre">train.txt</span></code> file in the example as below:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">train.txt.weight</span></code></span><a class="headerlink" href="input_format.html#id4" title="Link to this code"></a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1
+0.5
+0.5
+1
+0.5
+</pre></div>
+</div>
+</div>
+<p>It means that XGBoost will emphasize more on the first and fourth instance (i.e. the positive instances) while training.
+The configuration is similar to configuring the group information. If the instance file name is <code class="docutils literal notranslate"><span class="pre">xxx</span></code>, XGBoost will look for a file named <code class="docutils literal notranslate"><span class="pre">xxx.weight</span></code> in the same directory. If the file exists, the instance weights will be extracted and used at the time of training.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Binary buffer format and instance weights</p>
+<p>If you choose to save the training data as a binary buffer (using <a class="reference internal" href="../python/python_api.html#xgboost.DMatrix.save_binary" title="xgboost.DMatrix.save_binary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save_binary()</span></code></a>), keep in mind that the resulting binary buffer file will include the instance weights. To update the weights, use the <a class="reference internal" href="../python/python_api.html#xgboost.DMatrix.set_weight" title="xgboost.DMatrix.set_weight"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_weight()</span></code></a> function.</p>
+</div>
+</section>
+<section id="initial-margin-file">
+<h3>Initial Margin File<a class="headerlink" href="input_format.html#initial-margin-file" title="Link to this heading"></a></h3>
+<p>XGBoost supports providing each instance an initial margin prediction. For example, if we have a initial prediction using logistic regression for <code class="docutils literal notranslate"><span class="pre">train.txt</span></code> file, we can create the following file:</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">train.txt.base_margin</span></code></span><a class="headerlink" href="input_format.html#id5" title="Link to this code"></a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>-0.4
+1.0
+3.4
+</pre></div>
+</div>
+</div>
+<p>XGBoost will take these values as initial margin prediction and boost from that. An important note about base_margin is that it should be margin prediction before transformation, so if you are doing logistic loss, you will need to put in value before logistic transformation. If you are using XGBoost predictor, use <code class="docutils literal notranslate"><span class="pre">pred_margin=1</span></code> to output margin values.</p>
+</section>
+</section>
+<section id="embedding-additional-information-inside-libsvm-file">
+<h2>Embedding additional information inside LIBSVM file<a class="headerlink" href="input_format.html#embedding-additional-information-inside-libsvm-file" title="Link to this heading"></a></h2>
+<p><strong>This section is applicable to both single- and multiple-node settings.</strong></p>
+<section id="query-id-columns">
+<h3>Query ID Columns<a class="headerlink" href="input_format.html#query-id-columns" title="Link to this heading"></a></h3>
+<p>This is most useful for <a class="reference external">ranking task</a>, where the instances are grouped into query groups. You may embed query group ID for each instance in the LIBSVM file by adding a token of form <code class="docutils literal notranslate"><span class="pre">qid:xx</span></code> in each row:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">train.txt</span></code></span><a class="headerlink" href="input_format.html#id6" title="Link to this code"></a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1 qid:1 101:1.2 102:0.03
+0 qid:1 1:2.1 10001:300 10002:400
+0 qid:2 0:1.3 1:0.3
+1 qid:2 0:0.01 1:0.3
+0 qid:3 0:0.2 1:0.3
+1 qid:3 3:-0.1 10:-0.3
+0 qid:3 6:0.2 10:0.15
+</pre></div>
+</div>
+</div>
+<p>Keep in mind the following restrictions:</p>
+<ul class="simple">
+<li><p>You are not allowed to specify query ID’s for some instances but not for others. Either every row is assigned query ID’s or none at all.</p></li>
+<li><p>The rows have to be sorted in ascending order by the query IDs. So, for instance, you may not have one row having large query ID than any of the following rows.</p></li>
+</ul>
+</section>
+<section id="instance-weights">
+<h3>Instance weights<a class="headerlink" href="input_format.html#instance-weights" title="Link to this heading"></a></h3>
+<p>You may specify instance weights in the LIBSVM file by appending each instance label with the corresponding weight in the form of <code class="docutils literal notranslate"><span class="pre">[label]:[weight]</span></code>, as shown by the following example:</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">train.txt</span></code></span><a class="headerlink" href="input_format.html#id7" title="Link to this code"></a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1:1.0 101:1.2 102:0.03
+0:0.5 1:2.1 10001:300 10002:400
+0:0.5 0:1.3 1:0.3
+1:1.0 0:0.01 1:0.3
+0:0.5 0:0.2 1:0.3
+</pre></div>
+</div>
+</div>
+<p>where the negative instances are assigned half weights compared to the positive instances.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="c_api_tutorial.html" class="btn btn-neutral float-left" title="C API Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_tuning.html" class="btn btn-neutral float-right" title="Notes on Parameter Tuning" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,365 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="v3.5.0.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.5.0 (Dec 18, 2026) &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="v3.5.0.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script defer="defer" src="../../../../_hub/mathjax/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.4.1 Patch Release (Aug 14, 2026)" href="v3.4.0.html" />
+    <link rel="prev" title="Release Notes" href="index.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/changes/v3.5.0.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Release Notes</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="v3.5.0.html#">3.5.0 (Dec 18, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.4.0.html">3.4.1 Patch Release (Aug 14, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.4.0.html#aug-4-2026">3.4.0 (Aug 4, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.3.0.html">3.3.0 (Jun 17, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.2.0.html">3.2.0 (Feb 9, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html">3.1.3 Patch Release (Jan 8, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#patch-release-nov-20-2025">3.1.2 Patch Release (Nov 20, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#patch-release-oct-22-2025">3.1.1 Patch Release (Oct 22, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.1.0.html#sep-22-2025">3.1.0 (Sep 22, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html">3.0.3 Patch Release (Jul 30, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#patch-release-may-25-2025">3.0.2 Patch Release (May 25, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#patch-release-may-13-2025">3.0.1 Patch Release (May 13, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v3.0.0.html#feb-27-2025">3.0.0 (Feb 27, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html">2.1.4 Patch Release (Feb 6, 2025)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-nov-26-2024">2.1.3 Patch Release (Nov 26, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-oct-23-2024">2.1.2 Patch Release (Oct 23, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#patch-release-jul-31-2024">2.1.1 Patch Release (Jul 31, 2024)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v2.1.0.html#jun-20-2024">2.1.0 (Jun 20, 2024)</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Release Notes</a></li>
+      <li class="breadcrumb-item active">3.5.0 (Dec 18, 2026)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dec-18-2026">
+<h1>3.5.0 (Dec 18, 2026)<a class="headerlink" href="v3.5.0.html#dec-18-2026" title="Link to this heading"></a></h1>
+<p>XGBoost 3.5 introduces new regression objectives and improves the numerical stability of existing objectives. This release also improves training performance and reduces GPU memory usage. For categorical features, one-hot splits are now the default. The release notes cover the major changes and optimizations before turning to package-specific updates.</p>
+<section id="changes-to-objective-functions">
+<h2>Changes to Objective Functions<a class="headerlink" href="v3.5.0.html#changes-to-objective-functions" title="Link to this heading"></a></h2>
+<p>XGBoost 3.5 introduces two regression objectives and improves numerical stability throughout the training pipeline, from the initial intercept to each boosting step.</p>
+<ul class="simple">
+<li><p>For probabilistic forecasting and uncertainty quantification, the new <code class="docutils literal notranslate"><span class="pre">reg:normal</span></code> jointly estimates the conditional mean and log variance of a normally distributed response. Set <code class="docutils literal notranslate"><span class="pre">multi_strategy=multi_output_tree</span></code> to use vector leaves. (<a class="reference external">#12550</a>)</p></li>
+<li><p>For squared log loss, <code class="docutils literal notranslate"><span class="pre">reg:squaredlog1perror</span></code> replaces the now deprecated <code class="docutils literal notranslate"><span class="pre">reg:squaredlogerror</span></code>. The new objective uses a <code class="docutils literal notranslate"><span class="pre">log1p</span></code> link to make the loss convex in the prediction margin. (<a class="reference external">#12986</a>)</p></li>
+</ul>
+<p>XGBoost now uses objective-specific methods to estimate the intercept to improve the accuracy or to avoid estimation altogether.</p>
+<ul class="simple">
+<li><p>For absolute error and quantile regression, XGBoost now initializes the intercept with the exact median or requested quantiles, including in distributed training. (<a class="reference external">#12437</a>, <a class="reference external">#12557</a>, <a class="reference external">#13002</a>)</p></li>
+<li><p>XGBoost also computes exact intercepts for hinge loss and squared log error. (<a class="reference external">#12554</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">scale_pos_weight</span></code> parameter now applies only to logistic objectives, for which XGBoost computes the exact reweighted intercept. (<a class="reference external">#12549</a>)</p></li>
+<li><p>For shift-invariant objectives, including learning-to-rank and Cox regression, XGBoost now sets the intercept directly to zero on the raw score scale. (<a class="reference external">#12553</a>)</p></li>
+<li><p>For Tweedie, Poisson, and Cox regression, we bound <code class="docutils literal notranslate"><span class="pre">base_score</span></code> away from zero before taking its logarithm to avoid infinite or NaN prediction margins. (<a class="reference external">#12848</a>, <a class="reference external">#12864</a>)</p></li>
+</ul>
+<p>To stabilize the model updates, we tailored the curvature approximation to each objective.</p>
+<ul class="simple">
+<li><p>Poisson, Gamma, and Tweedie regression now use bounded-step curvature. We also removed the Poisson-specific default for <code class="docutils literal notranslate"><span class="pre">max_delta_step</span></code>. (<a class="reference external">#12431</a>, <a class="reference external">#12538</a>)</p></li>
+<li><p>Pseudo-Huber regression now uses curvature derived from majorization-minimization (MM). (<a class="reference external">#12576</a>)</p></li>
+<li><p>Multiclass softmax now uses the absolute residual <span class="math notranslate nohighlight">\(|p - y|\)</span> as a pseudo-Hessian. We also improved numerical stability to prevent underflow. In benchmarks, the largest reductions in held-out log loss were on datasets with large number of classes or rare classes. (<a class="reference external">#12537</a>, <a class="reference external">#12744</a>)</p></li>
+</ul>
+<p>If you tuned a model with an earlier version of XGBoost, revisit the number of boosting rounds and the regularization parameters. Some objectives may need more rounds to converge, and the same regularization settings can have a different effect.</p>
+</section>
+<section id="optimizations">
+<h2>Optimizations<a class="headerlink" href="v3.5.0.html#optimizations" title="Link to this heading"></a></h2>
+<p>Optimization is one of the major highlights of the 3.5 release. Both CPU and GPU algorithms have been optimized to speed up training. GPU training can also use significantly less memory, especially with categorical features or deep trees.</p>
+<ul class="simple">
+<li><p>On both CPU and GPU, trees with scalar and vector leaves now share more of the code for evaluating splits and are jointly optimized. (<a class="reference external">#12784</a>, <a class="reference external">#12908</a>, <a class="reference external">#12921</a>, <a class="reference external">#12925</a>, <a class="reference external">#12933</a>, <a class="reference external">#12893</a>, <a class="reference external">#12945</a>, <a class="reference external">#12809</a>, <a class="reference external">#12920</a>)</p></li>
+<li><p>XGBoost can now identify terminal nodes earlier and skip unnecessary split evaluations. (<a class="reference external">#12741</a>, <a class="reference external">#12743</a>, <a class="reference external">#12770</a>)</p></li>
+<li><p>We improved histogram construction and row partitioning on both CPU and GPU. (<a class="reference external">#12630</a>, <a class="reference external">#12635</a>, <a class="reference external">#12677</a>, <a class="reference external">#12748</a>, <a class="reference external">#12779</a>, <a class="reference external">#12742</a>, <a class="reference external">#12895</a>, <a class="reference external">#12782</a>, <a class="reference external">#12769</a>, <a class="reference external">#12797</a>, <a class="reference external">#12966</a>, <a class="reference external">#12767</a>)</p></li>
+<li><p>GPU training also benefits from more efficient histogram kernels and better handling of categorical splits and feature interaction constraints. (<a class="reference external">#12753</a>, <a class="reference external">#12799</a>, <a class="reference external">#12818</a>, <a class="reference external">#12768</a>, <a class="reference external">#12723</a>, <a class="reference external">#12960</a>)</p></li>
+<li><p>The GPU histogram cache now adjusts the number of histograms it stores based on their size. (<a class="reference external">#12957</a>, <a class="reference external">#12962</a>, <a class="reference external">#12778</a>)</p></li>
+<li><p>For dense data, XGBoost now compresses each feature according to its number of bins. This can reduce GPU memory use when the number of categories varies widely across features. (<a class="reference external">#12937</a>, <a class="reference external">#12747</a>)</p></li>
+<li><p>GPU training with external memory now balances batches more evenly and reuses memory across batches. (<a class="reference external">#12586</a>, <a class="reference external">#12670</a>)</p></li>
+<li><p>The GPU implementation of <code class="docutils literal notranslate"><span class="pre">rank:map</span></code> now avoids a redundant sort. (<a class="reference external">#12633</a>)</p></li>
+</ul>
+<p>Other changes reduce the cost of prediction, SHAP computation, and common operations such as JSON parsing.</p>
+<ul class="simple">
+<li><p>CPU prediction has less overhead for small batches and for <code class="docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code> inputs with missing values. (<a class="reference external">#12614</a>, <a class="reference external">#12807</a>, <a class="reference external">#12610</a>, <a class="reference external">#12622</a>, <a class="reference external">#12847</a>) Prediction transforms also use CPU threads more efficiently, particularly for multiclass classification. (<a class="reference external">#12819</a>, <a class="reference external">#12821</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">QuadratureTreeSHAP</span></code> is more accurate and computes SHAP values and interactions faster on both CPU and GPU. (<a class="reference external">#12659</a>, <a class="reference external">#12661</a>, <a class="reference external">#12653</a>, <a class="reference external">#12823</a>, <a class="reference external">#12825</a>, <a class="reference external">#12654</a>, <a class="reference external">#12660</a>, <a class="reference external">#12650</a>, <a class="reference external">#12652</a>, <a class="reference external">#12655</a>)</p></li>
+<li><p>Changes in input size trigger fewer OpenMP thread pool resizes. On Apple Silicon, XGBoost detects CPU cache sizes more accurately. (<a class="reference external">#12792</a>, <a class="reference external">#12803</a>, <a class="reference external">#12867</a>, <a class="reference external">#12852</a>, <a class="reference external">#12816</a>, <a class="reference external">#12978</a>, <a class="reference external">#12452</a>)</p></li>
+<li><p>The JSON parser now makes fewer memory allocations. (<a class="reference external">#12796</a>)</p></li>
+</ul>
+</section>
+<section id="features">
+<h2>Features<a class="headerlink" href="v3.5.0.html#features" title="Link to this heading"></a></h2>
+<p>XGBoost 3.5 changes how trees select splits, brings model slicing closer to Python sequence slicing, and simplifies installation on macOS.</p>
+<ul class="simple">
+<li><p>For vector-leaf trees, built-in random projection replaces the experimental API for defining custom split gradients. Use <code class="docutils literal notranslate"><span class="pre">multi_projection_ratio</span></code> to control the fraction of gradient dimensions retained during split search. (<a class="reference external">#12736</a>)</p></li>
+<li><p>Training now enforces feature interaction constraints along the entire path from the root. If a path uses multiple distinct features, at least one interaction group must contain them all. See <a class="reference internal" href="../tutorials/feature_interaction_constraint.html"><span class="doc">Feature Interaction Constraints</span></a> for examples. (<a class="reference external">#12896</a>) We also fixed issues with interaction constraints when parameters change between iterations or the training data has more columns than rows. (<a class="reference external">#12716</a>, <a class="reference external">#12883</a>)</p></li>
+<li><p>As with Python sequences, the stop index of a <code class="docutils literal notranslate"><span class="pre">Booster</span></code> slice no longer needs to align with the step. (<a class="reference external">#12802</a>)</p></li>
+<li><p>On macOS, XGBoost now uses its own thread pool for parallel CPU operations. This removes the need to install <code class="docutils literal notranslate"><span class="pre">libomp</span></code> separately and avoids compatibility issues. (<a class="reference external">#12715</a>, <a class="reference external">#12717</a>, <a class="reference external">#12928</a>, <a class="reference external">#12954</a>, <a class="reference external">#12679</a>, <a class="reference external">#12688</a>, <a class="reference external">#12687</a>)</p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h2>Bug Fixes<a class="headerlink" href="v3.5.0.html#bug-fixes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The category recoder now preserves category metadata when slicing models and handles empty category containers correctly. (<a class="reference external">#12462</a>, <a class="reference external">#12533</a>) Also, the recoder now avoids undefined behavior when recoding missing categorical values. (<a class="reference external">#12766</a>) Lastly, the serialized container uses unsigned UTF-8 byte ordering for category names. (<a class="reference external">#12870</a>)</p></li>
+<li><p>Fix build with RMM 26.10 and 26.12, including some workarounds for the updated memory pool. (<a class="reference external">#12658</a>, <a class="reference external">#12681</a>, <a class="reference external">#12721</a>, <a class="reference external">#12840</a>)</p></li>
+<li><p>Improve the handling of small split gains. (<a class="reference external">#12876</a>)</p></li>
+<li><p>Improved empty DMatrix handling in prediction and multi-target training. (<a class="reference external">#12732</a>, <a class="reference external">#12564</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">base_weights</span></code> in serialized models now represent weights before applying the learning rate (<a class="reference external">#12602</a>)</p></li>
+<li><p>Fix an issue where depth-wise tree growth could skip valid split candidates. (<a class="reference external">#12604</a>)</p></li>
+<li><p>Fix a race condition in GPU quantile sketching. (<a class="reference external">#12810</a>) Ensure the weighted quantile sketching is deterministic. (<a class="reference external">#13003</a>)</p></li>
+<li><p>Prevent row offsets from overflowing during GPU in-place prediction on large inputs. (<a class="reference external">#12615</a>)</p></li>
+<li><p>Fix integer overflow for large split thresholds in model dumps and write negative infinity as <code class="docutils literal notranslate"><span class="pre">-Infinity</span></code> in JSON dumps. Correct the error message when the feature map and model disagree on a feature’s type. (<a class="reference external">#12759</a>, <a class="reference external">#12618</a>, <a class="reference external">#12534</a>)</p></li>
+<li><p>Evaluate <code class="docutils literal notranslate"><span class="pre">ndcg</span></code>, <code class="docutils literal notranslate"><span class="pre">map</span></code>, and <code class="docutils literal notranslate"><span class="pre">pre</span></code> over the full ranked list when no cutoff is specified. Apply query weights to <code class="docutils literal notranslate"><span class="pre">ndcg</span></code> and <code class="docutils literal notranslate"><span class="pre">map</span></code> even when a query has no relevant documents. (<a class="reference external">#12794</a>, <a class="reference external">#12833</a>)</p></li>
+<li><p>Fix numerical issues for <code class="docutils literal notranslate"><span class="pre">tweedie-nloglik</span></code> at <span class="math notranslate nohighlight">\(\rho = 1\)</span> and for large slope with the pseudo-Huber error. (<a class="reference external">#12849</a>, <a class="reference external">#12987</a>)</p></li>
+<li><p>Early stopping now maximizes <code class="docutils literal notranslate"><span class="pre">ams</span></code> and <code class="docutils literal notranslate"><span class="pre">interval-regression-accuracy</span></code> by default. In R, it also correctly minimizes <code class="docutils literal notranslate"><span class="pre">mape</span></code>. (<a class="reference external">#12664</a>)</p></li>
+<li><p>Reject invalid tree group indices when loading a model. (<a class="reference external">#12903</a>)</p></li>
+<li><p>Preserve the global configuration when an update fails. (<a class="reference external">#12817</a>)</p></li>
+</ul>
+</section>
+<section id="breaking-changes-and-deprecations">
+<h2>Breaking Changes and Deprecations<a class="headerlink" href="v3.5.0.html#breaking-changes-and-deprecations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>We deprecated the linear booster (<code class="docutils literal notranslate"><span class="pre">gblinear</span></code>) in 3.3 and plan to remove it in the next release.</p></li>
+<li><p>Requesting approximate feature interactions now raises an error. The approximation always returned zeros off the diagonal. Use exact interactions instead. (<a class="reference external">#12873</a>)</p></li>
+<li><p>Use one-hot encoding by default for categorical splits, which is more consistent and generally has better accuracy. Set <code class="docutils literal notranslate"><span class="pre">max_cat_to_onehot=4</span></code> to restore the previous behavior. (<a class="reference external">#12587</a>)</p></li>
+<li><p>Remove federated learning plugin, which was excluded from Python binary wheels in 3.4. (<a class="reference external">#12413</a>)</p></li>
+<li><p>Deprecate the RMM plugin. Users are encouraged to use the global CUDA asynchronous memory pool with the <code class="docutils literal notranslate"><span class="pre">use_cuda_async_pool</span></code> parameter. (<a class="reference external">#12415</a>)</p></li>
+<li><p>Deprecate the <code class="docutils literal notranslate"><span class="pre">binary:logitraw</span></code> objective. Use <code class="docutils literal notranslate"><span class="pre">binary:logistic</span></code> with margin output instead. (<a class="reference external">#12477</a>)</p></li>
+<li><p>Remove the deprecated feature weights from the <a class="reference internal" href="../python/python_api.html#xgboost.XGBRegressor.fit" title="xgboost.XGBRegressor.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit()</span></code></a> method. (<a class="reference external">#12479</a>)</p></li>
+<li><p>Drop support for the external memory CUDA cache compression. (<a class="reference external">#12580</a>)</p></li>
+<li><p>Deprecation of <code class="docutils literal notranslate"><span class="pre">reg:squaredlogerror</span></code> in favor of <code class="docutils literal notranslate"><span class="pre">reg:squaredlog1perror</span></code> as mentioned in the objective changes. (<a class="reference external">#12986</a>)</p></li>
+</ul>
+</section>
+<section id="python-package">
+<h2>Python Package<a class="headerlink" href="v3.5.0.html#python-package" title="Link to this heading"></a></h2>
+<p>The scikit-learn interface now supports more flexible model evaluation, from choosing metrics to scoring the fitted model.</p>
+<ul class="simple">
+<li><p>You can now mix built-in metrics and custom callables in <code class="docutils literal notranslate"><span class="pre">eval_metric</span></code>. XGBoost evaluates built-in metrics first, then calls the custom metrics in the order given. Early stopping uses the last metric. (<a class="reference external">#12720</a>)</p></li>
+<li><p>Pass metric lists and named feature constraints to the booster in <a class="reference internal" href="../python/python_api.html#xgboost.XGBRegressor.set_params" title="xgboost.XGBRegressor.set_params"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_params()</span></code></a>. Clear stale evaluation history when refitting without an evaluation set and preserve the start of <code class="docutils literal notranslate"><span class="pre">iteration_range</span></code> when its end is zero. (<a class="reference external">#12773</a>, <a class="reference external">#12789</a>, <a class="reference external">#12801</a>, <a class="reference external">#12790</a>)</p></li>
+<li><p>Fix <a class="reference internal" href="../python/python_api.html#xgboost.XGBClassifier.predict_proba" title="xgboost.XGBClassifier.predict_proba"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBClassifier.predict_proba()</span></code></a> for <code class="docutils literal notranslate"><span class="pre">binary:logitraw</span></code> and reject refits that change the number of classes. (<a class="reference external">#12472</a>, <a class="reference external">#12541</a>)</p></li>
+<li><p>Use the best iteration in <a class="reference internal" href="../python/python_api.html#xgboost.XGBRanker.score" title="xgboost.XGBRanker.score"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBRanker.score()</span></code></a> and support automatic thread counts for custom ranking metrics. (<a class="reference external">#12746</a>, <a class="reference external">#12900</a>)</p></li>
+</ul>
+<p>We also fixed several issues with evaluation metrics, callbacks, and cross-validation.</p>
+<ul class="simple">
+<li><p>Allow colons and reject whitespace in evaluation dataset and custom metric names. Preserve the precision of custom metrics and handle NaN values on Windows. (<a class="reference external">#12750</a>, <a class="reference external">#12754</a>, <a class="reference external">#12758</a>, <a class="reference external">#12583</a>)</p></li>
+<li><p>Apply scheduled learning rates to the current round, reject negative <code class="docutils literal notranslate"><span class="pre">early_stopping_rounds</span></code>, and support unhashable callbacks. <a class="reference internal" href="../python/python_api.html#xgboost.cv" title="xgboost.cv"><code class="xref py py-func docutils literal notranslate"><span class="pre">xgboost.cv()</span></code></a> now honors <code class="docutils literal notranslate"><span class="pre">shuffle</span></code> for stratified folds, preserves ranking query weights, and handles callbacks that stop training without setting a best iteration. (<a class="reference external">#12791</a>, <a class="reference external">#12804</a>, <a class="reference external">#12814</a>, <a class="reference external">#12691</a>, <a class="reference external">#12756</a>, <a class="reference external">#12795</a>)</p></li>
+</ul>
+<p>Changes to data handling, prediction, and plotting include broader support for array types and clearer validation errors.</p>
+<ul class="simple">
+<li><p>Handle non-native NumPy byte order, fix pandas dtype checks with older NumPy versions, and honor custom feature names for Arrow inputs. (<a class="reference external">#12434</a>, <a class="reference external">#12511</a>, <a class="reference external">#12484</a>)</p></li>
+<li><p>Improve validation and error messages for NumPy, Arrow, and Polars inputs, feature names and types, and <code class="docutils literal notranslate"><span class="pre">DMatrix</span></code> metadata supplied with data iterators. (<a class="reference external">#12636</a>, <a class="reference external">#12627</a>, <a class="reference external">#12786</a>, <a class="reference external">#12846</a>, <a class="reference external">#12785</a>, <a class="reference external">#12752</a>, <a class="reference external">#12902</a>)</p></li>
+<li><p>Accept SciPy <code class="docutils literal notranslate"><span class="pre">csr_array</span></code> inputs in <a class="reference internal" href="../python/python_api.html#xgboost.Booster.inplace_predict" title="xgboost.Booster.inplace_predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.Booster.inplace_predict()</span></code></a> and enable categorical features by default in <code class="docutils literal notranslate"><span class="pre">interpret.shap_values()</span></code> for <code class="docutils literal notranslate"><span class="pre">Booster</span></code> models. (<a class="reference external">#12843</a>, <a class="reference external">#12780</a>)</p></li>
+<li><p>Fix label placement for small feature importances in <a class="reference internal" href="../python/python_api.html#xgboost.plot_importance" title="xgboost.plot_importance"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_importance()</span></code></a> and reject non-positive <code class="docutils literal notranslate"><span class="pre">max_num_features</span></code>. (<a class="reference external">#12497</a>, <a class="reference external">#12606</a>)</p></li>
+</ul>
+<p>The Dask interface now follows the scikit-learn interface more closely.</p>
+<ul class="simple">
+<li><p>Accept array-like feature weights in <code class="docutils literal notranslate"><span class="pre">DaskDMatrix</span></code> and Dask estimators. (<a class="reference external">#12845</a>)</p></li>
+<li><p>Preserve the specified objective in <code class="docutils literal notranslate"><span class="pre">DaskXGBClassifier</span></code>, support <code class="xref py py-meth docutils literal notranslate"><span class="pre">predict_proba()</span></code> with <code class="docutils literal notranslate"><span class="pre">multi:softmax</span></code>, and fix intermittent test failures. (<a class="reference external">#12952</a>, <a class="reference external">#12718</a>)</p></li>
+<li><p>Remove the deprecated <code class="docutils literal notranslate"><span class="pre">xgboost.scheduler_address</span></code> configuration option. Use the <a class="reference internal" href="../python/python_api.html#xgboost.collective.Config" title="xgboost.collective.Config"><code class="xref py py-class docutils literal notranslate"><span class="pre">Config</span></code></a> instead. (<a class="reference external">#12480</a>)</p></li>
+</ul>
+<p>We reduced Python overhead during import, data conversion, and training.</p>
+<ul class="simple">
+<li><p>Reduce import time and avoid saving and restoring the global configuration when <code class="docutils literal notranslate"><span class="pre">verbosity</span></code> is unset. (<a class="reference external">#12877</a>, <a class="reference external">#12761</a>)</p></li>
+<li><p>Avoid unnecessary floating-point copies of pandas integer columns and numeric <code class="docutils literal notranslate"><span class="pre">Series</span></code> used as metadata. Iterate over columns directly to avoid repeated name lookups. (<a class="reference external">#12762</a>, <a class="reference external">#12775</a>, <a class="reference external">#12815</a>)</p></li>
+<li><p>Reuse the NumPy and CuPy array interface wrapper class to reduce garbage collection overhead. (<a class="reference external">#12648</a>)</p></li>
+<li><p>Read feature metadata only once per boosting iteration during validation. (<a class="reference external">#12760</a>)</p></li>
+</ul>
+<p>Other changes cover shared code, type checking, and packaging.</p>
+<ul class="simple">
+<li><p>Share the softmax implementation across Python interfaces and enable runtime checks for custom objectives that accept sample weights. (<a class="reference external">#12970</a>, <a class="reference external">#12454</a>)</p></li>
+<li><p>Extend mypy coverage to more Python tests and demos, use pandas type stubs, and remove an obsolete type suppression. (<a class="reference external">#12412</a>, <a class="reference external">#12513</a>, <a class="reference external">#12613</a>, <a class="reference external">#12632</a>, <a class="reference external">#12783</a>, <a class="reference external">#12808</a>, <a class="reference external">#12838</a>, <a class="reference external">#12901</a>, <a class="reference external">#12905</a>, <a class="reference external">#12913</a>, <a class="reference external">#12918</a>, <a class="reference external">#12931</a>, <a class="reference external">#12935</a>)</p></li>
+<li><p>Update Python 3.15 package metadata and simplify packaging following the migration to <code class="docutils literal notranslate"><span class="pre">scikit-build-core</span></code> in 3.4. (<a class="reference external">#12439</a>, <a class="reference external">#12894</a>, <a class="reference external">#12947</a>)</p></li>
+</ul>
+</section>
+<section id="r-package">
+<h2>R Package<a class="headerlink" href="v3.5.0.html#r-package" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The R package now shares the C++ core’s CMake build system, replacing Autotools. On Linux, set <code class="docutils literal notranslate"><span class="pre">XGBOOST_USE_CUDA=ON</span></code> when running <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">CMD</span> <span class="pre">INSTALL</span></code> to enable GPU support. (<a class="reference external">#12416</a>, <a class="reference external">#12489</a>, <a class="reference external">#12936</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">predict.xgboost()</span></code> now warns when it ignores arguments passed through <code class="docutils literal notranslate"><span class="pre">...</span></code>. (<a class="reference external">#12616</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xgb.cv()</span></code> now uses the original row indices to create stratified folds and raises an error when the requested number of folds exceeds the number of rows. (<a class="reference external">#12906</a>, <a class="reference external">#12865</a>)</p></li>
+<li><p>The verbose early stopping message now reports the best iteration and its evaluation metrics. Previously, it reported the iteration at which training stopped. (<a class="reference external">#12646</a>)</p></li>
+</ul>
+</section>
+<section id="jvm-packages">
+<h2>JVM Packages<a class="headerlink" href="v3.5.0.html#jvm-packages" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Drop support for glibc 2.17. Starting with XGBoost v3.5.0, the prebuilt JVM packages now require glibc 2.28 or later. (<a class="reference external">#12442</a>)</p></li>
+<li><p>XGBoost4J-Spark now uses the CUDA asynchronous memory pool when <code class="docutils literal notranslate"><span class="pre">spark.rapids.memory.gpu.pool</span></code> is unset or set to <code class="docutils literal notranslate"><span class="pre">async</span></code>. (<a class="reference external">#12417</a>)</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">enableSparseDataOptim=true</span></code> to keep Spark <code class="docutils literal notranslate"><span class="pre">SparseVector</span></code> inputs sparse during training and prediction. This requires a single vector column and <code class="docutils literal notranslate"><span class="pre">missing=0.0f</span></code>. (<a class="reference external">#12503</a>)</p></li>
+<li><p>Fix batch prediction on Spark <code class="docutils literal notranslate"><span class="pre">SparseVector</span></code> inputs so that implicit zeros are handled consistently with training. (<a class="reference external">#12347</a>)</p></li>
+<li><p>Fix model saving and loading on Spark 4.x and restore the correct number of classes when loading a multiclass classifier. (<a class="reference external">#12676</a>)</p></li>
+</ul>
+</section>
+<section id="documentation-and-demos">
+<h2>Documentation and Demos<a class="headerlink" href="v3.5.0.html#documentation-and-demos" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Publish Markdown versions of the documentation and an <code class="docutils literal notranslate"><span class="pre">llms.txt</span></code> index for language models. (<a class="reference external">#12590</a>)</p></li>
+<li><p>Show how to save and restore a booster’s configuration in Python and R. (<a class="reference external">#12968</a>)</p></li>
+<li><p>Organize the Python and R examples in the accelerated failure time (AFT) tutorial into tabs. (<a class="reference external">#12393</a>)</p></li>
+<li><p>Document the history and current capabilities of multi-output models. (<a class="reference external">#12482</a>)</p></li>
+<li><p>Clarify when to adjust <code class="docutils literal notranslate"><span class="pre">max_cached_hist_node</span></code> and how <code class="docutils literal notranslate"><span class="pre">fail_on_invalid_gpu_id</span></code> handles invalid CUDA device IDs. (<a class="reference external">#12493</a>, <a class="reference external">#12739</a>)</p></li>
+<li><p>Correct the description of scikit-learn’s AUC behavior for single-class data. (<a class="reference external">#12725</a>)</p></li>
+<li><p>Add links to four winning Kaggle solutions from the Playground Series and March Machine Learning Mania 2026. (<a class="reference external">#12474</a>, <a class="reference external">#12514</a>, <a class="reference external">#12728</a>)</p></li>
+<li><p>Remove the Ray tutorial. (<a class="reference external">#12464</a>)</p></li>
+<li><p>Update community links to point to GitHub Discussions and fix broken links in the documentation. (<a class="reference external">#12500</a>, <a class="reference external">#12665</a>, <a class="reference external">#12781</a>)</p></li>
+<li><p>Correct parameter names and typos in the documentation, demos, and code comments. (<a class="reference external">#12512</a>, <a class="reference external">#12516</a>, <a class="reference external">#12524</a>, <a class="reference external">#12556</a>, <a class="reference external">#12605</a>, <a class="reference external">#12707</a>, <a class="reference external">#12941</a>)</p></li>
+</ul>
+</section>
+<section id="maintenance">
+<h2>Maintenance<a class="headerlink" href="v3.5.0.html#maintenance" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Introduce a typed kernel dispatcher with CPU fallback and separate CPU and CUDA kernels for training objectives. (<a class="reference external">#12411</a>, <a class="reference external">#12422</a>, <a class="reference external">#12425</a>, <a class="reference external">#12427</a>, <a class="reference external">#12430</a>, <a class="reference external">#12435</a>, <a class="reference external">#12447</a>)</p></li>
+<li><p>Use the dispatcher for evaluation metrics, prediction, and SHAP computations. (<a class="reference external">#12558</a>, <a class="reference external">#12563</a>, <a class="reference external">#12573</a>, <a class="reference external">#12577</a>, <a class="reference external">#12584</a>, <a class="reference external">#12589</a>, <a class="reference external">#12594</a>, <a class="reference external">#12607</a>, <a class="reference external">#12624</a>, <a class="reference external">#12579</a>, <a class="reference external">#12585</a>, <a class="reference external">#12588</a>, <a class="reference external">#12593</a>, <a class="reference external">#12600</a>, <a class="reference external">#12620</a>, <a class="reference external">#12628</a>)</p></li>
+<li><p>Migrate the existing SYCL implementations of hinge, multiclass, and quantile objectives to the dispatcher. (<a class="reference external">#12662</a>, <a class="reference external">#12749</a>, <a class="reference external">#12891</a>, <a class="reference external">#12982</a>, <a class="reference external">#12988</a>)</p></li>
+<li><p>Move the prediction cache into <code class="docutils literal notranslate"><span class="pre">GBTree</span></code> and remove obsolete predictor code. Resuming training now always honors <code class="docutils literal notranslate"><span class="pre">device</span></code>, which can increase GPU memory usage. (<a class="reference external">#12403</a>, <a class="reference external">#12414</a>, <a class="reference external">#12634</a>)</p></li>
+<li><p>Simplify learner configuration and separate input parameters from model state. (<a class="reference external">#12432</a>, <a class="reference external">#12436</a>, <a class="reference external">#12443</a>, <a class="reference external">#12745</a>)</p></li>
+<li><p>Share leaf weight and gain calculations across tree methods and centralize the selection of nodes for further splitting. (<a class="reference external">#12788</a>, <a class="reference external">#12965</a>, <a class="reference external">#12904</a>, <a class="reference external">#12969</a>)</p></li>
+<li><p>Share CPU parallel reduction code across objectives, metrics, and statistics. (<a class="reference external">#12678</a>)</p></li>
+<li><p>Update CUDA code for RAPIDS 26.08 and replace deprecated CCCL APIs. (<a class="reference external">#12521</a>, <a class="reference external">#12560</a>, <a class="reference external">#12666</a>)</p></li>
+<li><p>Fix compiler warnings and missing headers, and correct MinGW linker flags. (<a class="reference external">#12959</a>, <a class="reference external">#12568</a>, <a class="reference external">#12638</a>, <a class="reference external">#12734</a>)</p></li>
+<li><p>Clean up release scripts, prepare for 3.5.0, and include the 3.4.1 release notes. (<a class="reference external">#12469</a>, <a class="reference external">#12407</a>, <a class="reference external">#12410</a>, <a class="reference external">#12470</a>)</p></li>
+<li><p>Improve Python test isolation and handling of optional dependencies. (<a class="reference external">#12398</a>, <a class="reference external">#12450</a>, <a class="reference external">#12491</a>, <a class="reference external">#12498</a>, <a class="reference external">#12597</a>, <a class="reference external">#12755</a>)</p></li>
+<li><p>Update categorical tests for Polars 2.0 and speed up tests for category recoding, data iterators, and NCCL loading. Fix L1 test tolerance. (<a class="reference external">#12663</a>, <a class="reference external">#12776</a>, <a class="reference external">#12684</a>, <a class="reference external">#12698</a>, <a class="reference external">#12999</a>)</p></li>
+<li><p>Decouple GoogleTest from <code class="docutils literal notranslate"><span class="pre">dmlc-core</span></code>, fix the row partitioner test, and expand GPU histogram test coverage. (<a class="reference external">#12494</a>, <a class="reference external">#12562</a>, <a class="reference external">#12637</a>, <a class="reference external">#12647</a>)</p></li>
+<li><p>Improve linter integration and update code formatting. (<a class="reference external">#12535</a>, <a class="reference external">#12488</a>, <a class="reference external">#12528</a>, <a class="reference external">#12539</a>)</p></li>
+</ul>
+</section>
+<section id="continuous-integration">
+<h2>Continuous Integration<a class="headerlink" href="v3.5.0.html#continuous-integration" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Update GitHub Actions dependencies. (<a class="reference external">#12408</a>, <a class="reference external">#12438</a>, <a class="reference external">#12475</a>, <a class="reference external">#12499</a>, <a class="reference external">#12522</a>, <a class="reference external">#12544</a>, <a class="reference external">#12569</a>, <a class="reference external">#12592</a>, <a class="reference external">#12631</a>, <a class="reference external">#12657</a>, <a class="reference external">#12719</a>, <a class="reference external">#12751</a>, <a class="reference external">#12860</a>, <a class="reference external">#12890</a>, <a class="reference external">#12991</a>)</p></li>
+<li><p>Move macOS jobs to macOS 15, run the full Python suite on Apple Silicon and basic tests on Intel Macs, and improve build caching. (<a class="reference external">#12591</a>, <a class="reference external">#12682</a>, <a class="reference external">#12774</a>, <a class="reference external">#12669</a>, <a class="reference external">#12700</a>, <a class="reference external">#12706</a>)</p></li>
+<li><p>Include <code class="docutils literal notranslate"><span class="pre">sm_70</span></code> in binary wheels and reuse the audited CUDA wheel for WheelNext conversion. (<a class="reference external">#12711</a>, <a class="reference external">#12686</a>)</p></li>
+<li><p>Pin the C++ test compiler version and treat warnings as errors again. (<a class="reference external">#12467</a>, <a class="reference external">#12483</a>)</p></li>
+<li><p>Update the Python <code class="docutils literal notranslate"><span class="pre">build</span></code> package and install <code class="docutils literal notranslate"><span class="pre">sphinx-llm</span></code> for documentation tests. (<a class="reference external">#12517</a>, <a class="reference external">#12811</a>, <a class="reference external">#12595</a>)</p></li>
+<li><p>Fix the nightly CCCL build and retire the nightly RMM test. (<a class="reference external">#12492</a>, <a class="reference external">#12916</a>)</p></li>
+<li><p>Share CUDA compiler caches across builds and cache CuPy initialization for GPU tests. (<a class="reference external">#12685</a>, <a class="reference external">#12699</a>, <a class="reference external">#12705</a>, <a class="reference external">#12757</a>, <a class="reference external">#12668</a>)</p></li>
+<li><p>Cache the Windows Conda environment in S3 and run CPU and GPU tests in parallel. (<a class="reference external">#12683</a>, <a class="reference external">#12708</a>, <a class="reference external">#12704</a>)</p></li>
+<li><p>Improve compiler caching for R and sanitizer builds and reuse the checked R package for linting. (<a class="reference external">#12692</a>, <a class="reference external">#12710</a>, <a class="reference external">#12701</a>, <a class="reference external">#12694</a>)</p></li>
+<li><p>Share one SYCL build between C++ and Python tests. (<a class="reference external">#12695</a>)</p></li>
+<li><p>Build JVM documentation without the native CUDA library and skip JVM deployment jobs on pull requests. (<a class="reference external">#12693</a>, <a class="reference external">#12696</a>)</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Release Notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="v3.4.0.html" class="btn btn-neutral float-right" title="3.4.1 Patch Release (Aug 14, 2026)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

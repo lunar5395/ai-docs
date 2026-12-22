@@ -1,0 +1,212 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="release.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XGBoost Release Policy &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="release.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Automated testing in XGBoost project" href="ci.html" />
+    <link rel="prev" title="Git Workflow Howtos" href="git_guide.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/contrib/release.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contribute to XGBoost</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal">Community Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal">Donations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding_guide.html">Coding Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consistency.html">Consistency for Language Bindings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_packaging.html">Notes on packaging XGBoost’s Python package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unit_tests.html">Adding and running tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs.html">Docs and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="featuremap.html">XGBoost Internal Feature Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git_guide.html">Git Workflow Howtos</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="release.html#">XGBoost Release Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Automated testing in XGBoost project</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contribute to XGBoost</a></li>
+      <li class="breadcrumb-item active">XGBoost Release Policy</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xgboost-release-policy">
+<span id="release"></span><h1>XGBoost Release Policy<a class="headerlink" href="release.html#xgboost-release-policy" title="Link to this heading"></a></h1>
+<section id="versioning-policy">
+<h2>Versioning Policy<a class="headerlink" href="release.html#versioning-policy" title="Link to this heading"></a></h2>
+<p>Starting from XGBoost 1.0.0, each XGBoost release will be versioned as [MAJOR].[FEATURE].[MAINTENANCE]</p>
+<ul class="simple">
+<li><p>MAJOR: We guarantee the API compatibility across releases with the same major version number. We expect to have a 1+ years development period for a new MAJOR release version.</p></li>
+<li><p>FEATURE: We ship new features, improvements and bug fixes through feature releases. The cycle length of a feature is decided by the size of feature roadmap. The roadmap is decided right after the previous release.</p></li>
+<li><p>MAINTENANCE: Maintenance version only contains bug fixes. This type of release only occurs when we found significant correctness and/or performance bugs and barrier for users to upgrade to a new version of XGBoost smoothly.</p></li>
+</ul>
+</section>
+<section id="making-a-release">
+<h2>Making a Release<a class="headerlink" href="release.html#making-a-release" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Create an issue for the release, noting the estimated date and expected features or major fixes, pin that issue.</p></li>
+<li><p>Add release note to the document.</p></li>
+<li><p>Create a release branch if this is a major release. Bump release version. There’s a helper script <code class="docutils literal notranslate"><span class="pre">ops/script/change_version.py</span></code>.</p></li>
+<li><p>Commit the change, create a PR on GitHub on release branch.  Port the bumped version to default branch, optionally with the postfix <code class="docutils literal notranslate"><span class="pre">SNAPSHOT</span></code>.</p></li>
+<li><p>Create a tag on release branch, either on GitHub or locally.</p></li>
+<li><p>Make a release on GitHub tag page, which might be done with previous step if the tag is created on GitHub.</p></li>
+<li><p>Submit PyPI, R-universe, CRAN, and Maven packages. Update RTD stable branch if needed.</p>
+<p>There are helper scripts for automating the process in <code class="docutils literal notranslate"><span class="pre">xgboost/ops/script/</span></code>.</p>
+<ul class="simple">
+<li><p>The pip package is maintained by <a class="reference external">Hyunsu Cho</a> and <a class="reference external">Jiaming Yuan</a>.</p></li>
+<li><p>The CRAN package and the R-universe packages are maintained by <a class="reference external">Jiaming Yuan</a>.</p></li>
+<li><p>The Maven package is maintained by <a class="reference external">Nan Zhu</a>, <a class="reference external">Hyunsu Cho</a>, and <a class="reference external">Jiaming Yuan</a>.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="r-universe-packages">
+<h2>R Universe Packages<a class="headerlink" href="release.html#r-universe-packages" title="Link to this heading"></a></h2>
+<p>Since XGBoost 3.0.0, we host the R package on <a class="reference external">R-Universe</a>. To make a new release, change the
+<code class="docutils literal notranslate"><span class="pre">packages.json</span></code> in <a class="reference external">dmlc.r-universe.dev</a>
+with a new release branch.</p>
+</section>
+<section id="r-cran-package">
+<h2>R CRAN Package<a class="headerlink" href="release.html#r-cran-package" title="Link to this heading"></a></h2>
+<p>Before submitting a release, one should test the package on <a class="reference external">R-hub</a> and <a class="reference external">win-builder</a> first.  Please note that the R-hub Windows instance doesn’t have the exact same environment as the one hosted on win-builder.</p>
+<p>According to the <a class="reference external">CRAN policy</a>:</p>
+<blockquote>
+<div><p>If running a package uses multiple threads/cores it must never use more than two simultaneously: the check farm is a shared resource and will typically be running many checks simultaneously.</p>
+</div></blockquote>
+<p>We need to check the number of CPUs used in examples. Export <code class="docutils literal notranslate"><span class="pre">_R_CHECK_EXAMPLE_TIMING_CPU_TO_ELAPSED_THRESHOLD_=2.5</span></code> before running <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">CMD</span> <span class="pre">check</span> <span class="pre">--as-cran</span></code> <a class="reference external" href="release.html#references">[1]</a> and make sure the machine you are using has enough CPU cores to reveal any potential policy violation.</p>
+</section>
+<section id="read-the-docs">
+<h2>Read The Docs<a class="headerlink" href="release.html#read-the-docs" title="Link to this heading"></a></h2>
+<p>We might need to manually activate the new release branch for <a class="reference external">read the docs</a> and set it as the default branch in the console <a class="reference external" href="release.html#references">[2]</a>. Please check the document build and make sure the correct branch is
+activated and selected after making a new release.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="release.html#references" title="Link to this heading"></a></h2>
+<p>[1] <a class="reference external">https://stat.ethz.ch/pipermail/r-package-devel/2022q4/008610.html</a></p>
+<p>[2] <a class="reference external">https://github.com/readthedocs/readthedocs.org/issues/12073</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="git_guide.html" class="btn btn-neutral float-left" title="Git Workflow Howtos" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ci.html" class="btn btn-neutral float-right" title="Automated testing in XGBoost project" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

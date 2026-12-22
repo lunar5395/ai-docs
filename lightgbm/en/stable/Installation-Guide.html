@@ -1,0 +1,1261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation Guide &mdash; LightGBM 4.7.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=bd5f082a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/js/script.js?v=477e6421"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Quick Start" href="Quick-Start.html" />
+    <link rel="prev" title="Welcome to LightGBM’s documentation!" href="index.html" /> 
+<meta name="readthedocs-project-slug" content="lightgbm" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/Installation-Guide.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/LightGBM_logo_grey_text.svg" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="Installation-Guide.html#">Installation Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#versioning">Versioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#nightly-packages">Nightly Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#general-installation-notes">General Installation Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#windows">Windows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#visual-studio-or-vs-build-tools">Visual Studio (or VS Build Tools)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#with-gui">With GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#from-command-line">From Command Line</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#mingw-w64">MinGW-w64</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#linux">Linux</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#gcc">gcc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#clang">Clang</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#macos">macOS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#install-using-homebrew">Install Using <code class="docutils literal notranslate"><span class="pre">Homebrew</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#install-using-macports">Install Using <code class="docutils literal notranslate"><span class="pre">MacPorts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#build-from-github">Build from GitHub</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#apple-clang">Apple Clang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id1">gcc</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#docker">Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-threadless-version-not-recommended">Build Threadless Version (not Recommended)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id2">Windows</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id3">Visual Studio (or VS Build Tools)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id6">MinGW-w64</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id7">Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id8">gcc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id9">Clang</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id10">macOS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id11">Apple Clang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id12">gcc</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-mpi-version">Build MPI Version</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id13">Windows</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id14">With GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id15">From Command Line</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id16">Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id17">gcc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id18">Clang</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id19">macOS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id20">Apple Clang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id21">gcc</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-gpu-version">Build GPU Version</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id22">Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id23">Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id24">gcc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id25">Clang</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id26">macOS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id27">Docker</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-cuda-version">Build CUDA Version</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id28">Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id29">Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id30">gcc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id31">Clang</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id32">macOS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-rocm-version">Build ROCm Version</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id33">Windows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id34">Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id35">gcc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id36">Clang</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id37">macOS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-java-wrapper">Build Java Wrapper</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id38">Windows</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#vs-build-tools">VS Build Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id39">MinGW-w64</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id40">Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id41">gcc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id42">Clang</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id43">macOS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id44">Apple Clang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id45">gcc</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-python-package">Build Python-package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-r-package">Build R-package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation-Guide.html#build-c-unit-tests">Build C++ Unit Tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id46">Windows</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id47">VS Build Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id48">MinGW-w64</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id49">Linux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id50">gcc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id51">Clang</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="Installation-Guide.html#id52">macOS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id53">Apple Clang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Installation-Guide.html#id54">gcc</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Quick-Start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Python-Intro.html">Python Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Features.html">Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Experiments.html">Experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Parameters.html">Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Parameters-Tuning.html">Parameters Tuning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="C-API.html">C API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Python-API.html">Python API</a></li>
+<li class="toctree-l1"><a class="reference external" href="R/reference/index.html">R API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Parallel-Learning-Guide.html">Distributed Learning Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GPU-Tutorial.html">GPU Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Advanced-Topics.html">Advanced Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development-Guide.html">Development Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">LightGBM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation-guide">
+<h1>Installation Guide<a class="headerlink" href="Installation-Guide.html#installation-guide" title="Link to this heading"></a></h1>
+<section id="versioning">
+<h2>Versioning<a class="headerlink" href="Installation-Guide.html#versioning" title="Link to this heading"></a></h2>
+<p>LightGBM releases use a 3-part version number, with this format:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">major</span><span class="p">}</span><span class="o">.</span><span class="p">{</span><span class="n">minor</span><span class="p">}</span><span class="o">.</span><span class="p">{</span><span class="n">patch</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>This version follows a scheme called Intended Effort Versioning (“Effver” for short).
+Changes to a component of the version indicate how much effort it will likely take to update
+code using a previous version.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">major</span></code> = updating will require significant effort</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">minor</span></code> = some effort</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">patch</span></code> = no or very little effort</p></li>
+</ul>
+<p>This means that <strong>new minor versions can contain breaking changes</strong>, but these are typically
+small or limited to less-frequently-used parts of the project.</p>
+<p>For more details on why LightGBM uses EffVer instead of other schemes like semantic versioning,
+see <a class="reference external">https://jacobtomlinson.dev/effver/</a>.</p>
+</section>
+<section id="nightly-packages">
+<h2>Nightly Packages<a class="headerlink" href="Installation-Guide.html#nightly-packages" title="Link to this heading"></a></h2>
+<p>When built from source on an unreleased commit, the package version takes the following form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">major</span><span class="p">}</span><span class="o">.</span><span class="p">{</span><span class="n">minor</span><span class="p">}</span><span class="o">.</span><span class="p">{</span><span class="n">patch</span><span class="p">}</span><span class="mf">.99</span>
+</pre></div>
+</div>
+<p>That <code class="docutils literal notranslate"><span class="pre">.99</span></code> is added to ensure that a version built from an unreleased commit is considered “newer”
+than all previous releases, and “older” than all future releases.</p>
+<p id="nightly-builds">To download such artifacts, run the following from the root of this repository.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>.ci/download-artifacts.sh<span class="w"> </span><span class="si">${</span><span class="nv">COMMIT_ID</span><span class="si">}</span>
+</pre></div>
+</div>
+<p>Where <code class="docutils literal notranslate"><span class="pre">COMMIT_ID</span></code> is the full commit SHA pointing to a commit on <code class="docutils literal notranslate"><span class="pre">main</span></code>.
+The artifacts can then be found in the <code class="docutils literal notranslate"><span class="pre">release-artifacts/</span></code> directory.</p>
+<p>For the Python package, nightly packages are also available via installers like <code class="docutils literal notranslate"><span class="pre">pip</span></code>.
+See <a class="reference external">the python-package documentation</a> for details.</p>
+</section>
+<section id="general-installation-notes">
+<h2>General Installation Notes<a class="headerlink" href="Installation-Guide.html#general-installation-notes" title="Link to this heading"></a></h2>
+<p>All instructions below are aimed at compiling the 64-bit version of LightGBM.
+It is worth compiling the 32-bit version only in very rare special cases involving environmental limitations.
+The 32-bit version is slow and untested, so use it at your own risk and don’t forget to adjust some of the commands below when installing.</p>
+<p>By default, instructions below will use <strong>VS Build Tools</strong> or <strong>make</strong> tool to compile the code.
+It it possible to use <a class="reference external">Ninja</a> tool instead of make on all platforms, but VS Build Tools cannot be replaced with Ninja.
+You can add <code class="docutils literal notranslate"><span class="pre">-G</span> <span class="pre">Ninja</span></code> to CMake flags to use Ninja.</p>
+<p>By default, instructions below will produce a shared library file and an executable file with command-line interface.
+You can add <code class="docutils literal notranslate"><span class="pre">-DBUILD_CLI=OFF</span></code> to CMake flags to disable the executable compilation.</p>
+<p>If you need to build a static library instead of a shared one, you can add <code class="docutils literal notranslate"><span class="pre">-DBUILD_STATIC_LIB=ON</span></code> to CMake flags.</p>
+<p>By default, instructions below will place header files into system-wide folder.
+You can add <code class="docutils literal notranslate"><span class="pre">-DINSTALL_HEADERS=OFF</span></code> to CMake flags to disable headers installation.</p>
+<p>By default, on macOS, CMake is looking into Homebrew standard folders for finding dependencies (e.g. OpenMP).
+You can add <code class="docutils literal notranslate"><span class="pre">-DUSE_HOMEBREW_FALLBACK=OFF</span></code> to CMake flags to disable this behaviour.</p>
+<p>Users who want to perform benchmarking can make LightGBM output time costs for different internal routines by adding <code class="docutils literal notranslate"><span class="pre">-DUSE_TIMETAG=ON</span></code> to CMake flags.</p>
+<p>It is possible to build LightGBM in debug mode.
+In this mode all compiler optimizations are disabled and LightGBM performs more checks internally.
+To enable debug mode you can add <code class="docutils literal notranslate"><span class="pre">-DUSE_DEBUG=ON</span></code> to CMake flags or choose <code class="docutils literal notranslate"><span class="pre">Debug_*</span></code> configuration (e.g. <code class="docutils literal notranslate"><span class="pre">Debug_DLL</span></code>, <code class="docutils literal notranslate"><span class="pre">Debug_mpi</span></code>) in Visual Studio depending on how you are building LightGBM.</p>
+<p id="sanitizers">In addition to the debug mode, LightGBM can be built with compiler sanitizers.
+To enable them add <code class="docutils literal notranslate"><span class="pre">-DUSE_SANITIZER=ON</span> <span class="pre">-DENABLED_SANITIZERS=&quot;address;leak;undefined&quot;</span></code> to CMake flags.
+These values refer to the following supported sanitizers:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">address</span></code> - AddressSanitizer (ASan);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">leak</span></code> - LeakSanitizer (LSan);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">undefined</span></code> - UndefinedBehaviorSanitizer (UBSan);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> - ThreadSanitizer (TSan).</p></li>
+</ul>
+<p>Please note, that ThreadSanitizer cannot be used together with other sanitizers.
+For more info and additional sanitizers’ parameters please refer to the <a class="reference external">following docs</a>.
+It is very useful to build <a class="reference external" href="Installation-Guide.html#build-c-unit-tests">C++ unit tests</a> with sanitizers.</p>
+</section>
+<section id="windows">
+<h2>Windows<a class="headerlink" href="Installation-Guide.html#windows" title="Link to this heading"></a></h2>
+<p>On Windows, LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>Visual Studio</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>VS Build Tools</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>MinGW</strong>.</p></li>
+</ul>
+<section id="visual-studio-or-vs-build-tools">
+<h3>Visual Studio (or VS Build Tools)<a class="headerlink" href="Installation-Guide.html#visual-studio-or-vs-build-tools" title="Link to this heading"></a></h3>
+<section id="with-gui">
+<h4>With GUI<a class="headerlink" href="Installation-Guide.html#with-gui" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Visual Studio</a>.</p></li>
+<li><p>Navigate to one of the releases at <a class="reference external">https://github.com/lightgbm-org/LightGBM/releases</a>, download <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip.zip</span></code>, and unzip it.</p></li>
+<li><p>Go to <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip/windows</span></code> folder.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">LightGBM.sln</span></code> file with <strong>Visual Studio</strong>, choose <code class="docutils literal notranslate"><span class="pre">Release</span></code> configuration if you need executable file or <code class="docutils literal notranslate"><span class="pre">DLL</span></code> configuration if you need shared library and click <code class="docutils literal notranslate"><span class="pre">Build</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Build</span> <span class="pre">Solution</span> <span class="pre">(Ctrl+Shift+B)</span></code>.</p>
+<p>If you have errors about <strong>Platform Toolset</strong>, go to <code class="docutils literal notranslate"><span class="pre">Project</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">General</span></code> and select the toolset installed on your machine.</p>
+<p>If you have errors about <strong>Windows SDK Version</strong>, go to <code class="docutils literal notranslate"><span class="pre">Project</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">General</span></code> and select the SDK installed on your machine.</p>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip/windows/x64/Release</span></code> folder.
+The <code class="docutils literal notranslate"><span class="pre">.dll</span></code> file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip/windows/x64/DLL</span></code> folder.</p>
+</section>
+<section id="from-command-line">
+<h4>From Command Line<a class="headerlink" href="Installation-Guide.html#from-command-line" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">VS Build Tools</a> (<strong>VS Build Tools</strong> is not needed if <strong>Visual Studio</strong> is already installed).</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -A x64</span>
+<span class="go">cmake --build build --target ALL_BUILD --config Release</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">.dll</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/Release</span></code> folder.</p>
+</section>
+</section>
+<section id="mingw-w64">
+<h3>MinGW-w64<a class="headerlink" href="Installation-Guide.html#mingw-w64" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">MinGW-w64</a>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -G &quot;MinGW Makefiles&quot;</span>
+<span class="go">cmake --build build -j4</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">.dll</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<p><strong>Note</strong>: You may need to run the <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-B</span> <span class="pre">build</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-G</span> <span class="pre">&quot;MinGW</span> <span class="pre">Makefiles&quot;</span></code> one more time or add <code class="docutils literal notranslate"><span class="pre">-DCMAKE_SH=CMAKE_SH-NOTFOUND</span></code> to CMake flags if you encounter the <code class="docutils literal notranslate"><span class="pre">sh.exe</span> <span class="pre">was</span> <span class="pre">found</span> <span class="pre">in</span> <span class="pre">your</span> <span class="pre">PATH</span></code> error.</p>
+<p>It is recommended that you use <strong>Visual Studio</strong> since it has better multithreading efficiency in <strong>Windows</strong> for many-core systems
+(see <a class="reference external" href="FAQ.html#i-am-using-windows-should-i-use-visual-studio-or-mingw-for-compiling-lightgbm">Question 4</a> and <a class="reference external" href="FAQ.html#cpu-usage-is-low-like-10-in-windows-when-using-lightgbm-on-very-large-datasets-with-many-core-systems">Question 8</a>).</p>
+</section>
+</section>
+<section id="linux">
+<h2>Linux<a class="headerlink" href="Installation-Guide.html#linux" title="Link to this heading"></a></h2>
+<p>On Linux, LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong> and <strong>gcc</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>Clang</strong>.</p></li>
+</ul>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.so</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="gcc">
+<h3>gcc<a class="headerlink" href="Installation-Guide.html#gcc" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>gcc</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="clang">
+<h3>Clang<a class="headerlink" href="Installation-Guide.html#clang" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Clang</strong> and <strong>OpenMP</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>clang++-14<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>clang-14<span class="w">  </span><span class="c1"># replace &quot;14&quot; with version of Clang installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="macos">
+<h2>macOS<a class="headerlink" href="Installation-Guide.html#macos" title="Link to this heading"></a></h2>
+<p>On macOS, LightGBM can be installed using</p>
+<ul class="simple">
+<li><p><strong>Homebrew</strong>;</p></li>
+<li><p><strong>MacPorts</strong>;</p></li>
+</ul>
+<p>or can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong> and <strong>Apple Clang</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>gcc</strong>.</p></li>
+</ul>
+<section id="install-using-homebrew">
+<h3>Install Using <code class="docutils literal notranslate"><span class="pre">Homebrew</span></code><a class="headerlink" href="Installation-Guide.html#install-using-homebrew" title="Link to this heading"></a></h3>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>lightgbm
+</pre></div>
+</div>
+<p>Refer to <a class="reference external">https://formulae.brew.sh/formula/lightgbm</a> for more details.</p>
+</section>
+<section id="install-using-macports">
+<h3>Install Using <code class="docutils literal notranslate"><span class="pre">MacPorts</span></code><a class="headerlink" href="Installation-Guide.html#install-using-macports" title="Link to this heading"></a></h3>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>port<span class="w"> </span>install<span class="w"> </span>LightGBM
+</pre></div>
+</div>
+<p>Refer to <a class="reference external">https://ports.macports.org/port/LightGBM</a> for more details.</p>
+<p><strong>Note</strong>: Port for LightGBM is not maintained by LightGBM’s maintainers.</p>
+</section>
+<section id="build-from-github">
+<h3>Build from GitHub<a class="headerlink" href="Installation-Guide.html#build-from-github" title="Link to this heading"></a></h3>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.dylib</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="apple-clang">
+<h4>Apple Clang<a class="headerlink" href="Installation-Guide.html#apple-clang" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>OpenMP</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>libomp
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id1">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id1" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>gcc</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>gcc
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>g++-7<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>gcc-7<span class="w">  </span><span class="c1"># replace &quot;7&quot; with version of gcc installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+</section>
+<section id="docker">
+<h2>Docker<a class="headerlink" href="Installation-Guide.html#docker" title="Link to this heading"></a></h2>
+<p>Refer to <a class="reference external">Docker folder</a>.</p>
+</section>
+<section id="build-threadless-version-not-recommended">
+<h2>Build Threadless Version (not Recommended)<a class="headerlink" href="Installation-Guide.html#build-threadless-version-not-recommended" title="Link to this heading"></a></h2>
+<p>The default build version of LightGBM is based on OpenMP.
+You can build LightGBM without OpenMP support but it is <strong>strongly not recommended</strong>.</p>
+<section id="id2">
+<h3>Windows<a class="headerlink" href="Installation-Guide.html#id2" title="Link to this heading"></a></h3>
+<p>On Windows, a version of LightGBM without OpenMP support can be built using</p>
+<ul class="simple">
+<li><p><strong>Visual Studio</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>VS Build Tools</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>MinGW</strong>.</p></li>
+</ul>
+<section id="id3">
+<h4>Visual Studio (or VS Build Tools)<a class="headerlink" href="Installation-Guide.html#id3" title="Link to this heading"></a></h4>
+<section id="id4">
+<h5>With GUI<a class="headerlink" href="Installation-Guide.html#id4" title="Link to this heading"></a></h5>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Visual Studio</a>.</p></li>
+<li><p>Navigate to one of the releases at <a class="reference external">https://github.com/lightgbm-org/LightGBM/releases</a>, download <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip.zip</span></code>, and unzip it.</p></li>
+<li><p>Go to <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip/windows</span></code> folder.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">LightGBM.sln</span></code> file with <strong>Visual Studio</strong>, choose <code class="docutils literal notranslate"><span class="pre">Release</span></code> configuration if you need executable file or <code class="docutils literal notranslate"><span class="pre">DLL</span></code> configuration if you need shared library.</p></li>
+<li><p>Go to <code class="docutils literal notranslate"><span class="pre">Project</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">C/C++</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Language</span></code> and change the <code class="docutils literal notranslate"><span class="pre">OpenMP</span> <span class="pre">Support</span></code> property to <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">(/openmp-)</span></code>.</p></li>
+<li><p>Get back to the project’s main screen and click <code class="docutils literal notranslate"><span class="pre">Build</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Build</span> <span class="pre">Solution</span> <span class="pre">(Ctrl+Shift+B)</span></code>.</p>
+<p>If you have errors about <strong>Platform Toolset</strong>, go to <code class="docutils literal notranslate"><span class="pre">Project</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">General</span></code> and select the toolset installed on your machine.</p>
+<p>If you have errors about <strong>Windows SDK Version</strong>, go to <code class="docutils literal notranslate"><span class="pre">Project</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">General</span></code> and select the SDK installed on your machine.</p>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip/windows/x64/Release</span></code> folder.
+The <code class="docutils literal notranslate"><span class="pre">.dll</span></code> file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip/windows/x64/DLL</span></code> folder.</p>
+</section>
+<section id="id5">
+<h5>From Command Line<a class="headerlink" href="Installation-Guide.html#id5" title="Link to this heading"></a></h5>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">VS Build Tools</a> (<strong>VS Build Tools</strong> is not needed if <strong>Visual Studio</strong> is already installed).</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -A x64 -DUSE_OPENMP=OFF</span>
+<span class="go">cmake --build build --target ALL_BUILD --config Release</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">.dll</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/Release</span></code> folder.</p>
+</section>
+</section>
+<section id="id6">
+<h4>MinGW-w64<a class="headerlink" href="Installation-Guide.html#id6" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">MinGW-w64</a>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -G &quot;MinGW Makefiles&quot; -DUSE_OPENMP=OFF</span>
+<span class="go">cmake --build build -j4</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">.dll</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<p><strong>Note</strong>: You may need to run the <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-B</span> <span class="pre">build</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-G</span> <span class="pre">&quot;MinGW</span> <span class="pre">Makefiles&quot;</span> <span class="pre">-DUSE_OPENMP=OFF</span></code> one more time or add <code class="docutils literal notranslate"><span class="pre">-DCMAKE_SH=CMAKE_SH-NOTFOUND</span></code> to CMake flags if you encounter the <code class="docutils literal notranslate"><span class="pre">sh.exe</span> <span class="pre">was</span> <span class="pre">found</span> <span class="pre">in</span> <span class="pre">your</span> <span class="pre">PATH</span></code> error.</p>
+</section>
+</section>
+<section id="id7">
+<h3>Linux<a class="headerlink" href="Installation-Guide.html#id7" title="Link to this heading"></a></h3>
+<p>On Linux, a version of LightGBM without OpenMP support can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong> and <strong>gcc</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>Clang</strong>.</p></li>
+</ul>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.so</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="id8">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id8" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>gcc</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_OPENMP<span class="o">=</span>OFF
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id9">
+<h4>Clang<a class="headerlink" href="Installation-Guide.html#id9" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>Clang</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>clang++-14<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>clang-14<span class="w">  </span><span class="c1"># replace &quot;14&quot; with version of Clang installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_OPENMP<span class="o">=</span>OFF
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="id10">
+<h3>macOS<a class="headerlink" href="Installation-Guide.html#id10" title="Link to this heading"></a></h3>
+<p>On macOS, a version of LightGBM without OpenMP support can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong> and <strong>Apple Clang</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>gcc</strong>.</p></li>
+</ul>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.dylib</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="id11">
+<h4>Apple Clang<a class="headerlink" href="Installation-Guide.html#id11" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_OPENMP<span class="o">=</span>OFF
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id12">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id12" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>gcc</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>gcc
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>g++-7<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>gcc-7<span class="w">  </span><span class="c1"># replace &quot;7&quot; with version of gcc installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_OPENMP<span class="o">=</span>OFF
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+</section>
+<section id="build-mpi-version">
+<h2>Build MPI Version<a class="headerlink" href="Installation-Guide.html#build-mpi-version" title="Link to this heading"></a></h2>
+<p>The default build version of LightGBM is based on socket. LightGBM also supports MPI.
+<a class="reference external">MPI</a> is a high performance communication approach with <a class="reference external">RDMA</a> support.</p>
+<p>If you need to run a distributed learning application with high performance communication, you can build the LightGBM with MPI support.</p>
+<section id="id13">
+<h3>Windows<a class="headerlink" href="Installation-Guide.html#id13" title="Link to this heading"></a></h3>
+<p>On Windows, an MPI version of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>MS MPI</strong> and <strong>Visual Studio</strong>;</p></li>
+<li><p><strong>MS MPI</strong>, <strong>CMake</strong> and <strong>VS Build Tools</strong>.</p></li>
+</ul>
+<p><strong>Note</strong>: Building MPI version by <strong>MinGW</strong> is not supported due to the miss of MPI library in it.</p>
+<section id="id14">
+<h4>With GUI<a class="headerlink" href="Installation-Guide.html#id14" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>You need to install <a class="reference external">MS MPI</a> first. Both <code class="docutils literal notranslate"><span class="pre">msmpisdk.msi</span></code> and <code class="docutils literal notranslate"><span class="pre">msmpisetup.exe</span></code> are needed.</p></li>
+<li><p>Install <a class="reference external">Visual Studio</a>.</p></li>
+<li><p>Navigate to one of the releases at <a class="reference external">https://github.com/lightgbm-org/LightGBM/releases</a>, download <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip.zip</span></code>, and unzip it.</p></li>
+<li><p>Go to <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip/windows</span></code> folder.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">LightGBM.sln</span></code> file with <strong>Visual Studio</strong>, choose <code class="docutils literal notranslate"><span class="pre">Release_mpi</span></code> configuration and click <code class="docutils literal notranslate"><span class="pre">Build</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Build</span> <span class="pre">Solution</span> <span class="pre">(Ctrl+Shift+B)</span></code>.</p>
+<p>If you have errors about <strong>Platform Toolset</strong>, go to <code class="docutils literal notranslate"><span class="pre">Project</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">General</span></code> and select the toolset installed on your machine.</p>
+<p>If you have errors about <strong>Windows SDK Version</strong>, go to <code class="docutils literal notranslate"><span class="pre">Project</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">Properties</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">General</span></code> and select the SDK installed on your machine.</p>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM-complete_source_code_zip/windows/x64/Release_mpi</span></code> folder.</p>
+</section>
+<section id="id15">
+<h4>From Command Line<a class="headerlink" href="Installation-Guide.html#id15" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>You need to install <a class="reference external">MS MPI</a> first. Both <code class="docutils literal notranslate"><span class="pre">msmpisdk.msi</span></code> and <code class="docutils literal notranslate"><span class="pre">msmpisetup.exe</span></code> are needed.</p></li>
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">VS Build Tools</a> (<strong>VS Build Tools</strong> is not needed if <strong>Visual Studio</strong> is already installed).</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -A x64 -DUSE_MPI=ON</span>
+<span class="go">cmake --build build --target ALL_BUILD --config Release</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">.dll</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/Release</span></code> folder.</p>
+</section>
+</section>
+<section id="id16">
+<h3>Linux<a class="headerlink" href="Installation-Guide.html#id16" title="Link to this heading"></a></h3>
+<p>On Linux, an MPI version of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong>, <strong>gcc</strong> and <strong>Open MPI</strong>;</p></li>
+<li><p><strong>CMake</strong>, <strong>Clang</strong> and <strong>Open MPI</strong>.</p></li>
+</ul>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.so</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="id17">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id17" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>gcc</strong> and <a class="reference external">Open MPI</a>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_MPI<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id18">
+<h4>Clang<a class="headerlink" href="Installation-Guide.html#id18" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Clang</strong>, <strong>OpenMP</strong> and <a class="reference external">Open MPI</a>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>clang++-14<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>clang-14<span class="w">  </span><span class="c1"># replace &quot;14&quot; with version of Clang installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_MPI<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="id19">
+<h3>macOS<a class="headerlink" href="Installation-Guide.html#id19" title="Link to this heading"></a></h3>
+<p>On macOS, an MPI version of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong>, <strong>Open MPI</strong> and <strong>Apple Clang</strong>;</p></li>
+<li><p><strong>CMake</strong>, <strong>Open MPI</strong> and <strong>gcc</strong>.</p></li>
+</ul>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.dylib</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="id20">
+<h4>Apple Clang<a class="headerlink" href="Installation-Guide.html#id20" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>OpenMP</strong> and <a class="reference external">Open MPI</a>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>libomp<span class="w"> </span>open-mpi
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_MPI<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id21">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id21" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <a class="reference external">Open MPI</a> and  <strong>gcc</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>open-mpi<span class="w"> </span>gcc
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>g++-7<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>gcc-7<span class="w">  </span><span class="c1"># replace &quot;7&quot; with version of gcc installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_MPI<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+</section>
+<section id="build-gpu-version">
+<h2>Build GPU Version<a class="headerlink" href="Installation-Guide.html#build-gpu-version" title="Link to this heading"></a></h2>
+<section id="id22">
+<h3>Windows<a class="headerlink" href="Installation-Guide.html#id22" title="Link to this heading"></a></h3>
+<p>On Windows, a GPU version of LightGBM (<code class="docutils literal notranslate"><span class="pre">device_type=gpu</span></code>) can be built using</p>
+<ul class="simple">
+<li><p><strong>OpenCL</strong>, <strong>Boost</strong>, <strong>CMake</strong> and <strong>VS Build Tools</strong>;</p></li>
+<li><p><strong>OpenCL</strong>, <strong>Boost</strong>, <strong>CMake</strong> and <strong>MinGW</strong>.</p></li>
+</ul>
+<p>If you use <strong>MinGW</strong>, the build procedure is similar to the build on Linux.</p>
+<p>Following procedure is for the <strong>MSVC</strong> (Microsoft Visual C++) build.</p>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">VS Build Tools</a> (<strong>VS Build Tools</strong> is not needed if <strong>Visual Studio</strong> is installed).</p></li>
+<li><p>Install <strong>OpenCL</strong> for Windows. The installation depends on the brand (NVIDIA, AMD, Intel) of your GPU card.</p>
+<ul class="simple">
+<li><p>For running on Intel, get <a class="reference external">Intel SDK for OpenCL</a>.</p></li>
+<li><p>For running on AMD, get AMD APP SDK.</p></li>
+<li><p>For running on NVIDIA, get <a class="reference external">CUDA Toolkit</a>.</p></li>
+</ul>
+<p>Further reading and correspondence table: <a class="reference external" href="GPU-Targets.html">GPU SDK Correspondence and Device Targeting Table</a>.</p>
+</li>
+<li><p>Install <a class="reference external">Boost Binaries</a>.</p>
+<p><strong>Note</strong>: Match your Visual C++ version:</p>
+<p>Visual Studio 2017 -&gt; <code class="docutils literal notranslate"><span class="pre">msvc-14.1-64.exe</span></code>,</p>
+<p>Visual Studio 2019 -&gt; <code class="docutils literal notranslate"><span class="pre">msvc-14.2-64.exe</span></code>,</p>
+<p>Visual Studio 2022 -&gt; <code class="docutils literal notranslate"><span class="pre">msvc-14.3-64.exe</span></code>.</p>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -A x64 -DUSE_GPU=ON -DBOOST_ROOT=C:/local/boost_1_63_0 -DBOOST_LIBRARYDIR=C:/local/boost_1_63_0/lib64-msvc-14.3</span>
+<span class="gp"># </span><span class="k">if</span><span class="w"> </span>you<span class="w"> </span>have<span class="w"> </span>installed<span class="w"> </span>NVIDIA<span class="w"> </span>CUDA<span class="w"> </span>to<span class="w"> </span>a<span class="w"> </span>customized<span class="w"> </span>location,<span class="w"> </span>you<span class="w"> </span>should<span class="w"> </span>specify<span class="w"> </span>paths<span class="w"> </span>to<span class="w"> </span>OpenCL<span class="w"> </span>headers<span class="w"> </span>and<span class="w"> </span>library<span class="w"> </span>like<span class="w"> </span>the<span class="w"> </span>following:
+<span class="gp"># </span>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-A<span class="w"> </span>x64<span class="w"> </span>-DUSE_GPU<span class="o">=</span>ON<span class="w"> </span>-DBOOST_ROOT<span class="o">=</span>C:/local/boost_1_63_0<span class="w"> </span>-DBOOST_LIBRARYDIR<span class="o">=</span>C:/local/boost_1_63_0/lib64-msvc-14.3<span class="w"> </span>-DOpenCL_LIBRARY<span class="o">=</span><span class="s2">&quot;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v10.0/lib/x64/OpenCL.lib&quot;</span><span class="w"> </span>-DOpenCL_INCLUDE_DIR<span class="o">=</span><span class="s2">&quot;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v10.0/include&quot;</span>
+<span class="go">cmake --build build --target ALL_BUILD --config Release</span>
+</pre></div>
+</div>
+<p><strong>Note</strong>: <code class="docutils literal notranslate"><span class="pre">C:/local/boost_1_63_0</span></code> and <code class="docutils literal notranslate"><span class="pre">C:/local/boost_1_63_0/lib64-msvc-14.3</span></code> are locations of your <strong>Boost</strong> binaries (assuming you’ve downloaded 1.63.0 version for Visual Studio 2022).</p>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">.dll</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/Release</span></code> folder.</p>
+</section>
+<section id="id23">
+<h3>Linux<a class="headerlink" href="Installation-Guide.html#id23" title="Link to this heading"></a></h3>
+<p>On Linux, a GPU version of LightGBM (<code class="docutils literal notranslate"><span class="pre">device_type=gpu</span></code>) can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong>, <strong>OpenCL</strong>, <strong>Boost</strong> and <strong>gcc</strong>;</p></li>
+<li><p><strong>CMake</strong>, <strong>OpenCL</strong>, <strong>Boost</strong> and <strong>Clang</strong>.</p></li>
+</ul>
+<p><strong>OpenCL</strong> headers and libraries are usually provided by GPU manufacture.
+The generic OpenCL ICD packages (for example, Debian packages <code class="docutils literal notranslate"><span class="pre">ocl-icd-libopencl1</span></code>, <code class="docutils literal notranslate"><span class="pre">ocl-icd-opencl-dev</span></code>, <code class="docutils literal notranslate"><span class="pre">pocl-opencl-icd</span></code>) can also be used.</p>
+<p>Required <strong>Boost</strong> libraries (Boost.Align, Boost.System, Boost.Filesystem, Boost.Chrono) should be provided by the following Debian packages: <code class="docutils literal notranslate"><span class="pre">libboost-dev</span></code>, <code class="docutils literal notranslate"><span class="pre">libboost-system-dev</span></code>, <code class="docutils literal notranslate"><span class="pre">libboost-filesystem-dev</span></code>, <code class="docutils literal notranslate"><span class="pre">libboost-chrono-dev</span></code>.</p>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.so</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="id24">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id24" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>gcc</strong>, <strong>OpenCL</strong> and <strong>Boost</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_GPU<span class="o">=</span>ON
+<span class="c1"># if you have installed NVIDIA CUDA to a customized location, you should specify paths to OpenCL headers and library like the following:</span>
+<span class="c1"># cmake -B build -S . -DUSE_GPU=ON -DOpenCL_LIBRARY=/usr/local/cuda/lib64/libOpenCL.so -DOpenCL_INCLUDE_DIR=/usr/local/cuda/include/</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id25">
+<h4>Clang<a class="headerlink" href="Installation-Guide.html#id25" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Clang</strong>, <strong>OpenMP</strong>, <strong>OpenCL</strong> and <strong>Boost</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>clang++-14<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>clang-14<span class="w">  </span><span class="c1"># replace &quot;14&quot; with version of Clang installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_GPU<span class="o">=</span>ON
+<span class="c1"># if you have installed NVIDIA CUDA to a customized location, you should specify paths to OpenCL headers and library like the following:</span>
+<span class="c1"># cmake -B build -S . -DUSE_GPU=ON -DOpenCL_LIBRARY=/usr/local/cuda/lib64/libOpenCL.so -DOpenCL_INCLUDE_DIR=/usr/local/cuda/include/</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="id26">
+<h3>macOS<a class="headerlink" href="Installation-Guide.html#id26" title="Link to this heading"></a></h3>
+<p>The GPU version is not supported on macOS.</p>
+</section>
+<section id="id27">
+<h3>Docker<a class="headerlink" href="Installation-Guide.html#id27" title="Link to this heading"></a></h3>
+<p>Refer to <a class="reference external">GPU Docker folder</a>.</p>
+</section>
+</section>
+<section id="build-cuda-version">
+<h2>Build CUDA Version<a class="headerlink" href="Installation-Guide.html#build-cuda-version" title="Link to this heading"></a></h2>
+<p>The <a class="reference external" href="Installation-Guide.html#build-gpu-version">original GPU version</a> of LightGBM (<code class="docutils literal notranslate"><span class="pre">device_type=gpu</span></code>) is based on OpenCL, and only computes histograms on GPUs, with other parts of training in CPUs.</p>
+<p>The CUDA-based version (<code class="docutils literal notranslate"><span class="pre">device_type=cuda</span></code>) is a separate implementation that runs significantly faster by putting all the training process on GPUs. It also supports multi-GPU, and multi-node multi-GPU training.
+Use this version in Linux environments with an NVIDIA GPU with compute capability 6.0 or higher.</p>
+<section id="id28">
+<h3>Windows<a class="headerlink" href="Installation-Guide.html#id28" title="Link to this heading"></a></h3>
+<p>The CUDA version is not supported on Windows.
+Use the <a class="reference external" href="Installation-Guide.html#build-gpu-version">GPU version</a> (<code class="docutils literal notranslate"><span class="pre">device_type=gpu</span></code>) for GPU acceleration on Windows.</p>
+</section>
+<section id="id29">
+<h3>Linux<a class="headerlink" href="Installation-Guide.html#id29" title="Link to this heading"></a></h3>
+<p>On Linux, a CUDA version of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong>, <strong>gcc</strong> and <strong>CUDA</strong>;</p></li>
+<li><p><strong>CMake</strong>, <strong>Clang</strong> and <strong>CUDA</strong>.</p></li>
+</ul>
+<p>Please refer to <a class="reference external">this detailed guide</a> for <strong>CUDA</strong> libraries installation.</p>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.so</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>By default, the library will be built with support for a hard-coded list of GPU architectures
+based on the detected CUDA Toolkit version.</p>
+<p>To build the library with support for more architectures, set <code class="docutils literal notranslate"><span class="pre">CMAKE_CUDA_ARCHITECTURES</span></code>.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># example: all Blackwell arches, including DGX Spark</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON<span class="w"> </span>-DCMAKE_CUDA_ARCHITECTURES<span class="o">=</span><span class="s2">&quot;100;120;121-real;121-virtual&quot;</span>
+
+<span class="c1"># example: just the local GPU</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON<span class="w"> </span>-DCMAKE_CUDA_ARCHITECTURES<span class="o">=</span><span class="s2">&quot;native&quot;</span>
+</pre></div>
+</div>
+</div>
+<section id="id30">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id30" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>gcc</strong> and <strong>CUDA</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id31">
+<h4>Clang<a class="headerlink" href="Installation-Guide.html#id31" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Clang</strong>, <strong>OpenMP</strong> and <strong>CUDA</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>clang++-14<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>clang-14<span class="w">  </span><span class="c1"># replace &quot;14&quot; with version of Clang installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="id32">
+<h3>macOS<a class="headerlink" href="Installation-Guide.html#id32" title="Link to this heading"></a></h3>
+<p>The CUDA version is not supported on macOS.</p>
+</section>
+</section>
+<section id="build-rocm-version">
+<h2>Build ROCm Version<a class="headerlink" href="Installation-Guide.html#build-rocm-version" title="Link to this heading"></a></h2>
+<p>The <a class="reference external" href="Installation-Guide.html#build-gpu-version">original GPU version</a> of LightGBM (<code class="docutils literal notranslate"><span class="pre">device_type=gpu</span></code>) is based on OpenCL.</p>
+<p>The ROCm-based version (<code class="docutils literal notranslate"><span class="pre">device_type=cuda</span></code>) is a separate implementation. Yes, the ROCm version reuses the <code class="docutils literal notranslate"><span class="pre">device_type=cuda</span></code> as a convenience for users.  Use this version in Linux environments with an AMD GPU.</p>
+<section id="id33">
+<h3>Windows<a class="headerlink" href="Installation-Guide.html#id33" title="Link to this heading"></a></h3>
+<p>The ROCm version is not supported on Windows.
+Use the <a class="reference external" href="Installation-Guide.html#build-gpu-version">GPU version</a> (<code class="docutils literal notranslate"><span class="pre">device_type=gpu</span></code>) for GPU acceleration on Windows.</p>
+</section>
+<section id="id34">
+<h3>Linux<a class="headerlink" href="Installation-Guide.html#id34" title="Link to this heading"></a></h3>
+<p>On Linux, a ROCm version of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong>, <strong>gcc</strong> and <strong>ROCm</strong>;</p></li>
+<li><p><strong>CMake</strong>, <strong>Clang</strong> and <strong>ROCm</strong>.</p></li>
+</ul>
+<p>Please refer to <a class="reference external">the ROCm docs</a> for <strong>ROCm</strong> libraries installation.</p>
+<p>After compilation the executable and <code class="docutils literal notranslate"><span class="pre">.so</span></code> files will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="id35">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id35" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>gcc</strong> and <strong>ROCm</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_ROCM<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id36">
+<h4>Clang<a class="headerlink" href="Installation-Guide.html#id36" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Clang</strong>, <strong>OpenMP</strong> and <strong>ROCm</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>clang++-14<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>clang-14<span class="w">  </span><span class="c1"># replace &quot;14&quot; with version of Clang installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_ROCM<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="id37">
+<h3>macOS<a class="headerlink" href="Installation-Guide.html#id37" title="Link to this heading"></a></h3>
+<p>The ROCm version is not supported on macOS.</p>
+</section>
+</section>
+<section id="build-java-wrapper">
+<h2>Build Java Wrapper<a class="headerlink" href="Installation-Guide.html#build-java-wrapper" title="Link to this heading"></a></h2>
+<p>Using the following instructions you can generate a JAR file containing the LightGBM <a class="reference external" href="Development-Guide.html#c-api">C API</a> wrapped by <strong>SWIG</strong>.</p>
+<p>After compilation the <code class="docutils literal notranslate"><span class="pre">.jar</span></code> file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/build</span></code> folder.</p>
+<section id="id38">
+<h3>Windows<a class="headerlink" href="Installation-Guide.html#id38" title="Link to this heading"></a></h3>
+<p>On Windows, a Java wrapper of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>Java</strong>, <strong>SWIG</strong>, <strong>CMake</strong> and <strong>VS Build Tools</strong>;</p></li>
+<li><p><strong>Java</strong>, <strong>SWIG</strong>, <strong>CMake</strong> and <strong>MinGW</strong>.</p></li>
+</ul>
+<section id="vs-build-tools">
+<h4>VS Build Tools<a class="headerlink" href="Installation-Guide.html#vs-build-tools" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">VS Build Tools</a> (<strong>VS Build Tools</strong> is not needed if <strong>Visual Studio</strong> is already installed).</p></li>
+<li><p>Install <a class="reference external">SWIG</a> and <strong>Java</strong> (also make sure that <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> environment variable is set properly).</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -A x64 -DUSE_SWIG=ON</span>
+<span class="go">cmake --build build --target ALL_BUILD --config Release</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id39">
+<h4>MinGW-w64<a class="headerlink" href="Installation-Guide.html#id39" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">MinGW-w64</a>.</p></li>
+<li><p>Install <a class="reference external">SWIG</a> and <strong>Java</strong> (also make sure that <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> environment variable is set properly).</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -G &quot;MinGW Makefiles&quot; -DUSE_SWIG=ON</span>
+<span class="go">cmake --build build -j4</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p><strong>Note</strong>: You may need to run the <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-B</span> <span class="pre">build</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-G</span> <span class="pre">&quot;MinGW</span> <span class="pre">Makefiles&quot;</span> <span class="pre">-DUSE_SWIG=ON</span></code> one more time or add <code class="docutils literal notranslate"><span class="pre">-DCMAKE_SH=CMAKE_SH-NOTFOUND</span></code> to CMake flags if you encounter the <code class="docutils literal notranslate"><span class="pre">sh.exe</span> <span class="pre">was</span> <span class="pre">found</span> <span class="pre">in</span> <span class="pre">your</span> <span class="pre">PATH</span></code> error.</p>
+<p>It is recommended to use <strong>VS Build Tools (Visual Studio)</strong> since it has better multithreading efficiency in <strong>Windows</strong> for many-core systems
+(see <a class="reference external" href="FAQ.html#i-am-using-windows-should-i-use-visual-studio-or-mingw-for-compiling-lightgbm">Question 4</a> and <a class="reference external" href="FAQ.html#cpu-usage-is-low-like-10-in-windows-when-using-lightgbm-on-very-large-datasets-with-many-core-systems">Question 8</a>).</p>
+</section>
+</section>
+<section id="id40">
+<h3>Linux<a class="headerlink" href="Installation-Guide.html#id40" title="Link to this heading"></a></h3>
+<p>On Linux, a Java wrapper of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong>, <strong>gcc</strong>, <strong>Java</strong> and <strong>SWIG</strong>;</p></li>
+<li><p><strong>CMake</strong>, <strong>Clang</strong>, <strong>Java</strong> and <strong>SWIG</strong>.</p></li>
+</ul>
+<section id="id41">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id41" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>gcc</strong>, <a class="reference external">SWIG</a> and <strong>Java</strong> (also make sure that <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> environment variable is set properly).</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_SWIG<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id42">
+<h4>Clang<a class="headerlink" href="Installation-Guide.html#id42" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Clang</strong>, <strong>OpenMP</strong>, <a class="reference external">SWIG</a> and <strong>Java</strong> (also make sure that <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> environment variable is set properly).</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>clang++-14<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>clang-14<span class="w">  </span><span class="c1"># replace &quot;14&quot; with version of Clang installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_SWIG<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="id43">
+<h3>macOS<a class="headerlink" href="Installation-Guide.html#id43" title="Link to this heading"></a></h3>
+<p>On macOS, a Java wrapper of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong>, <strong>Java</strong>, <strong>SWIG</strong> and <strong>Apple Clang</strong>;</p></li>
+<li><p><strong>CMake</strong>, <strong>Java</strong>, <strong>SWIG</strong> and <strong>gcc</strong>.</p></li>
+</ul>
+<section id="id44">
+<h4>Apple Clang<a class="headerlink" href="Installation-Guide.html#id44" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Java</strong> (also make sure that <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> environment variable is set properly), <a class="reference external">SWIG</a> and <strong>OpenMP</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>openjdk<span class="w"> </span>swig<span class="w"> </span>libomp
+<span class="nb">export</span><span class="w"> </span><span class="nv">JAVA_HOME</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="w"> </span>openjdk<span class="k">)</span><span class="s2">/libexec/openjdk.jdk/Contents/Home/&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_SWIG<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id45">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id45" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Java</strong> (also make sure that <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> environment variable is set properly), <a class="reference external">SWIG</a> and <strong>gcc</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>openjdk<span class="w"> </span>swig<span class="w"> </span>gcc
+<span class="nb">export</span><span class="w"> </span><span class="nv">JAVA_HOME</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="w"> </span>openjdk<span class="k">)</span><span class="s2">/libexec/openjdk.jdk/Contents/Home/&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>g++-7<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>gcc-7<span class="w">  </span><span class="c1"># replace &quot;7&quot; with version of gcc installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_SWIG<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+</section>
+<section id="build-python-package">
+<h2>Build Python-package<a class="headerlink" href="Installation-Guide.html#build-python-package" title="Link to this heading"></a></h2>
+<p>Refer to <a class="reference external">the python-package documentation</a>.</p>
+</section>
+<section id="build-r-package">
+<h2>Build R-package<a class="headerlink" href="Installation-Guide.html#build-r-package" title="Link to this heading"></a></h2>
+<p>Refer to <a class="reference external">R-package folder</a>.</p>
+</section>
+<section id="build-c-unit-tests">
+<h2>Build C++ Unit Tests<a class="headerlink" href="Installation-Guide.html#build-c-unit-tests" title="Link to this heading"></a></h2>
+<section id="id46">
+<h3>Windows<a class="headerlink" href="Installation-Guide.html#id46" title="Link to this heading"></a></h3>
+<p>On Windows, C++ unit tests of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong> and <strong>VS Build Tools</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>MinGW</strong>.</p></li>
+</ul>
+<section id="id47">
+<h4>VS Build Tools<a class="headerlink" href="Installation-Guide.html#id47" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">VS Build Tools</a> (<strong>VS Build Tools</strong> is not needed if <strong>Visual Studio</strong> is already installed).</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -A x64 -DBUILD_CPP_TEST=ON</span>
+<span class="go">cmake --build build --target testlightgbm --config Debug</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/Debug</span></code> folder.</p>
+</section>
+<section id="id48">
+<h4>MinGW-w64<a class="headerlink" href="Installation-Guide.html#id48" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">Git for Windows</a>, <a class="reference external">CMake</a> and <a class="reference external">MinGW-w64</a>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone --recursive https://github.com/lightgbm-org/LightGBM</span>
+<span class="go">cd LightGBM</span>
+<span class="go">cmake -B build -S . -G &quot;MinGW Makefiles&quot; -DBUILD_CPP_TEST=ON</span>
+<span class="go">cmake --build build --target testlightgbm -j4</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<p><strong>Note</strong>: You may need to run the <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-B</span> <span class="pre">build</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-G</span> <span class="pre">&quot;MinGW</span> <span class="pre">Makefiles&quot;</span> <span class="pre">-DBUILD_CPP_TEST=ON</span></code> one more time or add <code class="docutils literal notranslate"><span class="pre">-DCMAKE_SH=CMAKE_SH-NOTFOUND</span></code> to CMake flags if you encounter the <code class="docutils literal notranslate"><span class="pre">sh.exe</span> <span class="pre">was</span> <span class="pre">found</span> <span class="pre">in</span> <span class="pre">your</span> <span class="pre">PATH</span></code> error.</p>
+</section>
+</section>
+<section id="id49">
+<h3>Linux<a class="headerlink" href="Installation-Guide.html#id49" title="Link to this heading"></a></h3>
+<p>On Linux, a C++ unit tests of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong> and <strong>gcc</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>Clang</strong>.</p></li>
+</ul>
+<p>After compilation the executable file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="id50">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id50" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>gcc</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DBUILD_CPP_TEST<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>testlightgbm<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id51">
+<h4>Clang<a class="headerlink" href="Installation-Guide.html#id51" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a>, <strong>Clang</strong> and <strong>OpenMP</strong>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>clang++-14<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>clang-14<span class="w">  </span><span class="c1"># replace &quot;14&quot; with version of Clang installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DBUILD_CPP_TEST<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>testlightgbm<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="id52">
+<h3>macOS<a class="headerlink" href="Installation-Guide.html#id52" title="Link to this heading"></a></h3>
+<p>On macOS, a C++ unit tests of LightGBM can be built using</p>
+<ul class="simple">
+<li><p><strong>CMake</strong> and <strong>Apple Clang</strong>;</p></li>
+<li><p><strong>CMake</strong> and <strong>gcc</strong>.</p></li>
+</ul>
+<p>After compilation the executable file will be in <code class="docutils literal notranslate"><span class="pre">LightGBM/</span></code> folder.</p>
+<section id="id53">
+<h4>Apple Clang<a class="headerlink" href="Installation-Guide.html#id53" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>OpenMP</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>libomp
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DBUILD_CPP_TEST<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>testlightgbm<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id54">
+<h4>gcc<a class="headerlink" href="Installation-Guide.html#id54" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Install <a class="reference external">CMake</a> and <strong>gcc</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>gcc
+</pre></div>
+</div>
+</li>
+<li><p>Run the following commands:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/lightgbm-org/LightGBM
+<span class="nb">cd</span><span class="w"> </span>LightGBM
+<span class="nb">export</span><span class="w"> </span><span class="nv">CXX</span><span class="o">=</span>g++-7<span class="w"> </span><span class="nv">CC</span><span class="o">=</span>gcc-7<span class="w">  </span><span class="c1"># replace &quot;7&quot; with version of gcc installed on your machine</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DBUILD_CPP_TEST<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>testlightgbm<span class="w"> </span>-j4
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Welcome to LightGBM’s documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Quick-Start.html" class="btn btn-neutral float-right" title="Quick Start" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Microsoft Corporation.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

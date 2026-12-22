@@ -1,0 +1,16 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [Using XGBoost with RAPIDS Memory Manager (RMM) plugin](index.html.md): Deprecated since version 3.5.0: The RMM plugin has been deprecated, use the CUDA async pool instead.
+- [Using rmm on a single node device](rmm_singlegpu.html.md): Page content
+- [Using rmm with Dask](rmm_mgpu_with_dask.html.md): Page content
+- [Computation times](sg_execution_times.html.md): 00:00.000 total execution time for 2 files from python/rmm-examples:
+
+## Optional
+
+- [Top-level llms.txt](../../llms.txt): Complete documentation index.

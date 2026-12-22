@@ -1,0 +1,382 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="dask_learning_to_rank.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning to rank with the Dask Interface &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="dask_learning_to_rank.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Survival Analysis Walkthrough" href="../survival-examples/index.html" />
+    <link rel="prev" title="Example of forwarding evaluation logs to the client" href="forward_logging.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/dask-examples/dask_learning_to_rank.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">XGBoost Dask Feature Walkthrough</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sklearn_cpu_training.html">Use scikit-learn regressor interface with CPU histogram tree method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_gpu_training.html">Use scikit-learn regressor interface with GPU histogram tree method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpu_training.html">Example of training with Dask on CPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpu_survival.html">Example of training survival model with Dask on CPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dask_callbacks.html">Example of using callbacks with Dask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpu_training.html">Example of training with Dask on GPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="forward_logging.html">Example of forwarding evaluation logs to the client</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="dask_learning_to_rank.html#">Learning to rank with the Dask Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XGBoost Python Package</a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Dask Feature Walkthrough</a></li>
+      <li class="breadcrumb-item active">Learning to rank with the Dask Interface</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="dask_learning_to_rank.html#sphx-glr-download-python-dask-examples-dask-learning-to-rank-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="learning-to-rank-with-the-dask-interface">
+<span id="sphx-glr-python-dask-examples-dask-learning-to-rank-py"></span><h1>Learning to rank with the Dask Interface<a class="headerlink" href="dask_learning_to_rank.html#learning-to-rank-with-the-dask-interface" title="Link to this heading"></a></h1>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.0.0.</span></p>
+</div>
+</div></blockquote>
+<p>This is a demonstration of using XGBoost for learning to rank tasks using the
+MSLR_10k_letor dataset. For more information about the dataset, please visit its
+<a class="reference external">description page</a>.</p>
+<p>See <a class="reference internal" href="../../tutorials/learning_to_rank.html#ltr-dist"><span class="std std-ref">Distributed Training</span></a> for a general description for distributed learning to rank and
+<a class="reference internal" href="../../tutorials/dask.html#ltr-dask"><span class="std std-ref">Learning to Rank</span></a> for Dask-specific features.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-contextlib sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/contextlib.html#contextlib.contextmanager" title="contextlib.contextmanager"><span class="n">contextmanager</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Generator" title="typing.Generator"><span class="n">Generator</span></a><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">dask</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">dask</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataframe</span> <span class="k">as</span> <span class="n">dd</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">distributed</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.LocalCluster"><span class="n">LocalCluster</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-function reference external" title="distributed.wait"><span class="n">wait</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn</span><span class="nn">.</span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="sklearn.datasets.load_svmlight_file"><span class="n">load_svmlight_file</span></a><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="kn">import</span> <span class="n">dask</span> <span class="k">as</span> <span class="n">dxgb</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">load_mslr_10k</span><span class="p">(</span><span class="w">
+</span>    <span class="n">device</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache_path</span><span class="p">:</span> <span class="nb">str</span><span class="w">
+</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="nb">tuple</span><span class="p">[</span><a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.dataframe.DataFrame"><span class="n">dd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.dataframe.DataFrame"><span class="n">dd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.dataframe.DataFrame"><span class="n">dd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">]</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Load the MSLR10k dataset from data_path and save parquet files in the cache_path.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">root_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.expanduser" title="os.path.expanduser"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span></a><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="w">
+</span>    <span class="n">cache_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.expanduser" title="os.path.expanduser"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span></a><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">cache</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Use only the Fold1 for demo:</span><span class="w">
+</span>    <span class="c1"># Train,      Valid, Test</span><span class="w">
+</span>    <span class="c1"># {S1,S2,S3}, S4,    S5</span><span class="w">
+</span>    <span class="n">fold</span> <span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">if</span> <span class="ow">not</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.exists" title="os.path.exists"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-os sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.html#os.mkdir" title="os.mkdir"><span class="n">os</span><span class="o">.</span><span class="n">mkdir</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">)</span><span class="w">
+</span>        <span class="n">fold_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">root_path</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Fold</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">train_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">fold_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">train.txt</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">valid_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">fold_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">vali.txt</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">test_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">fold_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">test.txt</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">qid_train</span> <span class="o">=</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="sklearn.datasets.load_svmlight_file"><span class="n">load_svmlight_file</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">train_path</span><span class="p">,</span> <span class="n">query_id</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float32" title="numpy.float32"><span class="n">np</span><span class="o">.</span><span class="n">float32</span></a><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">f</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>        <span class="n">X_train</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">toarray</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span><span class="w">
+</span>        <span class="n">y_train</span> <span class="o">=</span> <span class="n">y_train</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span>        <span class="n">qid_train</span> <span class="o">=</span> <span class="n">qid_train</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_train</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">y_train</span><span class="p">)</span><span class="w">
+</span>        <span class="n">X_train</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">qid_train</span><span class="p">)</span><span class="w">
+</span>        <span class="n">X_train</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">pyarrow</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_valid</span><span class="p">,</span> <span class="n">y_valid</span><span class="p">,</span> <span class="n">qid_valid</span> <span class="o">=</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="sklearn.datasets.load_svmlight_file"><span class="n">load_svmlight_file</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">valid_path</span><span class="p">,</span> <span class="n">query_id</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float32" title="numpy.float32"><span class="n">np</span><span class="o">.</span><span class="n">float32</span></a><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">X_valid</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">X_valid</span><span class="o">.</span><span class="n">toarray</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span><span class="w">
+</span>        <span class="n">y_valid</span> <span class="o">=</span> <span class="n">y_valid</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span>        <span class="n">qid_valid</span> <span class="o">=</span> <span class="n">qid_valid</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_valid</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">y_valid</span><span class="p">)</span><span class="w">
+</span>        <span class="n">X_valid</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">qid_valid</span><span class="p">)</span><span class="w">
+</span>        <span class="n">X_valid</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">valid</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">pyarrow</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">qid_test</span> <span class="o">=</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="sklearn.datasets.load_svmlight_file"><span class="n">load_svmlight_file</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">test_path</span><span class="p">,</span> <span class="n">query_id</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float32" title="numpy.float32"><span class="n">np</span><span class="o">.</span><span class="n">float32</span></a><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_test</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">X_test</span><span class="o">.</span><span class="n">toarray</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span><span class="w">
+</span>        <span class="n">y_test</span> <span class="o">=</span> <span class="n">y_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span>        <span class="n">qid_test</span> <span class="o">=</span> <span class="n">qid_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_test</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">y_test</span><span class="p">)</span><span class="w">
+</span>        <span class="n">X_test</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.from_array"><span class="n">dd</span><span class="o">.</span><span class="n">from_array</span></a><span class="p">(</span><span class="n">qid_test</span><span class="p">)</span><span class="w">
+</span>        <span class="n">X_test</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">test</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">pyarrow</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">df_train</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.read_parquet"><span class="n">dd</span><span class="o">.</span><span class="n">read_parquet</span></a><span class="p">(</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">calculate_divisions</span><span class="o">=</span><span class="kc">True</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">df_valid</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.read_parquet"><span class="n">dd</span><span class="o">.</span><span class="n">read_parquet</span></a><span class="p">(</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">valid</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">calculate_divisions</span><span class="o">=</span><span class="kc">True</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">df_test</span> <span class="o">=</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-function reference external" title="dask.dataframe.read_parquet"><span class="n">dd</span><span class="o">.</span><span class="n">read_parquet</span></a><span class="p">(</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">test</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">calculate_divisions</span><span class="o">=</span><span class="kc">True</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">df_train</span><span class="p">,</span> <span class="n">df_valid</span><span class="p">,</span> <span class="n">df_test</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">ranking_demo</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.Namespace" title="argparse.Namespace"><span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Learning to rank with data sorted locally.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">df_tr</span><span class="p">,</span> <span class="n">df_va</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">load_mslr_10k</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">cache</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">X_train</span><span class="p">:</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.dataframe.DataFrame"><span class="n">dd</span><span class="o">.</span><span class="n">DataFrame</span></a> <span class="o">=</span> <span class="n">df_tr</span><span class="p">[</span><span class="n">df_tr</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="n">y_train</span> <span class="o">=</span> <span class="n">df_tr</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span>    <span class="n">Xy_train</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskQuantileDMatrix</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">qid</span><span class="o">=</span><span class="n">y_train</span><span class="o">.</span><span class="n">qid</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">X_valid</span><span class="p">:</span> <a class="sphx-glr-backref-module-dask-dataframe sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="dask.dataframe.DataFrame"><span class="n">dd</span><span class="o">.</span><span class="n">DataFrame</span></a> <span class="o">=</span> <span class="n">df_va</span><span class="p">[</span><span class="n">df_va</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="n">y_valid</span> <span class="o">=</span> <span class="n">df_va</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span>    <span class="n">Xy_valid</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskQuantileDMatrix</span><span class="p">(</span><span class="w">
+</span>        <span class="n">client</span><span class="p">,</span> <span class="n">X_valid</span><span class="p">,</span> <span class="n">y_valid</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">qid</span><span class="o">=</span><span class="n">y_valid</span><span class="o">.</span><span class="n">qid</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="n">Xy_train</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="c1"># Upon training, you will see a performance warning about sorting data based on</span><span class="w">
+</span>    <span class="c1"># query groups.</span><span class="w">
+</span>    <span class="n">dxgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="w">
+</span>        <span class="n">client</span><span class="p">,</span><span class="w">
+</span>        <span class="p">{</span><span class="s2">&quot;</span><span class="s2">objective</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">rank:ndcg</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">device</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">device</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>        <span class="n">Xy_train</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">Xy_train</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">Xy_valid</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Valid</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">ranking_wo_split_demo</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.Namespace" title="argparse.Namespace"><span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Learning to rank with data partitioned according to query groups.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">df_tr</span><span class="p">,</span> <span class="n">df_va</span><span class="p">,</span> <span class="n">df_te</span> <span class="o">=</span> <span class="n">load_mslr_10k</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">cache</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">X_tr</span> <span class="o">=</span> <span class="n">df_tr</span><span class="p">[</span><span class="n">df_tr</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="n">X_va</span> <span class="o">=</span> <span class="n">df_va</span><span class="p">[</span><span class="n">df_va</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># `allow_group_split=False` makes sure data is partitioned according to the query</span><span class="w">
+</span>    <span class="c1"># groups.</span><span class="w">
+</span>    <span class="n">ltr</span> <span class="o">=</span> <span class="n">dxgb</span><span class="o">.</span><span class="n">DaskXGBRanker</span><span class="p">(</span><span class="n">allow_group_split</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">device</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ltr</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span><span class="w">
+</span>    <span class="n">ltr</span> <span class="o">=</span> <span class="n">ltr</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="w">
+</span>        <span class="n">X_tr</span><span class="p">,</span><span class="w">
+</span>        <span class="n">df_tr</span><span class="o">.</span><span class="n">y</span><span class="p">,</span><span class="w">
+</span>        <span class="n">qid</span><span class="o">=</span><span class="n">df_tr</span><span class="o">.</span><span class="n">qid</span><span class="p">,</span><span class="w">
+</span>        <span class="n">eval_set</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">X_tr</span><span class="p">,</span> <span class="n">df_tr</span><span class="o">.</span><span class="n">y</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">X_va</span><span class="p">,</span> <span class="n">df_va</span><span class="o">.</span><span class="n">y</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">eval_qid</span><span class="o">=</span><span class="p">[</span><span class="n">df_tr</span><span class="o">.</span><span class="n">qid</span><span class="p">,</span> <span class="n">df_va</span><span class="o">.</span><span class="n">qid</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">df_te</span> <span class="o">=</span> <span class="n">df_te</span><span class="o">.</span><span class="n">persist</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-function reference external" title="distributed.wait"><span class="n">wait</span></a><span class="p">(</span><span class="p">[</span><span class="n">df_te</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">X_te</span> <span class="o">=</span> <span class="n">df_te</span><span class="p">[</span><span class="n">df_te</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">qid</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="n">predt</span> <span class="o">=</span> <span class="n">ltr</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_te</span><span class="p">)</span><span class="w">
+</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">df_te</span><span class="o">.</span><span class="n">y</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-function reference external" title="distributed.wait"><span class="n">wait</span></a><span class="p">(</span><span class="p">[</span><span class="n">predt</span><span class="p">,</span> <span class="n">y</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="nd">&#64;contextmanager</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">gen_client</span><span class="p">(</span><span class="n">device</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Generator" title="typing.Generator"><span class="n">Generator</span></a><span class="p">[</span><a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>    <span class="k">match</span> <span class="n">device</span><span class="p">:</span><span class="w">
+</span>        <span class="k">case</span> <span class="s2">&quot;</span><span class="s2">cuda</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>            <span class="kn">from</span><span class="w"> </span><span class="nn">dask_cuda</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalCUDACluster</span><span class="w">
+</span><span class="w">
+</span>            <span class="k">with</span> <span class="n">LocalCUDACluster</span><span class="p">(</span><span class="p">)</span> <span class="k">as</span> <span class="n">cluster</span><span class="p">:</span><span class="w">
+</span>                <span class="k">with</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">(</span><span class="n">cluster</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span><span class="w">
+</span>                    <span class="k">with</span> <a class="sphx-glr-backref-module-dask-config sphx-glr-backref-type-py-function reference external" title="dask.config.set"><span class="n">dask</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">set</span></a><span class="p">(</span><span class="w">
+</span>                        <span class="p">{</span><span class="w">
+</span>                            <span class="s2">&quot;</span><span class="s2">array.backend</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">cupy</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                            <span class="s2">&quot;</span><span class="s2">dataframe.backend</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">cudf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                        <span class="p">}</span><span class="w">
+</span>                    <span class="p">)</span><span class="p">:</span><span class="w">
+</span>                        <span class="k">yield</span> <span class="n">client</span><span class="w">
+</span>        <span class="k">case</span> <span class="s2">&quot;</span><span class="s2">cpu</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>            <span class="k">with</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.LocalCluster"><span class="n">LocalCluster</span></a><span class="p">(</span><span class="p">)</span> <span class="k">as</span> <span class="n">cluster</span><span class="p">:</span><span class="w">
+</span>                <span class="k">with</span> <a class="sphx-glr-backref-module-distributed sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" title="distributed.Client"><span class="n">Client</span></a><span class="p">(</span><span class="n">cluster</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span><span class="w">
+</span>                    <span class="k">yield</span> <span class="n">client</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/stdtypes.html#str" title="str"><span class="vm">__name__</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>    <span class="n">parser</span> <span class="o">=</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.ArgumentParser" title="argparse.ArgumentParser"><span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Demonstration of learning to rank using XGBoost.</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">--data</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span><span class="w">
+</span>        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Root directory of the MSLR-WEB10K data.</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">--cache</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span><span class="w">
+</span>        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Directory for caching processed data.</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--device</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">cpu</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cuda</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cpu</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">--no-split</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">store_true</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Flag to indicate query groups should not be split.</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">with</span> <span class="n">gen_client</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">device</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">no_split</span><span class="p">:</span><span class="w">
+</span>            <span class="n">ranking_wo_split_demo</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span><span class="w">
+</span>        <span class="k">else</span><span class="p">:</span><span class="w">
+</span>            <span class="n">ranking_demo</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-python-dask-examples-dask-learning-to-rank-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">dask_learning_to_rank.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">dask_learning_to_rank.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">dask_learning_to_rank.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="forward_logging.html" class="btn btn-neutral float-left" title="Example of forwarding evaluation logs to the client" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../survival-examples/index.html" class="btn btn-neutral float-right" title="Survival Analysis Walkthrough" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

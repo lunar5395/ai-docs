@@ -1,0 +1,10 @@
+/* Controls that cannot work in this set; written by _scripts/remove_dead_ui.py */
+/* dead links in running text look like text */
+a:not([href]):not([onclick]):not([role]) { color: inherit !important; text-decoration: none !important; border-bottom: 0 !important; cursor: inherit !important; }
+a:not([href]):not([onclick]):not([role]) * { text-decoration: none !important; }
+a:not([href])::after { content: none !important; }
+.md-header__source { display: none !important; }
+.md-nav__source { display: none !important; }
+.md-social { display: none !important; }
+.md-nav__item:not(:has(a[href])) { display: none !important; }
+.md-typeset a:not([href]):has(> img[src*="_ext/"]) { display: none !important; }

@@ -1,0 +1,20 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [Release Notes](index.html.md): For release notes prior to the 2.1 release, please see news .
+- [3.5.0 (Dec 18, 2026)](v3.5.0.html.md): XGBoost 3.5 introduces new regression objectives and improves the numerical stability of existing ob...
+- [3.4.1 Patch Release (Aug 14, 2026)](v3.4.0.html.md): - Fix model slicing with category container. (#12462)
+- [3.3.0 (Jun 17, 2026)](v3.3.0.html.md): XGBoost 3.3 adds expectile regression, enables categorical feature support by default,
+- [3.2.0 (Feb 9, 2026)](v3.2.0.html.md): We are excited to announce the XGBoost 3.2 release. This release features significant
+- [3.1.3 Patch Release (Jan 8, 2026)](v3.1.0.html.md): - Scikit-learn 1.8 compatibility fix (#11858)
+- [3.0.3 Patch Release (Jul 30, 2025)](v3.0.0.html.md): - Fix NDCG metric with non-exp gain. (#11534)
+- [2.1.4 Patch Release (Feb 6, 2025)](v2.1.0.html.md): The 2.1.4 patch release incorporates the following fixes on top of the 2.1.3 release:
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

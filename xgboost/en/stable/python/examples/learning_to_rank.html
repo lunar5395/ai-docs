@@ -1,0 +1,418 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="learning_to_rank.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting started with learning to rank &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="learning_to_rank.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Demo for defining a custom regression objective and metric" href="custom_rmsle.html" />
+    <link rel="prev" title="Demo for using and defining callback functions" href="callbacks.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/examples/learning_to_rank.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">XGBoost Python Feature Walkthrough</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="predict_leaf_indices.html">Demo for obtaining leaf index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_parallel.html">Demo for using xgboost with sklearn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cover_type.html">Using xgboost on GPU devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="evals_result.html">This script demonstrate how to access the eval metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gamma_regression.html">Demo for gamma regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boost_from_prediction.html">Demo for boosting from prediction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_evals_result.html">Demo for accessing the xgboost eval metrics by using sklearn interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="feature_weights.html">Demo for using feature weight to change column sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generalized_linear_model.html">Demo for GLM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpu_tree_shap.html">Use GPU to speedup SHAP value computation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predict_first_ntree.html">Demo for prediction using number of trees</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_walkthrough.html">Getting started with XGBoost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="categorical.html">Getting started with categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_examples.html">Collection of examples for using sklearn interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cross_validation.html">Demo for using cross validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="update_process.html">Demo for using <cite>process_type</cite> with <cite>prune</cite> and <cite>refresh</cite></a></li>
+<li class="toctree-l3"><a class="reference internal" href="individual_trees.html">Demo for prediction using individual trees and model slices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quantile_data_iterator.html">Demo for using data iterator with Quantile DMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spark_estimator_examples.html">Collection of examples for using xgboost.spark estimator interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cat_in_the_dat.html">Train XGBoost with cat_in_the_dat dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="continuation.html">Demo for training continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="multioutput_regression.html">A demo for multi-output regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cat_pipeline.html">Feature engineering pipeline for categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="callbacks.html">Demo for using and defining callback functions</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="learning_to_rank.html#">Getting started with learning to rank</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_rmsle.html">Demo for defining a custom regression objective and metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="external_memory.html">Experimental support for external memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_softmax.html">Demo for creating customized multi-class objective function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prediction_intervals.html">Prediction Intervals with Quantile and Expectile Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed_extmem_basic.html">Experimental support for distributed training with external memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model_parser.html">Demonstration for parsing JSON/UBJSON tree model files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XGBoost Python Package</a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Python Feature Walkthrough</a></li>
+      <li class="breadcrumb-item active">Getting started with learning to rank</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="learning_to_rank.html#sphx-glr-download-python-examples-learning-to-rank-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="getting-started-with-learning-to-rank">
+<span id="sphx-glr-python-examples-learning-to-rank-py"></span><h1>Getting started with learning to rank<a class="headerlink" href="learning_to_rank.html#getting-started-with-learning-to-rank" title="Link to this heading"></a></h1>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.0.0.</span></p>
+</div>
+</div></blockquote>
+<p>This is a demonstration of using XGBoost for learning to rank tasks using the
+MSLR_10k_letor dataset. For more information about the dataset, please visit its
+<a class="reference external">description page</a>.</p>
+<p>This is a two-part demo, the first one contains a basic example of using XGBoost to
+train on relevance degree, and the second part simulates click data and enable the
+position debiasing training.</p>
+<p>For an overview of learning to rank in XGBoost, please see <a class="reference internal" href="../../tutorials/learning_to_rank.html"><span class="doc">Learning to Rank</span></a>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pkl</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn</span><span class="nn">.</span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="sklearn.datasets.load_svmlight_file"><span class="n">load_svmlight_file</span></a><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">xgboost</span><span class="nn">.</span><span class="nn">testing</span><span class="nn">.</span><span class="nn">data</span><span class="w"> </span><span class="kn">import</span> <span class="n">RelDataCV</span><span class="p">,</span> <span class="n">simulate_clicks</span><span class="p">,</span> <span class="n">sort_ltr_samples</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">load_mslr_10k</span><span class="p">(</span><span class="n">data_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="n">RelDataCV</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Load the MSLR10k dataset from data_path and cache a pickle object in cache_path.
+
+    Returns
+    -------
+
+    A list of tuples [(X, y, qid), ...].
+
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">root_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.expanduser" title="os.path.expanduser"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span></a><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="w">
+</span>    <span class="n">cacheroot_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.expanduser" title="os.path.expanduser"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span></a><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">cache</span><span class="p">)</span><span class="w">
+</span>    <span class="n">cache_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">cacheroot_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">MSLR_10K_LETOR.pkl</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Use only the Fold1 for demo:</span><span class="w">
+</span>    <span class="c1"># Train,      Valid, Test</span><span class="w">
+</span>    <span class="c1"># {S1,S2,S3}, S4,    S5</span><span class="w">
+</span>    <span class="n">fold</span> <span class="o">=</span> <span class="mi">1</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">if</span> <span class="ow">not</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.exists" title="os.path.exists"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span></a><span class="p">(</span><span class="n">cache_path</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">fold_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">root_path</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Fold</span><span class="si">{</span><span class="n">fold</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">train_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">fold_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">train.txt</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">valid_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">fold_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">vali.txt</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">test_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">fold_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">test.txt</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">qid_train</span> <span class="o">=</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="sklearn.datasets.load_svmlight_file"><span class="n">load_svmlight_file</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">train_path</span><span class="p">,</span> <span class="n">query_id</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float32" title="numpy.float32"><span class="n">np</span><span class="o">.</span><span class="n">float32</span></a><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">y_train</span> <span class="o">=</span> <span class="n">y_train</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span>        <span class="n">qid_train</span> <span class="o">=</span> <span class="n">qid_train</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_valid</span><span class="p">,</span> <span class="n">y_valid</span><span class="p">,</span> <span class="n">qid_valid</span> <span class="o">=</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="sklearn.datasets.load_svmlight_file"><span class="n">load_svmlight_file</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">valid_path</span><span class="p">,</span> <span class="n">query_id</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float32" title="numpy.float32"><span class="n">np</span><span class="o">.</span><span class="n">float32</span></a><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">y_valid</span> <span class="o">=</span> <span class="n">y_valid</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span>        <span class="n">qid_valid</span> <span class="o">=</span> <span class="n">qid_valid</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">qid_test</span> <span class="o">=</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.load_svmlight_file.html#sklearn.datasets.load_svmlight_file" title="sklearn.datasets.load_svmlight_file"><span class="n">load_svmlight_file</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">test_path</span><span class="p">,</span> <span class="n">query_id</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float32" title="numpy.float32"><span class="n">np</span><span class="o">.</span><span class="n">float32</span></a><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">y_test</span> <span class="o">=</span> <span class="n">y_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span>        <span class="n">qid_test</span> <span class="o">=</span> <span class="n">qid_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="n">data</span> <span class="o">=</span> <span class="n">RelDataCV</span><span class="p">(</span><span class="w">
+</span>            <span class="n">train</span><span class="o">=</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">qid_train</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="n">test</span><span class="o">=</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">qid_test</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="n">max_rel</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">wb</span><span class="s2">&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fd</span><span class="p">:</span><span class="w">
+</span>            <a class="sphx-glr-backref-module-pickle sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/pickle.html#pickle.dump" title="pickle.dump"><span class="n">pkl</span><span class="o">.</span><span class="n">dump</span></a><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">fd</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">rb</span><span class="s2">&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fd</span><span class="p">:</span><span class="w">
+</span>        <span class="n">data</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pickle sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/pickle.html#pickle.load" title="pickle.load"><span class="n">pkl</span><span class="o">.</span><span class="n">load</span></a><span class="p">(</span><span class="n">fd</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">data</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">ranking_demo</span><span class="p">(</span><span class="n">args</span><span class="p">:</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.Namespace" title="argparse.Namespace"><span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Demonstration for learning to rank with relevance degree.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">data</span> <span class="o">=</span> <span class="n">load_mslr_10k</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">cache</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Sort data according to query index</span><span class="w">
+</span>    <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">qid_train</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">train</span><span class="w">
+</span>    <span class="n">sorted_idx</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.argsort.html#numpy.argsort" title="numpy.argsort"><span class="n">np</span><span class="o">.</span><span class="n">argsort</span></a><span class="p">(</span><span class="n">qid_train</span><span class="p">)</span><span class="w">
+</span>    <span class="n">X_train</span> <span class="o">=</span> <span class="n">X_train</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span><span class="w">
+</span>    <span class="n">y_train</span> <span class="o">=</span> <span class="n">y_train</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span><span class="w">
+</span>    <span class="n">qid_train</span> <span class="o">=</span> <span class="n">qid_train</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">qid_test</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="w">
+</span>    <span class="n">sorted_idx</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.argsort.html#numpy.argsort" title="numpy.argsort"><span class="n">np</span><span class="o">.</span><span class="n">argsort</span></a><span class="p">(</span><span class="n">qid_test</span><span class="p">)</span><span class="w">
+</span>    <span class="n">X_test</span> <span class="o">=</span> <span class="n">X_test</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span><span class="w">
+</span>    <span class="n">y_test</span> <span class="o">=</span> <span class="n">y_test</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span><span class="w">
+</span>    <span class="n">qid_test</span> <span class="o">=</span> <span class="n">qid_test</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">ranker</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.XGBRanker" title="xgboost.XGBRanker"><span class="n">xgb</span><span class="o">.</span><span class="n">XGBRanker</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">tree_method</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hist</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">device</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cuda</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">lambdarank_pair_method</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">topk</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">lambdarank_num_pair_per_sample</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span><span class="w">
+</span>        <span class="n">eval_metric</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">ndcg&#64;1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">ndcg&#64;8</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">ranker</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="w">
+</span>        <span class="n">X_train</span><span class="p">,</span><span class="w">
+</span>        <span class="n">y_train</span><span class="p">,</span><span class="w">
+</span>        <span class="n">qid</span><span class="o">=</span><span class="n">qid_train</span><span class="p">,</span><span class="w">
+</span>        <span class="n">eval_set</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">eval_qid</span><span class="o">=</span><span class="p">[</span><span class="n">qid_test</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">click_data_demo</span><span class="p">(</span><span class="n">args</span><span class="p">:</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.Namespace" title="argparse.Namespace"><span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Demonstration for learning to rank with click data.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">data</span> <span class="o">=</span> <span class="n">load_mslr_10k</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">cache</span><span class="p">)</span><span class="w">
+</span>    <span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">simulate_clicks</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">test</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">train</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">train</span><span class="o">.</span><span class="n">click</span><span class="o">.</span><span class="n">size</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">test</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">test</span><span class="o">.</span><span class="n">click</span><span class="o">.</span><span class="n">size</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">test</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.float32" title="numpy.float32"><span class="n">np</span><span class="o">.</span><span class="n">float32</span></a><span class="w">
+</span>    <span class="k">assert</span> <span class="n">test</span><span class="o">.</span><span class="n">click</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="../../../../../numpy/reference/arrays.scalars.html#numpy.int32" title="numpy.int32"><span class="n">np</span><span class="o">.</span><span class="n">int32</span></a><span class="w">
+</span><span class="w">
+</span>    <span class="n">X_train</span><span class="p">,</span> <span class="n">clicks_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">qid_train</span> <span class="o">=</span> <span class="n">sort_ltr_samples</span><span class="p">(</span><span class="w">
+</span>        <span class="n">train</span><span class="o">.</span><span class="n">X</span><span class="p">,</span><span class="w">
+</span>        <span class="n">train</span><span class="o">.</span><span class="n">y</span><span class="p">,</span><span class="w">
+</span>        <span class="n">train</span><span class="o">.</span><span class="n">qid</span><span class="p">,</span><span class="w">
+</span>        <span class="n">train</span><span class="o">.</span><span class="n">click</span><span class="p">,</span><span class="w">
+</span>        <span class="n">train</span><span class="o">.</span><span class="n">pos</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">X_test</span><span class="p">,</span> <span class="n">clicks_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">qid_test</span> <span class="o">=</span> <span class="n">sort_ltr_samples</span><span class="p">(</span><span class="w">
+</span>        <span class="n">test</span><span class="o">.</span><span class="n">X</span><span class="p">,</span><span class="w">
+</span>        <span class="n">test</span><span class="o">.</span><span class="n">y</span><span class="p">,</span><span class="w">
+</span>        <span class="n">test</span><span class="o">.</span><span class="n">qid</span><span class="p">,</span><span class="w">
+</span>        <span class="n">test</span><span class="o">.</span><span class="n">click</span><span class="p">,</span><span class="w">
+</span>        <span class="n">test</span><span class="o">.</span><span class="n">pos</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">class</span><span class="w"> </span><span class="nc">ShowPosition</span><span class="p">(</span><a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.TrainingCallback" title="xgboost.callback.TrainingCallback"><span class="n">xgb</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">TrainingCallback</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">def</span><span class="w"> </span><span class="nf">after_iteration</span><span class="p">(</span><span class="w">
+</span>            <span class="bp">self</span><span class="p">,</span><span class="w">
+</span>            <span class="n">model</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.Booster" title="xgboost.Booster"><span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span></a><span class="p">,</span><span class="w">
+</span>            <span class="n">epoch</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span><span class="w">
+</span>            <span class="n">evals_log</span><span class="p">:</span> <a class="sphx-glr-backref-module-xgboost-callback sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.callback.TrainingCallback" title="xgboost.callback.TrainingCallback"><span class="n">xgb</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">TrainingCallback</span></a><span class="o">.</span><span class="n">EvalsLog</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="nb">bool</span><span class="p">:</span><span class="w">
+</span>            <span class="n">config</span> <span class="o">=</span> <a class="sphx-glr-backref-module-json sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/json.html#json.loads" title="json.loads"><span class="n">json</span><span class="o">.</span><span class="n">loads</span></a><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>            <span class="n">ti_plus</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">learner</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">objective</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">ti+</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>            <span class="n">tj_minus</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">learner</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">objective</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">tj-</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>            <span class="n">df</span> <span class="o">=</span> <a class="sphx-glr-backref-module-pandas sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../pandas/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span></a><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">ti+</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">ti_plus</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">tj-</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">tj_minus</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span>            <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="w">
+</span>            <span class="k">return</span> <span class="kc">False</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">ranker</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.XGBRanker" title="xgboost.XGBRanker"><span class="n">xgb</span><span class="o">.</span><span class="n">XGBRanker</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">n_estimators</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span><span class="w">
+</span>        <span class="n">tree_method</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hist</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">device</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cuda</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span><span class="w">
+</span>        <span class="n">reg_lambda</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span><span class="w">
+</span>        <span class="n">subsample</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span><span class="w">
+</span>        <span class="n">sampling_method</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">gradient_based</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="c1"># LTR specific parameters</span><span class="w">
+</span>        <span class="n">objective</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">rank:ndcg</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="c1"># - Enable bias estimation</span><span class="w">
+</span>        <span class="n">lambdarank_unbiased</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>        <span class="c1"># - normalization (1 / (norm + 1))</span><span class="w">
+</span>        <span class="n">lambdarank_bias_norm</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>        <span class="c1"># - Focus on the top 12 documents</span><span class="w">
+</span>        <span class="n">lambdarank_num_pair_per_sample</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span><span class="w">
+</span>        <span class="n">lambdarank_pair_method</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">topk</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">ndcg_exp_gain</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>        <span class="n">eval_metric</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">ndcg&#64;1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">ndcg&#64;3</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">ndcg&#64;5</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">ndcg&#64;10</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">ShowPosition</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">ranker</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="w">
+</span>        <span class="n">X_train</span><span class="p">,</span><span class="w">
+</span>        <span class="n">clicks_train</span><span class="p">,</span><span class="w">
+</span>        <span class="n">qid</span><span class="o">=</span><span class="n">qid_train</span><span class="p">,</span><span class="w">
+</span>        <span class="n">eval_set</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">clicks_test</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">eval_qid</span><span class="o">=</span><span class="p">[</span><span class="n">qid_test</span><span class="p">,</span> <span class="n">qid_test</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">ranker</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/stdtypes.html#str" title="str"><span class="vm">__name__</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>    <span class="n">parser</span> <span class="o">=</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.ArgumentParser" title="argparse.ArgumentParser"><span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Demonstration of learning to rank using XGBoost.</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">--data</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span><span class="w">
+</span>        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Root directory of the MSLR-WEB10K data.</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">--cache</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span><span class="w">
+</span>        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Directory for caching processed data.</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">ranking_demo</span><span class="p">(</span><span class="n">args</span><span class="p">)</span><span class="w">
+</span>    <span class="n">click_data_demo</span><span class="p">(</span><span class="n">args</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-python-examples-learning-to-rank-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">learning_to_rank.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">learning_to_rank.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">learning_to_rank.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="callbacks.html" class="btn btn-neutral float-left" title="Demo for using and defining callback functions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="custom_rmsle.html" class="btn btn-neutral float-right" title="Demo for defining a custom regression objective and metric" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

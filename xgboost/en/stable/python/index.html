@@ -1,0 +1,734 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="index.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XGBoost Python Package &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="index.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Python Package Introduction" href="python_intro.html" />
+    <link rel="prev" title="Tree Methods" href="../treemethod.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/index.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="index.html#">Python Package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">XGBoost Python Package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xgboost-python-package">
+<h1>XGBoost Python Package<a class="headerlink" href="index.html#xgboost-python-package" title="Link to this heading"></a></h1>
+<p>This page contains links to all the python related documents on python package.
+To install the package, checkout <a class="reference internal" href="../install.html"><span class="doc">Installation Guide</span></a>.</p>
+<section id="contents">
+<h2>Contents<a class="headerlink" href="index.html#contents" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="python_intro.html">Python Package Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html#install-xgboost">Install XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html#data-interface">Data Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html#setting-parameters">Setting Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html#training">Training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html#early-stopping">Early Stopping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html#prediction">Prediction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html#plotting">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html#scikit-learn-interface">Scikit-Learn interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sklearn_estimator.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sklearn_estimator.html#early-stopping">Early Stopping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sklearn_estimator.html#obtaining-the-native-booster-object">Obtaining the native booster object</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sklearn_estimator.html#prediction">Prediction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sklearn_estimator.html#number-of-parallel-threads">Number of parallel threads</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="python_api.html">Python API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#global-configuration">Global Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.config_context"><code class="docutils literal notranslate"><span class="pre">config_context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.set_config"><code class="docutils literal notranslate"><span class="pre">set_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.get_config"><code class="docutils literal notranslate"><span class="pre">get_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.build_info"><code class="docutils literal notranslate"><span class="pre">build_info()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#module-xgboost.core">Core Data Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.DMatrix"><code class="docutils literal notranslate"><span class="pre">DMatrix</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.feature_names"><code class="docutils literal notranslate"><span class="pre">DMatrix.feature_names</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.feature_types"><code class="docutils literal notranslate"><span class="pre">DMatrix.feature_types</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_base_margin"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_base_margin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_categories"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_categories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_data"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_float_info"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_float_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_group"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_group()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_label"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_label()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_quantile_cut"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_quantile_cut()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_uint_info"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_uint_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.get_weight"><code class="docutils literal notranslate"><span class="pre">DMatrix.get_weight()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.num_col"><code class="docutils literal notranslate"><span class="pre">DMatrix.num_col()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.num_nonmissing"><code class="docutils literal notranslate"><span class="pre">DMatrix.num_nonmissing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.num_row"><code class="docutils literal notranslate"><span class="pre">DMatrix.num_row()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.save_binary"><code class="docutils literal notranslate"><span class="pre">DMatrix.save_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.set_base_margin"><code class="docutils literal notranslate"><span class="pre">DMatrix.set_base_margin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.set_float_info"><code class="docutils literal notranslate"><span class="pre">DMatrix.set_float_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.set_float_info_npy2d"><code class="docutils literal notranslate"><span class="pre">DMatrix.set_float_info_npy2d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.set_group"><code class="docutils literal notranslate"><span class="pre">DMatrix.set_group()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.set_info"><code class="docutils literal notranslate"><span class="pre">DMatrix.set_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.set_label"><code class="docutils literal notranslate"><span class="pre">DMatrix.set_label()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.set_uint_info"><code class="docutils literal notranslate"><span class="pre">DMatrix.set_uint_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.set_weight"><code class="docutils literal notranslate"><span class="pre">DMatrix.set_weight()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DMatrix.slice"><code class="docutils literal notranslate"><span class="pre">DMatrix.slice()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.feature_names"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.feature_names</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.feature_types"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.feature_types</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_base_margin"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_base_margin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_categories"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_categories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_data"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_float_info"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_float_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_group"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_group()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_label"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_label()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_quantile_cut"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_quantile_cut()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_uint_info"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_uint_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.get_weight"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.get_weight()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.num_col"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.num_col()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.num_nonmissing"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.num_nonmissing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.num_row"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.num_row()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.ref"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.ref</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.save_binary"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.save_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.set_base_margin"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.set_base_margin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.set_float_info"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.set_float_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.set_float_info_npy2d"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.set_float_info_npy2d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.set_group"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.set_group()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.set_info"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.set_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.set_label"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.set_label()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.set_uint_info"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.set_uint_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.set_weight"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.set_weight()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.QuantileDMatrix.slice"><code class="docutils literal notranslate"><span class="pre">QuantileDMatrix.slice()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.feature_names"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.feature_names</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.feature_types"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.feature_types</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_base_margin"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_base_margin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_categories"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_categories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_data"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_float_info"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_float_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_group"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_group()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_label"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_label()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_quantile_cut"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_quantile_cut()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_uint_info"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_uint_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.get_weight"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.get_weight()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.num_col"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.num_col()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.num_nonmissing"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.num_nonmissing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.num_row"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.num_row()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.ref"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.ref</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.save_binary"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.save_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.set_base_margin"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.set_base_margin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.set_float_info"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.set_float_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.set_float_info_npy2d"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.set_float_info_npy2d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.set_group"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.set_group()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.set_info"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.set_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.set_label"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.set_label()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.set_uint_info"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.set_uint_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.set_weight"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.set_weight()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.ExtMemQuantileDMatrix.slice"><code class="docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix.slice()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.Booster"><code class="docutils literal notranslate"><span class="pre">Booster</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.__getitem__"><code class="docutils literal notranslate"><span class="pre">Booster.__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.attr"><code class="docutils literal notranslate"><span class="pre">Booster.attr()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.attributes"><code class="docutils literal notranslate"><span class="pre">Booster.attributes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.best_iteration"><code class="docutils literal notranslate"><span class="pre">Booster.best_iteration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.best_score"><code class="docutils literal notranslate"><span class="pre">Booster.best_score</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.boost"><code class="docutils literal notranslate"><span class="pre">Booster.boost()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.copy"><code class="docutils literal notranslate"><span class="pre">Booster.copy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.dump_model"><code class="docutils literal notranslate"><span class="pre">Booster.dump_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.eval"><code class="docutils literal notranslate"><span class="pre">Booster.eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.eval_set"><code class="docutils literal notranslate"><span class="pre">Booster.eval_set()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.feature_names"><code class="docutils literal notranslate"><span class="pre">Booster.feature_names</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.feature_types"><code class="docutils literal notranslate"><span class="pre">Booster.feature_types</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.get_categories"><code class="docutils literal notranslate"><span class="pre">Booster.get_categories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.get_dump"><code class="docutils literal notranslate"><span class="pre">Booster.get_dump()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.get_fscore"><code class="docutils literal notranslate"><span class="pre">Booster.get_fscore()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.get_score"><code class="docutils literal notranslate"><span class="pre">Booster.get_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.get_split_value_histogram"><code class="docutils literal notranslate"><span class="pre">Booster.get_split_value_histogram()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.inplace_predict"><code class="docutils literal notranslate"><span class="pre">Booster.inplace_predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.load_config"><code class="docutils literal notranslate"><span class="pre">Booster.load_config()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.load_model"><code class="docutils literal notranslate"><span class="pre">Booster.load_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.num_boosted_rounds"><code class="docutils literal notranslate"><span class="pre">Booster.num_boosted_rounds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.num_features"><code class="docutils literal notranslate"><span class="pre">Booster.num_features()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.predict"><code class="docutils literal notranslate"><span class="pre">Booster.predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.reset"><code class="docutils literal notranslate"><span class="pre">Booster.reset()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.save_config"><code class="docutils literal notranslate"><span class="pre">Booster.save_config()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.save_model"><code class="docutils literal notranslate"><span class="pre">Booster.save_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.save_raw"><code class="docutils literal notranslate"><span class="pre">Booster.save_raw()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.set_attr"><code class="docutils literal notranslate"><span class="pre">Booster.set_attr()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.set_param"><code class="docutils literal notranslate"><span class="pre">Booster.set_param()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.trees_to_dataframe"><code class="docutils literal notranslate"><span class="pre">Booster.trees_to_dataframe()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.Booster.update"><code class="docutils literal notranslate"><span class="pre">Booster.update()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.DataIter"><code class="docutils literal notranslate"><span class="pre">DataIter</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DataIter.get_callbacks"><code class="docutils literal notranslate"><span class="pre">DataIter.get_callbacks()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DataIter.next"><code class="docutils literal notranslate"><span class="pre">DataIter.next()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DataIter.proxy"><code class="docutils literal notranslate"><span class="pre">DataIter.proxy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DataIter.reraise"><code class="docutils literal notranslate"><span class="pre">DataIter.reraise()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.DataIter.reset"><code class="docutils literal notranslate"><span class="pre">DataIter.reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.core.Categories"><code class="docutils literal notranslate"><span class="pre">Categories</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#module-xgboost.training">Learning API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.train"><code class="docutils literal notranslate"><span class="pre">train()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.cv"><code class="docutils literal notranslate"><span class="pre">cv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#module-xgboost.sklearn">Scikit-Learn API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor"><code class="docutils literal notranslate"><span class="pre">XGBRegressor</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.apply"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.apply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.best_iteration"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.best_iteration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.best_score"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.best_score</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.coef_"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.coef_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.evals_result"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.evals_result()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.feature_importances_"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.feature_importances_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.feature_names_in_"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.feature_names_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.fit"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.get_booster"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.get_booster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.get_metadata_routing"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.get_metadata_routing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.get_num_boosting_rounds"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.get_num_boosting_rounds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.get_params"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.get_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.get_xgb_params"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.get_xgb_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.intercept_"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.intercept_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.load_model"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.load_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.n_features_in_"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.n_features_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.predict"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.save_model"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.save_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.score"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.set_fit_request"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.set_fit_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.set_params"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.set_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.set_predict_request"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.set_predict_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRegressor.set_score_request"><code class="docutils literal notranslate"><span class="pre">XGBRegressor.set_score_request()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier"><code class="docutils literal notranslate"><span class="pre">XGBClassifier</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.apply"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.apply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.best_iteration"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.best_iteration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.best_score"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.best_score</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.classes_"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.classes_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.coef_"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.coef_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.evals_result"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.evals_result()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.feature_importances_"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.feature_importances_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.feature_names_in_"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.feature_names_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.fit"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.get_booster"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.get_booster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.get_metadata_routing"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.get_metadata_routing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.get_num_boosting_rounds"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.get_num_boosting_rounds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.get_params"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.get_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.get_xgb_params"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.get_xgb_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.intercept_"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.intercept_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.load_model"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.load_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.n_features_in_"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.n_features_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.predict"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.predict_proba"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.predict_proba()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.save_model"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.save_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.score"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.set_fit_request"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.set_fit_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.set_params"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.set_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.set_predict_proba_request"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.set_predict_proba_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.set_predict_request"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.set_predict_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBClassifier.set_score_request"><code class="docutils literal notranslate"><span class="pre">XGBClassifier.set_score_request()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.XGBRanker"><code class="docutils literal notranslate"><span class="pre">XGBRanker</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.apply"><code class="docutils literal notranslate"><span class="pre">XGBRanker.apply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.best_iteration"><code class="docutils literal notranslate"><span class="pre">XGBRanker.best_iteration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.best_score"><code class="docutils literal notranslate"><span class="pre">XGBRanker.best_score</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.coef_"><code class="docutils literal notranslate"><span class="pre">XGBRanker.coef_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.evals_result"><code class="docutils literal notranslate"><span class="pre">XGBRanker.evals_result()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.feature_importances_"><code class="docutils literal notranslate"><span class="pre">XGBRanker.feature_importances_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.feature_names_in_"><code class="docutils literal notranslate"><span class="pre">XGBRanker.feature_names_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.fit"><code class="docutils literal notranslate"><span class="pre">XGBRanker.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.get_booster"><code class="docutils literal notranslate"><span class="pre">XGBRanker.get_booster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.get_metadata_routing"><code class="docutils literal notranslate"><span class="pre">XGBRanker.get_metadata_routing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.get_num_boosting_rounds"><code class="docutils literal notranslate"><span class="pre">XGBRanker.get_num_boosting_rounds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.get_params"><code class="docutils literal notranslate"><span class="pre">XGBRanker.get_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.get_xgb_params"><code class="docutils literal notranslate"><span class="pre">XGBRanker.get_xgb_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.intercept_"><code class="docutils literal notranslate"><span class="pre">XGBRanker.intercept_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.load_model"><code class="docutils literal notranslate"><span class="pre">XGBRanker.load_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.n_features_in_"><code class="docutils literal notranslate"><span class="pre">XGBRanker.n_features_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.predict"><code class="docutils literal notranslate"><span class="pre">XGBRanker.predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.save_model"><code class="docutils literal notranslate"><span class="pre">XGBRanker.save_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.score"><code class="docutils literal notranslate"><span class="pre">XGBRanker.score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.set_fit_request"><code class="docutils literal notranslate"><span class="pre">XGBRanker.set_fit_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.set_params"><code class="docutils literal notranslate"><span class="pre">XGBRanker.set_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRanker.set_predict_request"><code class="docutils literal notranslate"><span class="pre">XGBRanker.set_predict_request()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.apply"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.apply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.best_iteration"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.best_iteration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.best_score"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.best_score</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.coef_"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.coef_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.evals_result"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.evals_result()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.feature_importances_"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.feature_importances_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.feature_names_in_"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.feature_names_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.fit"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.get_booster"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.get_booster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.get_metadata_routing"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.get_metadata_routing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.get_num_boosting_rounds"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.get_num_boosting_rounds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.get_params"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.get_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.get_xgb_params"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.get_xgb_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.intercept_"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.intercept_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.load_model"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.load_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.n_features_in_"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.n_features_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.predict"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.save_model"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.save_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.score"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.set_fit_request"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.set_fit_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.set_params"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.set_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.set_predict_request"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.set_predict_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFRegressor.set_score_request"><code class="docutils literal notranslate"><span class="pre">XGBRFRegressor.set_score_request()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.apply"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.apply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.best_iteration"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.best_iteration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.best_score"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.best_score</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.classes_"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.classes_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.coef_"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.coef_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.evals_result"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.evals_result()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.feature_importances_"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.feature_importances_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.feature_names_in_"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.feature_names_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.fit"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.get_booster"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.get_booster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.get_metadata_routing"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.get_metadata_routing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.get_num_boosting_rounds"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.get_num_boosting_rounds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.get_params"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.get_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.get_xgb_params"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.get_xgb_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.intercept_"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.intercept_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.load_model"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.load_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.n_features_in_"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.n_features_in_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.predict"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.predict_proba"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.predict_proba()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.save_model"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.save_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.score"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.set_fit_request"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.set_fit_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.set_params"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.set_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.set_predict_proba_request"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.set_predict_proba_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.set_predict_request"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.set_predict_request()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.XGBRFClassifier.set_score_request"><code class="docutils literal notranslate"><span class="pre">XGBRFClassifier.set_score_request()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#module-xgboost.plotting">Plotting API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.plot_importance"><code class="docutils literal notranslate"><span class="pre">plot_importance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.plot_tree"><code class="docutils literal notranslate"><span class="pre">plot_tree()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.to_graphviz"><code class="docutils literal notranslate"><span class="pre">to_graphviz()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#module-xgboost.callback">Callback API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.callback.TrainingCallback"><code class="docutils literal notranslate"><span class="pre">TrainingCallback</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.TrainingCallback.after_iteration"><code class="docutils literal notranslate"><span class="pre">TrainingCallback.after_iteration()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.TrainingCallback.after_training"><code class="docutils literal notranslate"><span class="pre">TrainingCallback.after_training()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.TrainingCallback.before_iteration"><code class="docutils literal notranslate"><span class="pre">TrainingCallback.before_iteration()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.TrainingCallback.before_training"><code class="docutils literal notranslate"><span class="pre">TrainingCallback.before_training()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.callback.EvaluationMonitor"><code class="docutils literal notranslate"><span class="pre">EvaluationMonitor</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.EvaluationMonitor.after_iteration"><code class="docutils literal notranslate"><span class="pre">EvaluationMonitor.after_iteration()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.EvaluationMonitor.after_training"><code class="docutils literal notranslate"><span class="pre">EvaluationMonitor.after_training()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.callback.EarlyStopping"><code class="docutils literal notranslate"><span class="pre">EarlyStopping</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.EarlyStopping.after_iteration"><code class="docutils literal notranslate"><span class="pre">EarlyStopping.after_iteration()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.EarlyStopping.after_training"><code class="docutils literal notranslate"><span class="pre">EarlyStopping.after_training()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.EarlyStopping.before_training"><code class="docutils literal notranslate"><span class="pre">EarlyStopping.before_training()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.callback.LearningRateScheduler"><code class="docutils literal notranslate"><span class="pre">LearningRateScheduler</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.LearningRateScheduler.before_iteration"><code class="docutils literal notranslate"><span class="pre">LearningRateScheduler.before_iteration()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.callback.TrainingCheckPoint"><code class="docutils literal notranslate"><span class="pre">TrainingCheckPoint</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.TrainingCheckPoint.after_iteration"><code class="docutils literal notranslate"><span class="pre">TrainingCheckPoint.after_iteration()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.callback.TrainingCheckPoint.before_training"><code class="docutils literal notranslate"><span class="pre">TrainingCheckPoint.before_training()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#dask-api">Dask API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#module-xgboost.spark">PySpark API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.clear"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.copy"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.copy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.explainParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.explainParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.explainParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.explainParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.extractParamMap"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.extractParamMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.fit"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.fitMultiple"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.fitMultiple()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getFeaturesCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getFeaturesCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getLabelCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getLabelCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getOrDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getOrDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getPredictionCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getPredictionCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getProbabilityCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getProbabilityCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getRawPredictionCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getRawPredictionCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getValidationIndicatorCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getValidationIndicatorCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.getWeightCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.getWeightCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.hasDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.hasDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.hasParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.hasParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.isDefined"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.isDefined()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.isSet"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.isSet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.load"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.load()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.params"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.read"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.read()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.save"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.set"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.set()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.setParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.setParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.set_coll_cfg"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.set_coll_cfg()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.set_device"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.set_device()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.uid"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.uid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifier.write"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifier.write()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.clear"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.copy"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.copy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.explainParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.explainParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.explainParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.explainParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.extractParamMap"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.extractParamMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getFeaturesCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getFeaturesCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getLabelCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getLabelCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getOrDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getOrDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getPredictionCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getPredictionCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getProbabilityCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getProbabilityCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getRawPredictionCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getRawPredictionCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getValidationIndicatorCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getValidationIndicatorCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.getWeightCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.getWeightCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.get_booster"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.get_booster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.get_feature_importances"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.get_feature_importances()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.hasDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.hasDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.hasParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.hasParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.isDefined"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.isDefined()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.isSet"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.isSet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.load"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.load()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.params"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.read"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.read()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.save"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.set"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.set()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.set_coll_cfg"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.set_coll_cfg()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.set_device"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.set_device()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.transform"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.uid"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.uid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBClassifierModel.write"><code class="docutils literal notranslate"><span class="pre">SparkXGBClassifierModel.write()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.clear"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.copy"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.copy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.explainParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.explainParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.explainParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.explainParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.extractParamMap"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.extractParamMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.fit"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.fitMultiple"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.fitMultiple()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.getFeaturesCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.getFeaturesCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.getLabelCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.getLabelCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.getOrDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.getOrDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.getParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.getParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.getPredictionCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.getPredictionCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.getValidationIndicatorCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.getValidationIndicatorCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.getWeightCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.getWeightCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.hasDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.hasDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.hasParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.hasParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.isDefined"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.isDefined()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.isSet"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.isSet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.load"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.load()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.params"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.read"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.read()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.save"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.set"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.set()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.setParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.setParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.set_coll_cfg"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.set_coll_cfg()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.set_device"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.set_device()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.uid"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.uid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressor.write"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressor.write()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.clear"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.copy"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.copy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.explainParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.explainParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.explainParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.explainParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.extractParamMap"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.extractParamMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.getFeaturesCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.getFeaturesCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.getLabelCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.getLabelCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.getOrDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.getOrDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.getParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.getParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.getPredictionCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.getPredictionCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.getValidationIndicatorCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.getValidationIndicatorCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.getWeightCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.getWeightCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.get_booster"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.get_booster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.get_feature_importances"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.get_feature_importances()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.hasDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.hasDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.hasParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.hasParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.isDefined"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.isDefined()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.isSet"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.isSet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.load"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.load()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.params"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.read"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.read()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.save"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.set"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.set()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.set_coll_cfg"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.set_coll_cfg()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.set_device"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.set_device()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.transform"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.uid"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.uid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRegressorModel.write"><code class="docutils literal notranslate"><span class="pre">SparkXGBRegressorModel.write()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.clear"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.copy"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.copy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.explainParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.explainParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.explainParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.explainParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.extractParamMap"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.extractParamMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.fit"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.fitMultiple"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.fitMultiple()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.getFeaturesCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.getFeaturesCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.getLabelCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.getLabelCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.getOrDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.getOrDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.getParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.getParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.getPredictionCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.getPredictionCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.getValidationIndicatorCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.getValidationIndicatorCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.getWeightCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.getWeightCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.hasDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.hasDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.hasParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.hasParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.isDefined"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.isDefined()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.isSet"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.isSet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.load"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.load()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.params"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.read"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.read()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.save"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.set"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.set()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.setParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.setParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.set_coll_cfg"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.set_coll_cfg()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.set_device"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.set_device()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.uid"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.uid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRanker.write"><code class="docutils literal notranslate"><span class="pre">SparkXGBRanker.write()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.clear"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.copy"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.copy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.explainParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.explainParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.explainParams"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.explainParams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.extractParamMap"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.extractParamMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.getFeaturesCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.getFeaturesCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.getLabelCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.getLabelCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.getOrDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.getOrDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.getParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.getParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.getPredictionCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.getPredictionCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.getValidationIndicatorCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.getValidationIndicatorCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.getWeightCol"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.getWeightCol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.get_booster"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.get_booster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.get_feature_importances"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.get_feature_importances()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.hasDefault"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.hasDefault()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.hasParam"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.hasParam()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.isDefined"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.isDefined()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.isSet"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.isSet()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.load"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.load()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.params"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.read"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.read()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.save"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.set"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.set()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.set_coll_cfg"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.set_coll_cfg()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.set_device"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.set_device()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.transform"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.uid"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.uid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.spark.SparkXGBRankerModel.write"><code class="docutils literal notranslate"><span class="pre">SparkXGBRankerModel.write()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html#module-xgboost.collective">Collective</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.collective.Config"><code class="docutils literal notranslate"><span class="pre">Config</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.collective.Config.retry"><code class="docutils literal notranslate"><span class="pre">Config.retry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.collective.Config.timeout"><code class="docutils literal notranslate"><span class="pre">Config.timeout</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.collective.Config.tracker_host_ip"><code class="docutils literal notranslate"><span class="pre">Config.tracker_host_ip</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.collective.Config.tracker_port"><code class="docutils literal notranslate"><span class="pre">Config.tracker_port</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.collective.Config.tracker_timeout"><code class="docutils literal notranslate"><span class="pre">Config.tracker_timeout</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="python_api.html#xgboost.collective.Config.worker_port"><code class="docutils literal notranslate"><span class="pre">Config.worker_port</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.collective.init"><code class="docutils literal notranslate"><span class="pre">init()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.collective.finalize"><code class="docutils literal notranslate"><span class="pre">finalize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.collective.get_rank"><code class="docutils literal notranslate"><span class="pre">get_rank()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.collective.get_world_size"><code class="docutils literal notranslate"><span class="pre">get_world_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.collective.CommunicatorContext"><code class="docutils literal notranslate"><span class="pre">CommunicatorContext</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="python_api.html#xgboost.tracker.RabitTracker"><code class="docutils literal notranslate"><span class="pre">RabitTracker</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="data_input.html">Supported Python data structures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="data_input.html#markers">Markers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_input.html#table-header">Table Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_input.html#support-matrix">Support Matrix</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="callbacks.html">Callback Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="callbacks.html#using-builtin-callbacks">Using builtin callbacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="callbacks.html#defining-your-own-callback">Defining your own callback</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l1"><a class="reference internal" href="survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rmm-examples/index.html#informing-xgboost-about-rmm-pool">Informing XGBoost about RMM pool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmm-examples/index.html#no-device-ordinal-for-multi-gpu">No Device Ordinal for Multi-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmm-examples/index.html#memory-over-subscription">Memory Over-Subscription</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../treemethod.html" class="btn btn-neutral float-left" title="Tree Methods" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python_intro.html" class="btn btn-neutral float-right" title="Python Package Introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

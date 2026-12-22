@@ -1,0 +1,667 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="ci.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated testing in XGBoost project &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="ci.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Release Notes" href="../changes/index.html" />
+    <link rel="prev" title="XGBoost Release Policy" href="release.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/contrib/ci.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contribute to XGBoost</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal">Community Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal">Donations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding_guide.html">Coding Guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consistency.html">Consistency for Language Bindings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_packaging.html">Notes on packaging XGBoost’s Python package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unit_tests.html">Adding and running tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs.html">Docs and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="featuremap.html">XGBoost Internal Feature Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git_guide.html">Git Workflow Howtos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release.html">XGBoost Release Policy</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="ci.html#">Automated testing in XGBoost project</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contribute to XGBoost</a></li>
+      <li class="breadcrumb-item active">Automated testing in XGBoost project</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="automated-testing-in-xgboost-project">
+<h1>Automated testing in XGBoost project<a class="headerlink" href="ci.html#automated-testing-in-xgboost-project" title="Link to this heading"></a></h1>
+<p>This document collects tips for using the Continuous Integration (CI) service of the XGBoost
+project.</p>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="ci.html#tips-for-testing" id="id11">Tips for testing</a></p>
+<ul>
+<li><p><a class="reference internal" href="ci.html#r-tests" id="id12">R tests</a></p>
+<ul>
+<li><p><a class="reference internal" href="ci.html#running-r-tests-with-nold-option" id="id13">Running R tests with <code class="docutils literal notranslate"><span class="pre">noLD</span></code> option</a></p></li>
+<li><p><a class="reference internal" href="ci.html#using-container-images-from-r-hub" id="id14">Using container images from r-hub</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="ci.html#making-changes-to-ci-containers" id="id15">Making changes to CI containers</a></p></li>
+<li><p><a class="reference internal" href="ci.html#reproducing-ci-testing-environments-locally" id="id16">Reproducing CI testing environments locally</a></p>
+<ul>
+<li><p><a class="reference internal" href="ci.html#to-build-a-docker-container" id="id17">To build a Docker container</a></p></li>
+<li><p><a class="reference internal" href="ci.html#to-run-commands-within-a-docker-container" id="id18">To run commands within a Docker container</a></p></li>
+<li><p><a class="reference internal" href="ci.html#examples-useful-tasks-for-local-development" id="id19">Examples: useful tasks for local development</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="ci.html#tour-of-the-ci-infrastructure" id="id20">Tour of the CI infrastructure</a></p>
+<ul>
+<li><p><a class="reference internal" href="ci.html#github-actions" id="id21">GitHub Actions</a></p></li>
+<li><p><a class="reference internal" href="ci.html#self-hosted-runners-with-runson" id="id22">Self-Hosted Runners with RunsOn</a></p></li>
+<li><p><a class="reference internal" href="ci.html#the-lay-of-the-land-how-ci-pipelines-are-organized-in-the-codebase" id="id23">The Lay of the Land: how CI pipelines are organized in the codebase</a></p></li>
+<li><p><a class="reference internal" href="ci.html#artifact-sharing-between-jobs-via-amazon-s3" id="id24">Artifact sharing between jobs via Amazon S3</a></p></li>
+<li><p><a class="reference internal" href="ci.html#custom-actions-for-github-actions" id="id25">Custom actions for GitHub Actions</a></p></li>
+<li><p><a class="reference internal" href="ci.html#infra-for-building-and-publishing-ci-containers-and-vm-images" id="id26">Infra for building and publishing CI containers and VM images</a></p>
+<ul>
+<li><p><a class="reference internal" href="ci.html#notes-on-docker-containers" id="id27">Notes on Docker containers</a></p></li>
+<li><p><a class="reference internal" href="ci.html#notes-on-vm-images" id="id28">Notes on VM images</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="tips-for-testing">
+<h2>Tips for testing<a class="headerlink" href="ci.html#tips-for-testing" title="Link to this heading"></a></h2>
+<section id="r-tests">
+<h3>R tests<a class="headerlink" href="ci.html#r-tests" title="Link to this heading"></a></h3>
+<section id="running-r-tests-with-nold-option">
+<h4>Running R tests with <code class="docutils literal notranslate"><span class="pre">noLD</span></code> option<a class="headerlink" href="ci.html#running-r-tests-with-nold-option" title="Link to this heading"></a></h4>
+<p>You can run R tests using a custom-built R with compilation flag
+<code class="docutils literal notranslate"><span class="pre">--disable-long-double</span></code>. See <a class="reference external">this page</a> for more
+details about noLD. This is a requirement for keeping XGBoost on CRAN (the R package index).
+Unlike other tests, this test must be invoked manually. Simply add a review comment
+<code class="docutils literal notranslate"><span class="pre">/gha</span> <span class="pre">run</span> <span class="pre">r-nold-test</span></code> to a pull request to kick off the test.
+(Ordinary comment won’t work. It needs to be a review comment.)</p>
+</section>
+<section id="using-container-images-from-r-hub">
+<h4>Using container images from r-hub<a class="headerlink" href="ci.html#using-container-images-from-r-hub" title="Link to this heading"></a></h4>
+<p>The r-hub project <a class="reference external">provides</a> a list of container
+<a class="reference external">images</a> for reproducing CRAN environments.</p>
+</section>
+</section>
+<section id="making-changes-to-ci-containers">
+<h3>Making changes to CI containers<a class="headerlink" href="ci.html#making-changes-to-ci-containers" title="Link to this heading"></a></h3>
+<p>Many of the CI pipelines use Docker containers to ensure consistent testing environment
+with a variety of software packages. We have a separate repo,
+<a class="reference external">dmlc/xgboost-devops</a>, to host the logic for
+building and publishing CI containers.</p>
+<p>To make changes to the CI container, carry out the following steps:</p>
+<ol class="arabic">
+<li><p>Identify which container needs updating. Example:
+<code class="docutils literal notranslate"><span class="pre">492475357299.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.gpu:main</span></code></p></li>
+<li><p>Clone <a class="reference external">dmlc/xgboost-devops</a> and make changes to the
+corresponding Dockerfile. Example: <code class="docutils literal notranslate"><span class="pre">containers/dockerfile/Dockerfile.gpu</span></code>.</p></li>
+<li><p>Locally build the container, to ensure that the container successfully builds.
+Consult <a class="reference internal" href="ci.html#build-run-docker-locally"><span class="std std-ref">Reproducing CI testing environments locally</span></a> for this step.</p></li>
+<li><p>Submit a pull request to <a class="reference external">dmlc/xgboost-devops</a> with
+the proposed changes to the Dockerfile. Make note of the pull request number. Example: <code class="docutils literal notranslate"><span class="pre">#204</span></code></p></li>
+<li><p>Clone <a class="reference external">dmlc/xgboost</a>. Locate the file
+<code class="docutils literal notranslate"><span class="pre">ops/pipeline/get-image-tag.sh</span></code>, which should have a single line</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">IMAGE_TAG</span><span class="o">=</span>main
+</pre></div>
+</div>
+<p>To use the new container, revise the file as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">IMAGE_TAG</span><span class="o">=</span>PR-XX
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">XX</span></code> is the pull request number. E.g. <code class="docutils literal notranslate"><span class="pre">PR-204</span></code>.</p>
+</li>
+<li><p>Now submit a pull request to <a class="reference external">dmlc/xgboost</a>. The CI will
+run tests using the new container. Verify that all tests pass.</p></li>
+<li><p>Merge the pull request in <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost-devops</span></code>. Wait until the CI completes on the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch.</p></li>
+<li><p>Go back to the pull request for <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost</span></code> and change <code class="docutils literal notranslate"><span class="pre">ops/pipeline/get-image-tag.sh</span></code>
+back to <code class="docutils literal notranslate"><span class="pre">IMAGE_TAG=main</span></code>.</p></li>
+<li><p>Merge the pull request in <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost</span></code>.</p></li>
+</ol>
+</section>
+<section id="reproducing-ci-testing-environments-locally">
+<span id="build-run-docker-locally"></span><h3>Reproducing CI testing environments locally<a class="headerlink" href="ci.html#reproducing-ci-testing-environments-locally" title="Link to this heading"></a></h3>
+<p>You can reproduce the same testing environment as the CI pipelines by building and running Docker
+containers locally.</p>
+<p><strong>Prerequisites</strong></p>
+<ol class="arabic simple">
+<li><p>Install Docker: <a class="reference external">https://docs.docker.com/engine/install/ubuntu/</a></p></li>
+<li><p>Install NVIDIA Docker runtime:
+<a class="reference external">https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html</a>.
+The runtime lets you access NVIDIA GPUs inside a Docker container.</p></li>
+</ol>
+<section id="to-build-a-docker-container">
+<h4>To build a Docker container<a class="headerlink" href="ci.html#to-build-a-docker-container" title="Link to this heading"></a></h4>
+<p>Clone the repository <a class="reference external">dmlc/xgboost-devops</a>
+and invoke <code class="docutils literal notranslate"><span class="pre">containers/docker_build.sh</span></code> as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># The following env vars are only relevant for CI</span>
+<span class="c1"># For local testing, set them to "main"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GITHUB_SHA</span><span class="o">=</span><span class="s2">"main"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">BRANCH_NAME</span><span class="o">=</span><span class="s2">"main"</span>
+bash<span class="w"> </span>containers/docker_build.sh<span class="w"> </span>IMAGE_REPO
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">IMAGE_REPO</span></code> is the name of the container image. The wrapper script will look up the
+YAML file <code class="docutils literal notranslate"><span class="pre">containers/ci_container.yml</span></code>. For example, when <code class="docutils literal notranslate"><span class="pre">IMAGE_REPO</span></code> is set to
+<code class="docutils literal notranslate"><span class="pre">xgb-ci.gpu</span></code>, the script will use the corresponding entry from
+<code class="docutils literal notranslate"><span class="pre">containers/ci_container.yml</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">xgb-ci.gpu</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">container_def</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gpu</span>
+<span class="w">  </span><span class="nt">build_args</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">CUDA_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">"13.3.0"</span>
+<span class="w">    </span><span class="nt">NCCL_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">"2.30.7-1"</span>
+<span class="w">    </span><span class="nt">RAPIDS_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">"26.04"</span>
+<span class="w">    </span><span class="nt">ARCH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">x86_64</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">container_def</span></code> entry indicates where the Dockerfile is located. The container
+definition will be fetched from <code class="docutils literal notranslate"><span class="pre">containers/dockerfile/Dockerfile.CONTAINER_DEF</span></code> where
+<code class="docutils literal notranslate"><span class="pre">CONTAINER_DEF</span></code> is the value of <code class="docutils literal notranslate"><span class="pre">container_def</span></code> entry. In this example, the Dockerfile
+is <code class="docutils literal notranslate"><span class="pre">containers/dockerfile/Dockerfile.gpu</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">build_args</span></code> entry lists all the build arguments for the Docker build. In this example,
+the build arguments are:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span><span class="n">build</span><span class="o">-</span><span class="n">arg</span> <span class="n">CUDA_VERSION</span><span class="o">=</span><span class="mf">13.3.0</span> <span class="o">--</span><span class="n">build</span><span class="o">-</span><span class="n">arg</span> <span class="n">NCCL_VERSION</span><span class="o">=</span><span class="mf">2.30.7</span><span class="o">-</span><span class="mi">1</span> \
+  <span class="o">--</span><span class="n">build</span><span class="o">-</span><span class="n">arg</span> <span class="n">RAPIDS_VERSION</span><span class="o">=</span><span class="mf">26.04</span> <span class="o">--</span><span class="n">build</span><span class="o">-</span><span class="n">arg</span> <span class="n">ARCH</span><span class="o">=</span><span class="n">x86_64</span>
+</pre></div>
+</div>
+<p>The build arguments provide inputs to the <code class="docutils literal notranslate"><span class="pre">ARG</span></code> instructions in the Dockerfile.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">containers/docker_build.sh</span></code> completes, you will have access to the container with the
+(fully qualified) URI <code class="docutils literal notranslate"><span class="pre">492475357299.dkr.ecr.us-west-2.amazonaws.com/[image_repo]:main</span></code>.
+The prefix <code class="docutils literal notranslate"><span class="pre">492475357299.dkr.ecr.us-west-2.amazonaws.com/</span></code> was added so that
+the container could later be uploaded to AWS Elastic Container Registry (ECR),
+a private Docker registry.</p>
+</section>
+<section id="to-run-commands-within-a-docker-container">
+<h4>To run commands within a Docker container<a class="headerlink" href="ci.html#to-run-commands-within-a-docker-container" title="Link to this heading"></a></h4>
+<p>Invoke <code class="docutils literal notranslate"><span class="pre">ops/docker_run.py</span></code> from the main <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost</span></code> repo as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/<span class="o">[</span>image_repo<span class="o">]</span>:<span class="o">[</span>image_tag<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">[</span>--use-gpus<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="o">[</span>arguments...<span class="o">]</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">--use-gpus</span></code> should be specified to expose NVIDIA GPUs to the Docker container.</p>
+<p>For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run without GPU</span>
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.cpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>bash<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>cpu
+
+<span class="c1"># Run with NVIDIA GPU</span>
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.gpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--use-gpus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>bash<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>gpu<span class="w"> </span>--cuda-version<span class="w"> </span><span class="m">13</span>
+</pre></div>
+</div>
+<p>Optionally, you can specify <code class="docutils literal notranslate"><span class="pre">--run-args</span></code> to pass extra arguments to <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Allocate extra space in /dev/shm to enable NCCL</span>
+<span class="c1"># Also run the container with elevated privileges</span>
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.gpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--use-gpus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--run-args<span class="o">=</span><span class="s1">'--shm-size=4g --privileged'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>bash<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>mgpu<span class="w"> </span>--cuda-version<span class="w"> </span><span class="m">13</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="ci.html#ci-container-infra"><span class="std std-ref">Infra for building and publishing CI containers and VM images</span></a> to read about how containers are built and managed in the CI pipelines.</p>
+</section>
+<section id="examples-useful-tasks-for-local-development">
+<h4>Examples: useful tasks for local development<a class="headerlink" href="ci.html#examples-useful-tasks-for-local-development" title="Link to this heading"></a></h4>
+<ul>
+<li><p>Build XGBoost with GPU support + package it as a Python wheel</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_REGISTRY</span><span class="o">=</span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="si">${</span><span class="nv">DOCKER_REGISTRY</span><span class="si">}</span>/xgb-ci.gpu_build_rockylinux8:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>ops/pipeline/build-cuda-impl.sh
+</pre></div>
+</div>
+</li>
+<li><p>Build XGBoost with GPU support on Linux ARM64</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_REGISTRY</span><span class="o">=</span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="si">${</span><span class="nv">DOCKER_REGISTRY</span><span class="si">}</span>/xgb-ci.gpu_build_rockylinux8_aarch64:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>ops/pipeline/build-cuda-impl.sh
+</pre></div>
+</div>
+</li>
+<li><p>Run Python tests</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_REGISTRY</span><span class="o">=</span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="si">${</span><span class="nv">DOCKER_REGISTRY</span><span class="si">}</span>/xgb-ci.cpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>cpu
+</pre></div>
+</div>
+</li>
+<li><p>Run Python tests with GPU algorithm</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_REGISTRY</span><span class="o">=</span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="si">${</span><span class="nv">DOCKER_REGISTRY</span><span class="si">}</span>/xgb-ci.gpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--use-gpus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>gpu<span class="w"> </span>--cuda-version<span class="w"> </span><span class="m">13</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run Python tests with GPU algorithm on Linux ARM64</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_REGISTRY</span><span class="o">=</span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="si">${</span><span class="nv">DOCKER_REGISTRY</span><span class="si">}</span>/xgb-ci.gpu_aarch64:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--use-gpus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>gpu-arm64<span class="w"> </span>--cuda-version<span class="w"> </span><span class="m">13</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run Python tests with GPU algorithm, with multiple GPUs</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_REGISTRY</span><span class="o">=</span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="si">${</span><span class="nv">DOCKER_REGISTRY</span><span class="si">}</span>/xgb-ci.gpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--use-gpus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--run-args<span class="o">=</span><span class="s1">'--shm-size=4g'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>mgpu<span class="w"> </span>--cuda-version<span class="w"> </span><span class="m">13</span>
+<span class="w">  </span><span class="c1"># --shm-size=4g is needed for multi-GPU algorithms to function</span>
+</pre></div>
+</div>
+</li>
+<li><p>Build and test JVM packages</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_REGISTRY</span><span class="o">=</span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com
+<span class="nb">export</span><span class="w"> </span><span class="nv">SCALA_VERSION</span><span class="o">=</span><span class="m">2</span>.12<span class="w">  </span><span class="c1"># Specify Scala version (2.12 or 2.13)</span>
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="si">${</span><span class="nv">DOCKER_REGISTRY</span><span class="si">}</span>/xgb-ci.jvm:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--run-args<span class="w"> </span><span class="s2">"-e SCALA_VERSION"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>ops/pipeline/build-test-jvm-packages-impl.sh
+</pre></div>
+</div>
+</li>
+<li><p>Build and test JVM packages, with GPU support</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_REGISTRY</span><span class="o">=</span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com
+<span class="nb">export</span><span class="w"> </span><span class="nv">SCALA_VERSION</span><span class="o">=</span><span class="m">2</span>.12<span class="w">  </span><span class="c1"># Specify Scala version (2.12 or 2.13)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">USE_CUDA</span><span class="o">=</span><span class="m">1</span>
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="si">${</span><span class="nv">DOCKER_REGISTRY</span><span class="si">}</span>/xgb-ci.jvm_gpu_build:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--use-gpus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--run-args<span class="w"> </span><span class="s2">"-e SCALA_VERSION -e USE_CUDA --shm-size=4g"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>ops/pipeline/build-test-jvm-packages-impl.sh
+<span class="w">  </span><span class="c1"># --shm-size=4g is needed for multi-GPU algorithms to function</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="tour-of-the-ci-infrastructure">
+<h2>Tour of the CI infrastructure<a class="headerlink" href="ci.html#tour-of-the-ci-infrastructure" title="Link to this heading"></a></h2>
+<section id="github-actions">
+<h3>GitHub Actions<a class="headerlink" href="ci.html#github-actions" title="Link to this heading"></a></h3>
+<p>We make the extensive use of <a class="reference external">GitHub Actions</a> to host our
+CI pipelines. Most of the tests listed in the configuration files run automatically for every
+incoming pull requests and every update to branches.</p>
+</section>
+<section id="self-hosted-runners-with-runson">
+<h3>Self-Hosted Runners with RunsOn<a class="headerlink" href="ci.html#self-hosted-runners-with-runson" title="Link to this heading"></a></h3>
+<p><a class="reference external">RunsOn</a> is a SaaS (Software as a Service) app that lets us to easily create
+self-hosted runners to use with GitHub Actions pipelines. RunsOn uses
+<a class="reference external">Amazon Web Services (AWS)</a> under the hood to provision runners with
+access to various amount of CPUs, memory, and NVIDIA GPUs. Thanks to this app, we are able to test
+GPU-accelerated and distributed algorithms of XGBoost while using the familiar interface of
+GitHub Actions.</p>
+<p>In GitHub Actions, jobs run on Microsoft-hosted runners by default.
+To opt into self-hosted runners (enabled by RunsOn), we use the following special syntax:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">runs-on</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runs-on</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner=runner-name</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">run-id=${{ github.run_id }}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tag=[unique tag that uniquely identifies the job in the GH Action workflow]</span>
+</pre></div>
+</div>
+<p>where the runner is defined in <code class="docutils literal notranslate"><span class="pre">.github/runs-on.yml</span></code>.
+For CUDA-enabled ARM64 builds and tests we rely on the <code class="docutils literal notranslate"><span class="pre">linux-arm64-gpu</span></code> runner,
+which provisions a Graviton + NVIDIA GPU instance.</p>
+</section>
+<section id="the-lay-of-the-land-how-ci-pipelines-are-organized-in-the-codebase">
+<h3>The Lay of the Land: how CI pipelines are organized in the codebase<a class="headerlink" href="ci.html#the-lay-of-the-land-how-ci-pipelines-are-organized-in-the-codebase" title="Link to this heading"></a></h3>
+<p>The XGBoost project stores the configuration for its CI pipelines as part of the codebase.
+The git repository therefore stores not only the change history for its source code but also
+the change history for the CI pipelines.</p>
+<p>The CI pipelines are organized into the following directories and files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/</span></code>: Definition of CI pipelines, using the GitHub Actions syntax</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.github/runs-on.yml</span></code>: Configuration for the RunsOn service. Specifies the spec for
+the self-hosted CI runners.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ops/conda_env/</span></code>: Definitions for Conda environments</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ops/patch/</span></code>: Patch files</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ops/pipeline/</span></code>: Shell scripts defining CI/CD pipelines. Most of these scripts can be run
+locally (to assist with development and debugging); a few must run in the CI.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ops/script/</span></code>: Various utility scripts useful for testing</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ops/docker_run.py</span></code>: Wrapper script to run commands inside a container</p></li>
+</ul>
+<p>To inspect a given CI pipeline, inspect files in the following order:</p>
+<figure class="align-center" style="width: 80%">
+<img alt="../_images/ci_graph.svg" src="../_images/ci_graph.svg" />
+</figure>
+<p>Many of the CI pipelines use Docker containers to ensure consistent testing environment
+with a variety of software packages. We have a separate repo,
+<a class="reference external">dmlc/xgboost-devops</a>, that
+hosts the code for building the CI containers. The repository is organized as follows:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">actions/</span></code>: Custom actions to be used with GitHub Actions. See <a class="reference internal" href="ci.html#custom-actions"><span class="std std-ref">Custom actions for GitHub Actions</span></a>
+for more details.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">containers/dockerfile/</span></code>: Dockerfiles to define containers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">containers/ci_container.yml</span></code>: Defines the mapping between Dockerfiles and containers.
+Also specifies the build arguments to be used with each container.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">containers/docker_build.{py,sh}</span></code>: Wrapper scripts to build and test CI containers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vm_images/</span></code>: Defines bootstrap scripts to build VM images for Amazon EC2. See
+<a class="reference internal" href="ci.html#vm-images"><span class="std std-ref">Notes on VM images</span></a> to learn about how VM images relate to container images.</p></li>
+</ul>
+<p>See <a class="reference internal" href="ci.html#build-run-docker-locally"><span class="std std-ref">Reproducing CI testing environments locally</span></a> to learn about the utility scripts for building and
+using containers.</p>
+</section>
+<section id="artifact-sharing-between-jobs-via-amazon-s3">
+<h3>Artifact sharing between jobs via Amazon S3<a class="headerlink" href="ci.html#artifact-sharing-between-jobs-via-amazon-s3" title="Link to this heading"></a></h3>
+<p>We make artifacts from one workflow job available to another job, by uploading the
+artifacts to <a class="reference external">Amazon S3</a>. In the CI, we utilize the
+script <code class="docutils literal notranslate"><span class="pre">ops/pipeline/manage-artifacts.py</span></code> to coordinate artifact sharing.</p>
+<p><strong>To upload files to S3</strong>: In the workflow YAML, add the following lines:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Upload files to S3</span>
+<span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">REMOTE_PREFIX="remote directory to place the artifact(s)"</span>
+<span class="w">    </span><span class="no">python3 ops/pipeline/manage-artifacts.py upload \</span>
+<span class="w">      </span><span class="no">--s3-bucket ${{ env.RUNS_ON_S3_BUCKET_CACHE }} \</span>
+<span class="w">      </span><span class="no">--prefix cache/${{ github.run_id }}/${REMOTE_PREFIX} \</span>
+<span class="w">      </span><span class="no">path/to/file</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">--prefix</span></code> argument specifies the remote directory in which the artifact(s)
+should be placed. The artifact(s) will be placed in
+<code class="docutils literal notranslate"><span class="pre">s3://{RUNS_ON_S3_BUCKET_CACHE}/cache/{GITHUB_RUN_ID}/{REMOTE_PREFIX}/</span></code>
+where <code class="docutils literal notranslate"><span class="pre">RUNS_ON_S3_BUCKET_CACHE</span></code> and <code class="docutils literal notranslate"><span class="pre">GITHUB_RUN_ID</span></code> are set by the CI.</p>
+<p>You can upload multiple files, possibly with wildcard globbing:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Upload files to S3</span>
+<span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">python3 ops/pipeline/manage-artifacts.py upload \</span>
+<span class="w">      </span><span class="no">--s3-bucket ${{ env.RUNS_ON_S3_BUCKET_CACHE }} \</span>
+<span class="w">      </span><span class="no">--prefix cache/${{ github.run_id }}/build-cuda \</span>
+<span class="w">      </span><span class="no">build/testxgboost python-package/dist/*.whl</span>
+</pre></div>
+</div>
+<p><strong>To download files from S3</strong>: In the workflow YAML, add the following lines:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Download files from S3</span>
+<span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">REMOTE_PREFIX="remote directory where the artifact(s) were placed"</span>
+<span class="w">    </span><span class="no">python3 ops/pipeline/manage-artifacts.py download \</span>
+<span class="w">      </span><span class="no">--s3-bucket ${{ env.RUNS_ON_S3_BUCKET_CACHE }} \</span>
+<span class="w">      </span><span class="no">--prefix cache/${{ github.run_id }}/${REMOTE_PREFIX} \</span>
+<span class="w">      </span><span class="no">--dest-dir path/to/destination_directory \</span>
+<span class="w">      </span><span class="no">artifacts</span>
+</pre></div>
+</div>
+<p>You can also use the wildcard globbing. The script will locate all artifacts
+under the given prefix that matches the wildcard pattern.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Download files from S3</span>
+<span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no"># Locate all artifacts with name *.whl under prefix</span>
+<span class="w">    </span><span class="no"># cache/${GITHUB_RUN_ID}/${REMOTE_PREFIX} and</span>
+<span class="w">    </span><span class="no"># download them to wheelhouse/.</span>
+<span class="w">    </span><span class="no">python3 ops/pipeline/manage-artifacts.py download \</span>
+<span class="w">      </span><span class="no">--s3-bucket ${{ env.RUNS_ON_S3_BUCKET_CACHE }} \</span>
+<span class="w">      </span><span class="no">--prefix cache/${{ github.run_id }}/${REMOTE_PREFIX} \</span>
+<span class="w">      </span><span class="no">--dest-dir wheelhouse/ \</span>
+<span class="w">      </span><span class="no">*.whl</span>
+</pre></div>
+</div>
+</section>
+<section id="custom-actions-for-github-actions">
+<span id="custom-actions"></span><h3>Custom actions for GitHub Actions<a class="headerlink" href="ci.html#custom-actions-for-github-actions" title="Link to this heading"></a></h3>
+<p>XGBoost implements a few custom
+<a class="reference external">composite actions</a>
+to reduce duplicated code within workflow YAML files. The custom actions are hosted in a separate repository,
+<a class="reference external">dmlc/xgboost-devops</a>, to make it easy to test changes to the custom actions in
+a pull request or a fork.</p>
+<p>In a workflow file, we’d refer to <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost-devops/actions/{custom-action}&#64;main</span></code>. For example:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dmlc/xgboost-devops/actions/miniforge-setup@main</span>
+<span class="w">  </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">environment-name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cpp_test</span>
+<span class="w">    </span><span class="nt">environment-file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ops/conda_env/cpp_test.yml</span>
+</pre></div>
+</div>
+<p>Each custom action consists of two components:</p>
+<ul class="simple">
+<li><p>Main script (<code class="docutils literal notranslate"><span class="pre">dmlc/xgboost-devops/actions/{custom-action}/action.yml</span></code>): dispatches to a specific version
+of the implementation script (see the next item). The main script clones <code class="docutils literal notranslate"><span class="pre">xgboost-devops</span></code> from
+a specified fork at a particular ref, allowing us to easily test changes to the custom action.</p></li>
+<li><p>Implementation script (<code class="docutils literal notranslate"><span class="pre">dmlc/xgboost-devops/actions/impls/{custom-action}/action.yml</span></code>): Implements the
+custom script.</p></li>
+</ul>
+<p>This design was inspired by Mike Sarahan’s work in
+<a class="reference external">rapidsai/shared-actions</a>.</p>
+</section>
+<section id="infra-for-building-and-publishing-ci-containers-and-vm-images">
+<span id="ci-container-infra"></span><h3>Infra for building and publishing CI containers and VM images<a class="headerlink" href="ci.html#infra-for-building-and-publishing-ci-containers-and-vm-images" title="Link to this heading"></a></h3>
+<section id="notes-on-docker-containers">
+<h4>Notes on Docker containers<a class="headerlink" href="ci.html#notes-on-docker-containers" title="Link to this heading"></a></h4>
+<p><strong>CI pipeline for containers</strong></p>
+<p>The <a class="reference external">dmlc/xgboost-devops</a> repo hosts a CI pipeline to build new
+Docker containers at a regular schedule. New containers are built in the following occasions:</p>
+<ul class="simple">
+<li><p>New commits are added to the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch of <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost-devops</span></code>.</p></li>
+<li><p>New pull requests are submitted to <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost-devops</span></code>.</p></li>
+<li><p>Every week, at a set day and hour.</p></li>
+</ul>
+<p>This setup ensures that the CI containers remain up-to-date.</p>
+<p><strong>How wrapper scripts work</strong></p>
+<p>The wrapper scripts <code class="docutils literal notranslate"><span class="pre">docker_build.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">docker_build.py</span></code> (in <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost-devops</span></code>) and <code class="docutils literal notranslate"><span class="pre">docker_run.py</span></code>
+(in <code class="docutils literal notranslate"><span class="pre">dmlc/xgboost</span></code>) are designed to transparently log what commands are being carried out under the hood.
+For example, when you run <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">containers/docker_build.sh</span> <span class="pre">xgb-ci.gpu</span></code>, the logs will show the following:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># docker_build.sh calls docker_build.py...</span>
+python3<span class="w"> </span>containers/docker_build.py<span class="w"> </span>--container-def<span class="w"> </span>gpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.gpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">CUDA_VERSION</span><span class="o">=</span><span class="m">13</span>.3.0<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">NCCL_VERSION</span><span class="o">=</span><span class="m">2</span>.30.7-1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">RAPIDS_VERSION</span><span class="o">=</span><span class="m">26</span>.04<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">ARCH</span><span class="o">=</span>x86_64
+
+...
+
+<span class="c1"># .. and docker_build.py in turn calls "docker build"...</span>
+docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">CUDA_VERSION</span><span class="o">=</span><span class="m">13</span>.3.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">NCCL_VERSION</span><span class="o">=</span><span class="m">2</span>.30.7-1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">RAPIDS_VERSION</span><span class="o">=</span><span class="m">26</span>.04<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">ARCH</span><span class="o">=</span>x86_64<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--load<span class="w"> </span>--progress<span class="o">=</span>plain<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ulimit<span class="w"> </span><span class="nv">nofile</span><span class="o">=</span><span class="m">1024000</span>:1024000<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-t<span class="w"> </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.gpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>containers/dockerfile/Dockerfile.gpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>containers/
+</pre></div>
+</div>
+<p>The logs come in handy when debugging the container builds.</p>
+<p>Here is an example with <code class="docutils literal notranslate"><span class="pre">docker_run.py</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run without GPU</span>
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.cpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>bash<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>cpu
+
+<span class="c1"># Run with NVIDIA GPU</span>
+<span class="c1"># Allocate extra space in /dev/shm to enable NCCL</span>
+<span class="c1"># Also run the container with elevated privileges</span>
+python3<span class="w"> </span>ops/docker_run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-uri<span class="w"> </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.gpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--use-gpus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--run-args<span class="o">=</span><span class="s1">'--shm-size=4g --privileged'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>bash<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>mgpu<span class="w"> </span>--cuda-version<span class="w"> </span><span class="m">13</span>
+</pre></div>
+</div>
+<p>which are translated to the following <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span></code> invocations:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--pid<span class="o">=</span>host<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>/path/to/xgboost:/workspace<span class="w"> </span>-w<span class="w"> </span>/workspace<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">CI_BUILD_UID</span><span class="o">=</span>&lt;uid&gt;<span class="w"> </span>-e<span class="w"> </span><span class="nv">CI_BUILD_USER</span><span class="o">=</span>&lt;user_name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">CI_BUILD_GID</span><span class="o">=</span>&lt;gid&gt;<span class="w"> </span>-e<span class="w"> </span><span class="nv">CI_BUILD_GROUP</span><span class="o">=</span>&lt;group_name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.cpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bash<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>cpu
+
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--pid<span class="o">=</span>host<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>/path/to/xgboost:/workspace<span class="w"> </span>-w<span class="w"> </span>/workspace<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">CI_BUILD_UID</span><span class="o">=</span>&lt;uid&gt;<span class="w"> </span>-e<span class="w"> </span><span class="nv">CI_BUILD_USER</span><span class="o">=</span>&lt;user_name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">CI_BUILD_GID</span><span class="o">=</span>&lt;gid&gt;<span class="w"> </span>-e<span class="w"> </span><span class="nv">CI_BUILD_GROUP</span><span class="o">=</span>&lt;group_name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--shm-size<span class="o">=</span>4g<span class="w"> </span>--privileged<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">492475357299</span>.dkr.ecr.us-west-2.amazonaws.com/xgb-ci.gpu:main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bash<span class="w"> </span>ops/pipeline/test-python-wheel.sh<span class="w"> </span>--suite<span class="w"> </span>mgpu<span class="w"> </span>--cuda-version<span class="w"> </span><span class="m">13</span>
+</pre></div>
+</div>
+</section>
+<section id="notes-on-vm-images">
+<span id="vm-images"></span><h4>Notes on VM images<a class="headerlink" href="ci.html#notes-on-vm-images" title="Link to this heading"></a></h4>
+<p>In the <code class="docutils literal notranslate"><span class="pre">vm_images/</span></code> directory of <a class="reference external">dmlc/xgboost-devops</a>,
+we define Packer scripts to build images for Virtual Machines (VM) on
+<a class="reference external">Amazon EC2</a>.
+The VM image contains the minimal set of drivers and system software that are needed to
+run the containers.</p>
+<p>We update container images much more often than VM images. Whereas it takes only 10 minutes to
+build a new container image, it takes 1-2 hours to build a new VM image.</p>
+<p>To enable quick development iteration cycle, we place the most of
+the development environment in containers and keep VM images small.
+Packages need for testing should be baked into containers, not VM images.
+Developers can make changes to containers and see the results of the changes quickly.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Special note for the Windows platform</p>
+<p>We do not use containers when testing XGBoost on Windows. All software must be baked into
+the VM image. Containers are not used because
+<a class="reference external">NVIDIA Container Toolkit</a>
+does not yet support Windows natively.</p>
+</div>
+<p>The <a class="reference external">dmlc/xgboost-devops</a> repo hosts a CI pipeline to build new
+VM images at a regular schedule (currently monthly).</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="release.html" class="btn btn-neutral float-left" title="XGBoost Release Policy" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../changes/index.html" class="btn btn-neutral float-right" title="Release Notes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

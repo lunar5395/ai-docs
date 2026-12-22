@@ -1,0 +1,737 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="xgboost4j_spark_tutorial.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XGBoost4J-Spark Tutorial &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="xgboost4j_spark_tutorial.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="XGBoost4J-Spark-GPU Tutorial" href="xgboost4j_spark_gpu_tutorial.html" />
+    <link rel="prev" title="Getting Started with XGBoost4J" href="java_intro.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/jvm/xgboost4j_spark_tutorial.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">JVM Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="java_intro.html">Getting Started with XGBoost4J</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="xgboost4j_spark_tutorial.html#">XGBoost4J-Spark Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html">XGBoost4J-Spark-GPU Tutorial</a></li>
+<li class="toctree-l2"><a class="reference external">Code Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xgboost_spark_migration.html">How to migrate to XGBoost-Spark jvm 3.x</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost JVM Package</a></li>
+      <li class="breadcrumb-item active">XGBoost4J-Spark Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xgboost4j-spark-tutorial">
+<h1>XGBoost4J-Spark Tutorial<a class="headerlink" href="xgboost4j_spark_tutorial.html#xgboost4j-spark-tutorial" title="Link to this heading"></a></h1>
+<p><strong>XGBoost4J-Spark</strong> is a project aiming to seamlessly integrate XGBoost and Apache Spark by fitting XGBoost to
+Apache Spark’s MLLIB framework. With the integration, user can not only uses the high-performant algorithm
+implementation of XGBoost, but also leverages the powerful data processing engine of Spark for:</p>
+<ul class="simple">
+<li><p>Feature Engineering: feature extraction, transformation, dimensionality reduction, and selection, etc.</p></li>
+<li><p>Pipelines: constructing, evaluating, and tuning ML Pipelines</p></li>
+<li><p>Persistence: persist and load machine learning models and even whole Pipelines</p></li>
+</ul>
+<p>This tutorial is to cover the end-to-end process to build a machine learning pipeline with XGBoost4J-Spark. We will discuss</p>
+<ul class="simple">
+<li><p>Using Spark to preprocess data to fit to XGBoost4J-Spark’s data interface</p></li>
+<li><p>Training a XGBoost model with XGBoost4J-Spark</p></li>
+<li><p>Serving XGBoost model (prediction) with Spark</p></li>
+<li><p>Building a Machine Learning Pipeline with XGBoost4J-Spark</p></li>
+<li><p>Running XGBoost4J-Spark in Production</p></li>
+</ul>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#build-an-ml-application-with-xgboost4j-spark" id="id2">Build an ML Application with XGBoost4J-Spark</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#refer-to-xgboost4j-spark-dependency" id="id3">Refer to XGBoost4J-Spark Dependency</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#data-preparation" id="id4">Data Preparation</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#read-dataset-with-spark-s-built-in-reader" id="id5">Read Dataset with Spark’s Built-In Reader</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#transform-raw-iris-dataset" id="id6">Transform Raw Iris Dataset</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#dealing-with-missing-values" id="id7">Dealing with missing values</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#training" id="id8">Training</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#early-stopping" id="id9">Early Stopping</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#training-with-evaluation-dataset" id="id10">Training with Evaluation Dataset</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#prediction" id="id11">Prediction</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#batch-prediction" id="id12">Batch Prediction</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#single-instance-prediction" id="id13">Single instance prediction</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#model-persistence" id="id14">Model Persistence</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#model-and-pipeline-persistence" id="id15">Model and pipeline persistence</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#interact-with-other-bindings-of-xgboost" id="id16">Interact with Other Bindings of XGBoost</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#building-a-ml-pipeline-with-xgboost4j-spark" id="id17">Building a ML Pipeline with XGBoost4J-Spark</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#basic-ml-pipeline" id="id18">Basic ML Pipeline</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#pipeline-with-hyper-parameter-tuning" id="id19">Pipeline with Hyper-parameter Tuning</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#run-xgboost4j-spark-in-production" id="id20">Run XGBoost4J-Spark in Production</a></p>
+<ul>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#parallel-distributed-training" id="id21">Parallel/Distributed Training</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#gang-scheduling" id="id22">Gang Scheduling</a></p></li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#checkpoint-during-training" id="id23">Checkpoint During Training</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="xgboost4j_spark_tutorial.html#external-memory" id="id24">External Memory</a></p></li>
+</ul>
+</nav>
+<section id="build-an-ml-application-with-xgboost4j-spark">
+<h2>Build an ML Application with XGBoost4J-Spark<a class="headerlink" href="xgboost4j_spark_tutorial.html#build-an-ml-application-with-xgboost4j-spark" title="Link to this heading"></a></h2>
+<section id="refer-to-xgboost4j-spark-dependency">
+<h3>Refer to XGBoost4J-Spark Dependency<a class="headerlink" href="xgboost4j_spark_tutorial.html#refer-to-xgboost4j-spark-dependency" title="Link to this heading"></a></h3>
+<p>Before we go into the tour of how to use XGBoost4J-Spark, you should first consult <a class="reference internal" href="index.html#install-jvm-packages"><span class="std std-ref">Installation from Maven repository</span></a>
+in order to add XGBoost4J-Spark as a dependency for your project. We provide both stable releases and snapshots.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>XGBoost4J-Spark requires Apache Spark 3.0+</p>
+<p>XGBoost4J-Spark now requires <strong>Apache Spark 3.0+</strong>. Latest versions of XGBoost4J-Spark uses facilities of <cite>org.apache.spark.ml.param.shared</cite>
+extensively to provide for a tight integration with Spark MLLIB framework, and these facilities are not fully available on earlier versions of Spark.</p>
+<p>Also, make sure to install Spark directly from <a class="reference external">Apache website</a>. <strong>Upstream XGBoost is not guaranteed to
+work with third-party distributions of Spark, such as Cloudera Spark.</strong> Consult appropriate third parties to obtain their distribution of XGBoost.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Spark 4.0.0 is not compatible with XGBoost4J-Spark</p>
+<p>Apache Spark 4.0.0 introduced a breaking change to the <code class="docutils literal notranslate"><span class="pre">org.apache.spark.ml.param.Param</span></code> class
+constructor (<a class="reference external">SPARK-52259</a>), which causes a
+<code class="docutils literal notranslate"><span class="pre">NoSuchMethodError</span></code> when instantiating any XGBoost estimator:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>java.lang.NoSuchMethodError: 'void org.apache.spark.ml.param.Param.&lt;init&gt;(
+    org.apache.spark.ml.util.Identifiable, java.lang.String, java.lang.String, scala.Function1)'
+</pre></div>
+</div>
+<p>This issue affects all third-party ML libraries that use <code class="docutils literal notranslate"><span class="pre">Param</span></code>. It was fixed in
+<strong>Spark 4.0.1</strong> and <strong>Spark 4.1.0</strong>. If you are using Spark 4.x, please upgrade to
+<strong>Spark 4.0.1 or later</strong>.</p>
+</div>
+</section>
+<section id="data-preparation">
+<h3>Data Preparation<a class="headerlink" href="xgboost4j_spark_tutorial.html#data-preparation" title="Link to this heading"></a></h3>
+<p>As aforementioned, XGBoost4J-Spark seamlessly integrates Spark and XGBoost. The integration enables
+users to apply various types of transformation over the training/test datasets with the convenient
+and powerful data processing framework: Spark.</p>
+<p>In this section, we use <a class="reference external">Iris</a> dataset as an example to
+showcase how we use Spark to transform raw dataset and make it fit to the data interface of XGBoost.</p>
+<p>Iris dataset is shipped in CSV format. Each instance contains 4 features, “sepal length”, “sepal width”,
+“petal length” and “petal width”. In addition, it contains the “class” column, which is essentially the
+label with three possible values: “Iris Setosa”, “Iris Versicolour” and “Iris Virginica”.</p>
+<section id="read-dataset-with-spark-s-built-in-reader">
+<h4>Read Dataset with Spark’s Built-In Reader<a class="headerlink" href="xgboost4j_spark_tutorial.html#read-dataset-with-spark-s-built-in-reader" title="Link to this heading"></a></h4>
+<p>The first thing in data transformation is to load the dataset as Spark’s structured data abstraction, DataFrame.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">sql</span><span class="p">.</span><span class="nc">SparkSession</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">sql</span><span class="p">.</span><span class="nn">types</span><span class="p">.{</span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="nc">StringType</span><span class="p">,</span><span class="w"> </span><span class="nc">StructField</span><span class="p">,</span><span class="w"> </span><span class="nc">StructType</span><span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">spark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">SparkSession</span><span class="p">.</span><span class="n">builder</span><span class="p">().</span><span class="n">getOrCreate</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">StructType</span><span class="p">(</span><span class="nc">Array</span><span class="p">(</span>
+<span class="w">  </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"sepal length"</span><span class="p">,</span><span class="w"> </span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">  </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"sepal width"</span><span class="p">,</span><span class="w"> </span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">  </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"petal length"</span><span class="p">,</span><span class="w"> </span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">  </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"petal width"</span><span class="p">,</span><span class="w"> </span><span class="nc">DoubleType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">  </span><span class="nc">StructField</span><span class="p">(</span><span class="s">"class"</span><span class="p">,</span><span class="w"> </span><span class="nc">StringType</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)))</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">rawInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spark</span><span class="p">.</span><span class="n">read</span><span class="p">.</span><span class="n">schema</span><span class="p">(</span><span class="n">schema</span><span class="p">).</span><span class="n">csv</span><span class="p">(</span><span class="s">"input_path"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>At the first line, we create a instance of <a class="reference external">SparkSession</a>
+which is the entry of any Spark program working with DataFrame. The <code class="docutils literal notranslate"><span class="pre">schema</span></code> variable defines the schema of DataFrame wrapping Iris data.
+With this explicitly set schema, we can define the columns’ name as well as their types; otherwise the column name would be the default ones
+derived by Spark, such as <code class="docutils literal notranslate"><span class="pre">_col0</span></code>, etc. Finally, we can use Spark’s built-in csv reader to load Iris csv file as a DataFrame named <code class="docutils literal notranslate"><span class="pre">rawInput</span></code>.</p>
+<p>Spark also contains many built-in readers for other format. The latest version of Spark supports CSV, JSON, Parquet, and LIBSVM.</p>
+</section>
+<section id="transform-raw-iris-dataset">
+<h4>Transform Raw Iris Dataset<a class="headerlink" href="xgboost4j_spark_tutorial.html#transform-raw-iris-dataset" title="Link to this heading"></a></h4>
+<p>To make Iris dataset be recognizable to XGBoost, we need to</p>
+<ol class="arabic simple">
+<li><p>Transform String-typed label, i.e. “class”, to Double-typed label.</p></li>
+<li><p>Assemble the feature columns as a vector to fit to the data interface of Spark ML framework.</p></li>
+</ol>
+<p>To convert String-typed label to Double, we can use Spark’s built-in feature transformer
+<a class="reference external">StringIndexer</a>.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">ml</span><span class="p">.</span><span class="nn">feature</span><span class="p">.</span><span class="nc">StringIndexer</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">stringIndexer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">StringIndexer</span><span class="p">().</span>
+<span class="w">  </span><span class="n">setInputCol</span><span class="p">(</span><span class="s">"class"</span><span class="p">).</span>
+<span class="w">  </span><span class="n">setOutputCol</span><span class="p">(</span><span class="s">"classIndex"</span><span class="p">).</span>
+<span class="w">  </span><span class="n">fit</span><span class="p">(</span><span class="n">rawInput</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">labelTransformed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringIndexer</span><span class="p">.</span><span class="n">transform</span><span class="p">(</span><span class="n">rawInput</span><span class="p">).</span><span class="n">drop</span><span class="p">(</span><span class="s">"class"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>With a newly created StringIndexer instance:</p>
+<ol class="arabic simple">
+<li><p>we set input column, i.e. the column containing String-typed label.</p></li>
+<li><p>we set output column, i.e. the column containing the Double-typed label.</p></li>
+<li><p>Then we <code class="docutils literal notranslate"><span class="pre">fit</span></code> StringIndex with our input DataFrame <code class="docutils literal notranslate"><span class="pre">rawInput</span></code>, so that Spark internals can get information like total number of distinct values, etc.</p></li>
+</ol>
+<p>Now we have a StringIndexer which is ready to be applied to our input DataFrame. To execute the transformation logic of StringIndexer,
+we <code class="docutils literal notranslate"><span class="pre">transform</span></code> the input DataFrame <code class="docutils literal notranslate"><span class="pre">rawInput</span></code> and to keep a concise DataFrame,
+we drop the column “class” and only keeps the feature columns and the transformed Double-typed label column (in the last line of the above code snippet).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">fit</span></code> and <code class="docutils literal notranslate"><span class="pre">transform</span></code> are two key operations in MLLIB. Basically, <code class="docutils literal notranslate"><span class="pre">fit</span></code> produces a “transformer”, e.g. StringIndexer,
+and each transformer applies <code class="docutils literal notranslate"><span class="pre">transform</span></code> method on DataFrame to add new column(s) containing transformed features/labels or
+prediction results, etc. To understand more about <code class="docutils literal notranslate"><span class="pre">fit</span></code> and <code class="docutils literal notranslate"><span class="pre">transform</span></code>, You can find more details in
+<a class="reference external">here</a>.</p>
+<p>Similarly, we can use another transformer, <a class="reference external">VectorAssembler</a>,
+to assemble feature columns “sepal length”, “sepal width”, “petal length” and “petal width” as a vector.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">ml</span><span class="p">.</span><span class="nn">feature</span><span class="p">.</span><span class="nc">VectorAssembler</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">vectorAssembler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">VectorAssembler</span><span class="p">().</span>
+<span class="w">  </span><span class="n">setInputCols</span><span class="p">(</span><span class="nc">Array</span><span class="p">(</span><span class="s">"sepal length"</span><span class="p">,</span><span class="w"> </span><span class="s">"sepal width"</span><span class="p">,</span><span class="w"> </span><span class="s">"petal length"</span><span class="p">,</span><span class="w"> </span><span class="s">"petal width"</span><span class="p">)).</span>
+<span class="w">  </span><span class="n">setOutputCol</span><span class="p">(</span><span class="s">"features"</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vectorAssembler</span><span class="p">.</span><span class="n">transform</span><span class="p">(</span><span class="n">labelTransformed</span><span class="p">).</span><span class="n">select</span><span class="p">(</span><span class="s">"features"</span><span class="p">,</span><span class="w"> </span><span class="s">"classIndex"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Now, we have a DataFrame containing only two columns, “features” which contains vector-represented
+“sepal length”, “sepal width”, “petal length” and “petal width” and “classIndex” which has Double-typed
+labels. A DataFrame like this (containing vector-represented features and numeric labels) can be fed to XGBoost4J-Spark’s training engine directly.</p>
+<section id="dealing-with-missing-values">
+<h5>Dealing with missing values<a class="headerlink" href="xgboost4j_spark_tutorial.html#dealing-with-missing-values" title="Link to this heading"></a></h5>
+<p>XGBoost supports missing values by default (<a class="reference external" href="../faq.html#how-to-deal-with-missing-values">as described here</a>).
+If given a SparseVector, XGBoost will treat any values absent from the SparseVector as missing. You are also able to
+specify to XGBoost to treat a specific value in your Dataset as if it was a missing value. By default XGBoost will treat NaN as the value representing missing.</p>
+<p>Example of setting a missing value (e.g. -999) to the “missing” parameter in XGBoostClassifier:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">ml</span><span class="p">.</span><span class="nn">dmlc</span><span class="p">.</span><span class="nn">xgboost4j</span><span class="p">.</span><span class="nn">scala</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nc">XGBoostClassifier</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbParam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Map</span><span class="p">(</span><span class="s">"eta"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mf">0.1f</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"missing"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">-</span><span class="mi">999</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"objective"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"multi:softprob"</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"num_class"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"num_round"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"num_workers"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">(</span><span class="n">xgbParam</span><span class="p">).</span>
+<span class="w">      </span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="s">"features"</span><span class="p">).</span>
+<span class="w">      </span><span class="n">setLabelCol</span><span class="p">(</span><span class="s">"classIndex"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Missing values</p>
+<p>A Spark <code class="docutils literal notranslate"><span class="pre">SparseVector</span></code> does not store zero-valued entries. By default, XGBoost4J-Spark
+converts it to a dense representation so that these entries remain explicit zeros instead of
+being interpreted as missing values. Since zero can be meaningful, users must explicitly set
+the <code class="docutils literal notranslate"><span class="pre">missing</span></code> parameter when the input contains sparse vectors, even though its default value
+is <code class="docutils literal notranslate"><span class="pre">Float.NaN</span></code>.</p>
+</div>
+<p>For high-dimensional sparse data where zero is the missing value, enable
+<code class="docutils literal notranslate"><span class="pre">enableSparseDataOptim</span></code> to preserve <code class="docutils literal notranslate"><span class="pre">SparseVector</span></code> inputs during training and prediction.
+This avoids conversion work and memory proportional to the vector dimension; the conversion is
+instead proportional to the number of stored entries. The optimization is disabled by default and
+requires all of the following:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">missing</span></code> is set to <code class="docutils literal notranslate"><span class="pre">0.0f</span></code>.</p></li>
+<li><p>Features are supplied through one Spark ML Vector column with <code class="docutils literal notranslate"><span class="pre">setFeaturesCol(String)</span></code>.
+Array input and multiple feature columns are not supported in this mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DenseVector</span></code> rows remain dense. A Vector column may contain both dense and sparse rows.</p></li>
+</ul>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">()</span>
+<span class="w">  </span><span class="p">.</span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="s">"features"</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="n">setMissing</span><span class="p">(</span><span class="mf">0.0f</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="n">setEnableSparseDataOptim</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="training">
+<h3>Training<a class="headerlink" href="xgboost4j_spark_tutorial.html#training" title="Link to this heading"></a></h3>
+<p>XGBoost supports regression, classification and ranking. While we use Iris dataset in this tutorial to show how we
+use XGBoost4J-Spark to resolve a multi-classes classification problem, the usage in Regression and Ranking is very similar to classification.</p>
+<p>To train a XGBoost model for classification, we need to create a XGBoostClassifier first:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">ml</span><span class="p">.</span><span class="nn">dmlc</span><span class="p">.</span><span class="nn">xgboost4j</span><span class="p">.</span><span class="nn">scala</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nc">XGBoostClassifier</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbParam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Map</span><span class="p">(</span><span class="s">"eta"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mf">0.1f</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"max_depth"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"objective"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"multi:softprob"</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"num_class"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">(</span><span class="n">xgbParam</span><span class="p">).</span>
+<span class="w">      </span><span class="n">setNumRound</span><span class="p">(</span><span class="mi">100</span><span class="p">).</span>
+<span class="w">      </span><span class="n">setNumWorkers</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span>
+<span class="w">      </span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="s">"features"</span><span class="p">).</span>
+<span class="w">      </span><span class="n">setLabelCol</span><span class="p">(</span><span class="s">"classIndex"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The available parameters for training a XGBoost model can be found in <a class="reference internal" href="../parameter.html"><span class="doc">here</span></a>. In XGBoost4J-Spark, we support
+not only the default set of parameters but also the camel-case variant of these parameters to keep consistent with Spark’s MLLIB parameters.</p>
+<p>Specifically, each parameter in <a class="reference internal" href="../parameter.html"><span class="doc">this page</span></a> has its
+equivalent form in XGBoost4J-Spark with camel case. For example, to set <code class="docutils literal notranslate"><span class="pre">max_depth</span></code> for each tree, you can pass parameter just
+like what we did in the above code snippet (as <code class="docutils literal notranslate"><span class="pre">max_depth</span></code> wrapped in a Map), or you can do it through setters in XGBoostClassifer:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">().</span>
+<span class="w">  </span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="s">"features"</span><span class="p">).</span>
+<span class="w">  </span><span class="n">setLabelCol</span><span class="p">(</span><span class="s">"classIndex"</span><span class="p">)</span>
+<span class="n">xgbClassifier</span><span class="p">.</span><span class="n">setMaxDepth</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>After we set XGBoostClassifier parameters and feature/label column, we can build a transformer, XGBoostClassificationModel by
+fitting XGBoostClassifier with the input DataFrame. This <code class="docutils literal notranslate"><span class="pre">fit</span></code> operation is essentially the training process and the generated
+model can then be used in prediction.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassificationModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">xgbInput</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="early-stopping">
+<h4>Early Stopping<a class="headerlink" href="xgboost4j_spark_tutorial.html#early-stopping" title="Link to this heading"></a></h4>
+<p>Early stopping is a feature to prevent the unnecessary training iterations. By specifying <code class="docutils literal notranslate"><span class="pre">num_early_stopping_rounds</span></code> or
+directly call <code class="docutils literal notranslate"><span class="pre">setNumEarlyStoppingRounds</span></code> over a XGBoostClassifier or XGBoostRegressor, we can define number of rounds if
+the evaluation metric going away from the best iteration and early stop training iterations.</p>
+<p>When it comes to custom eval metrics, in additional to <code class="docutils literal notranslate"><span class="pre">num_early_stopping_rounds</span></code>, you also need to define <code class="docutils literal notranslate"><span class="pre">maximize_evaluation_metrics</span></code>
+or call <code class="docutils literal notranslate"><span class="pre">setMaximizeEvaluationMetrics</span></code> to specify whether you want to maximize or minimize the metrics in training. For built-in eval metrics,
+XGBoost4J-Spark will automatically select the direction.</p>
+<p>For example, we need to maximize the evaluation metrics (set <code class="docutils literal notranslate"><span class="pre">maximize_evaluation_metrics</span></code> with true), and set <code class="docutils literal notranslate"><span class="pre">num_early_stopping_rounds</span></code>
+with 5. The evaluation metric of 10th iteration is the maximum one until now. In the following iterations, if there is no evaluation metric
+greater than the 10th iteration’s (best one), the training would be early stopped at 15th iteration.</p>
+</section>
+<section id="training-with-evaluation-dataset">
+<h4>Training with Evaluation Dataset<a class="headerlink" href="xgboost4j_spark_tutorial.html#training-with-evaluation-dataset" title="Link to this heading"></a></h4>
+<p>You can also monitor the performance of the model during training with evaluation dataset. By calling <code class="docutils literal notranslate"><span class="pre">setEvalDataset</span></code> over a
+XGBoostClassifier, XGBoostRegressor or XGBoostRanker.</p>
+</section>
+</section>
+<section id="prediction">
+<h3>Prediction<a class="headerlink" href="xgboost4j_spark_tutorial.html#prediction" title="Link to this heading"></a></h3>
+<p>XGBoost4j-Spark supports two ways for model serving: batch prediction and single instance prediction.</p>
+<section id="batch-prediction">
+<h4>Batch Prediction<a class="headerlink" href="xgboost4j_spark_tutorial.html#batch-prediction" title="Link to this heading"></a></h4>
+<p>When we get a model, either XGBoostClassificationModel, XGBoostRegressionModel or XGBoostRankerModel, it takes a DataFrame, read the column containing
+feature vectors, predict for each feature vector, and output a new DataFrame with the following columns by default:</p>
+<ul class="simple">
+<li><p>XGBoostClassificationModel will output margins (<code class="docutils literal notranslate"><span class="pre">rawPredictionCol</span></code>), probabilities(<code class="docutils literal notranslate"><span class="pre">probabilityCol</span></code>) and the eventual prediction labels (<code class="docutils literal notranslate"><span class="pre">predictionCol</span></code>) for each possible label.</p></li>
+<li><p>XGBoostRegressionModel will output prediction label(<code class="docutils literal notranslate"><span class="pre">predictionCol</span></code>).</p></li>
+<li><p>XGBoostRankerModel will output prediction label(<code class="docutils literal notranslate"><span class="pre">predictionCol</span></code>).</p></li>
+</ul>
+<p>Batch prediction expects the user to pass the testset in the form of a DataFrame. XGBoost4J-Spark starts a XGBoost worker
+for each partition of DataFrame for parallel prediction and generates prediction results for the whole DataFrame in a batch.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassificationModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">xgbInput</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbClassificationModel</span><span class="p">.</span><span class="n">transform</span><span class="p">(</span><span class="n">testSet</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>With the above code snippet, we get a result DataFrame, result containing margin, probability for each class and the prediction for each instance</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------------+----------+--------------------+--------------------+----------+
+|         features|classIndex|       rawPrediction|         probability|prediction|
++-----------------+----------+--------------------+--------------------+----------+
+|[5.1,3.5,1.4,0.2]|       0.0|[3.45569849014282...|[0.99579632282257...|       0.0|
+|[4.9,3.0,1.4,0.2]|       0.0|[3.45569849014282...|[0.99618089199066...|       0.0|
+|[4.7,3.2,1.3,0.2]|       0.0|[3.45569849014282...|[0.99643349647521...|       0.0|
+|[4.6,3.1,1.5,0.2]|       0.0|[3.45569849014282...|[0.99636095762252...|       0.0|
+|[5.0,3.6,1.4,0.2]|       0.0|[3.45569849014282...|[0.99579632282257...|       0.0|
+|[5.4,3.9,1.7,0.4]|       0.0|[3.45569849014282...|[0.99428516626358...|       0.0|
+|[4.6,3.4,1.4,0.3]|       0.0|[3.45569849014282...|[0.99643349647521...|       0.0|
+|[5.0,3.4,1.5,0.2]|       0.0|[3.45569849014282...|[0.99579632282257...|       0.0|
+|[4.4,2.9,1.4,0.2]|       0.0|[3.45569849014282...|[0.99618089199066...|       0.0|
+|[4.9,3.1,1.5,0.1]|       0.0|[3.45569849014282...|[0.99636095762252...|       0.0|
+|[5.4,3.7,1.5,0.2]|       0.0|[3.45569849014282...|[0.99428516626358...|       0.0|
+|[4.8,3.4,1.6,0.2]|       0.0|[3.45569849014282...|[0.99643349647521...|       0.0|
+|[4.8,3.0,1.4,0.1]|       0.0|[3.45569849014282...|[0.99618089199066...|       0.0|
+|[4.3,3.0,1.1,0.1]|       0.0|[3.45569849014282...|[0.99618089199066...|       0.0|
+|[5.8,4.0,1.2,0.2]|       0.0|[3.45569849014282...|[0.97809928655624...|       0.0|
+|[5.7,4.4,1.5,0.4]|       0.0|[3.45569849014282...|[0.97809928655624...|       0.0|
+|[5.4,3.9,1.3,0.4]|       0.0|[3.45569849014282...|[0.99428516626358...|       0.0|
+|[5.1,3.5,1.4,0.3]|       0.0|[3.45569849014282...|[0.99579632282257...|       0.0|
+|[5.7,3.8,1.7,0.3]|       0.0|[3.45569849014282...|[0.97809928655624...|       0.0|
+|[5.1,3.8,1.5,0.3]|       0.0|[3.45569849014282...|[0.99579632282257...|       0.0|
++-----------------+----------+--------------------+--------------------+----------+
+</pre></div>
+</div>
+</section>
+<section id="single-instance-prediction">
+<h4>Single instance prediction<a class="headerlink" href="xgboost4j_spark_tutorial.html#single-instance-prediction" title="Link to this heading"></a></h4>
+<p>XGBoostClassificationModel, XGBoostRegressionModel or XGBoostRankerModel supports making prediction on single instance as well.
+It accepts a single Vector as feature, and output the prediction label.</p>
+<p>However, the overhead of single-instance prediction is high due to the internal overhead of XGBoost, use it carefully!</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbInput</span><span class="p">.</span><span class="n">head</span><span class="p">().</span><span class="n">getAs</span><span class="p">[</span><span class="nc">Vector</span><span class="p">](</span><span class="s">"features"</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgbClassificationModel</span><span class="p">.</span><span class="n">predict</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="model-persistence">
+<h3>Model Persistence<a class="headerlink" href="xgboost4j_spark_tutorial.html#model-persistence" title="Link to this heading"></a></h3>
+<section id="model-and-pipeline-persistence">
+<h4>Model and pipeline persistence<a class="headerlink" href="xgboost4j_spark_tutorial.html#model-and-pipeline-persistence" title="Link to this heading"></a></h4>
+<p>A data scientist produces an ML model and hands it over to an engineering team for deployment in a production environment.
+Reversely, a trained model may be used by data scientists, for example as a baseline, across the process of data exploration.
+So it’s important to support model persistence to make the models available across usage scenarios and programming languages.</p>
+<p>XGBoost4j-Spark supports saving and loading XGBoostClassifier/XGBoostClassificationModel and XGBoostRegressor/XGBoostRegressionModel
+and XGBoostRanker/XGBoostRankerModel to/from file system. It also supports saving and loading a ML pipeline which includes these
+estimators and models.</p>
+<p>We can save the XGBoostClassificationModel to file system:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassificationModelPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/tmp/xgbClassificationModel"</span>
+<span class="n">xgbClassificationModel</span><span class="p">.</span><span class="n">write</span><span class="p">.</span><span class="n">overwrite</span><span class="p">().</span><span class="n">save</span><span class="p">(</span><span class="n">xgbClassificationModelPath</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>and then loading the model in another session:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">ml</span><span class="p">.</span><span class="nn">dmlc</span><span class="p">.</span><span class="nn">xgboost4j</span><span class="p">.</span><span class="nn">scala</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nc">XGBoostClassificationModel</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbClassificationModel2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">XGBoostClassificationModel</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">xgbClassificationModelPath</span><span class="p">)</span>
+<span class="n">xgbClassificationModel2</span><span class="p">.</span><span class="n">transform</span><span class="p">(</span><span class="n">xgbInput</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Besides dumping the model to raw format, users are able to dump the model to be json or ubj format.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassificationModelPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/tmp/xgbClassificationModel"</span>
+<span class="n">xgbClassificationModel</span><span class="p">.</span><span class="n">write</span><span class="p">.</span><span class="n">overwrite</span><span class="p">().</span><span class="n">option</span><span class="p">(</span><span class="s">"format"</span><span class="p">,</span><span class="w"> </span><span class="s">"json"</span><span class="p">).</span><span class="n">save</span><span class="p">(</span><span class="n">xgbClassificationModelPath</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>With regards to ML pipeline save and load, please refer the next section.</p>
+</section>
+<section id="interact-with-other-bindings-of-xgboost">
+<h4>Interact with Other Bindings of XGBoost<a class="headerlink" href="xgboost4j_spark_tutorial.html#interact-with-other-bindings-of-xgboost" title="Link to this heading"></a></h4>
+<p>After we train a model with XGBoost4j-Spark on massive dataset, sometimes we want to do model serving
+in single machine or integrate it with other single node libraries for further processing.</p>
+<p>After saving the model, we can load this model with single node Python XGBoost directly.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassificationModelPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/tmp/xgbClassificationModel"</span>
+<span class="n">xgbClassificationModel</span><span class="p">.</span><span class="n">write</span><span class="p">.</span><span class="n">overwrite</span><span class="p">().</span><span class="n">save</span><span class="p">(</span><span class="n">xgbClassificationModelPath</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+<span class="n">bst</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">Booster</span><span class="p">({</span><span class="s1">'nthread'</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
+<span class="n">bst</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"/tmp/xgbClassificationModel/data/model"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Consistency issue between XGBoost4J-Spark and other bindings</p>
+<p>There is a consistency issue between XGBoost4J-Spark and other language bindings of XGBoost.</p>
+<p>When users use Spark to load training/test data in LIBSVM format with the following code snippet:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">spark</span><span class="p">.</span><span class="n">read</span><span class="p">.</span><span class="n">format</span><span class="p">(</span><span class="s">"libsvm"</span><span class="p">).</span><span class="n">load</span><span class="p">(</span><span class="s">"trainingset_libsvm"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Spark assumes that the dataset is using 1-based indexing (feature indices staring with 1). However,
+when you do prediction with other bindings of XGBoost (e.g. Python API of XGBoost), XGBoost assumes
+that the dataset is using 0-based indexing (feature indices starting with 0) by default. It creates a
+pitfall for the users who train model with Spark but predict with the dataset in the same format in
+other bindings of XGBoost. The solution is to transform the dataset to 0-based indexing before you
+predict with, for example, Python API, or you append <code class="docutils literal notranslate"><span class="pre">?indexing_mode=1</span></code> to your file path when
+loading with DMatirx. For example in Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">xgb</span><span class="o">.</span><span class="n">DMatrix</span><span class="p">(</span><span class="s1">'test.libsvm?indexing_mode=1'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="building-a-ml-pipeline-with-xgboost4j-spark">
+<h2>Building a ML Pipeline with XGBoost4J-Spark<a class="headerlink" href="xgboost4j_spark_tutorial.html#building-a-ml-pipeline-with-xgboost4j-spark" title="Link to this heading"></a></h2>
+<section id="basic-ml-pipeline">
+<h3>Basic ML Pipeline<a class="headerlink" href="xgboost4j_spark_tutorial.html#basic-ml-pipeline" title="Link to this heading"></a></h3>
+<p>Spark ML pipeline can combine multiple algorithms or functions into a single pipeline.
+It covers from feature extraction, transformation, selection to model training and prediction.
+XGBoost4j-Spark makes it feasible to embed XGBoost into such a pipeline seamlessly.
+The following example shows how to build such a pipeline consisting of Spark MLlib feature transformer
+and XGBoostClassifier estimator.</p>
+<p>We still use <a class="reference external">Iris</a> dataset and the <code class="docutils literal notranslate"><span class="pre">rawInput</span></code> DataFrame.
+First we need to split the dataset into training and test dataset.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="nc">Array</span><span class="p">(</span><span class="n">training</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rawInput</span><span class="p">.</span><span class="n">randomSplit</span><span class="p">(</span><span class="nc">Array</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">),</span><span class="w"> </span><span class="mi">123</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The we build the ML pipeline which includes 4 stages:</p>
+<ul class="simple">
+<li><p>Assemble all features into a single vector column.</p></li>
+<li><p>From string label to indexed double label.</p></li>
+<li><p>Use XGBoostClassifier to train classification model.</p></li>
+<li><p>Convert indexed double label back to original string label.</p></li>
+</ul>
+<p>We have shown the first three steps in the earlier sections, and the last step is finished with a new
+transformer <a class="reference external">IndexToString</a>:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">labelConverter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">IndexToString</span><span class="p">()</span>
+<span class="p">.</span><span class="n">setInputCol</span><span class="p">(</span><span class="s">"prediction"</span><span class="p">)</span>
+<span class="p">.</span><span class="n">setOutputCol</span><span class="p">(</span><span class="s">"realLabel"</span><span class="p">)</span>
+<span class="p">.</span><span class="n">setLabels</span><span class="p">(</span><span class="n">stringIndexer</span><span class="p">.</span><span class="n">labels</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>We need to organize these steps as a Pipeline in Spark ML framework and evaluate the whole pipeline to get a PipelineModel:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">ml</span><span class="p">.</span><span class="nn">feature</span><span class="p">.</span><span class="n">_</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">ml</span><span class="p">.</span><span class="nc">Pipeline</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">pipeline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">Pipeline</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setStages</span><span class="p">(</span><span class="nc">Array</span><span class="p">(</span><span class="n">assembler</span><span class="p">,</span><span class="w"> </span><span class="n">stringIndexer</span><span class="p">,</span><span class="w"> </span><span class="n">booster</span><span class="p">,</span><span class="w"> </span><span class="n">labelConverter</span><span class="p">))</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pipeline</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">training</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>After we get the PipelineModel, we can make prediction on the test dataset and evaluate the model accuracy.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">ml</span><span class="p">.</span><span class="nn">evaluation</span><span class="p">.</span><span class="nc">MulticlassClassificationEvaluator</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">prediction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">evaluator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">MulticlassClassificationEvaluator</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">accuracy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">evaluator</span><span class="p">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">prediction</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="pipeline-with-hyper-parameter-tuning">
+<h3>Pipeline with Hyper-parameter Tuning<a class="headerlink" href="xgboost4j_spark_tutorial.html#pipeline-with-hyper-parameter-tuning" title="Link to this heading"></a></h3>
+<p>The most critical operation to maximize the power of XGBoost is to select the optimal parameters for the model.
+Tuning parameters manually is a tedious and labor-consuming process. With the latest version of XGBoost4J-Spark,
+we can utilize the Spark model selecting tool to automate this process.</p>
+<p>The following example shows the code snippet utilizing CrossValidation and MulticlassClassificationEvaluator
+to search the optimal combination of two XGBoost parameters, <code class="docutils literal notranslate"><span class="pre">max_depth</span></code> and <code class="docutils literal notranslate"><span class="pre">eta</span></code>. (See <a class="reference internal" href="../parameter.html"><span class="doc">XGBoost Parameters</span></a>.)
+The model producing the maximum accuracy defined by MulticlassClassificationEvaluator is selected and used to
+generate the prediction for the test set.</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">ml</span><span class="p">.</span><span class="nn">tuning</span><span class="p">.</span><span class="n">_</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org</span><span class="p">.</span><span class="nn">apache</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nn">ml</span><span class="p">.</span><span class="nc">PipelineModel</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">ml</span><span class="p">.</span><span class="nn">dmlc</span><span class="p">.</span><span class="nn">xgboost4j</span><span class="p">.</span><span class="nn">scala</span><span class="p">.</span><span class="nn">spark</span><span class="p">.</span><span class="nc">XGBoostClassificationModel</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">paramGrid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">ParamGridBuilder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">addGrid</span><span class="p">(</span><span class="n">booster</span><span class="p">.</span><span class="n">maxDepth</span><span class="p">,</span><span class="w"> </span><span class="nc">Array</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">addGrid</span><span class="p">(</span><span class="n">booster</span><span class="p">.</span><span class="n">eta</span><span class="p">,</span><span class="w"> </span><span class="nc">Array</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">build</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">cv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">CrossValidator</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setEstimator</span><span class="p">(</span><span class="n">pipeline</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setEvaluator</span><span class="p">(</span><span class="n">evaluator</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setEstimatorParamMaps</span><span class="p">(</span><span class="n">paramGrid</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setNumFolds</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">cvModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cv</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">training</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">bestModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cvModel</span><span class="p">.</span><span class="n">bestModel</span><span class="p">.</span><span class="k">asInstanceOf</span><span class="p">[</span><span class="nc">PipelineModel</span><span class="p">].</span><span class="n">stages</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="k">asInstanceOf</span><span class="p">[</span><span class="nc">XGBoostClassificationModel</span><span class="p">]</span>
+<span class="n">bestModel</span><span class="p">.</span><span class="n">extractParamMap</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="run-xgboost4j-spark-in-production">
+<h2>Run XGBoost4J-Spark in Production<a class="headerlink" href="xgboost4j_spark_tutorial.html#run-xgboost4j-spark-in-production" title="Link to this heading"></a></h2>
+<p>XGBoost4J-Spark is one of the most important steps to bring XGBoost to production environment easier. In this section,
+we introduce three key features to run XGBoost4J-Spark in production.</p>
+<section id="parallel-distributed-training">
+<h3>Parallel/Distributed Training<a class="headerlink" href="xgboost4j_spark_tutorial.html#parallel-distributed-training" title="Link to this heading"></a></h3>
+<p>The massive size of training dataset is one of the most significant characteristics in production environment. To ensure
+that training in XGBoost scales with the data size, XGBoost4J-Spark bridges the distributed/parallel processing framework
+of Spark and the parallel/distributed training mechanism of XGBoost.</p>
+<p>In XGBoost4J-Spark, each XGBoost worker is wrapped by a Spark task and the training dataset in Spark’s memory space is
+fed to XGBoost workers in a transparent approach to the user.</p>
+<p>In the code snippet where we build XGBoostClassifier, we set parameter <code class="docutils literal notranslate"><span class="pre">num_workers</span></code> (or <code class="docutils literal notranslate"><span class="pre">numWorkers</span></code>).
+This parameter controls how many parallel workers we want to have when training a XGBoostClassificationModel.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Regarding OpenMP optimization</p>
+<p>By default, we allocate a core per each XGBoost worker. Therefore, the OpenMP optimization within each XGBoost worker does
+not take effect and the parallelization of training is achieved by running multiple workers (i.e. Spark tasks) at the same time.</p>
+<p>If you do want OpenMP optimization, you have to</p>
+<ol class="arabic simple">
+<li><p>set <code class="docutils literal notranslate"><span class="pre">nthread</span></code> to a value larger than 1 when creating XGBoostClassifier/XGBoostRegressor</p></li>
+<li><p>set <code class="docutils literal notranslate"><span class="pre">spark.task.cpus</span></code> in Spark to the same value as <code class="docutils literal notranslate"><span class="pre">nthread</span></code></p></li>
+</ol>
+</div>
+</section>
+<section id="gang-scheduling">
+<h3>Gang Scheduling<a class="headerlink" href="xgboost4j_spark_tutorial.html#gang-scheduling" title="Link to this heading"></a></h3>
+<p>XGBoost uses <a class="reference external">AllReduce</a>.
+algorithm to synchronize the stats, e.g. histogram values, of each worker during training. Therefore XGBoost4J-Spark requires
+that all of <code class="docutils literal notranslate"><span class="pre">nthread</span> <span class="pre">*</span> <span class="pre">numWorkers</span></code> cores should be available before the training runs.</p>
+<p>In the production environment where many users share the same cluster, it’s hard to guarantee that your XGBoost4J-Spark application
+can get all requested resources for every run. By default, the communication layer in XGBoost will block the whole application when
+it requires more resources to be available. This process usually brings unnecessary resource waste as it keeps the ready resources
+and try to claim more. Additionally, this usually happens silently and does not bring the attention of users.</p>
+<p>XGBoost4J-Spark allows the user to setup a timeout threshold for claiming resources from the cluster. If the application cannot get
+enough resources within this time period, the application would fail instead of wasting resources for hanging long. To enable this
+feature, you can set with XGBoostClassifier/XGBoostRegressor/XGBoostRanker:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">xgbClassifier</span><span class="p">.</span><span class="n">setRabitTrackerTimeout</span><span class="p">(</span><span class="il">60000L</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>or pass in <code class="docutils literal notranslate"><span class="pre">rabit_tracker_timeout</span></code> in <code class="docutils literal notranslate"><span class="pre">xgbParamMap</span></code> when building XGBoostClassifier:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbParam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Map</span><span class="p">(</span><span class="s">"eta"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mf">0.1f</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"max_depth"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"objective"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"multi:softprob"</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"num_class"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"num_round"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"num_workers"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"rabit_tracker_timeout"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="il">60000L</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">(</span><span class="n">xgbParam</span><span class="p">).</span>
+<span class="w">    </span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="s">"features"</span><span class="p">).</span>
+<span class="w">    </span><span class="n">setLabelCol</span><span class="p">(</span><span class="s">"classIndex"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If XGBoost4J-Spark cannot get enough resources for running two XGBoost workers, the application would fail.
+Users can have external mechanism to monitor the status of application and get notified for such case.</p>
+</section>
+<section id="checkpoint-during-training">
+<h3>Checkpoint During Training<a class="headerlink" href="xgboost4j_spark_tutorial.html#checkpoint-during-training" title="Link to this heading"></a></h3>
+<p>Transient failures are also commonly seen in production environment. To simplify the design of XGBoost,
+we stop training if any of the distributed workers fail. However, if the training fails after having been
+through a long time, it would be a great waste of resources.</p>
+<p>We support creating checkpoint during training to facilitate more efficient recovery from failure. To enable this feature,
+you can set how many iterations we build each checkpoint with <code class="docutils literal notranslate"><span class="pre">setCheckpointInterval</span></code> and the location of checkpoints
+with <code class="docutils literal notranslate"><span class="pre">setCheckpointPath</span></code>:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">xgbClassifier</span><span class="p">.</span><span class="n">setCheckpointInterval</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">xgbClassifier</span><span class="p">.</span><span class="n">setCheckpointPath</span><span class="p">(</span><span class="s">"/checkpoint_path"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>An equivalent way is to pass in parameters in XGBoostClassifier’s constructor:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbParam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Map</span><span class="p">(</span><span class="s">"eta"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mf">0.1f</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"max_depth"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"objective"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"multi:softprob"</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"num_class"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"num_round"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"num_workers"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"checkpoint_path"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"/checkpoints_path"</span><span class="p">,</span>
+<span class="w">   </span><span class="s">"checkpoint_interval"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">(</span><span class="n">xgbParam</span><span class="p">).</span>
+<span class="w">    </span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="s">"features"</span><span class="p">).</span>
+<span class="w">    </span><span class="n">setLabelCol</span><span class="p">(</span><span class="s">"classIndex"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If the training failed during these 100 rounds, the next run of training would start by reading the latest checkpoint
+file in <code class="docutils literal notranslate"><span class="pre">/checkpoints_path</span></code> and start from the iteration when the checkpoint was built until to next failure or the specified 100 rounds.</p>
+</section>
+</section>
+<section id="external-memory">
+<h2>External Memory<a class="headerlink" href="xgboost4j_spark_tutorial.html#external-memory" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.0.</span></p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The feature is experimental.</p>
+</div>
+<p>Here we refer to the iterator-based external memory instead of the one that uses special
+URL parameters. XGBoost-Spark has experimental support for GPU-based external memory
+training (<a class="reference internal" href="xgboost4j_spark_gpu_tutorial.html"><span class="doc">XGBoost4J-Spark-GPU Tutorial</span></a>) since 3.0. When it’s used in
+combination with GPU-based training, data is first cached on disk and then staged on CPU
+memory.  See <a class="reference internal" href="../tutorials/external_memory.html"><span class="doc">Using XGBoost External Memory Version</span></a> for general concept and best practices for
+the external memory training. In addition, see the doc string of the estimator parameter
+<cite>useExternalMemory</cite>. With Spark estimators:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="kd">val</span><span class="w"> </span><span class="n">xgbClassifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XGBoostClassifier</span><span class="p">(</span><span class="n">xgbParam</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setFeaturesCol</span><span class="p">(</span><span class="n">featuresNames</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setLabelCol</span><span class="p">(</span><span class="n">labelName</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setUseExternalMemory</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">setDevice</span><span class="p">(</span><span class="s">"cuda"</span><span class="p">)</span><span class="w">  </span><span class="c1">// CPU is not yet supported</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="java_intro.html" class="btn btn-neutral float-left" title="Getting Started with XGBoost4J" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="xgboost4j_spark_gpu_tutorial.html" class="btn btn-neutral float-right" title="XGBoost4J-Spark-GPU Tutorial" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

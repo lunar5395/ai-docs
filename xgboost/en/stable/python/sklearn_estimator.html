@@ -1,0 +1,296 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="sklearn_estimator.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using the Scikit-Learn Estimator Interface &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="sklearn_estimator.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Python API Reference" href="python_api.html" />
+    <link rel="prev" title="Python Package Introduction" href="python_intro.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/sklearn_estimator.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="sklearn_estimator.html#">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/index.html">XGBoost Python Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Python Package</a></li>
+      <li class="breadcrumb-item active">Using the Scikit-Learn Estimator Interface</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="using-the-scikit-learn-estimator-interface">
+<h1>Using the Scikit-Learn Estimator Interface<a class="headerlink" href="sklearn_estimator.html#using-the-scikit-learn-estimator-interface" title="Link to this heading"></a></h1>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="sklearn_estimator.html#overview" id="id1">Overview</a></p></li>
+<li><p><a class="reference internal" href="sklearn_estimator.html#early-stopping" id="id2">Early Stopping</a></p></li>
+<li><p><a class="reference internal" href="sklearn_estimator.html#obtaining-the-native-booster-object" id="id3">Obtaining the native booster object</a></p></li>
+<li><p><a class="reference internal" href="sklearn_estimator.html#prediction" id="id4">Prediction</a></p></li>
+<li><p><a class="reference internal" href="sklearn_estimator.html#number-of-parallel-threads" id="id5">Number of parallel threads</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="sklearn_estimator.html#overview" title="Link to this heading"></a></h2>
+<p>In addition to the native interface, XGBoost features a sklearn estimator interface that
+conforms to <a class="reference external" href="../../../../../ai-docs-matplotlib/sklearn/developers/develop.html#rolling-your-own-estimator">sklearn estimator guideline</a>. It
+supports regression, classification, and learning to rank. Survival training for the
+sklearn estimator interface is still working in progress.</p>
+<p>You can find some some quick start examples at
+<a class="reference internal" href="examples/sklearn_examples.html#sphx-glr-python-examples-sklearn-examples-py"><span class="std std-ref">Collection of examples for using sklearn interface</span></a>. The main advantage of using sklearn
+interface is that it works with most of the utilities provided by sklearn like
+<a class="reference external" href="../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.model_selection.cross_validate.html#sklearn.model_selection.cross_validate" title="(in scikit-learn v1.10)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.model_selection.cross_validate()</span></code></a>. Also, many other libraries recognize
+the sklearn estimator interface thanks to its popularity.</p>
+<p>With the sklearn estimator interface, we can train a classification model with only a
+couple lines of Python code. Here’s an example for training a classification model:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_breast_cancer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_breast_cancer</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">94</span><span class="p">)</span>
+
+<span class="c1"># Use "hist" for constructing the trees, with early stopping enabled.</span>
+<span class="n">clf</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBClassifier</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">early_stopping_rounds</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="c1"># Fit the model, test sets are used for early stopping.</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)])</span>
+<span class="c1"># Save model into JSON format.</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s2">"clf.json"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">tree_method</span></code> parameter specifies the method to use for constructing the trees, and
+the early_stopping_rounds parameter enables early stopping. Early stopping can help
+prevent overfitting and save time during training.</p>
+</section>
+<section id="early-stopping">
+<h2>Early Stopping<a class="headerlink" href="sklearn_estimator.html#early-stopping" title="Link to this heading"></a></h2>
+<p>As demonstrated in the previous example, early stopping can be enabled by the parameter
+<code class="docutils literal notranslate"><span class="pre">early_stopping_rounds</span></code>. Alternatively, there’s a callback function that can be used
+<a class="reference internal" href="python_api.html#xgboost.callback.EarlyStopping" title="xgboost.callback.EarlyStopping"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.callback.EarlyStopping</span></code></a> to specify more details about the behavior of
+early stopping, including whether XGBoost should return the best model instead of the full
+stack of trees:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">early_stop</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">EarlyStopping</span><span class="p">(</span>
+    <span class="n">rounds</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">metric_name</span><span class="o">=</span><span class="s1">'logloss'</span><span class="p">,</span> <span class="n">data_name</span><span class="o">=</span><span class="s1">'validation_0'</span><span class="p">,</span> <span class="n">save_best</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="n">clf</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBClassifier</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">early_stop</span><span class="p">])</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>At present, XGBoost doesn’t implement data splitting logic within the estimator and relies
+on the <code class="docutils literal notranslate"><span class="pre">eval_set</span></code> parameter of the <code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBModel.fit()</span></code> method. If you want
+to use early stopping to prevent overfitting, you’ll need to manually split your data into
+training and testing sets using the <a class="reference external" href="../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.model_selection.train_test_split.html#sklearn.model_selection.train_test_split" title="(in scikit-learn v1.10)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.model_selection.train_test_split()</span></code></a>
+function from the <cite>sklearn</cite> library. Some other machine learning algorithms, like those in
+<cite>sklearn</cite>, include early stopping as part of the estimator and may work with cross
+validation. However, using early stopping during cross validation may not be a perfect
+approach because it changes the model’s number of trees for each validation fold, leading
+to different model. A better approach is to retrain the model after cross validation using
+the best hyperparameters along with early stopping. If you want to experiment with idea of
+using cross validation with early stopping, here is a snippet to begin with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">clone</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_breast_cancer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedKFold</span><span class="p">,</span> <span class="n">cross_validate</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_breast_cancer</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_and_score</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fit the estimator on the train set and score it on both sets"""</span>
+    <span class="n">estimator</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)])</span>
+
+    <span class="n">train_score</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+    <span class="n">test_score</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">estimator</span><span class="p">,</span> <span class="n">train_score</span><span class="p">,</span> <span class="n">test_score</span>
+
+
+<span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">94</span><span class="p">)</span>
+
+<span class="n">clf</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBClassifier</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">early_stopping_rounds</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="k">for</span> <span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="ow">in</span> <span class="n">cv</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">X_train</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">train</span><span class="p">]</span>
+    <span class="n">X_test</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">test</span><span class="p">]</span>
+    <span class="n">y_train</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">train</span><span class="p">]</span>
+    <span class="n">y_test</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">test</span><span class="p">]</span>
+    <span class="n">est</span><span class="p">,</span> <span class="n">train_score</span><span class="p">,</span> <span class="n">test_score</span> <span class="o">=</span> <span class="n">fit_and_score</span><span class="p">(</span>
+        <span class="n">clone</span><span class="p">(</span><span class="n">clf</span><span class="p">),</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span>
+    <span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="n">est</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">train_score</span><span class="p">,</span> <span class="n">test_score</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="obtaining-the-native-booster-object">
+<h2>Obtaining the native booster object<a class="headerlink" href="sklearn_estimator.html#obtaining-the-native-booster-object" title="Link to this heading"></a></h2>
+<p>The sklearn estimator interface primarily facilitates training and doesn’t implement all
+features available in XGBoost. For instance, in order to have cached predictions,
+<a class="reference internal" href="python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.DMatrix</span></code></a> needs to be used with <a class="reference internal" href="python_api.html#xgboost.Booster.predict" title="xgboost.Booster.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.Booster.predict()</span></code></a>. One
+can obtain the booster object from the sklearn interface using
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBModel.get_booster()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">booster</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">get_booster</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">booster</span><span class="o">.</span><span class="n">num_boosted_rounds</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="prediction">
+<h2>Prediction<a class="headerlink" href="sklearn_estimator.html#prediction" title="Link to this heading"></a></h2>
+<p>When early stopping is enabled, prediction functions including the
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBModel.predict()</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBModel.score()</span></code>, and
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBModel.apply()</span></code> methods will use the best model automatically. Meaning
+the <code class="xref py py-attr docutils literal notranslate"><span class="pre">xgboost.XGBModel.best_iteration</span></code> is used to specify the range of trees used
+in prediction.</p>
+<p>To have cached results for incremental prediction, please use the
+<a class="reference internal" href="python_api.html#xgboost.Booster.predict" title="xgboost.Booster.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.Booster.predict()</span></code></a> method instead.</p>
+</section>
+<section id="number-of-parallel-threads">
+<h2>Number of parallel threads<a class="headerlink" href="sklearn_estimator.html#number-of-parallel-threads" title="Link to this heading"></a></h2>
+<p>When working with XGBoost and other sklearn tools, you can specify how many threads you
+want to use by using the <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> parameter. By default, XGBoost uses all the available
+threads on your computer, which can lead to some interesting consequences when combined
+with other sklearn functions like <a class="reference external" href="../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.model_selection.cross_validate.html#sklearn.model_selection.cross_validate" title="(in scikit-learn v1.10)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.model_selection.cross_validate()</span></code></a>. If
+both XGBoost and sklearn are set to use all threads, your computer may start to slow down
+significantly due to something called “thread thrashing”. To avoid this, you can simply
+set the <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> parameter for XGBoost to <cite>None</cite> (which uses all threads) and the
+<code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> parameter for sklearn to <cite>1</cite>. This way, both programs will be able to work
+together smoothly without causing any unnecessary computer strain.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="python_intro.html" class="btn btn-neutral float-left" title="Python Package Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python_api.html" class="btn btn-neutral float-right" title="Python API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

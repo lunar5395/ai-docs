@@ -1,0 +1,428 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="external_memory.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experimental support for external memory &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="external_memory.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Demo for creating customized multi-class objective function" href="custom_softmax.html" />
+    <link rel="prev" title="Demo for defining a custom regression objective and metric" href="custom_rmsle.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/python/examples/external_memory.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../python_intro.html">Python Package Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sklearn_estimator.html">Using the Scikit-Learn Estimator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python_api.html">Python API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_input.html">Supported Python data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../callbacks.html">Callback Functions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">XGBoost Python Feature Walkthrough</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="predict_leaf_indices.html">Demo for obtaining leaf index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_parallel.html">Demo for using xgboost with sklearn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cover_type.html">Using xgboost on GPU devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="evals_result.html">This script demonstrate how to access the eval metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gamma_regression.html">Demo for gamma regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boost_from_prediction.html">Demo for boosting from prediction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_evals_result.html">Demo for accessing the xgboost eval metrics by using sklearn interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="feature_weights.html">Demo for using feature weight to change column sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generalized_linear_model.html">Demo for GLM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpu_tree_shap.html">Use GPU to speedup SHAP value computation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predict_first_ntree.html">Demo for prediction using number of trees</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_walkthrough.html">Getting started with XGBoost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="categorical.html">Getting started with categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sklearn_examples.html">Collection of examples for using sklearn interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cross_validation.html">Demo for using cross validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="update_process.html">Demo for using <cite>process_type</cite> with <cite>prune</cite> and <cite>refresh</cite></a></li>
+<li class="toctree-l3"><a class="reference internal" href="individual_trees.html">Demo for prediction using individual trees and model slices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quantile_data_iterator.html">Demo for using data iterator with Quantile DMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spark_estimator_examples.html">Collection of examples for using xgboost.spark estimator interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cat_in_the_dat.html">Train XGBoost with cat_in_the_dat dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="continuation.html">Demo for training continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="multioutput_regression.html">A demo for multi-output regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cat_pipeline.html">Feature engineering pipeline for categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="callbacks.html">Demo for using and defining callback functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="learning_to_rank.html">Getting started with learning to rank</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_rmsle.html">Demo for defining a custom regression objective and metric</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="external_memory.html#">Experimental support for external memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_softmax.html">Demo for creating customized multi-class objective function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prediction_intervals.html">Prediction Intervals with Quantile and Expectile Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed_extmem_basic.html">Experimental support for distributed training with external memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model_parser.html">Demonstration for parsing JSON/UBJSON tree model files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../dask-examples/index.html">XGBoost Dask Feature Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival-examples/index.html">Survival Analysis Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rmm-examples/index.html">Using XGBoost with RAPIDS Memory Manager (RMM) plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XGBoost Python Package</a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Python Feature Walkthrough</a></li>
+      <li class="breadcrumb-item active">Experimental support for external memory</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="external_memory.html#sphx-glr-download-python-examples-external-memory-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="experimental-support-for-external-memory">
+<span id="sphx-glr-python-examples-external-memory-py"></span><h1>Experimental support for external memory<a class="headerlink" href="external_memory.html#experimental-support-for-external-memory" title="Link to this heading"></a></h1>
+<p>This is similar to the one in <cite>quantile_data_iterator.py</cite>, but for external memory
+instead of Quantile DMatrix.  The feature is not ready for production use yet.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.5.0.</span></p>
+</div>
+</div></blockquote>
+<p>See <a class="reference internal" href="../../tutorials/external_memory.html"><span class="doc">the tutorial</span></a> for more details.</p>
+<blockquote>
+<div><div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.0.0: </span>Added <a class="reference internal" href="../python_api.html#xgboost.ExtMemQuantileDMatrix" title="xgboost.ExtMemQuantileDMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtMemQuantileDMatrix</span></code></a>.</p>
+</div>
+</div></blockquote>
+<p>To run the example, following packages in addition to XGBoost native dependencies are
+required:</p>
+<ul class="simple">
+<li><p>scikit-learn</p></li>
+</ul>
+<p>If <cite>device</cite> is <cite>cuda</cite>, following are also needed:</p>
+<ul class="simple">
+<li><p>cupy</p></li>
+<li><p>cuda-python</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="distributed_extmem_basic.html#sphx-glr-python-examples-distributed-extmem-basic-py"><span class="std std-ref">Experimental support for distributed training with external memory</span></a></p>
+</div>
+<p>Not shown in this example, but you should pay attention to NUMA configuration as
+discussed in the tutorial.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.TYPE_CHECKING" title="typing.TYPE_CHECKING"><span class="n">TYPE_CHECKING</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Callable" title="typing.Callable"><span class="n">Callable</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.List" title="typing.List"><span class="n">List</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Literal" title="typing.Literal"><span class="n">Literal</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Tuple" title="typing.Tuple"><span class="n">Tuple</span></a><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn</span><span class="nn">.</span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.make_regression.html#sklearn.datasets.make_regression" title="sklearn.datasets.make_regression"><span class="n">make_regression</span></a><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.TYPE_CHECKING" title="typing.TYPE_CHECKING"><span class="n">TYPE_CHECKING</span></a><span class="p">:</span><span class="w">
+</span>    <span class="kn">from</span><span class="w"> </span><span class="nn">cuda</span><span class="nn">.</span><span class="nn">bindings</span><span class="nn">.</span><span class="nn">runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">cudaError_t</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">_checkcu</span><span class="p">(</span><span class="n">status</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">cudaError_t</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">cuda</span><span class="nn">.</span><span class="nn">bindings</span><span class="nn">.</span><span class="nn">runtime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cudart</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="n">cudart</span><span class="o">.</span><span class="n">cudaError_t</span><span class="o">.</span><span class="n">cudaSuccess</span><span class="p">:</span><span class="w">
+</span>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">cudart</span><span class="o">.</span><span class="n">cudaGetErrorString</span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">device_mem_total</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="nb">int</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The total number of bytes of memory this GPU has.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">cuda</span><span class="nn">.</span><span class="nn">bindings</span><span class="nn">.</span><span class="nn">runtime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cudart</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">status</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">total</span> <span class="o">=</span> <span class="n">cudart</span><span class="o">.</span><span class="n">cudaMemGetInfo</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">_checkcu</span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">total</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">make_batches</span><span class="p">(</span><span class="w">
+</span>    <span class="n">n_samples_per_batch</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span><span class="w">
+</span>    <span class="n">n_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span><span class="w">
+</span>    <span class="n">n_batches</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span><span class="w">
+</span>    <span class="n">work_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.List" title="typing.List"><span class="n">List</span></a><span class="p">[</span><a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Tuple" title="typing.Tuple"><span class="n">Tuple</span></a><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Write ``n_batches`` synthetic regression batches as `.npy` pairs under ``work_dir``.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">files</span><span class="p">:</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.List" title="typing.List"><span class="n">List</span></a><span class="p">[</span><a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Tuple" title="typing.Tuple"><span class="n">Tuple</span></a><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="n">rng</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/random/legacy.html#numpy.random.RandomState" title="numpy.random.RandomState"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span></a><span class="p">(</span><span class="mi">1994</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_batches</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <a class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function reference external" href="../../../../../../ai-docs-matplotlib/sklearn/modules/generated/sklearn.datasets.make_regression.html#sklearn.datasets.make_regression" title="sklearn.datasets.make_regression"><span class="n">make_regression</span></a><span class="p">(</span><span class="n">n_samples_per_batch</span><span class="p">,</span> <span class="n">n_features</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span><span class="w">
+</span>        <span class="n">X_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">work_dir</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">X-</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">.npy</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">y_path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="n">work_dir</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y-</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">.npy</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.save.html#numpy.save" title="numpy.save"><span class="n">np</span><span class="o">.</span><span class="n">save</span></a><span class="p">(</span><span class="n">X_path</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.save.html#numpy.save" title="numpy.save"><span class="n">np</span><span class="o">.</span><span class="n">save</span></a><span class="p">(</span><span class="n">y_path</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="w">
+</span>        <span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="n">X_path</span><span class="p">,</span> <span class="n">y_path</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">files</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">class</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">(</span><a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.DataIter" title="xgboost.DataIter"><span class="n">xgboost</span><span class="o">.</span><span class="n">DataIter</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A custom iterator for loading files in batches.&quot;&quot;&quot;</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="w">
+</span>        <span class="bp">self</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Literal" title="typing.Literal"><span class="n">Literal</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">cpu</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cuda</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">file_paths</span><span class="p">:</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.List" title="typing.List"><span class="n">List</span></a><span class="p">[</span><a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Tuple" title="typing.Tuple"><span class="n">Tuple</span></a><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span>    <span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>        <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">device</span><span class="w">
+</span><span class="w">
+</span>        <span class="bp">self</span><span class="o">.</span><span class="n">_file_paths</span> <span class="o">=</span> <span class="n">file_paths</span><span class="w">
+</span>        <span class="bp">self</span><span class="o">.</span><span class="n">_it</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span>        <span class="c1"># XGBoost will generate some cache files under the current directory with the</span><span class="w">
+</span>        <span class="c1"># prefix &quot;cache&quot;</span><span class="w">
+</span>        <span class="nb">super</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">cache_prefix</span><span class="o">=</span><a class="sphx-glr-backref-module-os-path sphx-glr-backref-type-py-function reference external" href="../../../../../python/python-3.15-docs-html/library/os.path.html#os.path.join" title="os.path.join"><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">.</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cache</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">load_file</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Tuple" title="typing.Tuple"><span class="n">Tuple</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></a><span class="p">]</span><span class="p">:</span><span class="w">
+</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;Load a single batch of data.&quot;&quot;&quot;</span><span class="w">
+</span>        <span class="n">X_path</span><span class="p">,</span> <span class="n">y_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file_paths</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_it</span><span class="p">]</span><span class="w">
+</span>        <span class="c1"># When the `ExtMemQuantileDMatrix` is used, the device must match. GPU cannot</span><span class="w">
+</span>        <span class="c1"># consume CPU input data and vice-versa.</span><span class="w">
+</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">cpu</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>            <span class="n">X</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.load.html#numpy.load" title="numpy.load"><span class="n">np</span><span class="o">.</span><span class="n">load</span></a><span class="p">(</span><span class="n">X_path</span><span class="p">)</span><span class="w">
+</span>            <span class="n">y</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="../../../../../numpy/reference/generated/numpy.load.html#numpy.load" title="numpy.load"><span class="n">np</span><span class="o">.</span><span class="n">load</span></a><span class="p">(</span><span class="n">y_path</span><span class="p">)</span><span class="w">
+</span>        <span class="k">else</span><span class="p">:</span><span class="w">
+</span>            <span class="kn">import</span><span class="w"> </span><span class="nn">cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>  <span class="c1"># pylint: disable=import-outside-toplevel</span><span class="w">
+</span><span class="w">
+</span>            <span class="n">X</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">X_path</span><span class="p">)</span><span class="w">
+</span>            <span class="n">y</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">y_path</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>        <span class="k">assert</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_data</span><span class="p">:</span> <a class="sphx-glr-backref-module-typing sphx-glr-backref-type-py-data reference external" href="../../../../../python/python-3.15-docs-html/library/typing.html#typing.Callable" title="typing.Callable"><span class="n">Callable</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="nb">bool</span><span class="p">:</span><span class="w">
+</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;Advance the iterator by 1 step and pass the data to XGBoost.  This function
+        is called by XGBoost during the construction of ``DMatrix``
+
+        &quot;&quot;&quot;</span><span class="w">
+</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_it</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_file_paths</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="c1"># return False to let XGBoost know this is the end of iteration</span><span class="w">
+</span>            <span class="k">return</span> <span class="kc">False</span><span class="w">
+</span><span class="w">
+</span>        <span class="c1"># input_data is a keyword-only function passed in by XGBoost and has the similar</span><span class="w">
+</span>        <span class="c1"># signature to the ``DMatrix`` constructor.</span><span class="w">
+</span>        <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>        <span class="n">input_data</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y</span><span class="p">)</span><span class="w">
+</span>        <span class="bp">self</span><span class="o">.</span><span class="n">_it</span> <span class="o">+</span><span class="o">=</span> <span class="mi">1</span><span class="w">
+</span>        <span class="k">return</span> <span class="kc">True</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;Reset the iterator to its beginning&quot;&quot;&quot;</span><span class="w">
+</span>        <span class="bp">self</span><span class="o">.</span><span class="n">_it</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">hist_train</span><span class="p">(</span><span class="n">it</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The hist tree method can use a special data structure `ExtMemQuantileDMatrix` for
+    faster initialization and lower memory usage (recommended).
+
+    .. versionadded:: 3.0.0
+
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="c1"># For non-data arguments, specify it here once instead of passing them by the `next`</span><span class="w">
+</span>    <span class="c1"># method.</span><span class="w">
+</span>    <span class="n">Xy</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.ExtMemQuantileDMatrix" title="xgboost.ExtMemQuantileDMatrix"><span class="n">xgboost</span><span class="o">.</span><span class="n">ExtMemQuantileDMatrix</span></a><span class="p">(</span><span class="n">it</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="../../../../../numpy/reference/constants.html#numpy.nan" title="numpy.nan"><span class="n">np</span><span class="o">.</span><span class="n">nan</span></a><span class="p">,</span> <span class="n">enable_categorical</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span>    <span class="n">booster</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-function reference internal" href="../python_api.html#xgboost.train" title="xgboost.train"><span class="n">xgboost</span><span class="o">.</span><span class="n">train</span></a><span class="p">(</span><span class="w">
+</span>        <span class="p">{</span><span class="s2">&quot;</span><span class="s2">tree_method</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">hist</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">max_depth</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">device</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">it</span><span class="o">.</span><span class="n">device</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>        <span class="n">Xy</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">Xy</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">booster</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xy</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">approx_train</span><span class="p">(</span><span class="n">it</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The approx tree method uses the basic `DMatrix` (not recommended).&quot;&quot;&quot;</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># For non-data arguments, specify it here once instead of passing them by the `next`</span><span class="w">
+</span>    <span class="c1"># method.</span><span class="w">
+</span>    <span class="n">Xy</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../python_api.html#xgboost.DMatrix" title="xgboost.DMatrix"><span class="n">xgboost</span><span class="o">.</span><span class="n">DMatrix</span></a><span class="p">(</span><span class="n">it</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-data reference external" href="../../../../../numpy/reference/constants.html#numpy.nan" title="numpy.nan"><span class="n">np</span><span class="o">.</span><span class="n">nan</span></a><span class="p">,</span> <span class="n">enable_categorical</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># ``approx`` is also supported, but less efficient due to sketching. It's</span><span class="w">
+</span>    <span class="c1"># recommended to use `hist` instead.</span><span class="w">
+</span>    <span class="n">booster</span> <span class="o">=</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-function reference internal" href="../python_api.html#xgboost.train" title="xgboost.train"><span class="n">xgboost</span><span class="o">.</span><span class="n">train</span></a><span class="p">(</span><span class="w">
+</span>        <span class="p">{</span><span class="s2">&quot;</span><span class="s2">tree_method</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">approx</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">max_depth</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">device</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">it</span><span class="o">.</span><span class="n">device</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>        <span class="n">Xy</span><span class="p">,</span><span class="w">
+</span>        <span class="n">evals</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">Xy</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Train</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">booster</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xy</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">work_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cli_args</span><span class="p">:</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.Namespace" title="argparse.Namespace"><span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span></a><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Entry point for training.&quot;&quot;&quot;</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># generate some random data for demo</span><span class="w">
+</span>    <span class="n">files</span> <span class="o">=</span> <span class="n">make_batches</span><span class="p">(</span><span class="w">
+</span>        <span class="n">n_samples_per_batch</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">17</span><span class="p">,</span> <span class="n">n_batches</span><span class="o">=</span><span class="mi">31</span><span class="p">,</span> <span class="n">work_dir</span><span class="o">=</span><span class="n">work_dir</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">it</span> <span class="o">=</span> <span class="n">Iterator</span><span class="p">(</span><span class="n">cli_args</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">files</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">hist_train</span><span class="p">(</span><span class="n">it</span><span class="p">)</span><span class="w">
+</span>    <span class="n">approx_train</span><span class="p">(</span><span class="n">it</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">setup_async_pool</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span><span class="o">&gt;</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Set up the CUDA async pool for GPU-based external memory training.
+
+    .. versionadded:: 3.2.0
+
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">cuda</span><span class="nn">.</span><span class="nn">bindings</span><span class="nn">.</span><span class="nn">runtime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cudart</span><span class="w">
+</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span><span class="w">
+</span>    <span class="kn">from</span><span class="w"> </span><span class="nn">cuda</span><span class="nn">.</span><span class="nn">bindings</span><span class="w"> </span><span class="kn">import</span> <span class="n">driver</span><span class="w">
+</span>    <span class="kn">from</span><span class="w"> </span><span class="nn">cupy</span><span class="nn">.</span><span class="nn">cuda</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryAsyncPool</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">status</span><span class="p">,</span> <span class="n">dft_pool</span> <span class="o">=</span> <span class="n">cudart</span><span class="o">.</span><span class="n">cudaDeviceGetDefaultMemPool</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">_checkcu</span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">total</span> <span class="o">=</span> <span class="n">device_mem_total</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">v</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">cuuint64_t</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">total</span> <span class="o">*</span> <span class="mf">0.9</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="p">(</span><span class="n">status</span><span class="p">,</span><span class="p">)</span> <span class="o">=</span> <span class="n">cudart</span><span class="o">.</span><span class="n">cudaMemPoolSetAttribute</span><span class="p">(</span><span class="w">
+</span>        <span class="n">dft_pool</span><span class="p">,</span><span class="w">
+</span>        <span class="n">cudart</span><span class="o">.</span><span class="n">cudaMemPoolAttr</span><span class="o">.</span><span class="n">cudaMemPoolAttrReleaseThreshold</span><span class="p">,</span><span class="w">
+</span>        <span class="n">v</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">_checkcu</span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># Set the allocator for cupy as well.</span><span class="w">
+</span>    <span class="n">cp</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">set_allocator</span><span class="p">(</span><span class="n">MemoryAsyncPool</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">malloc</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/stdtypes.html#str" title="str"><span class="vm">__name__</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>    <span class="n">parser</span> <span class="o">=</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/argparse.html#argparse.ArgumentParser" title="argparse.ArgumentParser"><span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--device</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">cpu</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cuda</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cpu</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">device</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">cuda</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>        <span class="n">setup_async_pool</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>        <span class="c1"># Make sure XGBoost is using the CUDA async pool for all allocations.</span><span class="w">
+</span>        <span class="k">with</span> <a class="sphx-glr-backref-module-xgboost sphx-glr-backref-type-py-function reference internal" href="../python_api.html#xgboost.config_context" title="xgboost.config_context"><span class="n">xgboost</span><span class="o">.</span><span class="n">config_context</span></a><span class="p">(</span><span class="n">use_cuda_async_pool</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="k">with</span> <a class="sphx-glr-backref-module-tempfile sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/tempfile.html#tempfile.TemporaryDirectory" title="tempfile.TemporaryDirectory"><span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span></a><span class="p">(</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span><span class="w">
+</span>                <span class="n">main</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span><span class="w">
+</span>    <span class="k">else</span><span class="p">:</span><span class="w">
+</span>        <span class="k">with</span> <a class="sphx-glr-backref-module-tempfile sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="../../../../../python/python-3.15-docs-html/library/tempfile.html#tempfile.TemporaryDirectory" title="tempfile.TemporaryDirectory"><span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span></a><span class="p">(</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span><span class="w">
+</span>            <span class="n">main</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-python-examples-external-memory-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">external_memory.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">external_memory.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download=""><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">external_memory.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="custom_rmsle.html" class="btn btn-neutral float-left" title="Demo for defining a custom regression objective and metric" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="custom_softmax.html" class="btn btn-neutral float-right" title="Demo for creating customized multi-class objective function" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

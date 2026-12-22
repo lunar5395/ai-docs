@@ -1,0 +1,17 @@
+# xgboost
+
+> xgboost 3.5.0 documentation
+
+2026, xgboost developers
+
+## Pages in this subsection
+
+- [Survival Analysis Walkthrough](index.html.md): This is a collection of examples for using the XGBoost Python package for training
+- [Demo for survival analysis (regression).](aft_survival_demo.html.md): Demo for survival analysis (regression). using Accelerated Failure Time (AFT) model.
+- [Demo for survival analysis (regression) with Optuna.](aft_survival_demo_with_optuna.html.md): Demo for survival analysis (regression) using Accelerated Failure Time (AFT) model,
+- [Visual demo for survival analysis (regression) with Accelerated Failure Time (AFT) model.](aft_survival_viz_demo.html.md): This demo uses 1D toy data and visualizes how XGBoost fits a tree ensemble. The ensemble
+- [Computation times](sg_execution_times.html.md): 00:00.000 total execution time for 3 files from python/survival-examples:
+
+## Optional
+
+- [Top-level llms.txt](../../llms.txt): Complete documentation index.

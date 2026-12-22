@@ -1,0 +1,392 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="learning_to_rank.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning to Rank &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="learning_to_rank.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c1362a89"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script defer="defer" src="../../../../_hub/mathjax/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="DART" href="dart.html" />
+    <link rel="prev" title="Slicing Models" href="slicing_model.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/learning_to_rank.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">XGBoost Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="model.html">Introduction to Boosted Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_model.html">Introduction to Model IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slicing_model.html">Slicing Models</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="learning_to_rank.html#">Learning to Rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dart.html">DART</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monotonic.html">Monotonic Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_interaction_constraint.html">Feature Interaction Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aft_survival_analysis.html">Survival Analysis with Accelerated Failure Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="categorical.html">Categorical Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multioutput.html">Multiple Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rf.html">Random Forests(TM) in XGBoost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Distributed XGBoost on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_tutorial.html">Distributed XGBoost with XGBoost4J-Spark</a></li>
+<li class="toctree-l2"><a class="reference external" href="../jvm/xgboost4j_spark_gpu_tutorial.html">Distributed XGBoost with XGBoost4J-Spark-GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dask.html">Distributed XGBoost with Dask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spark_estimator.html">Distributed XGBoost with PySpark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_memory.html">Using XGBoost External Memory Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c_api_tutorial.html">C API Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_format.html">Text Input Format of DMatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="param_tuning.html">Notes on Parameter Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_metric_obj.html">Custom Objective and Evaluation Metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_custom_obj.html">Advanced Usage of Custom Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intercept.html">Intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy_preserving.html">Privacy Preserving Inference with Concrete ML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">XGBoost Tutorials</a></li>
+      <li class="breadcrumb-item active">Learning to Rank</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="learning-to-rank">
+<h1>Learning to Rank<a class="headerlink" href="learning_to_rank.html#learning-to-rank" title="Link to this heading"></a></h1>
+<p><strong>Contents</strong></p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="learning_to_rank.html#overview" id="id2">Overview</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#training-with-the-pairwise-objective" id="id3">Training with the Pairwise Objective</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#position-bias" id="id4">Position Bias</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#loss" id="id5">Loss</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#constructing-pairs" id="id6">Constructing Pairs</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#obtaining-good-result" id="id7">Obtaining Good Result</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#distributed-training" id="id8">Distributed Training</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#comparing-results-with-version-1-7" id="id9">Comparing Results with Version 1.7</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#reproducible-result" id="id10">Reproducible Result</a></p></li>
+<li><p><a class="reference internal" href="learning_to_rank.html#references" id="id11">References</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="learning_to_rank.html#overview" title="Link to this heading"></a></h2>
+<p>Often in the context of information retrieval, learning-to-rank aims to train a model that arranges a set of query results into an ordered list <a class="reference external" href="learning_to_rank.html#references">[1]</a>. For supervised learning-to-rank, the predictors are sample documents encoded as feature matrix, and the labels are relevance degree for each sample. Relevance degree can be multi-level (graded) or binary (relevant or not). The training samples are often grouped by their query index with each query group containing multiple query results.</p>
+<p>XGBoost implements learning to rank through a set of objective functions and performance metrics. The default objective is <code class="docutils literal notranslate"><span class="pre">rank:ndcg</span></code> based on the <code class="docutils literal notranslate"><span class="pre">LambdaMART</span></code> <a class="reference external" href="learning_to_rank.html#references">[2]</a> algorithm, which in turn is an adaptation of the <code class="docutils literal notranslate"><span class="pre">LambdaRank</span></code> <a class="reference external" href="learning_to_rank.html#references">[3]</a> framework to gradient boosting trees. For a history and a summary of the algorithm, see <a class="reference external" href="learning_to_rank.html#references">[5]</a>. The implementation in XGBoost features deterministic GPU computation, distributed training, position debiasing and two different pair construction strategies.</p>
+</section>
+<section id="training-with-the-pairwise-objective">
+<h2>Training with the Pairwise Objective<a class="headerlink" href="learning_to_rank.html#training-with-the-pairwise-objective" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LambdaMART</span></code> is a pairwise ranking model, meaning that it compares the relevance degree for every pair of samples in a query group and calculate a proxy gradient for each pair. The default objective <code class="docutils literal notranslate"><span class="pre">rank:ndcg</span></code> is using the surrogate gradient derived from the <code class="docutils literal notranslate"><span class="pre">ndcg</span></code> metric. To train a XGBoost model, we need an additional sorted array called <code class="docutils literal notranslate"><span class="pre">qid</span></code> for specifying the query group of input samples. An example input would look like this:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>QID</p></th>
+<th class="head"><p>Label</p></th>
+<th class="head"><p>Features</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>0</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>0</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_3\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>0</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_5\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_6\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_7\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Notice that the samples are sorted based on their query index in a non-decreasing order. In the above example, the first three samples belong to the first query and the next four samples belong to the second. For the sake of simplicity, we will use a synthetic binary learning-to-rank dataset in the following code snippets, with binary labels representing whether the result is relevant or not, and randomly assign the query group index to each sample. For an example that uses a real world dataset, please see <a class="reference internal" href="../python/examples/learning_to_rank.html#sphx-glr-python-examples-learning-to-rank-py"><span class="std std-ref">Getting started with learning to rank</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_classification</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">xgboost</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xgb</span>
+
+<span class="c1"># Make a synthetic ranking dataset for demonstration</span>
+<span class="n">seed</span> <span class="o">=</span> <span class="mi">1994</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_classification</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="n">n_query_groups</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">qid</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_query_groups</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+<span class="c1"># Sort the inputs based on query index</span>
+<span class="n">sorted_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">qid</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">,</span> <span class="p">:]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span>
+<span class="n">qid</span> <span class="o">=</span> <span class="n">qid</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The simplest way to train a ranking model is by using the scikit-learn estimator interface. Continuing the previous snippet, we can train a simple ranking model without tuning:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ranker</span> <span class="o">=</span> <span class="n">xgb</span><span class="o">.</span><span class="n">XGBRanker</span><span class="p">(</span><span class="n">tree_method</span><span class="o">=</span><span class="s2">"hist"</span><span class="p">,</span> <span class="n">lambdarank_num_pair_per_sample</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="s2">"rank:ndcg"</span><span class="p">,</span> <span class="n">lambdarank_pair_method</span><span class="o">=</span><span class="s2">"topk"</span><span class="p">)</span>
+<span class="n">ranker</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">qid</span><span class="o">=</span><span class="n">qid</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Please note that, as of writing, there’s no learning-to-rank interface in scikit-learn. As a result, the <a class="reference internal" href="../python/python_api.html#xgboost.XGBRanker" title="xgboost.XGBRanker"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.XGBRanker</span></code></a> class does not fully conform the scikit-learn estimator guideline and can not be directly used with some of its utility functions. For instances, the <code class="docutils literal notranslate"><span class="pre">auc_score</span></code> and <code class="docutils literal notranslate"><span class="pre">ndcg_score</span></code> in scikit-learn don’t consider query group information nor the pairwise loss. Most of the metrics are implemented as part of XGBoost, but to use scikit-learn utilities like <code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.model_selection.cross_validation()</span></code>, we need to make some adjustments in order to pass the <code class="docutils literal notranslate"><span class="pre">qid</span></code> as an additional parameter for <a class="reference internal" href="../python/python_api.html#xgboost.XGBRanker.score" title="xgboost.XGBRanker.score"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xgboost.XGBRanker.score()</span></code></a>. Given a data frame <code class="docutils literal notranslate"><span class="pre">X</span></code> (either pandas or cuDF), add the column <code class="docutils literal notranslate"><span class="pre">qid</span></code> as follows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># `X`, `qid`, and `y` are from the previous snippet, they are all sorted by the `sorted_idx`.</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])])</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"qid"</span><span class="p">]</span> <span class="o">=</span> <span class="n">qid</span>
+
+<span class="n">ranker</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>  <span class="c1"># No need to pass qid as a separate argument</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedGroupKFold</span><span class="p">,</span> <span class="n">cross_val_score</span>
+<span class="c1"># Works with cv in scikit-learn, along with HPO utilities like GridSearchCV</span>
+<span class="n">kfold</span> <span class="o">=</span> <span class="n">StratifiedGroupKFold</span><span class="p">(</span><span class="n">shuffle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">cross_val_score</span><span class="p">(</span><span class="n">ranker</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">kfold</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">qid</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The above snippets build a model using <code class="docutils literal notranslate"><span class="pre">LambdaMART</span></code> with the <code class="docutils literal notranslate"><span class="pre">NDCG&#64;8</span></code> metric. The outputs of a ranker are relevance scores:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="n">ranker</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="n">sorted_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">scores</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="c1"># Sort the relevance scores from most relevant to least relevant</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">scores</span><span class="p">[</span><span class="n">sorted_idx</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="position-bias">
+<h2>Position Bias<a class="headerlink" href="learning_to_rank.html#position-bias" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.0.0.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The feature is considered experimental. This is a heated research area, and your input is much appreciated!</p>
+</div>
+<p>Obtaining real relevance degrees for query results is an expensive and strenuous, requiring human labelers to label all results one by one. When such labeling task is infeasible, we might want to train the learning-to-rank model on user click data instead, as it is relatively easy to collect. Another advantage of using click data directly is that it can reflect the most up-to-date user preferences <a class="reference external" href="learning_to_rank.html#references">[1]</a>. However, user clicks are often biased,  as users tend to choose results that are displayed in higher positions. User clicks are also noisy, where users might accidentally click on irrelevant documents. To ameliorate these issues, XGBoost implements the <code class="docutils literal notranslate"><span class="pre">Unbiased</span> <span class="pre">LambdaMART</span></code> <a class="reference external" href="learning_to_rank.html#references">[4]</a> algorithm to debias the position-dependent click data. The feature can be enabled by the <code class="docutils literal notranslate"><span class="pre">lambdarank_unbiased</span></code> parameter; see <a class="reference internal" href="../parameter.html#ltr-param"><span class="std std-ref">Parameters for learning to rank (rank:ndcg, rank:map, rank:pairwise)</span></a> for related options and <a class="reference internal" href="../python/examples/learning_to_rank.html#sphx-glr-python-examples-learning-to-rank-py"><span class="std std-ref">Getting started with learning to rank</span></a> for a worked example with simulated user clicks.</p>
+</section>
+<section id="loss">
+<h2>Loss<a class="headerlink" href="learning_to_rank.html#loss" title="Link to this heading"></a></h2>
+<p>XGBoost implements different <code class="docutils literal notranslate"><span class="pre">LambdaMART</span></code> objectives based on different metrics. We list them here as a reference. Other than those used as objective function, XGBoost also implements metrics like <code class="docutils literal notranslate"><span class="pre">pre</span></code> (for precision) for evaluation. See <a class="reference internal" href="../parameter.html"><span class="doc">parameters</span></a> for available options and the following sections for how to choose these objectives based of the amount of effective pairs.</p>
+<ul class="simple">
+<li><p>NDCG</p></li>
+</ul>
+<p><cite>Normalized Discounted Cumulative Gain</cite> <code class="docutils literal notranslate"><span class="pre">NDCG</span></code> can be used with both binary relevance and multi-level relevance. If you are not sure about your data, this metric can be used as the default. The name for the objective is <code class="docutils literal notranslate"><span class="pre">rank:ndcg</span></code>.</p>
+<ul class="simple">
+<li><p>MAP</p></li>
+</ul>
+<p><cite>Mean average precision</cite> <code class="docutils literal notranslate"><span class="pre">MAP</span></code> is a binary measure. It can be used when the relevance label is 0 or 1. The name for the objective is <code class="docutils literal notranslate"><span class="pre">rank:map</span></code>.</p>
+<ul class="simple">
+<li><p>Pairwise</p></li>
+</ul>
+<p>The <cite>LambdaMART</cite> algorithm scales the logistic loss with learning to rank metrics like <code class="docutils literal notranslate"><span class="pre">NDCG</span></code> in the hope of including ranking information into the loss function. The <code class="docutils literal notranslate"><span class="pre">rank:pairwise</span></code> loss is the original version of the pairwise loss, also known as the <cite>RankNet loss</cite> <a class="reference external" href="learning_to_rank.html#references">[7]</a> or the <cite>pairwise logistic loss</cite>. Unlike the <code class="docutils literal notranslate"><span class="pre">rank:map</span></code> and the <code class="docutils literal notranslate"><span class="pre">rank:ndcg</span></code>, no scaling is applied (<span class="math notranslate nohighlight">\(|\Delta Z_{ij}| = 1\)</span>).</p>
+<p>Whether scaling with a LTR metric is actually more effective is still up for debate; <a class="reference external" href="learning_to_rank.html#references">[8]</a> provides a theoretical foundation for general lambda loss functions and some insights into the framework.</p>
+</section>
+<section id="constructing-pairs">
+<h2>Constructing Pairs<a class="headerlink" href="learning_to_rank.html#constructing-pairs" title="Link to this heading"></a></h2>
+<p>There are two implemented strategies for constructing document pairs for <span class="math notranslate nohighlight">\(\lambda\)</span>-gradient calculation. The first one is the <code class="docutils literal notranslate"><span class="pre">mean</span></code> method, another one is the <code class="docutils literal notranslate"><span class="pre">topk</span></code> method. The preferred strategy can be specified by the <code class="docutils literal notranslate"><span class="pre">lambdarank_pair_method</span></code> parameter.</p>
+<p>For the <code class="docutils literal notranslate"><span class="pre">mean</span></code> strategy, XGBoost samples <code class="docutils literal notranslate"><span class="pre">lambdarank_num_pair_per_sample</span></code> pairs for each document in a query list. For example, given a list of 3 documents and <code class="docutils literal notranslate"><span class="pre">lambdarank_num_pair_per_sample</span></code> is set to 2, XGBoost will randomly sample 6 pairs, assuming the labels for these documents are different. On the other hand, if the pair method is set to <code class="docutils literal notranslate"><span class="pre">topk</span></code>, XGBoost constructs about <span class="math notranslate nohighlight">\(k \times |query|\)</span> number of pairs with <span class="math notranslate nohighlight">\(|query|\)</span> pairs for each sample at the top <span class="math notranslate nohighlight">\(k = lambdarank\_num\_pair\)</span> position. The number of pairs counted here is an approximation since we skip pairs that have the same label.</p>
+</section>
+<section id="obtaining-good-result">
+<h2>Obtaining Good Result<a class="headerlink" href="learning_to_rank.html#obtaining-good-result" title="Link to this heading"></a></h2>
+<p>Learning to rank is a sophisticated task and an active research area. It’s not trivial to train a model that generalizes well. There are multiple loss functions available in XGBoost along with a set of hyperparameters. This section contains some hints for how to choose hyperparameters as a starting point. One can further optimize the model by tuning these hyperparameters.</p>
+<p>The first question would be how to choose an objective that matches the task at hand. If your input data has multi-level relevance degrees, then either <code class="docutils literal notranslate"><span class="pre">rank:ndcg</span></code> or <code class="docutils literal notranslate"><span class="pre">rank:pairwise</span></code> should be used. However, when the input has binary labels, we have multiple options based on the target metric. <a class="reference external" href="learning_to_rank.html#references">[6]</a> provides some guidelines on this topic and users are encouraged to see the analysis done in their work. The choice should be based on the number of <cite>effective pairs</cite>, which refers to the number of pairs that can generate non-zero gradient and contribute to training. <cite>LambdaMART</cite> with <code class="docutils literal notranslate"><span class="pre">MRR</span></code> has the least amount of effective pairs as the <span class="math notranslate nohighlight">\(\lambda\)</span>-gradient is only non-zero when the pair contains a non-relevant document ranked higher than the top relevant document. As a result, it’s not implemented in XGBoost. Since <code class="docutils literal notranslate"><span class="pre">NDCG</span></code> is a multi-level metric, it usually generate more effective pairs than <code class="docutils literal notranslate"><span class="pre">MAP</span></code>.</p>
+<p>However, when there are sufficiently many effective pairs, it’s shown in <a class="reference external" href="learning_to_rank.html#references">[6]</a> that matching the target metric with the objective is of significance. When the target metric is <code class="docutils literal notranslate"><span class="pre">MAP</span></code> and you are using a large dataset that can provide a sufficient amount of effective pairs, <code class="docutils literal notranslate"><span class="pre">rank:map</span></code> can in theory yield higher <code class="docutils literal notranslate"><span class="pre">MAP</span></code> value than <code class="docutils literal notranslate"><span class="pre">rank:ndcg</span></code>.</p>
+<p>The consideration of effective pairs also applies to the choice of pair method (<code class="docutils literal notranslate"><span class="pre">lambdarank_pair_method</span></code>) and the number of pairs for each sample (<code class="docutils literal notranslate"><span class="pre">lambdarank_num_pair_per_sample</span></code>). For example, the mean-<code class="docutils literal notranslate"><span class="pre">NDCG</span></code> considers more pairs than <code class="docutils literal notranslate"><span class="pre">NDCG&#64;10</span></code>, so the former generates more effective pairs and provides more granularity than the latter. Also, using the <code class="docutils literal notranslate"><span class="pre">mean</span></code> strategy can help the model generalize with random sampling. However, one might want to focus the training on the top <span class="math notranslate nohighlight">\(k\)</span> documents instead of using all pairs, to better fit their real-world application.</p>
+<p>When using the mean strategy for generating pairs, where the target metric (like <code class="docutils literal notranslate"><span class="pre">NDCG</span></code>) is computed over the whole query list, users can specify how many pairs should be generated per each document, by setting the <code class="docutils literal notranslate"><span class="pre">lambdarank_num_pair_per_sample</span></code>. XGBoost will randomly sample <code class="docutils literal notranslate"><span class="pre">lambdarank_num_pair_per_sample</span></code> pairs for each element in the query group (<span class="math notranslate nohighlight">\(|pairs| = |query| \times num\_pairsample\)</span>). Often, setting it to 1 can produce reasonable results. In cases where performance is inadequate due to insufficient number of effective pairs being generated, set <code class="docutils literal notranslate"><span class="pre">lambdarank_num_pair_per_sample</span></code> to a higher value. As more document pairs are generated, more effective pairs will be generated as well.</p>
+<p>On the other hand, if you are prioritizing the top <span class="math notranslate nohighlight">\(k\)</span> documents, the <code class="docutils literal notranslate"><span class="pre">lambdarank_num_pair_per_sample</span></code> should be set slightly higher than <span class="math notranslate nohighlight">\(k\)</span> (with a few more documents) to obtain a good training result. Lastly, XGBoost employs additional regularization for learning to rank objectives, which can be disabled by setting the <code class="docutils literal notranslate"><span class="pre">lambdarank_normalization</span></code> to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p><strong>Summary</strong> If you have large amount of training data:</p>
+<ul class="simple">
+<li><p>Use the target-matching objective.</p></li>
+<li><p>Choose the <code class="docutils literal notranslate"><span class="pre">topk</span></code> strategy for generating document pairs (if it’s appropriate for your application).</p></li>
+</ul>
+<p>On the other hand, if you have comparatively small amount of training data:</p>
+<ul class="simple">
+<li><p>Select <code class="docutils literal notranslate"><span class="pre">NDCG</span></code> or the RankNet loss (<code class="docutils literal notranslate"><span class="pre">rank:pairwise</span></code>).</p></li>
+<li><p>Choose the <code class="docutils literal notranslate"><span class="pre">mean</span></code> strategy for generating document pairs, to obtain more effective pairs.</p></li>
+</ul>
+<p>For any method chosen, you can modify <code class="docutils literal notranslate"><span class="pre">lambdarank_num_pair_per_sample</span></code> to control the amount of pairs generated.</p>
+</section>
+<section id="distributed-training">
+<span id="ltr-dist"></span><h2>Distributed Training<a class="headerlink" href="learning_to_rank.html#distributed-training" title="Link to this heading"></a></h2>
+<p>XGBoost implements distributed learning-to-rank with integration of multiple frameworks
+including <a class="reference internal" href="dask.html"><span class="doc">Dask</span></a>, <a class="reference internal" href="../jvm/xgboost4j_spark_tutorial.html"><span class="doc">Spark</span></a>, and
+<a class="reference internal" href="spark_estimator.html"><span class="doc">PySpark</span></a>. The interface is similar to the single-node
+counterpart. Please refer to document of the respective XGBoost interface for details.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Position-debiasing is not yet supported for existing distributed interfaces.</p>
+</div>
+<p>XGBoost works with collective operations, which means data is scattered to multiple workers. We can divide the data partitions by query group and ensure no query group is split among workers. However, this requires a costly sort and groupby operation and might only be necessary for selected use cases. Splitting and scattering a query group to multiple workers is theoretically sound but can affect the model’s accuracy. If there are only a small number of groups sitting at the boundaries of workers, the small discrepancy is not an issue, as the amount of training data is usually large when distributed training is used.</p>
+<p>For a longer explanation, assuming the pairwise ranking method is used, we calculate the gradient based on relevance degree by constructing pairs within a query group. If a single query group is split among workers and we use worker-local data for gradient calculation, then we are simply sampling pairs from a smaller group for each worker to calculate the gradient and the evaluation metric. The comparison between each pair doesn’t change because a group is split into sub-groups, what changes is the number of total and effective pairs and normalizers like <cite>IDCG</cite>. One can generate more pairs from a large group than it’s from two smaller subgroups. As a result, the obtained gradient is still valid from a theoretical standpoint but might not be optimal. As long as each data partitions within a worker are correctly sorted by query IDs, XGBoost can aggregate sample gradients accordingly. And both the (Py)Spark interface and the Dask interface can sort the data according to query ID, please see respected tutorials for more information.</p>
+<p>However, it’s possible that a distributed framework shuffles the data during map reduce and splits every query group into multiple workers. In that case, the performance would be disastrous. As a result, it depends on the data and the framework for whether a sorted groupby is needed.</p>
+</section>
+<section id="comparing-results-with-version-1-7">
+<h2>Comparing Results with Version 1.7<a class="headerlink" href="learning_to_rank.html#comparing-results-with-version-1-7" title="Link to this heading"></a></h2>
+<p>The learning to rank implementation has been significantly updated in 2.0 with added hyper-parameters and training strategies. To obtain similar result as the 1.7 <a class="reference internal" href="../python/python_api.html#xgboost.XGBRanker" title="xgboost.XGBRanker"><code class="xref py py-class docutils literal notranslate"><span class="pre">xgboost.XGBRanker</span></code></a>, following parameter should be used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># 1.7 only supports sampling, while 2.0 and later use top-k as the default.</span>
+    <span class="c1"># See above sections for the trade-off.</span>
+    <span class="s2">"lambdarank_pair_method"</span><span class="p">:</span> <span class="s2">"mean"</span><span class="p">,</span>
+    <span class="c1"># 1.7 uses the ranknet loss while later versions use the NDCG weighted loss</span>
+    <span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"rank:pairwise"</span><span class="p">,</span>
+    <span class="c1"># 1.7 doesn't have this normalization.</span>
+    <span class="s2">"lambdarank_score_normalization"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"base_score"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
+    <span class="c1"># The default tree method has been changed from approx to hist.</span>
+    <span class="s2">"tree_method"</span><span class="p">:</span> <span class="s2">"approx"</span><span class="p">,</span>
+    <span class="c1"># The default for `mean` pair method is one pair each sample, which is the default in 1.7 as well.</span>
+    <span class="c1"># You can leave it as unset.</span>
+    <span class="s2">"lambdarank_num_pair_per_sample"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The result still differs due to the change of random seed. But the overall training strategy would be the same for <code class="docutils literal notranslate"><span class="pre">rank:pairwise</span></code>.</p>
+</section>
+<section id="reproducible-result">
+<h2>Reproducible Result<a class="headerlink" href="learning_to_rank.html#reproducible-result" title="Link to this heading"></a></h2>
+<p>Like any other tasks, XGBoost should generate reproducible results given the same hardware and software environments (and data partitions, if distributed interface is used). Even when the underlying environment has changed, the result should still be consistent. However, when the <code class="docutils literal notranslate"><span class="pre">lambdarank_pair_method</span></code> is set to <code class="docutils literal notranslate"><span class="pre">mean</span></code>, XGBoost uses random sampling, and results may differ depending on the platform used. The random number generator used on Windows (Microsoft Visual C++) is different from the ones used on other platforms like Linux (GCC, Clang) <a class="footnote-reference brackets" href="learning_to_rank.html#f0" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, so the output varies significantly between these platforms.</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="f0" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="learning_to_rank.html#id1">1</a><span class="fn-bracket">]</span></span>
+<p><cite>minstd_rand</cite> implementation is different on MSVC. The implementations from GCC and Thrust produce the same output.</p>
+</aside>
+</aside>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="learning_to_rank.html#references" title="Link to this heading"></a></h2>
+<p>[1] Tie-Yan Liu. 2009. “<a class="reference external">Learning to Rank for Information Retrieval</a>”. Found. Trends Inf. Retr. 3, 3 (March 2009), 225–331.</p>
+<p>[2] Christopher J. C. Burges, Robert Ragno, and Quoc Viet Le. 2006. “<a class="reference external">Learning to rank with nonsmooth cost functions</a>”. In Proceedings of the 19th International Conference on Neural Information Processing Systems (NIPS’06). MIT Press, Cambridge, MA, USA, 193–200.</p>
+<p>[3] Wu, Q., Burges, C.J.C., Svore, K.M. et al. “<a class="reference external">Adapting boosting for information retrieval measures</a>”. Inf Retrieval 13, 254–270 (2010).</p>
+<p>[4] Ziniu Hu, Yang Wang, Qu Peng, Hang Li. “<a class="reference external">Unbiased LambdaMART: An Unbiased Pairwise Learning-to-Rank Algorithm</a>”. Proceedings of the 2019 World Wide Web Conference.</p>
+<p>[5] Burges, Chris J.C. “<a class="reference external">From RankNet to LambdaRank to LambdaMART: An Overview</a>”. MSR-TR-2010-82</p>
+<p>[6] Pinar Donmez, Krysta M. Svore, and Christopher J.C. Burges. 2009. “<a class="reference external">On the local optimality of LambdaRank</a>”. In Proceedings of the 32nd international ACM SIGIR conference on Research and development in information retrieval (SIGIR ‘09). Association for Computing Machinery, New York, NY, USA, 460–467.</p>
+<p>[7] Chris Burges, Tal Shaked, Erin Renshaw, Ari Lazier, Matt Deeds, Nicole Hamilton, and Greg Hullender. 2005. “<a class="reference external">Learning to rank using gradient descent</a>”. In Proceedings of the 22nd international conference on Machine learning (ICML ‘05). Association for Computing Machinery, New York, NY, USA, 89–96.</p>
+<p>[8] Xuanhui Wang and Cheng Li and Nadav Golbandi and Mike Bendersky and Marc Najork. 2018. “<a class="reference external">The LambdaLoss Framework for Ranking Metric Optimization</a>”. Proceedings of The 27th ACM International Conference on Information and Knowledge Management (CIKM ‘18).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="slicing_model.html" class="btn btn-neutral float-left" title="Slicing Models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dart.html" class="btn btn-neutral float-right" title="DART" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

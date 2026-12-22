@@ -1,0 +1,468 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="build.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building From Source &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="build.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c1362a89"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Get Started with XGBoost" href="get_started.html" />
+    <link rel="prev" title="Installation Guide" href="install.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/build.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="build.html#">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction.html">Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="treemethod.html">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Building From Source</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="building-from-source">
+<h1>Building From Source<a class="headerlink" href="build.html#building-from-source" title="Link to this heading"></a></h1>
+<p>This page gives instructions on how to build and install XGBoost from the source code on
+various systems.  If the instructions do not work for you, please feel free to ask
+questions at <a class="reference external">GitHub</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pre-built binary is available: now with GPU support</p>
+<p>Consider installing XGBoost from a pre-built binary, to avoid the trouble of building XGBoost from the source.  Checkout <a class="reference internal" href="install.html"><span class="doc">Installation Guide</span></a>.</p>
+</div>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="build.html#obtaining-the-source-code" id="id2">Obtaining the Source Code</a></p></li>
+<li><p><a class="reference internal" href="build.html#building-the-shared-library" id="id3">Building the Shared Library</a></p>
+<ul>
+<li><p><a class="reference internal" href="build.html#running-cmake-and-build" id="id4">Running CMake and build</a></p></li>
+<li><p><a class="reference internal" href="build.html#building-with-gpu-support" id="id5">Building with GPU support</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="build.html#building-python-package-from-source" id="id6">Building Python Package from Source</a></p></li>
+<li><p><a class="reference internal" href="build.html#building-r-package-from-source" id="id7">Building R Package From Source</a></p>
+<ul>
+<li><p><a class="reference internal" href="build.html#installing-the-development-version" id="id8">Installing the development version</a></p></li>
+<li><p><a class="reference internal" href="build.html#building-r-package-with-gpu-support-linux" id="id9">Building R package with GPU support (Linux)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="build.html#building-jvm-packages" id="id10">Building JVM Packages</a></p>
+<ul>
+<li><p><a class="reference internal" href="build.html#additional-system-dependent-features" id="id11">Additional System-dependent Features</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="build.html#building-the-documentation" id="id12">Building the Documentation</a></p></li>
+</ul>
+</nav>
+<section id="obtaining-the-source-code">
+<span id="get-source"></span><h2><a class="toc-backref" href="build.html#id2" role="doc-backlink">Obtaining the Source Code</a><a class="headerlink" href="build.html#obtaining-the-source-code" title="Link to this heading"></a></h2>
+<p>To obtain the development repository of XGBoost, one needs to use <code class="docutils literal notranslate"><span class="pre">git</span></code>. XGBoost uses
+Git submodules to manage dependencies. So when you clone the repo, remember to specify
+<code class="docutils literal notranslate"><span class="pre">--recursive</span></code> option:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/dmlc/xgboost
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="building-the-shared-library">
+<span id="build-shared-lib"></span><h2><a class="toc-backref" href="build.html#id3" role="doc-backlink">Building the Shared Library</a><a class="headerlink" href="build.html#building-the-shared-library" title="Link to this heading"></a></h2>
+<p>This section describes the procedure to build the shared library and CLI interface
+independently. For building language specific package, see corresponding sections in this
+document.</p>
+<ul class="simple">
+<li><p>On Linux and other UNIX-like systems, the target library is <code class="docutils literal notranslate"><span class="pre">libxgboost.so</span></code></p></li>
+<li><p>On MacOS, the target library is <code class="docutils literal notranslate"><span class="pre">libxgboost.dylib</span></code></p></li>
+<li><p>On Windows the target library is <code class="docutils literal notranslate"><span class="pre">xgboost.dll</span></code></p></li>
+</ul>
+<p>This shared library is used by different language bindings (with some additions depending
+on the binding you choose).  The minimal building requirement is</p>
+<ul class="simple">
+<li><p>A recent C++ compiler supporting C++17. We use gcc, clang, and MSVC for daily
+testing. Mingw is only used for the R package and has limited features.</p></li>
+<li><p>CMake 3.18 or higher.</p></li>
+</ul>
+<p>For a list of CMake options like GPU support, see <code class="docutils literal notranslate"><span class="pre">#--</span> <span class="pre">Options</span></code> in CMakeLists.txt on top
+level of source tree. We use <code class="docutils literal notranslate"><span class="pre">ninja</span></code> for build in this document, specified via the CMake
+flag <code class="docutils literal notranslate"><span class="pre">-GNinja</span></code>. If you prefer other build tools like <code class="docutils literal notranslate"><span class="pre">make</span></code> or <code class="docutils literal notranslate"><span class="pre">Visual</span> <span class="pre">Studio</span> <span class="pre">17</span>
+<span class="pre">2022</span></code>, please change the corresponding CMake flags. Consult the <a class="reference external">CMake generator</a> document when
+needed.</p>
+<section id="running-cmake-and-build">
+<span id="id1"></span><h3><a class="toc-backref" href="build.html#id4" role="doc-backlink">Running CMake and build</a><a class="headerlink" href="build.html#running-cmake-and-build" title="Link to this heading"></a></h3>
+<p>After obtaining the source code, one builds XGBoost by running CMake:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>xgboost
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>RelWithDebInfo<span class="w"> </span>-GNinja
+<span class="nb">cd</span><span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ninja
+</pre></div>
+</div>
+<p>The same command applies for both Unix-like systems and Windows. After running the
+build, one should see a shared object under the <code class="docutils literal notranslate"><span class="pre">xgboost/lib</span></code> directory.</p>
+<ul>
+<li><p>Building on macOS</p>
+<p>XGBoost uses the built-in thread pool for parallel execution instead of OpenMP: <code class="docutils literal notranslate"><span class="pre">-DUSE_OPENMP=OFF</span> <span class="pre">-DUSE_THREADPOOL=ON</span></code>.</p>
+</li>
+<li><p>Visual Studio</p>
+<p>The latest Visual Studio has builtin support for CMake projects. If you prefer using an
+IDE over the command line, you can use the <code class="docutils literal notranslate"><span class="pre">open</span> <span class="pre">with</span> <span class="pre">visual</span> <span class="pre">studio</span></code> option in the
+right-click menu under the <code class="docutils literal notranslate"><span class="pre">xgboost</span></code> source directory. Consult the VS <a class="reference external">document</a>
+for more info.</p>
+</li>
+</ul>
+</section>
+<section id="building-with-gpu-support">
+<span id="build-gpu-support"></span><h3><a class="toc-backref" href="build.html#id5" role="doc-backlink">Building with GPU support</a><a class="headerlink" href="build.html#building-with-gpu-support" title="Link to this heading"></a></h3>
+<p>XGBoost can be built with GPU support for both Linux and Windows using CMake.</p>
+<p>An up-to-date version of the CUDA toolkit is required.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Checking your compiler version</p>
+<p>CUDA is really picky about supported compilers, a table for the compatible compilers
+for the latest CUDA version on Linux can be seen <a class="reference external">here</a>.</p>
+</div>
+<p>Some distros package a compatible <code class="docutils literal notranslate"><span class="pre">gcc</span></code> version with CUDA. If you run into compiler
+errors with <code class="docutils literal notranslate"><span class="pre">nvcc</span></code>, try specifying the correct compiler with
+<code class="docutils literal notranslate"><span class="pre">-DCMAKE_CXX_COMPILER=/path/to/correct/g++</span> <span class="pre">-DCMAKE_C_COMPILER=/path/to/correct/gcc</span></code>. On
+Arch Linux, for example, both binaries can be found under <code class="docutils literal notranslate"><span class="pre">/opt/cuda/bin/</span></code>. In addition,
+the <code class="docutils literal notranslate"><span class="pre">CMAKE_CUDA_HOST_COMPILER</span></code> parameter can be useful.</p>
+<p>From the command line on Linux starting from the XGBoost directory, add the <code class="docutils literal notranslate"><span class="pre">USE_CUDA</span></code>
+flag:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON<span class="w"> </span>-GNinja
+<span class="nb">cd</span><span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ninja
+</pre></div>
+</div>
+<p>To speed up compilation, the compute version specific to your GPU could be passed to cmake
+as, e.g., <code class="docutils literal notranslate"><span class="pre">-DCMAKE_CUDA_ARCHITECTURES=75</span></code>. A quick explanation and numbers for some
+architectures can be found <a class="reference external">in this page</a>.</p>
+<ul>
+<li><p>Faster distributed GPU training with NCCL</p>
+<p>By default, distributed GPU training is enabled with the option
+<code class="docutils literal notranslate"><span class="pre">USE_NCCL=ON</span></code>. Distributed GPU training depends on NCCL2, available at <a class="reference external">this link</a>. Since NCCL2 is only available for Linux machines,
+<strong>Distributed GPU training is available only for Linux</strong>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON<span class="w"> </span>-DUSE_NCCL<span class="o">=</span>ON<span class="w"> </span>-DNCCL_ROOT<span class="o">=</span>/path/to/nccl2<span class="w"> </span>-GNinja
+<span class="nb">cd</span><span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ninja
+</pre></div>
+</div>
+<p>Some additional flags are available for NCCL, <code class="docutils literal notranslate"><span class="pre">BUILD_WITH_SHARED_NCCL</span></code> enables
+building XGBoost with NCCL as a shared library, while <code class="docutils literal notranslate"><span class="pre">USE_DLOPEN_NCCL</span></code> enables
+XGBoost to load NCCL at runtime using <code class="docutils literal notranslate"><span class="pre">dlopen</span></code>.</p>
+</li>
+</ul>
+</section>
+</section>
+<section id="building-python-package-from-source">
+<span id="build-python"></span><h2><a class="toc-backref" href="build.html#id6" role="doc-backlink">Building Python Package from Source</a><a class="headerlink" href="build.html#building-python-package-from-source" title="Link to this heading"></a></h2>
+<p>The Python package is located at <code class="docutils literal notranslate"><span class="pre">python-package/</span></code>. There are several ways to build and
+install the package from source:</p>
+<ol class="arabic simple">
+<li><p>Build C++ core with CMake first</p></li>
+</ol>
+<blockquote>
+<div><p>You can first build C++ library using CMake as described in <a class="reference internal" href="build.html#build-shared-lib"><span class="std std-ref">Building the Shared Library</span></a>.
+After compilation, a shared library will appear in <code class="docutils literal notranslate"><span class="pre">lib/</span></code> directory.
+On Linux distributions, the shared library is <code class="docutils literal notranslate"><span class="pre">lib/libxgboost.so</span></code>.
+The install script <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code> will reuse the shared library instead of compiling
+it from scratch, making it quite fast to run.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>python-package/
+<span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>.<span class="w">  </span><span class="c1"># Will re-use lib/libxgboost.so</span>
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>Install the Python package directly</p></li>
+</ol>
+<blockquote>
+<div><p>If the shared object is not present, the Python project setup script will try to run the
+CMake build command automatically. Navigate to the <code class="docutils literal notranslate"><span class="pre">python-package/</span></code> directory and
+install the Python package by running:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>python-package/
+<span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>-v<span class="w"> </span>.
+</pre></div>
+</div>
+<p>which will invoke CMake underneath to build the shared library
+(<code class="docutils literal notranslate"><span class="pre">libxgboost.so</span></code> on Linux). To customize the CMake options,
+add the command-line argument
+<code class="docutils literal notranslate"><span class="pre">--config-settings</span> <span class="pre">cmake.define.[CMAKE_OPTION]=[OPTION_VALUE]</span></code>.
+(Pip 22.1+ is required.)</p>
+<p>For example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>-v<span class="w"> </span>.<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--config-settings<span class="w"> </span>cmake.define.USE_CUDA<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--config-settings<span class="w"> </span>cmake.define.USE_NCCL<span class="o">=</span>ON
+</pre></div>
+</div>
+<p>Common CMake options (see <a class="reference internal" href="build.html#build-shared-lib"><span class="std std-ref">Building the Shared Library</span></a> for the full list):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">USE_CUDA</span></code> — build with CUDA / GPU acceleration</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">USE_NCCL</span></code> — build with NCCL for distributed GPU training</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">USE_DLOPEN_NCCL</span></code> — load NCCL dynamically at runtime</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HIDE_CXX_SYMBOLS</span></code> — hide all C++ symbols in the shared library</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">USE_OPENMP</span></code> — build with OpenMP (enabled by default on other platforms and unsupported on macOS)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">USE_THREADPOOL</span></code> — use the built-in thread pool for parallel execution (defaults to ON on macOS and OFF elsewhere). The two options are mutually exclusive.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Verbose flag recommended</p>
+<p>As <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code> will build C++ code, it will take a while to complete.
+To ensure that the build is progressing successfully, we suggest that
+you add the verbose flag (<code class="docutils literal notranslate"><span class="pre">-v</span></code>) when invoking <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code>.</p>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>Editable installation</p></li>
+</ol>
+<blockquote>
+<div><p>To further enable rapid development and iteration, we provide an <strong>editable
+installation</strong>.  In an editable installation, the installed package is simply a symbolic
+link to your working copy of the XGBoost source code. So every changes you make to your
+source directory will be immediately visible to the Python interpreter. To install
+XGBoost as editable installation, first build the shared library as previously described
+in <a class="reference internal" href="build.html#running-cmake-and-build"><span class="std std-ref">Running CMake and build</span></a>, then install the Python package with the <code class="docutils literal notranslate"><span class="pre">-e</span></code> flag:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Build shared library libxgboost.so</span>
+cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-GNinja
+<span class="nb">cd</span><span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ninja
+<span class="c1"># Install as editable installation</span>
+<span class="nb">cd</span><span class="w"> </span>../python-package
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li><p>Reuse <code class="docutils literal notranslate"><span class="pre">libxgboost.so</span></code> from the system prefix.</p></li>
+</ol>
+<blockquote>
+<div><p>This option is useful for package managers that wish to separately package
+<code class="docutils literal notranslate"><span class="pre">libxgboost.so</span></code> and the XGBoost Python package. For example, Conda
+publishes <code class="docutils literal notranslate"><span class="pre">libxgboost</span></code> (for the shared library) and <code class="docutils literal notranslate"><span class="pre">py-xgboost</span></code>
+(for the Python package).</p>
+<p>To use this option, first make sure that <code class="docutils literal notranslate"><span class="pre">libxgboost.so</span></code> exists in the system library path:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="n">libpath</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">base_prefix</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"lib"</span><span class="p">,</span> <span class="s2">"libxgboost.so"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">libpath</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Then disable CMake with scikit-build-core’s <code class="docutils literal notranslate"><span class="pre">wheel.cmake</span></code> setting. This packages the
+Python sources without building or bundling a shared library; scikit-build-core targets
+<code class="docutils literal notranslate"><span class="pre">purelib</span></code> by default in this mode.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>python-package
+pip<span class="w"> </span>install<span class="w"> </span>.<span class="w"> </span>--config-settings<span class="w"> </span>wheel.cmake<span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="contrib/python_packaging.html"><span class="doc">Notes on packaging XGBoost’s Python package</span></a> for instructions on packaging and distributing
+XGBoost as Python distributions.</p>
+</div>
+</section>
+<section id="building-r-package-from-source">
+<h2><a class="toc-backref" href="build.html#id7" role="doc-backlink">Building R Package From Source</a><a class="headerlink" href="build.html#building-r-package-from-source" title="Link to this heading"></a></h2>
+<p>By default, the package installed by running <code class="docutils literal notranslate"><span class="pre">install.packages</span></code> is built from source
+using the package from the <a class="reference external">R-universe</a> or <a class="reference external">CRAN</a>.  Here we list some other options for installing the
+development version.</p>
+<section id="installing-the-development-version">
+<h3><a class="toc-backref" href="build.html#id8" role="doc-backlink">Installing the development version</a><a class="headerlink" href="build.html#installing-the-development-version" title="Link to this heading"></a></h3>
+<p>Make sure you have installed git, CMake, and a recent C++ compiler supporting C++17 (see
+the earlier sections for requirements of building the C++ core).</p>
+<p>Due to the use of git-submodules, <code class="docutils literal notranslate"><span class="pre">remotes::install_github()</span></code> cannot be used to
+install the latest version of R package. Thus, one has to run git to check out the code
+first, see <a class="reference internal" href="build.html#get-source"><span class="std std-ref">Obtaining the Source Code</span></a> on how to initialize the git repository for XGBoost. The
+simplest way to install the R package after obtaining the source code is:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>R-package
+R<span class="w"> </span>CMD<span class="w"> </span>INSTALL<span class="w"> </span>.
+</pre></div>
+</div>
+<p>The R package uses the built-in thread pool whenever OpenMP is disabled.</p>
+<p>Use the environment variable <code class="docutils literal notranslate"><span class="pre">CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)</span></code> if you want to speed
+up the build. As an alternative, the package can also be loaded through
+<code class="docutils literal notranslate"><span class="pre">devtools::load_all()</span></code> from the same subfolder <code class="docutils literal notranslate"><span class="pre">R-package</span></code> in the repository’s root,
+and by extension, can be installed through RStudio’s build panel if one adds that folder
+<code class="docutils literal notranslate"><span class="pre">R-package</span></code> as an R package project in the RStudio IDE.</p>
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">devtools</span><span class="p">)</span>
+<span class="n">devtools</span><span class="o">::</span><span class="nf">load_all</span><span class="p">(</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/path/to/xgboost/R-package"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="building-r-package-with-gpu-support-linux">
+<h3><a class="toc-backref" href="build.html#id9" role="doc-backlink">Building R package with GPU support (Linux)</a><a class="headerlink" href="build.html#building-r-package-with-gpu-support-linux" title="Link to this heading"></a></h3>
+<p>The requirements are similar as in <a class="reference internal" href="build.html#build-gpu-support"><span class="std std-ref">Building with GPU support</span></a>, so make sure to read it
+first. On Linux, starting from the XGBoost directory, enable CUDA for the package build
+and let <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">CMD</span> <span class="pre">INSTALL</span></code> drive the complete installation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">XGBOOST_USE_CUDA</span><span class="o">=</span>ON<span class="w"> </span><span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span>R<span class="w"> </span>CMD<span class="w"> </span>INSTALL<span class="w"> </span>R-package
+</pre></div>
+</div>
+<p>This source build requires the CUDA toolkit. Release binaries are built from the assembled
+source package with <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">CMD</span> <span class="pre">INSTALL</span> <span class="pre">--build</span></code> so that installing the resulting package
+does not require the toolkit. Windows is not supported.</p>
+</section>
+</section>
+<section id="building-jvm-packages">
+<h2><a class="toc-backref" href="build.html#id10" role="doc-backlink">Building JVM Packages</a><a class="headerlink" href="build.html#building-jvm-packages" title="Link to this heading"></a></h2>
+<p>Building XGBoost4J using Maven requires Maven 3 or newer, Java 7+ and CMake 3.18+ for
+compiling Java code as well as the Java Native Interface (JNI) bindings. In addition, a
+Python script is used during configuration, make sure the command <code class="docutils literal notranslate"><span class="pre">python</span></code> is available
+on your system path (some distros use the name <code class="docutils literal notranslate"><span class="pre">python3</span></code> instead of <code class="docutils literal notranslate"><span class="pre">python</span></code>).</p>
+<p>Before you install XGBoost4J, you need to define environment variable <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> as your JDK directory to ensure that your compiler can find <code class="docutils literal notranslate"><span class="pre">jni.h</span></code> correctly, since XGBoost4J relies on JNI to implement the interaction between the JVM and native libraries.</p>
+<p>After your <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> is defined correctly, it is as simple as run <code class="docutils literal notranslate"><span class="pre">mvn</span> <span class="pre">package</span></code> under jvm-packages directory to install XGBoost4J. You can also skip the tests by running <code class="docutils literal notranslate"><span class="pre">mvn</span> <span class="pre">-DskipTests=true</span> <span class="pre">package</span></code>, if you are sure about the correctness of your local setup.</p>
+<p>To publish the artifacts to your local maven repository, run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mvn<span class="w"> </span>install
+</pre></div>
+</div>
+<p>Or, if you would like to skip tests, run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mvn<span class="w"> </span>-DskipTests<span class="w"> </span>install
+</pre></div>
+</div>
+<p>This command will publish the xgboost binaries, the compiled java classes as well as the java sources to your local repository. Then you can use XGBoost4J in your Java projects by including the following dependency in <code class="docutils literal notranslate"><span class="pre">pom.xml</span></code>:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>ml.dmlc<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>xgboost4j<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>latest_source_version_num<span class="nt">&lt;/version&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+</div>
+<p>For sbt, please add the repository and dependency in build.sbt as following:</p>
+<div class="highlight-scala notranslate"><div class="highlight"><pre><span></span><span class="n">resolvers</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">"Local Maven Repository"</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="s">"file://"</span><span class="o">+</span><span class="nc">Path</span><span class="p">.</span><span class="n">userHome</span><span class="p">.</span><span class="n">absolutePath</span><span class="o">+</span><span class="s">"/.m2/repository"</span>
+
+<span class="s">"ml.dmlc"</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="s">"xgboost4j"</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="s">"latest_source_version_num"</span>
+</pre></div>
+</div>
+<p>If you want to use XGBoost4J-Spark, replace <code class="docutils literal notranslate"><span class="pre">xgboost4j</span></code> with <code class="docutils literal notranslate"><span class="pre">xgboost4j-spark</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>XGBoost4J-Spark requires Apache Spark 2.3+</p>
+<p>XGBoost4J-Spark now requires <strong>Apache Spark 3.4+</strong>. Latest versions of XGBoost4J-Spark uses facilities of <cite>org.apache.spark.ml.param.shared</cite> extensively to provide for a tight integration with Spark MLLIB framework, and these facilities are not fully available on earlier versions of Spark.</p>
+<p>Also, make sure to install Spark directly from <a class="reference external">Apache website</a>. <strong>Upstream XGBoost is not guaranteed to work with third-party distributions of Spark, such as Cloudera Spark.</strong> Consult appropriate third parties to obtain their distribution of XGBoost.</p>
+</div>
+<section id="additional-system-dependent-features">
+<h3><a class="toc-backref" href="build.html#id11" role="doc-backlink">Additional System-dependent Features</a><a class="headerlink" href="build.html#additional-system-dependent-features" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>macOS builds use the built-in thread pool. On other platforms, pass <code class="docutils literal notranslate"><span class="pre">-Duse.openmp=OFF</span></code> to Maven to disable OpenMP.</p></li>
+<li><p>GPU support can be enabled by passing an additional flag to maven <code class="docutils literal notranslate"><span class="pre">mvn</span> <span class="pre">-Duse.cuda=ON</span> <span class="pre">install</span></code>. See <a class="reference internal" href="build.html#build-gpu-support"><span class="std std-ref">Building with GPU support</span></a> for more info.</p></li>
+</ul>
+</section>
+</section>
+<section id="building-the-documentation">
+<h2><a class="toc-backref" href="build.html#id12" role="doc-backlink">Building the Documentation</a><a class="headerlink" href="build.html#building-the-documentation" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="contrib/docs.html"><span class="doc">Documentation and Examples</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-left" title="Installation Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="get_started.html" class="btn btn-neutral float-right" title="Get Started with XGBoost" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

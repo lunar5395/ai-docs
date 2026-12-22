@@ -1,0 +1,307 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="treemethod.html.md">
+<link rel="describedby" href="llms.txt">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tree Methods &mdash; xgboost 3.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5a7160f0" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      
+
+  
+    <link rel="canonical" href="treemethod.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c1362a89"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="XGBoost Python Package" href="python/index.html" />
+    <link rel="prev" title="Prediction" href="prediction.html" /> 
+<meta name="readthedocs-project-slug" content="xgboost" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/treemethod.html" /><meta name="readthedocs-http-status" content="200" /><link id="offline-clean" rel="stylesheet" href="../../_offline/clean.css"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="../../_ext/xgboost.ai/images/logo/xgboost-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build.html">Building From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Get Started with XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">XGBoost Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu/index.html">GPU Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter.html">XGBoost Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction.html">Prediction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="treemethod.html#">Tree Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python/index.html">Python Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="R-package/index.html">R Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jvm/index.html">JVM Package</a></li>
+<li class="toctree-l1"><a class="reference external">Ruby Package</a></li>
+<li class="toctree-l1"><a class="reference external">Swift Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="julia.html">Julia Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c.html">C Package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c++.html">C++ Interface</a></li>
+<li class="toctree-l1"><a class="reference internal">Security disclosure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib/index.html">Contribute to XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes/index.html">Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xgboost</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Tree Methods</li>
+      <li class="wy-breadcrumbs-aside">
+            <a> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tree-methods">
+<h1>Tree Methods<a class="headerlink" href="treemethod.html#tree-methods" title="Link to this heading"></a></h1>
+<p>For training boosted tree models, there are 2 parameters used for choosing algorithms,
+namely <code class="docutils literal notranslate"><span class="pre">updater</span></code> and <code class="docutils literal notranslate"><span class="pre">tree_method</span></code>.  XGBoost has 3 builtin tree methods, namely
+<code class="docutils literal notranslate"><span class="pre">exact</span></code>, <code class="docutils literal notranslate"><span class="pre">approx</span></code> and <code class="docutils literal notranslate"><span class="pre">hist</span></code>.  Along with these tree methods, there are also some
+free standing updaters including <code class="docutils literal notranslate"><span class="pre">refresh</span></code> and <code class="docutils literal notranslate"><span class="pre">prune</span></code>.  The parameter
+<code class="docutils literal notranslate"><span class="pre">updater</span></code> is more primitive than <code class="docutils literal notranslate"><span class="pre">tree_method</span></code> as the latter is just a
+pre-configuration of the former.  The difference is mostly due to historical reasons that
+each updater requires some specific configurations and might have missing features.  As we
+are moving forward, the gap between them is becoming more and more irrelevant.  We will
+collectively document them under tree methods.</p>
+<section id="exact-solution">
+<h2>Exact Solution<a class="headerlink" href="treemethod.html#exact-solution" title="Link to this heading"></a></h2>
+<p>Exact means XGBoost considers all candidates from data for tree splitting, but underlying
+the objective is still interpreted as a Taylor expansion.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">exact</span></code>: The vanilla gradient boosting tree algorithm described in <a class="reference external">reference paper</a>.  During split-finding, it iterates over all
+entries of input data.  It’s more accurate (among other greedy methods) but
+computationally slower in compared to other tree methods.  Further more, its feature
+set is limited. Features like distributed training and external memory that require
+approximated quantiles are not supported. This tree method can be used with the
+parameter <code class="docutils literal notranslate"><span class="pre">tree_method</span></code> set to <code class="docutils literal notranslate"><span class="pre">exact</span></code>.</p></li>
+</ol>
+</section>
+<section id="approximated-solutions">
+<h2>Approximated Solutions<a class="headerlink" href="treemethod.html#approximated-solutions" title="Link to this heading"></a></h2>
+<p>As <code class="docutils literal notranslate"><span class="pre">exact</span></code> tree method is slow in computation performance and difficult to scale, we
+often employ approximated training algorithms.  These algorithms build a gradient
+histogram for each node and iterate through the histogram instead of real dataset.  Here
+we introduce the implementations in XGBoost.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">approx</span></code> tree method: An approximation tree method described in <a class="reference external">reference paper</a>.  It runs sketching before building each tree
+using all the rows (rows belonging to the root). Hessian is used as weights during
+sketch.  The algorithm can be accessed by setting <code class="docutils literal notranslate"><span class="pre">tree_method</span></code> to <code class="docutils literal notranslate"><span class="pre">approx</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hist</span></code> tree method: An approximation tree method used in LightGBM with slight
+differences in implementation.  It runs sketching before training using only user
+provided weights instead of hessian.  The subsequent per-node histogram is built upon
+this global sketch.  This is the fastest algorithm as it runs sketching only once.  The
+algorithm can be accessed by setting <code class="docutils literal notranslate"><span class="pre">tree_method</span></code> to <code class="docutils literal notranslate"><span class="pre">hist</span></code>.</p></li>
+</ol>
+</section>
+<section id="implications">
+<h2>Implications<a class="headerlink" href="treemethod.html#implications" title="Link to this heading"></a></h2>
+<p>Some objectives like <code class="docutils literal notranslate"><span class="pre">reg:squarederror</span></code> have constant hessian.  In this case, the
+<code class="docutils literal notranslate"><span class="pre">hist</span></code> should be preferred as weighted sketching doesn’t make sense with constant
+weights.  When using non-constant hessian objectives, sometimes <code class="docutils literal notranslate"><span class="pre">approx</span></code> yields better
+accuracy, but with slower computation performance.  Most of the time using <code class="docutils literal notranslate"><span class="pre">hist</span></code> with
+higher <code class="docutils literal notranslate"><span class="pre">max_bin</span></code> can achieve similar or even superior accuracy while maintaining good
+performance.  However, as xgboost is largely driven by community effort, the actual
+implementations have some differences than pure math description.  Result might be
+slightly different than expectation, which we are currently trying to overcome.</p>
+</section>
+<section id="other-updaters">
+<h2>Other Updaters<a class="headerlink" href="treemethod.html#other-updaters" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p><code class="docutils literal notranslate"><span class="pre">Prune</span></code>: It prunes the existing trees.  <code class="docutils literal notranslate"><span class="pre">prune</span></code> is usually used as part of other
+tree methods.  To use pruner independently, one needs to set the process type to update
+by: <code class="docutils literal notranslate"><span class="pre">{&quot;process_type&quot;:</span> <span class="pre">&quot;update&quot;,</span> <span class="pre">&quot;updater&quot;:</span> <span class="pre">&quot;prune&quot;}</span></code>.  With this set of parameters,
+during training, XGBoost will prune the existing trees according to 2 parameters
+<code class="docutils literal notranslate"><span class="pre">min_split_loss</span> <span class="pre">(gamma)</span></code> and <code class="docutils literal notranslate"><span class="pre">max_depth</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Refresh</span></code>: Refresh the statistic of built trees on a new training dataset.  Like the
+pruner, To use refresh independently, one needs to set the process type to update:
+<code class="docutils literal notranslate"><span class="pre">{&quot;process_type&quot;:</span> <span class="pre">&quot;update&quot;,</span> <span class="pre">&quot;updater&quot;:</span> <span class="pre">&quot;refresh&quot;}</span></code>.  During training, the updater
+will change statistics like <code class="docutils literal notranslate"><span class="pre">cover</span></code> and <code class="docutils literal notranslate"><span class="pre">weight</span></code> according to the new training
+dataset.  When <code class="docutils literal notranslate"><span class="pre">refresh_leaf</span></code> is also set to true (default), XGBoost will update the
+leaf value according to the new leaf weight, but the tree structure (split condition)
+itself doesn’t change.</p>
+<p>There are examples on both training continuation (adding new trees) and using update
+process on <code class="docutils literal notranslate"><span class="pre">demo/guide-python</span></code>.  Also checkout the <code class="docutils literal notranslate"><span class="pre">process_type</span></code> parameter in
+<a class="reference internal" href="parameter.html"><span class="doc">XGBoost Parameters</span></a>.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Sync</span></code>: Synchronize the tree among workers when running distributed training.</p></li>
+</ol>
+</section>
+<section id="removed-updaters">
+<h2>Removed Updaters<a class="headerlink" href="treemethod.html#removed-updaters" title="Link to this heading"></a></h2>
+<p>3 Updaters were removed during development due to maintainability.  We describe them here
+solely for the interest of documentation.</p>
+<ol class="arabic simple">
+<li><p>Distributed colmaker, which was a distributed version of exact tree method.  It
+required specialization for column based splitting strategy and a different prediction
+procedure.  As the exact tree method is slow by itself and scaling is even less
+efficient, we removed it entirely.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">skmaker</span></code>.  Per-node weighted sketching employed by <code class="docutils literal notranslate"><span class="pre">grow_local_histmaker</span></code> is slow,
+the <code class="docutils literal notranslate"><span class="pre">skmaker</span></code> was unmaintained and seems to be a workaround trying to eliminate the
+histogram creation step and uses sketching values directly during split evaluation.  It
+was never tested and contained some unknown bugs, we decided to remove it and focus our
+resources on more promising algorithms instead.  For accuracy, most of the time
+<code class="docutils literal notranslate"><span class="pre">approx</span></code> and <code class="docutils literal notranslate"><span class="pre">hist</span></code> are enough with some parameters tuning, so removing them don’t
+have any real practical impact.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">grow_local_histmaker</span></code> updater: An approximation tree method described in <a class="reference external">reference
+paper</a>.  This updater was rarely used in practice so
+it was still an updater rather than tree method.  During split finding, it first runs a
+weighted GK sketching for data points belong to current node to find split candidates,
+using hessian as weights.  The histogram is built upon this per-node sketch.  It was
+faster than <code class="docutils literal notranslate"><span class="pre">exact</span></code> in some applications, but still slow in computation.  It was
+removed because it depended on Rabit’s customized reduction function that handles all
+the data structure that can be serialized/deserialized into fixed size buffer, which is
+not directly supported by NCCL, making it hard to refactor into a common allreducer
+interface.</p></li>
+</ol>
+</section>
+<section id="feature-matrix">
+<h2>Feature Matrix<a class="headerlink" href="treemethod.html#feature-matrix" title="Link to this heading"></a></h2>
+<p>Following table summarizes some differences in supported features between 4 tree methods,
+<cite>T</cite> means supported while <cite>F</cite> means unsupported.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Exact</p></th>
+<th class="head"><p>Approx</p></th>
+<th class="head"><p>Approx (GPU)</p></th>
+<th class="head"><p>Hist</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>grow_policy</p></td>
+<td><p>Depthwise</p></td>
+<td><p>depthwise/lossguide</p></td>
+<td><p>depthwise/lossguide</p></td>
+<td><p>depthwise/lossguide</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_leaves</p></td>
+<td><p>F</p></td>
+<td><p>T</p></td>
+<td><p>T</p></td>
+<td><p>T</p></td>
+</tr>
+<tr class="row-even"><td><p>sampling method</p></td>
+<td><p>uniform</p></td>
+<td><p>uniform</p></td>
+<td><p>gradient_based/uniform</p></td>
+<td><p>gradient_based/uniform</p></td>
+</tr>
+<tr class="row-odd"><td><p>categorical data</p></td>
+<td><p>F</p></td>
+<td><p>T</p></td>
+<td><p>T</p></td>
+<td><p>T</p></td>
+</tr>
+<tr class="row-even"><td><p>External memory</p></td>
+<td><p>F</p></td>
+<td><p>T</p></td>
+<td><p>P</p></td>
+<td><p>T</p></td>
+</tr>
+<tr class="row-odd"><td><p>Distributed</p></td>
+<td><p>F</p></td>
+<td><p>T</p></td>
+<td><p>T</p></td>
+<td><p>T</p></td>
+</tr>
+<tr class="row-even"><td><p>Vector leaf</p></td>
+<td><p>F</p></td>
+<td><p>F</p></td>
+<td><p>F</p></td>
+<td><p>T</p></td>
+</tr>
+</tbody>
+</table>
+<p>Features/parameters that are not mentioned here are universally supported for all 3 tree
+methods (for instance, column sampling and constraints). The <cite>P</cite> in external memory means
+supported but not recommended due to performance reasons.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="prediction.html" class="btn btn-neutral float-left" title="Prediction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python/index.html" class="btn btn-neutral float-right" title="XGBoost Python Package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, xgboost developers.</p>
+  </div>
+
+  Built with <a>Sphinx</a> using a
+    <a>theme</a>
+    provided by <a>Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* Controls that cannot work in this set; written by _scripts/remove_dead_ui.py */
+/* dead links in running text look like text */
+a:not([href]):not([onclick]):not([role]) { color: inherit !important; text-decoration: none !important; border-bottom: 0 !important; cursor: inherit !important; }
+a:not([href]):not([onclick]):not([role]) * { text-decoration: none !important; }
+a:not([href])::after { content: none !important; }
+.SearchSuggest__controls { display: none !important; }
+.SearchSuggest { display: none !important; }
+.dc-search-suggest__wrapper { display: none !important; }
+.dc-feedback { display: none !important; }
+.documentation-agent-guide { display: none !important; }
+.dc-controls__control:has([aria-label="Edit on GitHub"]) { display: none !important; }
+a.dc-controls__control:not([href]) { display: none !important; }
+.dc-controls [aria-label="Helpful"] { display: none !important; }
+.dc-controls [aria-label="Not helpful"] { display: none !important; }
+.g-dropdown-menu__switcher-wrapper.dc-controls__control { display: none !important; }
+.dc-toc__list-item:not(:has(a[href], button)) { display: none !important; }
+.dc-nav-toc-panel__control:not(:has(a[href])) { display: none !important; }
+a.dc-doc-leading-page__links-link:not([href]) { display: none !important; }
